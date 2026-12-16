@@ -1,0 +1,103 @@
+.dc-PhoneProblemThink{margin:0}
+.dc-PhoneProblemThink .h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.dc-PhoneProblemThink .e-smile,.dc-PhoneProblemThink .m-open,.dc-PhoneProblemThink .m-oops,.dc-PhoneProblemThink .m-o,.dc-PhoneProblemThink .m-tng{display:none}
+.dc-PhoneProblemThink .x-smile .e-open,.dc-PhoneProblemThink .x-smile .m-idle,.dc-PhoneProblemThink .x-happy .m-idle,.dc-PhoneProblemThink .x-oops .m-idle{display:none}
+.dc-PhoneProblemThink .x-smile .e-smile,.dc-PhoneProblemThink .x-smile .m-open,.dc-PhoneProblemThink .x-happy .m-open,.dc-PhoneProblemThink .x-oops .m-oops{display:inline}
+.dc-PhoneProblemThink .body{overflow:visible;animation:PhoneProblemThink__bob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-PhoneProblemThink .e-open{transform-box:fill-box;transform-origin:center;animation:PhoneProblemThink__blink 4.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneProblemThink .leaf{transform-box:fill-box;transform-origin:50% 100%;animation:PhoneProblemThink__sway 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-PhoneProblemThink .x-happy .body{animation:PhoneProblemThink__jump .7s cubic-bezier(.3,1.6,.5,1) infinite}
+.dc-PhoneProblemThink .x-happy .leaf{animation:PhoneProblemThink__grow .7s ease-out infinite}
+.dc-PhoneProblemThink .x-oops .body{transform-origin:50% 100%;animation:PhoneProblemThink__tilt 2.2s ease-in-out infinite}
+.dc-PhoneProblemThink .cheer .body{animation:PhoneProblemThink__jump .7s cubic-bezier(.3,1.6,.5,1) 2}
+.dc-PhoneProblemThink .cheer .leaf{animation:PhoneProblemThink__grow .7s ease-out 2}
+@keyframes PhoneProblemThink__bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes PhoneProblemThink__blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes PhoneProblemThink__sway{0%,100%{transform:rotate(-20deg) scale(1)}25%{transform:rotate(0deg) scale(1.12,.92)}50%{transform:rotate(20deg) scale(1)}75%{transform:rotate(0deg) scale(.94,1.1)}}
+@keyframes PhoneProblemThink__jump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.92)}55%{transform:translateY(-26px) scale(.96,1.05)}}
+@keyframes PhoneProblemThink__grow{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@keyframes PhoneProblemThink__tilt{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-8deg)}}
+.dc-PhoneProblemThink .talk .body{transform-origin:50% 100%;animation:PhoneProblemThink__wobble 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-PhoneProblemThink .talk .m-idle{animation:PhoneProblemThink__q1 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneProblemThink .talk .m-open,.dc-PhoneProblemThink .talk .m-o,.dc-PhoneProblemThink .talk .m-tng{display:inline;opacity:0}
+.dc-PhoneProblemThink .talk .m-open{animation:PhoneProblemThink__q2 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneProblemThink .talk .m-o{animation:PhoneProblemThink__q3 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneProblemThink .talk .m-tng{animation:PhoneProblemThink__q4 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneProblemThink .pupil{animation:PhoneProblemThink__look 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes PhoneProblemThink__look{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-3px,0)}46%,62%{transform:translate(3px,-1px)}68%,84%{transform:translate(0,2px)}90%,100%{transform:translate(0,0)}}
+@keyframes PhoneProblemThink__q1{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
+@keyframes PhoneProblemThink__q2{0%,23%{opacity:0}25%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes PhoneProblemThink__q3{0%,48%{opacity:0}50%,73%{opacity:1}75%,100%{opacity:0}}
+@keyframes PhoneProblemThink__q4{0%,73%{opacity:0}75%,98%{opacity:1}100%{opacity:0}}
+@keyframes PhoneProblemThink__wobble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes PhoneProblemThink__mA{0%,20%,45%,70%,100%{opacity:1}22%,43%,72%,95%{opacity:0}}
+@keyframes PhoneProblemThink__mB{0%,20%,45%,70%,100%{opacity:0}22%,43%,72%,95%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-PhoneProblemThink .body,.dc-PhoneProblemThink .e-open,.dc-PhoneProblemThink .leaf,.dc-PhoneProblemThink .m-idle,.dc-PhoneProblemThink .m-open,.dc-PhoneProblemThink .m-o,.dc-PhoneProblemThink .m-tng,.dc-PhoneProblemThink .pupil{animation:none!important}
+.dc-PhoneProblemThink .talk .m-open,.dc-PhoneProblemThink .talk .m-o,.dc-PhoneProblemThink .talk .m-tng{opacity:0}
+.dc-PhoneProblemThink .talk .m-idle{opacity:1}
+}
+.dc-PhoneProblemThink .tb{animation:PhoneProblemThink__tbhop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes PhoneProblemThink__tbhop{0%,55%,100%{transform:translateY(0) scale(1,1)}62%{transform:translateY(0) scale(1.06,.92)}72%{transform:translateY(-7%) scale(.96,1.05)}82%{transform:translateY(0) scale(1.03,.97)}90%{transform:translateY(0) scale(1,1)}}
+.dc-PhoneProblemThink .tbl{animation:PhoneProblemThink__tbsway 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes PhoneProblemThink__tbsway{0%,100%{transform:rotate(0)}30%{transform:rotate(-1.6deg)}70%{transform:rotate(1.6deg)}}
+.dc-PhoneProblemThink .tbeye{animation:PhoneProblemThink__tbblink 3.6s infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes PhoneProblemThink__tbblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.dc-PhoneProblemThink .tbk{animation:PhoneProblemThink__tbsaw 1.1s ease-in-out infinite}
+@keyframes PhoneProblemThink__tbsaw{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-9px)}}
+@media (prefers-reduced-motion: reduce){.dc-PhoneProblemThink .tb,.dc-PhoneProblemThink .tbl,.dc-PhoneProblemThink .tbeye,.dc-PhoneProblemThink .tbk{animation:none}
+}
+.dc-PhoneProblemThink .press{cursor:pointer;transition:transform .12s}
+.dc-PhoneProblemThink .press:active{transform:translateY(3px)}
+.dc-PhoneProblemThink .go{animation:PhoneProblemThink__gopulse 1.8s ease-in-out infinite}
+@keyframes PhoneProblemThink__gopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.dc-PhoneProblemThink .bubw{animation:PhoneProblemThink__bubw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 60%}
+@keyframes PhoneProblemThink__bubw{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
+.dc-PhoneProblemThink .chefw{animation:PhoneProblemThink__chefsw 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes PhoneProblemThink__chefsw{0%,100%{transform:translateX(calc(var(--sw) * -1)) rotate(-4deg)}25%{transform:translateX(0) rotate(0)}50%{transform:translateX(var(--sw)) rotate(4deg)}75%{transform:translateX(0) rotate(0)}}
+.dc-PhoneProblemThink .chef .body{animation:none}
+.dc-PhoneProblemThink .chef{animation:PhoneProblemThink__bob 2.4s ease-in-out infinite}
+.dc-PhoneProblemThink .still .tb{animation:none}
+.dc-PhoneProblemThink .cur{animation:PhoneProblemThink__curb 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes PhoneProblemThink__curb{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.dc-PhoneProblemThink .halo{animation:PhoneProblemThink__halo 1.6s ease-in-out infinite}
+@keyframes PhoneProblemThink__halo{0%,100%{opacity:.55}50%{opacity:1}}
+.dc-PhoneProblemThink .ph{transform-box:fill-box;transform-origin:50% 100%;animation:PhoneProblemThink__phop 1.6s ease-in-out infinite}
+@keyframes PhoneProblemThink__phop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.dc-PhoneProblemThink .qm{animation:PhoneProblemThink__qm 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes PhoneProblemThink__qm{0%,100%{transform:scale(1)}50%{transform:scale(1.12) rotate(-6deg)}}
+.dc-PhoneProblemThink .fly{animation:PhoneProblemThink__fly 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes PhoneProblemThink__fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-8px) rotate(10deg)}}
+.dc-PhoneProblemThink .ink{stroke-dasharray:1;stroke-dashoffset:0;animation:PhoneProblemThink__inkd 1.1s ease-out .3s both}
+@keyframes PhoneProblemThink__inkd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.dc-PhoneProblemThink .ch .cb{fill:#FFFFFF;transition:fill .2s}
+.dc-PhoneProblemThink .ch.on .cb{fill:#FFE14D}
+.dc-PhoneProblemThink .ch.right .cb{fill:#B8EBC8}
+.dc-PhoneProblemThink .ch.no .cb{fill:#FFD9C7}
+.dc-PhoneProblemThink .cg{transform-box:fill-box;transform-origin:50% 100%;transition:transform .2s}
+.dc-PhoneProblemThink .ch.on .cg{animation:PhoneProblemThink__chb 1.2s ease-in-out infinite}
+@keyframes PhoneProblemThink__chb{0%,100%{transform:translateY(-4px)}50%{transform:translateY(-9px)}}
+.dc-PhoneProblemThink .ch.no .cg{animation:PhoneProblemThink__shake .45s ease-in-out 2}
+@keyframes PhoneProblemThink__shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px) rotate(-4deg)}75%{transform:translateX(7px) rotate(4deg)}}
+.dc-PhoneProblemThink .slotin{animation:PhoneProblemThink__okpop .35s cubic-bezier(.3,1.7,.5,1) both;transform-box:fill-box;transform-origin:50% 50%}
+.dc-PhoneProblemThink .cheer .slotin{animation:PhoneProblemThink__cheer .5s ease-in-out infinite}
+.dc-PhoneProblemThink .tool{cursor:pointer}
+.dc-PhoneProblemThink .tool .tb0{fill:#FFFFFF}
+.dc-PhoneProblemThink .tool.on .tb0{fill:#FFE14D}
+.dc-PhoneProblemThink .hintw{opacity:.55}
+.dc-PhoneProblemThink .spk{transform-box:fill-box;transform-origin:50% 50%;animation:PhoneProblemThink__spk 1.5s ease-in-out infinite}
+@keyframes PhoneProblemThink__spk{0%,100%{transform:scale(.4) rotate(0);opacity:.4}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+.dc-PhoneProblemThink .okw{opacity:0;pointer-events:none;transition:opacity .3s}
+.dc-PhoneProblemThink .okw.show{opacity:1}
+.dc-PhoneProblemThink .okw.show .okc{animation:PhoneProblemThink__okpop .5s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes PhoneProblemThink__okpop{from{transform:scale(.4)}to{transform:scale(1)}}
+.dc-PhoneProblemThink .okc{transform-box:fill-box;transform-origin:50% 50%}
+.dc-PhoneProblemThink .okw.show .pop{animation:PhoneProblemThink__pop .8s ease-out infinite}
+.dc-PhoneProblemThink .pop{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes PhoneProblemThink__pop{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1.2) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(60deg)}}
+.dc-PhoneProblemThink .cheer .chefw{animation:PhoneProblemThink__chefyay .55s ease-in-out infinite}
+.dc-PhoneProblemThink .cheer .chef{animation:none}
+@keyframes PhoneProblemThink__chefyay{0%,100%{transform:translateY(0) scale(1.06,.93)}35%{transform:translateY(-26px) scale(.96,1.06) rotate(-8deg)}60%{transform:translateY(-28px) rotate(8deg)}}
+.dc-PhoneProblemThink .cheer .pic .tb,.dc-PhoneProblemThink .cheer .pic .ph{animation:PhoneProblemThink__cheer .5s ease-in-out infinite}
+@keyframes PhoneProblemThink__cheer{0%,100%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-24%) scale(.95,1.07) rotate(-4deg)}60%{transform:translateY(-26%) rotate(4deg)}}
+@media (prefers-reduced-motion: reduce){.dc-PhoneProblemThink .bubw,.dc-PhoneProblemThink .chefw,.dc-PhoneProblemThink .chef,.dc-PhoneProblemThink .go,.dc-PhoneProblemThink .cur,.dc-PhoneProblemThink .halo,.dc-PhoneProblemThink .ph,.dc-PhoneProblemThink .qm,.dc-PhoneProblemThink .fly,.dc-PhoneProblemThink .ink,.dc-PhoneProblemThink .spk,.dc-PhoneProblemThink .tb{animation:none}
+}

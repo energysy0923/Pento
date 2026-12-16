@@ -1,0 +1,545 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-15T09:00:00Z"
+  },
+  "title": "쑥쑥펜 디자인 시안",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "screens",
+      "name": "화면"
+    },
+    {
+      "id": "problems",
+      "name": "문제 유형"
+    },
+    {
+      "id": "page-bwtus0",
+      "name": "Page 3"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 16920,
+      "w": 1180,
+      "h": 820,
+      "title": "디자인 기준",
+      "page": "screens"
+    },
+    "Home.dc.html": {
+      "x": 0,
+      "y": 6580,
+      "w": 1180,
+      "h": 820,
+      "title": "홈",
+      "page": "screens"
+    },
+    "Subject.dc.html": {
+      "x": 0,
+      "y": 11280,
+      "w": 1180,
+      "h": 820,
+      "title": "과목 화면 · 셈 빵집 (연산)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "Problem.dc.html": {
+      "x": 2184,
+      "y": 13160,
+      "w": 1180,
+      "h": 820,
+      "title": "(이전 시안) 문제 화면 · 연산",
+      "page": "screens"
+    },
+    "ProbNumberLine.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1180,
+      "h": 820,
+      "title": "연산 · 수직선 뛰어 세기",
+      "page": "problems"
+    },
+    "ProbTenFrame.dc.html": {
+      "x": 0,
+      "y": 940,
+      "w": 1180,
+      "h": 820,
+      "title": "연산 · 10 만들기",
+      "page": "problems"
+    },
+    "ProbPyramid.dc.html": {
+      "x": 0,
+      "y": 1880,
+      "w": 1180,
+      "h": 820,
+      "title": "연산 · 덧셈 피라미드",
+      "page": "problems"
+    },
+    "ProbEaten.dc.html": {
+      "x": 0,
+      "y": 2820,
+      "w": 1180,
+      "h": 820,
+      "title": "연산 · 그림 보고 뺄셈",
+      "page": "problems"
+    },
+    "ProbGrowPattern.dc.html": {
+      "x": 0,
+      "y": 3760,
+      "w": 1180,
+      "h": 820,
+      "title": "사고력 · 패턴",
+      "page": "problems"
+    },
+    "ProbColorShape.dc.html": {
+      "x": 0,
+      "y": 4700,
+      "w": 1180,
+      "h": 820,
+      "title": "사고력 · 비교와 분류",
+      "page": "problems"
+    },
+    "ProbBiggestPlot.dc.html": {
+      "x": 0,
+      "y": 5640,
+      "w": 1180,
+      "h": 820,
+      "title": "사고력 · 공간 감각",
+      "page": "problems"
+    },
+    "ProbTubes.dc.html": {
+      "x": 0,
+      "y": 6580,
+      "w": 1180,
+      "h": 820,
+      "title": "사고력 · 논리 퍼즐",
+      "page": "problems"
+    },
+    "Characters.dc.html": {
+      "x": 0,
+      "y": 17860,
+      "w": 1180,
+      "h": 940,
+      "title": "캐릭터 · 함께할 친구들",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneHome.dc.html": {
+      "x": 1260,
+      "y": 6580,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 홈",
+      "page": "screens"
+    },
+    "PhoneProblem.dc.html": {
+      "x": 3444,
+      "y": 13160,
+      "w": 844,
+      "h": 390,
+      "title": "(이전 시안) 휴대폰 가로 · 문제 화면",
+      "page": "screens"
+    },
+    "OnboardingPicked.dc.html": {
+      "x": 0,
+      "y": 2820,
+      "w": 1180,
+      "h": 820,
+      "title": "첫 실행 · 지우니를 고른 뒤",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneOnboardingPicked.dc.html": {
+      "x": 1260,
+      "y": 2820,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 첫 실행 · 지우니를 고른 뒤",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "OnboardingPick-pento.dc.html": {
+      "x": 0,
+      "y": 1880,
+      "w": 1180,
+      "h": 820,
+      "title": "첫 실행 · 펜토를 고른 뒤",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "OnboardingPick-scissors.dc.html": {
+      "x": 0,
+      "y": 3760,
+      "w": 1180,
+      "h": 820,
+      "title": "첫 실행 · 싹둑이를 고른 뒤",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "OnboardingPick-glue.dc.html": {
+      "x": 0,
+      "y": 4700,
+      "w": 1180,
+      "h": 820,
+      "title": "첫 실행 · 쫀쫀이를 고른 뒤",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "OnboardingPick-ruler.dc.html": {
+      "x": 0,
+      "y": 5640,
+      "w": 1180,
+      "h": 820,
+      "title": "첫 실행 · 재미를 고른 뒤",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneOnboardingPick-pento.dc.html": {
+      "x": 1260,
+      "y": 1880,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 첫 실행 · 펜토를 고른 뒤",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneOnboardingPick-scissors.dc.html": {
+      "x": 1260,
+      "y": 3760,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 첫 실행 · 싹둑이를 고른 뒤",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneOnboardingPick-glue.dc.html": {
+      "x": 1260,
+      "y": 4700,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 첫 실행 · 쫀쫀이를 고른 뒤",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneOnboardingPick-ruler.dc.html": {
+      "x": 1260,
+      "y": 5640,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 첫 실행 · 재미를 고른 뒤",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "SplashDesk.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1180,
+      "h": 820,
+      "title": "시작 화면 · 배경 시안: 책상 위 마을",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneSplashDesk.dc.html": {
+      "x": 1260,
+      "y": 0,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 시작 화면 · 배경 시안: 책상 위 마을",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "BgArt.dc.html": {
+      "x": 0,
+      "y": 18920,
+      "w": 1180,
+      "h": 820,
+      "title": "배경 그림 원본 · 책상 위 마을 방",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "OnboardingBg.dc.html": {
+      "x": 0,
+      "y": 940,
+      "w": 1180,
+      "h": 820,
+      "title": "첫 실행 · 배경 그림(흐리게)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneOnboardingBg.dc.html": {
+      "x": 1260,
+      "y": 940,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 첫 실행 · 배경 그림(흐리게)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "Artboard-qnza.dc.html": {
+      "h": 600,
+      "handmade": true,
+      "page": "page-bwtus0",
+      "title": "Artboard 1",
+      "w": 800,
+      "x": 0,
+      "y": 0
+    },
+    "NumberVillage.dc.html": {
+      "x": 0,
+      "y": 7520,
+      "w": 1180,
+      "h": 820,
+      "title": "숫자 마을 · 배경 시안 (출발 장면 끝에 나타남)",
+      "page": "screens"
+    },
+    "PhoneNumberVillage.dc.html": {
+      "x": 1260,
+      "y": 7520,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 숫자 마을 · 배경 시안",
+      "page": "screens"
+    },
+    "PhoneSubject.dc.html": {
+      "x": 1260,
+      "y": 11280,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 과목 화면 · 셈 빵집 (연산)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "SubjectThink.dc.html": {
+      "x": 0,
+      "y": 12220,
+      "w": 1180,
+      "h": 820,
+      "title": "과목 화면 · 퍼즐 탑 (사고력)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneSubjectThink.dc.html": {
+      "x": 1260,
+      "y": 12220,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 과목 화면 · 퍼즐 탑 (사고력)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "BreadShapes.dc.html": {
+      "x": 2184,
+      "y": 11280,
+      "w": 1180,
+      "h": 820,
+      "title": "식빵 모양 시안 (셈 빵집 진열장)",
+      "page": "screens"
+    },
+    "ProblemOp.dc.html": {
+      "x": 0,
+      "y": 13160,
+      "w": 1180,
+      "h": 820,
+      "title": "문제 화면 · 연산 (셈 빵집)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneProblemOp.dc.html": {
+      "x": 1260,
+      "y": 13160,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 문제 화면 · 연산 (셈 빵집)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "ProblemThink.dc.html": {
+      "x": 0,
+      "y": 14100,
+      "w": 1180,
+      "h": 820,
+      "title": "문제 화면 · 사고력 (퍼즐 탑)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneProblemThink.dc.html": {
+      "x": 1260,
+      "y": 14100,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 문제 화면 · 사고력 (퍼즐 탑)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "BakeClear.dc.html": {
+      "x": 0,
+      "y": 15040,
+      "w": 1180,
+      "h": 820,
+      "title": "보상 · 레벨 통과 (오븐에서 새 빵 친구)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneBakeClear.dc.html": {
+      "x": 1260,
+      "y": 15040,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 보상 · 레벨 통과",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "BreadShelf.dc.html": {
+      "x": 0,
+      "y": 15980,
+      "w": 1180,
+      "h": 820,
+      "title": "보상 · 빵 친구 진열장 (도감)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneBreadShelf.dc.html": {
+      "x": 1260,
+      "y": 15980,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 보상 · 빵 친구 진열장",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "HangulVillage.dc.html": {
+      "x": 0,
+      "y": 8460,
+      "w": 1180,
+      "h": 820,
+      "title": "한글 마을 · 글자 텃밭 마을 (배경 시안)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneHangulVillage.dc.html": {
+      "x": 1260,
+      "y": 8460,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 한글 마을 · 글자 텃밭 마을 (배경 시안)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "EnglishVillage.dc.html": {
+      "x": 0,
+      "y": 9400,
+      "w": 1180,
+      "h": 820,
+      "title": "영어 마을 · ABC 바닷가 놀이공원 (배경 시안)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneEnglishVillage.dc.html": {
+      "x": 1260,
+      "y": 9400,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 영어 마을 · ABC 바닷가 놀이공원 (배경 시안)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "HanjaVillage.dc.html": {
+      "x": 0,
+      "y": 10340,
+      "w": 1180,
+      "h": 820,
+      "title": "한자 마을 · 연못 등불 마을 (배경 시안)",
+      "page": "screens",
+      "is_interactive": true
+    },
+    "PhoneHanjaVillage.dc.html": {
+      "x": 1260,
+      "y": 10340,
+      "w": 844,
+      "h": 390,
+      "title": "휴대폰 가로 · 한자 마을 · 연못 등불 마을 (배경 시안)",
+      "page": "screens",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "SplashDesk.dc.html",
+    "PhoneSplashDesk.dc.html",
+    "OnboardingBg.dc.html",
+    "PhoneOnboardingBg.dc.html",
+    "OnboardingPick-pento.dc.html",
+    "PhoneOnboardingPick-pento.dc.html",
+    "OnboardingPicked.dc.html",
+    "PhoneOnboardingPicked.dc.html",
+    "OnboardingPick-scissors.dc.html",
+    "PhoneOnboardingPick-scissors.dc.html",
+    "OnboardingPick-glue.dc.html",
+    "PhoneOnboardingPick-glue.dc.html",
+    "OnboardingPick-ruler.dc.html",
+    "PhoneOnboardingPick-ruler.dc.html",
+    "Home.dc.html",
+    "PhoneHome.dc.html",
+    "NumberVillage.dc.html",
+    "PhoneNumberVillage.dc.html",
+    "HangulVillage.dc.html",
+    "PhoneHangulVillage.dc.html",
+    "EnglishVillage.dc.html",
+    "PhoneEnglishVillage.dc.html",
+    "HanjaVillage.dc.html",
+    "PhoneHanjaVillage.dc.html",
+    "Subject.dc.html",
+    "PhoneSubject.dc.html",
+    "BreadShapes.dc.html",
+    "SubjectThink.dc.html",
+    "PhoneSubjectThink.dc.html",
+    "ProblemOp.dc.html",
+    "PhoneProblemOp.dc.html",
+    "ProblemThink.dc.html",
+    "PhoneProblemThink.dc.html",
+    "BakeClear.dc.html",
+    "PhoneBakeClear.dc.html",
+    "BreadShelf.dc.html",
+    "PhoneBreadShelf.dc.html",
+    "Problem.dc.html",
+    "PhoneProblem.dc.html",
+    "Main.dc.html",
+    "Characters.dc.html",
+    "BgArt.dc.html",
+    "ProbNumberLine.dc.html",
+    "ProbTenFrame.dc.html",
+    "ProbPyramid.dc.html",
+    "ProbEaten.dc.html",
+    "ProbGrowPattern.dc.html",
+    "ProbColorShape.dc.html",
+    "ProbBiggestPlot.dc.html",
+    "ProbTubes.dc.html",
+    "Artboard-qnza.dc.html"
+  ],
+  "notes": {
+    "title": {
+      "x": 0,
+      "y": -300,
+      "text": "쑥쑥펜 디자인 시안 · 태블릿과 휴대폰, 가로",
+      "kind": "title1",
+      "maxW": 2104,
+      "page": "screens",
+      "w": 240
+    },
+    "problemsTitle": {
+      "x": 0,
+      "y": -300,
+      "text": "문제 유형 · 참고 학습지를 바탕으로 새로 만든 문제",
+      "kind": "title1",
+      "maxW": 1180,
+      "page": "problems",
+      "w": 240
+    }
+  },
+  "designSystems": [],
+  "attachments": {}
+}

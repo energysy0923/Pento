@@ -1,0 +1,103 @@
+.dc-ProblemOp{margin:0}
+.dc-ProblemOp .h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.dc-ProblemOp .e-smile,.dc-ProblemOp .m-open,.dc-ProblemOp .m-oops,.dc-ProblemOp .m-o,.dc-ProblemOp .m-tng{display:none}
+.dc-ProblemOp .x-smile .e-open,.dc-ProblemOp .x-smile .m-idle,.dc-ProblemOp .x-happy .m-idle,.dc-ProblemOp .x-oops .m-idle{display:none}
+.dc-ProblemOp .x-smile .e-smile,.dc-ProblemOp .x-smile .m-open,.dc-ProblemOp .x-happy .m-open,.dc-ProblemOp .x-oops .m-oops{display:inline}
+.dc-ProblemOp .body{overflow:visible;animation:ProblemOp__bob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-ProblemOp .e-open{transform-box:fill-box;transform-origin:center;animation:ProblemOp__blink 4.2s infinite;animation-delay:var(--d,0s)}
+.dc-ProblemOp .leaf{transform-box:fill-box;transform-origin:50% 100%;animation:ProblemOp__sway 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-ProblemOp .x-happy .body{animation:ProblemOp__jump .7s cubic-bezier(.3,1.6,.5,1) infinite}
+.dc-ProblemOp .x-happy .leaf{animation:ProblemOp__grow .7s ease-out infinite}
+.dc-ProblemOp .x-oops .body{transform-origin:50% 100%;animation:ProblemOp__tilt 2.2s ease-in-out infinite}
+.dc-ProblemOp .cheer .body{animation:ProblemOp__jump .7s cubic-bezier(.3,1.6,.5,1) 2}
+.dc-ProblemOp .cheer .leaf{animation:ProblemOp__grow .7s ease-out 2}
+@keyframes ProblemOp__bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ProblemOp__blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes ProblemOp__sway{0%,100%{transform:rotate(-20deg) scale(1)}25%{transform:rotate(0deg) scale(1.12,.92)}50%{transform:rotate(20deg) scale(1)}75%{transform:rotate(0deg) scale(.94,1.1)}}
+@keyframes ProblemOp__jump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.92)}55%{transform:translateY(-26px) scale(.96,1.05)}}
+@keyframes ProblemOp__grow{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@keyframes ProblemOp__tilt{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-8deg)}}
+.dc-ProblemOp .talk .body{transform-origin:50% 100%;animation:ProblemOp__wobble 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-ProblemOp .talk .m-idle{animation:ProblemOp__q1 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-ProblemOp .talk .m-open,.dc-ProblemOp .talk .m-o,.dc-ProblemOp .talk .m-tng{display:inline;opacity:0}
+.dc-ProblemOp .talk .m-open{animation:ProblemOp__q2 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-ProblemOp .talk .m-o{animation:ProblemOp__q3 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-ProblemOp .talk .m-tng{animation:ProblemOp__q4 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-ProblemOp .pupil{animation:ProblemOp__look 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes ProblemOp__look{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-3px,0)}46%,62%{transform:translate(3px,-1px)}68%,84%{transform:translate(0,2px)}90%,100%{transform:translate(0,0)}}
+@keyframes ProblemOp__q1{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
+@keyframes ProblemOp__q2{0%,23%{opacity:0}25%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes ProblemOp__q3{0%,48%{opacity:0}50%,73%{opacity:1}75%,100%{opacity:0}}
+@keyframes ProblemOp__q4{0%,73%{opacity:0}75%,98%{opacity:1}100%{opacity:0}}
+@keyframes ProblemOp__wobble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes ProblemOp__mA{0%,20%,45%,70%,100%{opacity:1}22%,43%,72%,95%{opacity:0}}
+@keyframes ProblemOp__mB{0%,20%,45%,70%,100%{opacity:0}22%,43%,72%,95%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-ProblemOp .body,.dc-ProblemOp .e-open,.dc-ProblemOp .leaf,.dc-ProblemOp .m-idle,.dc-ProblemOp .m-open,.dc-ProblemOp .m-o,.dc-ProblemOp .m-tng,.dc-ProblemOp .pupil{animation:none!important}
+.dc-ProblemOp .talk .m-open,.dc-ProblemOp .talk .m-o,.dc-ProblemOp .talk .m-tng{opacity:0}
+.dc-ProblemOp .talk .m-idle{opacity:1}
+}
+.dc-ProblemOp .tb{animation:ProblemOp__tbhop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes ProblemOp__tbhop{0%,55%,100%{transform:translateY(0) scale(1,1)}62%{transform:translateY(0) scale(1.06,.92)}72%{transform:translateY(-7%) scale(.96,1.05)}82%{transform:translateY(0) scale(1.03,.97)}90%{transform:translateY(0) scale(1,1)}}
+.dc-ProblemOp .tbl{animation:ProblemOp__tbsway 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes ProblemOp__tbsway{0%,100%{transform:rotate(0)}30%{transform:rotate(-1.6deg)}70%{transform:rotate(1.6deg)}}
+.dc-ProblemOp .tbeye{animation:ProblemOp__tbblink 3.6s infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes ProblemOp__tbblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.dc-ProblemOp .tbk{animation:ProblemOp__tbsaw 1.1s ease-in-out infinite}
+@keyframes ProblemOp__tbsaw{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-9px)}}
+@media (prefers-reduced-motion: reduce){.dc-ProblemOp .tb,.dc-ProblemOp .tbl,.dc-ProblemOp .tbeye,.dc-ProblemOp .tbk{animation:none}
+}
+.dc-ProblemOp .press{cursor:pointer;transition:transform .12s}
+.dc-ProblemOp .press:active{transform:translateY(3px)}
+.dc-ProblemOp .go{animation:ProblemOp__gopulse 1.8s ease-in-out infinite}
+@keyframes ProblemOp__gopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.dc-ProblemOp .bubw{animation:ProblemOp__bubw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 60%}
+@keyframes ProblemOp__bubw{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
+.dc-ProblemOp .chefw{animation:ProblemOp__chefsw 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes ProblemOp__chefsw{0%,100%{transform:translateX(calc(var(--sw) * -1)) rotate(-4deg)}25%{transform:translateX(0) rotate(0)}50%{transform:translateX(var(--sw)) rotate(4deg)}75%{transform:translateX(0) rotate(0)}}
+.dc-ProblemOp .chef .body{animation:none}
+.dc-ProblemOp .chef{animation:ProblemOp__bob 2.4s ease-in-out infinite}
+.dc-ProblemOp .still .tb{animation:none}
+.dc-ProblemOp .cur{animation:ProblemOp__curb 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes ProblemOp__curb{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.dc-ProblemOp .halo{animation:ProblemOp__halo 1.6s ease-in-out infinite}
+@keyframes ProblemOp__halo{0%,100%{opacity:.55}50%{opacity:1}}
+.dc-ProblemOp .ph{transform-box:fill-box;transform-origin:50% 100%;animation:ProblemOp__phop 1.6s ease-in-out infinite}
+@keyframes ProblemOp__phop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.dc-ProblemOp .qm{animation:ProblemOp__qm 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes ProblemOp__qm{0%,100%{transform:scale(1)}50%{transform:scale(1.12) rotate(-6deg)}}
+.dc-ProblemOp .fly{animation:ProblemOp__fly 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes ProblemOp__fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-8px) rotate(10deg)}}
+.dc-ProblemOp .ink{stroke-dasharray:1;stroke-dashoffset:0;animation:ProblemOp__inkd 1.1s ease-out .3s both}
+@keyframes ProblemOp__inkd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.dc-ProblemOp .ch .cb{fill:#FFFFFF;transition:fill .2s}
+.dc-ProblemOp .ch.on .cb{fill:#FFE14D}
+.dc-ProblemOp .ch.right .cb{fill:#B8EBC8}
+.dc-ProblemOp .ch.no .cb{fill:#FFD9C7}
+.dc-ProblemOp .cg{transform-box:fill-box;transform-origin:50% 100%;transition:transform .2s}
+.dc-ProblemOp .ch.on .cg{animation:ProblemOp__chb 1.2s ease-in-out infinite}
+@keyframes ProblemOp__chb{0%,100%{transform:translateY(-4px)}50%{transform:translateY(-9px)}}
+.dc-ProblemOp .ch.no .cg{animation:ProblemOp__shake .45s ease-in-out 2}
+@keyframes ProblemOp__shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px) rotate(-4deg)}75%{transform:translateX(7px) rotate(4deg)}}
+.dc-ProblemOp .slotin{animation:ProblemOp__okpop .35s cubic-bezier(.3,1.7,.5,1) both;transform-box:fill-box;transform-origin:50% 50%}
+.dc-ProblemOp .cheer .slotin{animation:ProblemOp__cheer .5s ease-in-out infinite}
+.dc-ProblemOp .tool{cursor:pointer}
+.dc-ProblemOp .tool .tb0{fill:#FFFFFF}
+.dc-ProblemOp .tool.on .tb0{fill:#FFE14D}
+.dc-ProblemOp .hintw{opacity:.55}
+.dc-ProblemOp .spk{transform-box:fill-box;transform-origin:50% 50%;animation:ProblemOp__spk 1.5s ease-in-out infinite}
+@keyframes ProblemOp__spk{0%,100%{transform:scale(.4) rotate(0);opacity:.4}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+.dc-ProblemOp .okw{opacity:0;pointer-events:none;transition:opacity .3s}
+.dc-ProblemOp .okw.show{opacity:1}
+.dc-ProblemOp .okw.show .okc{animation:ProblemOp__okpop .5s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes ProblemOp__okpop{from{transform:scale(.4)}to{transform:scale(1)}}
+.dc-ProblemOp .okc{transform-box:fill-box;transform-origin:50% 50%}
+.dc-ProblemOp .okw.show .pop{animation:ProblemOp__pop .8s ease-out infinite}
+.dc-ProblemOp .pop{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes ProblemOp__pop{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1.2) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(60deg)}}
+.dc-ProblemOp .cheer .chefw{animation:ProblemOp__chefyay .55s ease-in-out infinite}
+.dc-ProblemOp .cheer .chef{animation:none}
+@keyframes ProblemOp__chefyay{0%,100%{transform:translateY(0) scale(1.06,.93)}35%{transform:translateY(-26px) scale(.96,1.06) rotate(-8deg)}60%{transform:translateY(-28px) rotate(8deg)}}
+.dc-ProblemOp .cheer .pic .tb,.dc-ProblemOp .cheer .pic .ph{animation:ProblemOp__cheer .5s ease-in-out infinite}
+@keyframes ProblemOp__cheer{0%,100%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-24%) scale(.95,1.07) rotate(-4deg)}60%{transform:translateY(-26%) rotate(4deg)}}
+@media (prefers-reduced-motion: reduce){.dc-ProblemOp .bubw,.dc-ProblemOp .chefw,.dc-ProblemOp .chef,.dc-ProblemOp .go,.dc-ProblemOp .cur,.dc-ProblemOp .halo,.dc-ProblemOp .ph,.dc-ProblemOp .qm,.dc-ProblemOp .fly,.dc-ProblemOp .ink,.dc-ProblemOp .spk,.dc-ProblemOp .tb{animation:none}
+}

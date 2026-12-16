@@ -1,0 +1,122 @@
+.dc-BreadShelf{margin:0}
+.dc-BreadShelf .h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.dc-BreadShelf .e-smile,.dc-BreadShelf .m-open,.dc-BreadShelf .m-oops,.dc-BreadShelf .m-o,.dc-BreadShelf .m-tng{display:none}
+.dc-BreadShelf .x-smile .e-open,.dc-BreadShelf .x-smile .m-idle,.dc-BreadShelf .x-happy .m-idle,.dc-BreadShelf .x-oops .m-idle{display:none}
+.dc-BreadShelf .x-smile .e-smile,.dc-BreadShelf .x-smile .m-open,.dc-BreadShelf .x-happy .m-open,.dc-BreadShelf .x-oops .m-oops{display:inline}
+.dc-BreadShelf .body{overflow:visible;animation:BreadShelf__bob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-BreadShelf .e-open{transform-box:fill-box;transform-origin:center;animation:BreadShelf__blink 4.2s infinite;animation-delay:var(--d,0s)}
+.dc-BreadShelf .leaf{transform-box:fill-box;transform-origin:50% 100%;animation:BreadShelf__sway 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-BreadShelf .x-happy .body{animation:BreadShelf__jump .7s cubic-bezier(.3,1.6,.5,1) infinite}
+.dc-BreadShelf .x-happy .leaf{animation:BreadShelf__grow .7s ease-out infinite}
+.dc-BreadShelf .x-oops .body{transform-origin:50% 100%;animation:BreadShelf__tilt 2.2s ease-in-out infinite}
+.dc-BreadShelf .cheer .body{animation:BreadShelf__jump .7s cubic-bezier(.3,1.6,.5,1) 2}
+.dc-BreadShelf .cheer .leaf{animation:BreadShelf__grow .7s ease-out 2}
+@keyframes BreadShelf__bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes BreadShelf__blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes BreadShelf__sway{0%,100%{transform:rotate(-20deg) scale(1)}25%{transform:rotate(0deg) scale(1.12,.92)}50%{transform:rotate(20deg) scale(1)}75%{transform:rotate(0deg) scale(.94,1.1)}}
+@keyframes BreadShelf__jump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.92)}55%{transform:translateY(-26px) scale(.96,1.05)}}
+@keyframes BreadShelf__grow{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@keyframes BreadShelf__tilt{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-8deg)}}
+.dc-BreadShelf .talk .body{transform-origin:50% 100%;animation:BreadShelf__wobble 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-BreadShelf .talk .m-idle{animation:BreadShelf__q1 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-BreadShelf .talk .m-open,.dc-BreadShelf .talk .m-o,.dc-BreadShelf .talk .m-tng{display:inline;opacity:0}
+.dc-BreadShelf .talk .m-open{animation:BreadShelf__q2 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-BreadShelf .talk .m-o{animation:BreadShelf__q3 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-BreadShelf .talk .m-tng{animation:BreadShelf__q4 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-BreadShelf .pupil{animation:BreadShelf__look 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes BreadShelf__look{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-3px,0)}46%,62%{transform:translate(3px,-1px)}68%,84%{transform:translate(0,2px)}90%,100%{transform:translate(0,0)}}
+@keyframes BreadShelf__q1{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
+@keyframes BreadShelf__q2{0%,23%{opacity:0}25%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes BreadShelf__q3{0%,48%{opacity:0}50%,73%{opacity:1}75%,100%{opacity:0}}
+@keyframes BreadShelf__q4{0%,73%{opacity:0}75%,98%{opacity:1}100%{opacity:0}}
+@keyframes BreadShelf__wobble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes BreadShelf__mA{0%,20%,45%,70%,100%{opacity:1}22%,43%,72%,95%{opacity:0}}
+@keyframes BreadShelf__mB{0%,20%,45%,70%,100%{opacity:0}22%,43%,72%,95%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-BreadShelf .body,.dc-BreadShelf .e-open,.dc-BreadShelf .leaf,.dc-BreadShelf .m-idle,.dc-BreadShelf .m-open,.dc-BreadShelf .m-o,.dc-BreadShelf .m-tng,.dc-BreadShelf .pupil{animation:none!important}
+.dc-BreadShelf .talk .m-open,.dc-BreadShelf .talk .m-o,.dc-BreadShelf .talk .m-tng{opacity:0}
+.dc-BreadShelf .talk .m-idle{opacity:1}
+}
+.dc-BreadShelf .tb{animation:BreadShelf__tbhop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes BreadShelf__tbhop{0%,55%,100%{transform:translateY(0) scale(1,1)}62%{transform:translateY(0) scale(1.06,.92)}72%{transform:translateY(-7%) scale(.96,1.05)}82%{transform:translateY(0) scale(1.03,.97)}90%{transform:translateY(0) scale(1,1)}}
+.dc-BreadShelf .tbl{animation:BreadShelf__tbsway 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes BreadShelf__tbsway{0%,100%{transform:rotate(0)}30%{transform:rotate(-1.6deg)}70%{transform:rotate(1.6deg)}}
+.dc-BreadShelf .tbeye{animation:BreadShelf__tbblink 3.6s infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes BreadShelf__tbblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.dc-BreadShelf .tbk{animation:BreadShelf__tbsaw 1.1s ease-in-out infinite}
+@keyframes BreadShelf__tbsaw{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-9px)}}
+@media (prefers-reduced-motion: reduce){.dc-BreadShelf .tb,.dc-BreadShelf .tbl,.dc-BreadShelf .tbeye,.dc-BreadShelf .tbk{animation:none}
+}
+.dc-BreadShelf .press{cursor:pointer;transition:transform .12s}
+.dc-BreadShelf .press:active{transform:translateY(3px)}
+.dc-BreadShelf .go{animation:BreadShelf__gopulse 1.8s ease-in-out infinite}
+@keyframes BreadShelf__gopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.dc-BreadShelf .bubw{animation:BreadShelf__bubw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 60%}
+@keyframes BreadShelf__bubw{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
+.dc-BreadShelf .chefw{animation:BreadShelf__chefsw 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes BreadShelf__chefsw{0%,100%{transform:translateX(calc(var(--sw) * -1)) rotate(-4deg)}25%{transform:translateX(0) rotate(0)}50%{transform:translateX(var(--sw)) rotate(4deg)}75%{transform:translateX(0) rotate(0)}}
+.dc-BreadShelf .chef .body{animation:none}
+.dc-BreadShelf .chef{animation:BreadShelf__bob 2.4s ease-in-out infinite}
+.dc-BreadShelf .still .tb{animation:none}
+.dc-BreadShelf .cur{animation:BreadShelf__curb 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes BreadShelf__curb{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.dc-BreadShelf .halo{animation:BreadShelf__halo 1.6s ease-in-out infinite}
+@keyframes BreadShelf__halo{0%,100%{opacity:.55}50%{opacity:1}}
+.dc-BreadShelf .ph{transform-box:fill-box;transform-origin:50% 100%;animation:BreadShelf__phop 1.6s ease-in-out infinite}
+@keyframes BreadShelf__phop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.dc-BreadShelf .qm{animation:BreadShelf__qm 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes BreadShelf__qm{0%,100%{transform:scale(1)}50%{transform:scale(1.12) rotate(-6deg)}}
+.dc-BreadShelf .fly{animation:BreadShelf__fly 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes BreadShelf__fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-8px) rotate(10deg)}}
+.dc-BreadShelf .ink{stroke-dasharray:1;stroke-dashoffset:0;animation:BreadShelf__inkd 1.1s ease-out .3s both}
+@keyframes BreadShelf__inkd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.dc-BreadShelf .ch .cb{fill:#FFFFFF;transition:fill .2s}
+.dc-BreadShelf .ch.on .cb{fill:#FFE14D}
+.dc-BreadShelf .ch.right .cb{fill:#B8EBC8}
+.dc-BreadShelf .ch.no .cb{fill:#FFD9C7}
+.dc-BreadShelf .cg{transform-box:fill-box;transform-origin:50% 100%;transition:transform .2s}
+.dc-BreadShelf .ch.on .cg{animation:BreadShelf__chb 1.2s ease-in-out infinite}
+@keyframes BreadShelf__chb{0%,100%{transform:translateY(-4px)}50%{transform:translateY(-9px)}}
+.dc-BreadShelf .ch.no .cg{animation:BreadShelf__shake .45s ease-in-out 2}
+@keyframes BreadShelf__shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px) rotate(-4deg)}75%{transform:translateX(7px) rotate(4deg)}}
+.dc-BreadShelf .slotin{animation:BreadShelf__okpop .35s cubic-bezier(.3,1.7,.5,1) both;transform-box:fill-box;transform-origin:50% 50%}
+.dc-BreadShelf .cheer .slotin{animation:BreadShelf__cheer .5s ease-in-out infinite}
+.dc-BreadShelf .tool{cursor:pointer}
+.dc-BreadShelf .tool .tb0{fill:#FFFFFF}
+.dc-BreadShelf .tool.on .tb0{fill:#FFE14D}
+.dc-BreadShelf .hintw{opacity:.55}
+.dc-BreadShelf .spk{transform-box:fill-box;transform-origin:50% 50%;animation:BreadShelf__spk 1.5s ease-in-out infinite}
+@keyframes BreadShelf__spk{0%,100%{transform:scale(.4) rotate(0);opacity:.4}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+.dc-BreadShelf .okw{opacity:0;pointer-events:none;transition:opacity .3s}
+.dc-BreadShelf .okw.show{opacity:1}
+.dc-BreadShelf .okw.show .okc{animation:BreadShelf__okpop .5s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes BreadShelf__okpop{from{transform:scale(.4)}to{transform:scale(1)}}
+.dc-BreadShelf .okc{transform-box:fill-box;transform-origin:50% 50%}
+.dc-BreadShelf .okw.show .pop{animation:BreadShelf__pop .8s ease-out infinite}
+.dc-BreadShelf .pop{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes BreadShelf__pop{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1.2) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(60deg)}}
+.dc-BreadShelf .cheer .chefw{animation:BreadShelf__chefyay .55s ease-in-out infinite}
+.dc-BreadShelf .cheer .chef{animation:none}
+@keyframes BreadShelf__chefyay{0%,100%{transform:translateY(0) scale(1.06,.93)}35%{transform:translateY(-26px) scale(.96,1.06) rotate(-8deg)}60%{transform:translateY(-28px) rotate(8deg)}}
+.dc-BreadShelf .cheer .pic .tb,.dc-BreadShelf .cheer .pic .ph{animation:BreadShelf__cheer .5s ease-in-out infinite}
+@keyframes BreadShelf__cheer{0%,100%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-24%) scale(.95,1.07) rotate(-4deg)}60%{transform:translateY(-26%) rotate(4deg)}}
+@media (prefers-reduced-motion: reduce){.dc-BreadShelf .bubw,.dc-BreadShelf .chefw,.dc-BreadShelf .chef,.dc-BreadShelf .go,.dc-BreadShelf .cur,.dc-BreadShelf .halo,.dc-BreadShelf .ph,.dc-BreadShelf .qm,.dc-BreadShelf .fly,.dc-BreadShelf .ink,.dc-BreadShelf .spk,.dc-BreadShelf .tb{animation:none}
+}
+.dc-BreadShelf .rays{animation:BreadShelf__spin 18s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes BreadShelf__spin{to{transform:rotate(360deg)}}
+.dc-BreadShelf .newf{animation:BreadShelf__newin .7s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes BreadShelf__newin{from{transform:translateY(60%) scale(.3);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.dc-BreadShelf .newh{animation:BreadShelf__newh 1.1s ease-in-out .7s infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes BreadShelf__newh{0%,100%{transform:translateY(0) scale(1.04,.96)}40%{transform:translateY(-12%) scale(.97,1.04) rotate(-4deg)}60%{transform:translateY(-12%) rotate(4deg)}}
+.dc-BreadShelf .conf{animation:BreadShelf__conf 3.2s linear infinite}
+@keyframes BreadShelf__conf{from{transform:translateY(-60px) rotate(0)}to{transform:translateY(var(--fall)) rotate(540deg)}}
+.dc-BreadShelf .zzan{animation:BreadShelf__pop2 .6s cubic-bezier(.3,1.8,.5,1) .5s both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes BreadShelf__pop2{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1) rotate(-8deg)}}
+.dc-BreadShelf .badge{animation:BreadShelf__badge 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes BreadShelf__badge{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(6deg) scale(1.1)}}
+.dc-BreadShelf .slot{cursor:pointer}
+.dc-BreadShelf .pick{opacity:0;transition:opacity .2s}
+.dc-BreadShelf .slot.on .pick{opacity:1}
+.dc-BreadShelf .cheer2 .chefw{animation:BreadShelf__chefyay .55s ease-in-out infinite}
+.dc-BreadShelf .cheer2 .chef{animation:none}
+@media (prefers-reduced-motion: reduce){.dc-BreadShelf .rays,.dc-BreadShelf .newh,.dc-BreadShelf .conf,.dc-BreadShelf .badge,.dc-BreadShelf .spk{animation:none}
+}

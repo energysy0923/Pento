@@ -1,0 +1,142 @@
+.dc-SubjectThink{margin:0}
+.dc-SubjectThink .h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.dc-SubjectThink .e-smile,.dc-SubjectThink .m-open,.dc-SubjectThink .m-oops,.dc-SubjectThink .m-o,.dc-SubjectThink .m-tng{display:none}
+.dc-SubjectThink .x-smile .e-open,.dc-SubjectThink .x-smile .m-idle,.dc-SubjectThink .x-happy .m-idle,.dc-SubjectThink .x-oops .m-idle{display:none}
+.dc-SubjectThink .x-smile .e-smile,.dc-SubjectThink .x-smile .m-open,.dc-SubjectThink .x-happy .m-open,.dc-SubjectThink .x-oops .m-oops{display:inline}
+.dc-SubjectThink .body{overflow:visible;animation:SubjectThink__bob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-SubjectThink .e-open{transform-box:fill-box;transform-origin:center;animation:SubjectThink__blink 4.2s infinite;animation-delay:var(--d,0s)}
+.dc-SubjectThink .leaf{transform-box:fill-box;transform-origin:50% 100%;animation:SubjectThink__sway 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-SubjectThink .x-happy .body{animation:SubjectThink__jump .7s cubic-bezier(.3,1.6,.5,1) infinite}
+.dc-SubjectThink .x-happy .leaf{animation:SubjectThink__grow .7s ease-out infinite}
+.dc-SubjectThink .x-oops .body{transform-origin:50% 100%;animation:SubjectThink__tilt 2.2s ease-in-out infinite}
+.dc-SubjectThink .cheer .body{animation:SubjectThink__jump .7s cubic-bezier(.3,1.6,.5,1) 2}
+.dc-SubjectThink .cheer .leaf{animation:SubjectThink__grow .7s ease-out 2}
+@keyframes SubjectThink__bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes SubjectThink__blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes SubjectThink__sway{0%,100%{transform:rotate(-20deg) scale(1)}25%{transform:rotate(0deg) scale(1.12,.92)}50%{transform:rotate(20deg) scale(1)}75%{transform:rotate(0deg) scale(.94,1.1)}}
+@keyframes SubjectThink__jump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.92)}55%{transform:translateY(-26px) scale(.96,1.05)}}
+@keyframes SubjectThink__grow{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@keyframes SubjectThink__tilt{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-8deg)}}
+.dc-SubjectThink .talk .body{transform-origin:50% 100%;animation:SubjectThink__wobble 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-SubjectThink .talk .m-idle{animation:SubjectThink__q1 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-SubjectThink .talk .m-open,.dc-SubjectThink .talk .m-o,.dc-SubjectThink .talk .m-tng{display:inline;opacity:0}
+.dc-SubjectThink .talk .m-open{animation:SubjectThink__q2 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-SubjectThink .talk .m-o{animation:SubjectThink__q3 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-SubjectThink .talk .m-tng{animation:SubjectThink__q4 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-SubjectThink .pupil{animation:SubjectThink__look 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes SubjectThink__look{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-3px,0)}46%,62%{transform:translate(3px,-1px)}68%,84%{transform:translate(0,2px)}90%,100%{transform:translate(0,0)}}
+@keyframes SubjectThink__q1{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
+@keyframes SubjectThink__q2{0%,23%{opacity:0}25%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes SubjectThink__q3{0%,48%{opacity:0}50%,73%{opacity:1}75%,100%{opacity:0}}
+@keyframes SubjectThink__q4{0%,73%{opacity:0}75%,98%{opacity:1}100%{opacity:0}}
+@keyframes SubjectThink__wobble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes SubjectThink__mA{0%,20%,45%,70%,100%{opacity:1}22%,43%,72%,95%{opacity:0}}
+@keyframes SubjectThink__mB{0%,20%,45%,70%,100%{opacity:0}22%,43%,72%,95%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-SubjectThink .body,.dc-SubjectThink .e-open,.dc-SubjectThink .leaf,.dc-SubjectThink .m-idle,.dc-SubjectThink .m-open,.dc-SubjectThink .m-o,.dc-SubjectThink .m-tng,.dc-SubjectThink .pupil{animation:none!important}
+.dc-SubjectThink .talk .m-open,.dc-SubjectThink .talk .m-o,.dc-SubjectThink .talk .m-tng{opacity:0}
+.dc-SubjectThink .talk .m-idle{opacity:1}
+}
+.dc-SubjectThink .press{cursor:pointer;transition:transform .12s}
+.dc-SubjectThink .press:active{transform:translateY(3px)}
+.dc-SubjectThink .go{animation:SubjectThink__gopulse 1.8s ease-in-out infinite}
+@keyframes SubjectThink__gopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.dc-SubjectThink .it{cursor:pointer;outline:none}
+.dc-SubjectThink .it .lift{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.dc-SubjectThink .it .glow{opacity:0;transition:opacity .25s}
+.dc-SubjectThink .it.on .glow{opacity:1;animation:SubjectThink__glowp 2s ease-in-out infinite}
+.dc-SubjectThink .it.on .lift{animation:SubjectThink__liftb 2s ease-in-out infinite}
+@keyframes SubjectThink__glowp{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes SubjectThink__liftb{0%,100%{transform:translateY(-6px) scale(1.06)}50%{transform:translateY(-12px) scale(1.06)}}
+.dc-SubjectThink .it.on .tag{fill:#FFF1A8}
+.dc-SubjectThink .sel{opacity:0;transition:opacity .25s}
+.dc-SubjectThink .it.on .sel{opacity:1}
+.dc-SubjectThink .spk{transform-box:fill-box;transform-origin:50% 50%}
+.dc-SubjectThink .it.on .spk{animation:SubjectThink__spk 1.5s ease-in-out infinite}
+@keyframes SubjectThink__spk{0%,100%{transform:scale(.4) rotate(0);opacity:.4}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+.dc-SubjectThink .it.on .btag{fill:#FF7A3D}
+.dc-SubjectThink .it.on .btt{fill:#FFFFFF}
+.dc-SubjectThink .lv{cursor:pointer;outline:none}
+.dc-SubjectThink .lv.off{cursor:default}
+.dc-SubjectThink .lv .ring{opacity:0}
+.dc-SubjectThink .lv.on .ring{opacity:1}
+.dc-SubjectThink .lv.on .lvb{animation:SubjectThink__lvbob 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes SubjectThink__lvbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.dc-SubjectThink .steam{animation:SubjectThink__steam 2.4s ease-in-out infinite;opacity:0}
+.dc-SubjectThink .s2{animation-delay:.8s}
+.dc-SubjectThink .s3{animation-delay:1.6s}
+@keyframes SubjectThink__steam{0%{opacity:0;transform:translateY(6px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-18px)}}
+.dc-SubjectThink .qf{animation:SubjectThink__qbob 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes SubjectThink__qbob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-6px)}}
+.dc-SubjectThink .chef .body{animation:none}
+.dc-SubjectThink .chef{animation:SubjectThink__bob 2.4s ease-in-out infinite}
+.dc-SubjectThink .yay,.dc-SubjectThink .pop{opacity:0}
+.dc-SubjectThink .yay{transform-box:fill-box;transform-origin:50% 100%}
+.dc-SubjectThink .pop{transform-box:fill-box;transform-origin:50% 50%}
+.dc-SubjectThink .baking .yay{animation:SubjectThink__yay .5s cubic-bezier(.3,1.7,.5,1) .1s forwards,SubjectThink__yaydance .55s ease-in-out .6s infinite}
+@keyframes SubjectThink__yaydance{0%,100%{opacity:1;transform:translateY(0) rotate(-7deg) scale(1)}50%{opacity:1;transform:translateY(-8px) rotate(7deg) scale(1.12)}}
+@keyframes SubjectThink__yay{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+.dc-SubjectThink .baking .pop{animation:SubjectThink__pop .7s ease-out infinite}
+@keyframes SubjectThink__pop{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(60deg)}}
+.dc-SubjectThink .baking .ovart .tb,.dc-SubjectThink .baking .ovart .tbm,.dc-SubjectThink .baking .ovart .tbkn{animation:SubjectThink__cheer .5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.dc-SubjectThink .baking .ovart .tbkn{animation-duration:.6s}
+.dc-SubjectThink .baking .ovart .tbl{animation:SubjectThink__cheer .6s ease-in-out infinite}
+@keyframes SubjectThink__cheer{0%,100%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-28%) scale(.95,1.07) rotate(-4deg)}60%{transform:translateY(-30%) scale(.97,1.05) rotate(4deg)}}
+.dc-SubjectThink .baking .heat{opacity:1 !important}
+.dc-SubjectThink .baking .coil{stroke:#FFD27A}
+.dc-SubjectThink .baking .chefw{animation:SubjectThink__chefyay .55s ease-in-out infinite}
+.dc-SubjectThink .baking .chef{animation:none}
+@keyframes SubjectThink__chefyay{0%,100%{transform:translateY(0) scale(1.06,.93) rotate(0)}30%{transform:translateY(-34px) scale(.96,1.06) rotate(-9deg)}55%{transform:translateY(-38px) scale(.96,1.06) rotate(9deg)}80%{transform:translateY(-6px) scale(1,1) rotate(0)}}
+.dc-SubjectThink .bfade.baking{animation:SubjectThink__bfade 1.5s ease-in 1.3s forwards}
+@keyframes SubjectThink__bfade{to{opacity:1}}
+.dc-SubjectThink .bubw{animation:SubjectThink__bubw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 60%}
+@keyframes SubjectThink__bubw{0%,100%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-5px) rotate(-1.5deg) scale(1.03)}50%{transform:translateY(0) rotate(0) scale(1)}75%{transform:translateY(-3px) rotate(1deg) scale(1.015)}}
+.dc-SubjectThink .chefw{animation:SubjectThink__chefsw 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes SubjectThink__chefsw{0%,100%{transform:translateX(calc(var(--sw) * -1)) rotate(-4deg)}25%{transform:translateX(0) rotate(0)}50%{transform:translateX(var(--sw)) rotate(4deg)}75%{transform:translateX(0) rotate(0)}}
+.dc-SubjectThink .dl .nb{fill:#FFFFFF}
+.dc-SubjectThink .dl.done .nb{fill:#F0BA68}
+.dc-SubjectThink .dl.off .nb{fill:#E9E2D6}
+.dc-SubjectThink .nt{fill:#1F2A44}
+.dc-SubjectThink .dl.off .nt{fill:#A89A86}
+.dc-SubjectThink .dl.on .nb{fill:#FFE14D}
+.dc-SubjectThink .knob{transform-box:fill-box;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+.dc-SubjectThink .heat{transition:opacity .5s;animation:SubjectThink__flick 1.6s ease-in-out infinite}
+@keyframes SubjectThink__flick{50%{filter:blur(18px) brightness(1.15)}}
+.dc-SubjectThink .therm{transition:stroke-dasharray .5s}
+.dc-SubjectThink .gl{filter:drop-shadow(0 0 5px #FFF27A) drop-shadow(0 0 14px #FFD21F)}
+.dc-SubjectThink .tb{animation:SubjectThink__tbhop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes SubjectThink__tbhop{0%,55%,100%{transform:translateY(0) scale(1,1)}62%{transform:translateY(0) scale(1.06,.92)}72%{transform:translateY(-7%) scale(.96,1.05)}82%{transform:translateY(0) scale(1.03,.97)}90%{transform:translateY(0) scale(1,1)}}
+.dc-SubjectThink .tbl{animation:SubjectThink__tbsway 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes SubjectThink__tbsway{0%,100%{transform:rotate(0)}30%{transform:rotate(-1.6deg)}70%{transform:rotate(1.6deg)}}
+.dc-SubjectThink .tbeye{animation:SubjectThink__tbblink 3.6s infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes SubjectThink__tbblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.dc-SubjectThink .tbk{animation:SubjectThink__tbsaw 1.1s ease-in-out infinite}
+@keyframes SubjectThink__tbsaw{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-9px)}}
+@media (prefers-reduced-motion: reduce){.dc-SubjectThink .tb,.dc-SubjectThink .tbl,.dc-SubjectThink .tbeye,.dc-SubjectThink .tbk{animation:none}
+}
+.dc-SubjectThink .coil{animation:SubjectThink__coilg 1.8s ease-in-out infinite}
+@keyframes SubjectThink__coilg{50%{stroke:#FFC06A}}
+.dc-SubjectThink .ph{transform-box:fill-box;transform-origin:50% 100%;animation:SubjectThink__phop 2s ease-in-out infinite}
+@keyframes SubjectThink__phop{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.dc-SubjectThink .fl.on .ph{animation-duration:.8s}
+.dc-SubjectThink .it.on .pl{transform:translateY(-6px)}
+.dc-SubjectThink .pl{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.dc-SubjectThink .fly{animation:SubjectThink__fly 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes SubjectThink__fly{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate(8px,-10px) rotate(12deg)}66%{transform:translate(-7px,6px) rotate(-9deg)}}
+.dc-SubjectThink .vbulb{animation:SubjectThink__glowp 1.6s ease-in-out infinite}
+.dc-SubjectThink .pz{cursor:pointer;outline:none}
+.dc-SubjectThink .pz.idle{cursor:default;opacity:.6}
+.dc-SubjectThink .pz .pb{fill:#FFFFFF}
+.dc-SubjectThink .pz.done .pb{fill:var(--pc)}
+.dc-SubjectThink .pz.on .pb{fill:#FFE14D}
+.dc-SubjectThink .pz .ring{opacity:0}
+.dc-SubjectThink .pz.on .ring{opacity:1}
+.dc-SubjectThink .pnt{fill:#1F2A44}
+.dc-SubjectThink .pz.on .pzb{animation:SubjectThink__lvbob 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.dc-SubjectThink .baking .pz .pzb{animation:SubjectThink__cheer .5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.dc-SubjectThink .baking .pvart .ph{animation:SubjectThink__cheer .5s ease-in-out infinite}
+.dc-SubjectThink .baking .qf{animation:none}
+.dc-SubjectThink .flagw{transform-box:fill-box;transform-origin:0% 50%;animation:SubjectThink__flagw 1.6s ease-in-out infinite}
+@keyframes SubjectThink__flagw{50%{transform:scaleX(.85) skewY(-5deg)}}
+.dc-SubjectThink .cone{animation:SubjectThink__glowp 2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.dc-SubjectThink .fly,.dc-SubjectThink .ph,.dc-SubjectThink .pz.on .pzb,.dc-SubjectThink .flagw,.dc-SubjectThink .cone,.dc-SubjectThink .bubw,.dc-SubjectThink .chefw,.dc-SubjectThink .chef,.dc-SubjectThink .go,.dc-SubjectThink .it.on .lift,.dc-SubjectThink .it.on .glow,.dc-SubjectThink .lv.on .lvb,.dc-SubjectThink .steam,.dc-SubjectThink .qf,.dc-SubjectThink .body,.dc-SubjectThink .e-open,.dc-SubjectThink .leaf{animation:none}
+}

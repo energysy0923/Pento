@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>문제 화면 · 연산</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap">
+<style>
+body{margin:0}
+.paper{background-color:#F6F3EA;background-image:linear-gradient(rgba(31,42,68,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.07) 1px,transparent 1px);background-size:28px 28px}
+.h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.tool{width:72px;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#FFFFFF;border:3px solid #1F2A44;border-radius:20px;box-shadow:0 4px 0 #1F2A44;font-family:'Gowun Dodum',sans-serif;font-size:12px;color:#1F2A44;cursor:pointer}
+.dot{width:44px;height:44px;border-radius:22px;border:3px solid #1F2A44;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:'Do Hyeon',sans-serif;font-size:20px;background:#FFFFFF}
+</style>
+</helmet>
+<div class="paper" style="width: 1180px; height: 820px; box-sizing: border-box; padding: 28px 40px 32px; font-family: 'Gowun Dodum', sans-serif; color: #1F2A44; display: flex; flex-direction: column; gap: 20px">
+  <div style="display: flex; align-items: center; gap: 20px; height: 64px">
+    <a href="Subject.dc.html" aria-label="그만하기" style="width: 64px; height: 64px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 3px solid #1F2A44; border-radius: 20px; box-shadow: 0 4px 0 #1F2A44">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </a>
+    <div class="h" style="font-size: 26px; color: #B53A20">덧셈 · 레벨 1</div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 18px; background: #FFFFFF; border: 3px solid #1F2A44; border-radius: 22px; box-shadow: 0 5px 0 #1F2A44; padding: 14px 24px 14px 14px">
+    <button aria-label="문제 듣기" style="width: 64px; height: 64px; flex-shrink: 0; background: #FFC845; border: 3px solid #1F2A44; border-radius: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#FFFFFF"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+    </button>
+    <h1 style="margin: 0; font-size: 28px; font-weight: 400; line-height: 1.35">딸기 4개와 딸기 2개가 있어요. 모두 몇 개일까요?</h1>
+  </div>
+
+  <div style="display: flex; gap: 24px; flex-grow: 1">
+    <div style="width: 470px; background: #FFFFFF; border: 3px solid #1F2A44; border-radius: 26px; display: flex; align-items: center; justify-content: center">
+      <svg width="430" height="250" viewBox="0 0 420 240" role="img" aria-label="왼쪽 접시에 딸기 4개, 오른쪽 접시에 딸기 2개">
+        <ellipse cx="120" cy="178" rx="100" ry="26" fill="#EDE8DA" stroke="#1F2A44" stroke-width="3"/>
+        <ellipse cx="315" cy="178" rx="72" ry="22" fill="#EDE8DA" stroke="#1F2A44" stroke-width="3"/>
+        <g transform="translate(95,112)"><path d="M0 -14 C14 -14 18 -2 12 10 C8 18 -8 18 -12 10 C-18 -2 -14 -14 0 -14 Z" fill="#E8473A" stroke="#1F2A44" stroke-width="3"/><path d="M-10 -14 L-4 -22 L0 -15 L4 -22 L10 -14 L0 -9 Z" fill="#5CC08A" stroke="#1F2A44" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-5" cy="0" r="1.8" fill="#FFE08A"/><circle cx="5" cy="2" r="1.8" fill="#FFE08A"/><circle cx="0" cy="9" r="1.8" fill="#FFE08A"/></g>
+        <g transform="translate(145,112)"><path d="M0 -14 C14 -14 18 -2 12 10 C8 18 -8 18 -12 10 C-18 -2 -14 -14 0 -14 Z" fill="#E8473A" stroke="#1F2A44" stroke-width="3"/><path d="M-10 -14 L-4 -22 L0 -15 L4 -22 L10 -14 L0 -9 Z" fill="#5CC08A" stroke="#1F2A44" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-5" cy="0" r="1.8" fill="#FFE08A"/><circle cx="5" cy="2" r="1.8" fill="#FFE08A"/><circle cx="0" cy="9" r="1.8" fill="#FFE08A"/></g>
+        <g transform="translate(95,158)"><path d="M0 -14 C14 -14 18 -2 12 10 C8 18 -8 18 -12 10 C-18 -2 -14 -14 0 -14 Z" fill="#E8473A" stroke="#1F2A44" stroke-width="3"/><path d="M-10 -14 L-4 -22 L0 -15 L4 -22 L10 -14 L0 -9 Z" fill="#5CC08A" stroke="#1F2A44" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-5" cy="0" r="1.8" fill="#FFE08A"/><circle cx="5" cy="2" r="1.8" fill="#FFE08A"/><circle cx="0" cy="9" r="1.8" fill="#FFE08A"/></g>
+        <g transform="translate(145,158)"><path d="M0 -14 C14 -14 18 -2 12 10 C8 18 -8 18 -12 10 C-18 -2 -14 -14 0 -14 Z" fill="#E8473A" stroke="#1F2A44" stroke-width="3"/><path d="M-10 -14 L-4 -22 L0 -15 L4 -22 L10 -14 L0 -9 Z" fill="#5CC08A" stroke="#1F2A44" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-5" cy="0" r="1.8" fill="#FFE08A"/><circle cx="5" cy="2" r="1.8" fill="#FFE08A"/><circle cx="0" cy="9" r="1.8" fill="#FFE08A"/></g>
+        <g transform="translate(292,150)"><path d="M0 -14 C14 -14 18 -2 12 10 C8 18 -8 18 -12 10 C-18 -2 -14 -14 0 -14 Z" fill="#E8473A" stroke="#1F2A44" stroke-width="3"/><path d="M-10 -14 L-4 -22 L0 -15 L4 -22 L10 -14 L0 -9 Z" fill="#5CC08A" stroke="#1F2A44" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-5" cy="0" r="1.8" fill="#FFE08A"/><circle cx="5" cy="2" r="1.8" fill="#FFE08A"/><circle cx="0" cy="9" r="1.8" fill="#FFE08A"/></g>
+        <g transform="translate(338,150)"><path d="M0 -14 C14 -14 18 -2 12 10 C8 18 -8 18 -12 10 C-18 -2 -14 -14 0 -14 Z" fill="#E8473A" stroke="#1F2A44" stroke-width="3"/><path d="M-10 -14 L-4 -22 L0 -15 L4 -22 L10 -14 L0 -9 Z" fill="#5CC08A" stroke="#1F2A44" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-5" cy="0" r="1.8" fill="#FFE08A"/><circle cx="5" cy="2" r="1.8" fill="#FFE08A"/><circle cx="0" cy="9" r="1.8" fill="#FFE08A"/></g>
+        <path d="M222 140 h26 M235 127 v26" stroke="#1F2A44" stroke-width="5" stroke-linecap="round"/>
+        <text x="120" y="226" text-anchor="middle" font-family="Do Hyeon, sans-serif" font-size="22" fill="#1F2A44">4개</text>
+        <text x="315" y="226" text-anchor="middle" font-family="Do Hyeon, sans-serif" font-size="22" fill="#1F2A44">2개</text>
+      </svg>
+    </div>
+
+    <div style="flex-grow: 1; background: #FFFFFF; border: 3px solid #1F2A44; border-radius: 26px; padding: 24px 28px; display: flex; gap: 24px; align-items: center">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 16px">
+        <div style="display: flex; align-items: center; gap: 18px">
+          <div class="h" style="font-size: 64px; line-height: 1; white-space: nowrap">4 + 2 =</div>
+          <div aria-label="답 쓰는 칸" style="width: 200px; height: 200px; border: 4px dashed #E8573A; border-radius: 24px; background-color: #FFFBF2; background-image: linear-gradient(rgba(232,87,58,.12) 2px, transparent 2px), linear-gradient(90deg, rgba(232,87,58,.12) 2px, transparent 2px); background-size: 100px 100px; background-position: -1px -1px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+            <svg width="180" height="180" viewBox="0 0 200 200" role="img" aria-label="아이가 쓴 숫자 6"><path d="M130 38 C 92 42 64 84 62 124 C 60 160 88 178 112 172 C 138 166 148 142 138 122 C 128 102 96 104 68 126" fill="none" stroke="#1F2A44" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; background: #EEF7E0; border: 3px solid #1F2A44; border-radius: 18px; padding: 8px 10px 8px 18px">
+          <span style="font-size: 20px"><span class="h" style="font-size: 30px">6</span> 으로 읽었어요</span>
+          <button style="height: 56px; padding: 0 18px; background: #FFFFFF; border: 3px solid #1F2A44; border-radius: 14px; font-family: 'Gowun Dodum', sans-serif; font-size: 18px; color: #1F2A44; cursor: pointer">다시 쓰기</button>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <button class="tool" aria-label="펜슬"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></svg>펜슬</button>
+        <button class="tool" aria-label="지우개"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l6 6-9 9H6l-3-3z"/><path d="M9 9l6 6"/></svg>지우개</button>
+        <button class="tool" aria-label="전체 지우기"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>다 지우기</button>
+        <button class="tool" aria-label="숫자 패드"><svg width="28" height="28" viewBox="0 0 24 24" fill="#1F2A44" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg>숫자판</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 24px">
+    <ol aria-label="문제 번호" style="margin: 0; padding: 0; list-style: none; display: flex; gap: 12px; flex-grow: 1">
+      <li class="dot" style="background: #A6D84A">1</li>
+      <li class="dot" style="background: #A6D84A">2</li>
+      <li class="dot" style="background: #A6D84A">3</li>
+      <li class="dot" style="width: 56px; height: 56px; border-radius: 28px; border: 4px solid #E8573A; color: #B53A20; font-size: 24px; margin: -6px 0" aria-current="step">4</li>
+      <li class="dot">5</li><li class="dot">6</li><li class="dot">7</li><li class="dot">8</li><li class="dot">9</li><li class="dot">10</li>
+    </ol>
+    <button class="h" style="height: 80px; padding: 0 44px; background: #E8573A; color: #FFFFFF; border: 3px solid #1F2A44; border-radius: 22px; box-shadow: 0 6px 0 #1F2A44; font-size: 32px; cursor: pointer">다 썼어요</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

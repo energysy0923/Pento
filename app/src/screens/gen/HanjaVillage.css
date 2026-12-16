@@ -1,0 +1,155 @@
+.dc-HanjaVillage{margin:0}
+.dc-HanjaVillage .h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.dc-HanjaVillage .e-smile,.dc-HanjaVillage .m-open,.dc-HanjaVillage .m-oops,.dc-HanjaVillage .m-o,.dc-HanjaVillage .m-tng{display:none}
+.dc-HanjaVillage .x-smile .e-open,.dc-HanjaVillage .x-smile .m-idle,.dc-HanjaVillage .x-happy .m-idle,.dc-HanjaVillage .x-oops .m-idle{display:none}
+.dc-HanjaVillage .x-smile .e-smile,.dc-HanjaVillage .x-smile .m-open,.dc-HanjaVillage .x-happy .m-open,.dc-HanjaVillage .x-oops .m-oops{display:inline}
+.dc-HanjaVillage .body{overflow:visible;animation:HanjaVillage__bob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-HanjaVillage .e-open{transform-box:fill-box;transform-origin:center;animation:HanjaVillage__blink 4.2s infinite;animation-delay:var(--d,0s)}
+.dc-HanjaVillage .leaf{transform-box:fill-box;transform-origin:50% 100%;animation:HanjaVillage__sway 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-HanjaVillage .x-happy .body{animation:HanjaVillage__jump .7s cubic-bezier(.3,1.6,.5,1) infinite}
+.dc-HanjaVillage .x-happy .leaf{animation:HanjaVillage__grow .7s ease-out infinite}
+.dc-HanjaVillage .x-oops .body{transform-origin:50% 100%;animation:HanjaVillage__tilt 2.2s ease-in-out infinite}
+.dc-HanjaVillage .cheer .body{animation:HanjaVillage__jump .7s cubic-bezier(.3,1.6,.5,1) 2}
+.dc-HanjaVillage .cheer .leaf{animation:HanjaVillage__grow .7s ease-out 2}
+@keyframes HanjaVillage__bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes HanjaVillage__blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes HanjaVillage__sway{0%,100%{transform:rotate(-20deg) scale(1)}25%{transform:rotate(0deg) scale(1.12,.92)}50%{transform:rotate(20deg) scale(1)}75%{transform:rotate(0deg) scale(.94,1.1)}}
+@keyframes HanjaVillage__jump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.92)}55%{transform:translateY(-26px) scale(.96,1.05)}}
+@keyframes HanjaVillage__grow{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@keyframes HanjaVillage__tilt{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-8deg)}}
+.dc-HanjaVillage .talk .body{transform-origin:50% 100%;animation:HanjaVillage__wobble 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-HanjaVillage .talk .m-idle{animation:HanjaVillage__q1 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-HanjaVillage .talk .m-open,.dc-HanjaVillage .talk .m-o,.dc-HanjaVillage .talk .m-tng{display:inline;opacity:0}
+.dc-HanjaVillage .talk .m-open{animation:HanjaVillage__q2 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-HanjaVillage .talk .m-o{animation:HanjaVillage__q3 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-HanjaVillage .talk .m-tng{animation:HanjaVillage__q4 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-HanjaVillage .pupil{animation:HanjaVillage__look 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes HanjaVillage__look{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-3px,0)}46%,62%{transform:translate(3px,-1px)}68%,84%{transform:translate(0,2px)}90%,100%{transform:translate(0,0)}}
+@keyframes HanjaVillage__q1{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
+@keyframes HanjaVillage__q2{0%,23%{opacity:0}25%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes HanjaVillage__q3{0%,48%{opacity:0}50%,73%{opacity:1}75%,100%{opacity:0}}
+@keyframes HanjaVillage__q4{0%,73%{opacity:0}75%,98%{opacity:1}100%{opacity:0}}
+@keyframes HanjaVillage__wobble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes HanjaVillage__mA{0%,20%,45%,70%,100%{opacity:1}22%,43%,72%,95%{opacity:0}}
+@keyframes HanjaVillage__mB{0%,20%,45%,70%,100%{opacity:0}22%,43%,72%,95%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-HanjaVillage .body,.dc-HanjaVillage .e-open,.dc-HanjaVillage .leaf,.dc-HanjaVillage .m-idle,.dc-HanjaVillage .m-open,.dc-HanjaVillage .m-o,.dc-HanjaVillage .m-tng,.dc-HanjaVillage .pupil{animation:none!important}
+.dc-HanjaVillage .talk .m-open,.dc-HanjaVillage .talk .m-o,.dc-HanjaVillage .talk .m-tng{opacity:0}
+.dc-HanjaVillage .talk .m-idle{opacity:1}
+}
+.dc-HanjaVillage .tb{animation:HanjaVillage__tbhop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes HanjaVillage__tbhop{0%,55%,100%{transform:translateY(0) scale(1,1)}62%{transform:translateY(0) scale(1.06,.92)}72%{transform:translateY(-7%) scale(.96,1.05)}82%{transform:translateY(0) scale(1.03,.97)}90%{transform:translateY(0) scale(1,1)}}
+.dc-HanjaVillage .tbl{animation:HanjaVillage__tbsway 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes HanjaVillage__tbsway{0%,100%{transform:rotate(0)}30%{transform:rotate(-1.6deg)}70%{transform:rotate(1.6deg)}}
+.dc-HanjaVillage .tbeye{animation:HanjaVillage__tbblink 3.6s infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes HanjaVillage__tbblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.dc-HanjaVillage .tbk{animation:HanjaVillage__tbsaw 1.1s ease-in-out infinite}
+@keyframes HanjaVillage__tbsaw{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-9px)}}
+@media (prefers-reduced-motion: reduce){.dc-HanjaVillage .tb,.dc-HanjaVillage .tbl,.dc-HanjaVillage .tbeye,.dc-HanjaVillage .tbk{animation:none}
+}
+.dc-HanjaVillage .press{cursor:pointer;transition:transform .12s}
+.dc-HanjaVillage .press:active{transform:translateY(3px)}
+.dc-HanjaVillage .go{animation:HanjaVillage__gopulse 1.8s ease-in-out infinite}
+@keyframes HanjaVillage__gopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.dc-HanjaVillage .bubw{animation:HanjaVillage__bubw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 60%}
+@keyframes HanjaVillage__bubw{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
+.dc-HanjaVillage .chefw{animation:HanjaVillage__chefsw 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes HanjaVillage__chefsw{0%,100%{transform:translateX(calc(var(--sw) * -1)) rotate(-4deg)}25%{transform:translateX(0) rotate(0)}50%{transform:translateX(var(--sw)) rotate(4deg)}75%{transform:translateX(0) rotate(0)}}
+.dc-HanjaVillage .chef .body{animation:none}
+.dc-HanjaVillage .chef{animation:HanjaVillage__bob 2.4s ease-in-out infinite}
+.dc-HanjaVillage .still .tb{animation:none}
+.dc-HanjaVillage .cur{animation:HanjaVillage__curb 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes HanjaVillage__curb{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.dc-HanjaVillage .halo{animation:HanjaVillage__halo 1.6s ease-in-out infinite}
+@keyframes HanjaVillage__halo{0%,100%{opacity:.55}50%{opacity:1}}
+.dc-HanjaVillage .ph{transform-box:fill-box;transform-origin:50% 100%;animation:HanjaVillage__phop 1.6s ease-in-out infinite}
+@keyframes HanjaVillage__phop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.dc-HanjaVillage .qm{animation:HanjaVillage__qm 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes HanjaVillage__qm{0%,100%{transform:scale(1)}50%{transform:scale(1.12) rotate(-6deg)}}
+.dc-HanjaVillage .fly{animation:HanjaVillage__fly 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes HanjaVillage__fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-8px) rotate(10deg)}}
+.dc-HanjaVillage .ink{stroke-dasharray:1;stroke-dashoffset:0;animation:HanjaVillage__inkd 1.1s ease-out .3s both}
+@keyframes HanjaVillage__inkd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.dc-HanjaVillage .ch .cb{fill:#FFFFFF;transition:fill .2s}
+.dc-HanjaVillage .ch.on .cb{fill:#FFE14D}
+.dc-HanjaVillage .ch.right .cb{fill:#B8EBC8}
+.dc-HanjaVillage .ch.no .cb{fill:#FFD9C7}
+.dc-HanjaVillage .cg{transform-box:fill-box;transform-origin:50% 100%;transition:transform .2s}
+.dc-HanjaVillage .ch.on .cg{animation:HanjaVillage__chb 1.2s ease-in-out infinite}
+@keyframes HanjaVillage__chb{0%,100%{transform:translateY(-4px)}50%{transform:translateY(-9px)}}
+.dc-HanjaVillage .ch.no .cg{animation:HanjaVillage__shake .45s ease-in-out 2}
+@keyframes HanjaVillage__shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px) rotate(-4deg)}75%{transform:translateX(7px) rotate(4deg)}}
+.dc-HanjaVillage .slotin{animation:HanjaVillage__okpop .35s cubic-bezier(.3,1.7,.5,1) both;transform-box:fill-box;transform-origin:50% 50%}
+.dc-HanjaVillage .cheer .slotin{animation:HanjaVillage__cheer .5s ease-in-out infinite}
+.dc-HanjaVillage .tool{cursor:pointer}
+.dc-HanjaVillage .tool .tb0{fill:#FFFFFF}
+.dc-HanjaVillage .tool.on .tb0{fill:#FFE14D}
+.dc-HanjaVillage .hintw{opacity:.55}
+.dc-HanjaVillage .spk{transform-box:fill-box;transform-origin:50% 50%;animation:HanjaVillage__spk 1.5s ease-in-out infinite}
+@keyframes HanjaVillage__spk{0%,100%{transform:scale(.4) rotate(0);opacity:.4}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+.dc-HanjaVillage .okw{opacity:0;pointer-events:none;transition:opacity .3s}
+.dc-HanjaVillage .okw.show{opacity:1}
+.dc-HanjaVillage .okw.show .okc{animation:HanjaVillage__okpop .5s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes HanjaVillage__okpop{from{transform:scale(.4)}to{transform:scale(1)}}
+.dc-HanjaVillage .okc{transform-box:fill-box;transform-origin:50% 50%}
+.dc-HanjaVillage .okw.show .pop{animation:HanjaVillage__pop .8s ease-out infinite}
+.dc-HanjaVillage .pop{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes HanjaVillage__pop{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1.2) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(60deg)}}
+.dc-HanjaVillage .cheer .chefw{animation:HanjaVillage__chefyay .55s ease-in-out infinite}
+.dc-HanjaVillage .cheer .chef{animation:none}
+@keyframes HanjaVillage__chefyay{0%,100%{transform:translateY(0) scale(1.06,.93)}35%{transform:translateY(-26px) scale(.96,1.06) rotate(-8deg)}60%{transform:translateY(-28px) rotate(8deg)}}
+.dc-HanjaVillage .cheer .pic .tb,.dc-HanjaVillage .cheer .pic .ph{animation:HanjaVillage__cheer .5s ease-in-out infinite}
+@keyframes HanjaVillage__cheer{0%,100%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-24%) scale(.95,1.07) rotate(-4deg)}60%{transform:translateY(-26%) rotate(4deg)}}
+@media (prefers-reduced-motion: reduce){.dc-HanjaVillage .bubw,.dc-HanjaVillage .chefw,.dc-HanjaVillage .chef,.dc-HanjaVillage .go,.dc-HanjaVillage .cur,.dc-HanjaVillage .halo,.dc-HanjaVillage .ph,.dc-HanjaVillage .qm,.dc-HanjaVillage .fly,.dc-HanjaVillage .ink,.dc-HanjaVillage .spk,.dc-HanjaVillage .tb{animation:none}
+}
+.dc-HanjaVillage .vcloud{animation:HanjaVillage__vcloud 9s ease-in-out infinite}
+@keyframes HanjaVillage__vcloud{50%{transform:translate(30px,0)}}
+.dc-HanjaVillage .vbob{animation:HanjaVillage__vbob 1.8s ease-in-out infinite}
+@keyframes HanjaVillage__vbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.dc-HanjaVillage .vsw{animation:HanjaVillage__vsw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%}
+@keyframes HanjaVillage__vsw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.dc-HanjaVillage .vsmoke{animation:HanjaVillage__vsmoke 2.4s ease-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes HanjaVillage__vsmoke{0%{transform:translate(0,10px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translate(6px,-22px) scale(1.2);opacity:0}}
+.dc-HanjaVillage .vfloat{animation:HanjaVillage__vfloat 3.4s ease-in-out infinite}
+@keyframes HanjaVillage__vfloat{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(8px,-14px) rotate(6deg)}}
+.dc-HanjaVillage .vjump{animation:HanjaVillage__vjump 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes HanjaVillage__vjump{0%,55%,100%{transform:translateY(0) rotate(0);opacity:0}62%{opacity:1}75%{transform:translateY(-38px) rotate(-25deg);opacity:1}90%{transform:translateY(0) rotate(-50deg);opacity:0}}
+.dc-HanjaVillage .vspin{animation:HanjaVillage__spin 14s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes HanjaVillage__spin{to{transform:rotate(360deg)}}
+.dc-HanjaVillage .vplane{animation:HanjaVillage__vplane 7s ease-in-out infinite}
+@keyframes HanjaVillage__vplane{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,10px)}}
+@media (prefers-reduced-motion: reduce){.dc-HanjaVillage .vcloud,.dc-HanjaVillage .vbob,.dc-HanjaVillage .vsw,.dc-HanjaVillage .vsmoke,.dc-HanjaVillage .vfloat,.dc-HanjaVillage .vjump,.dc-HanjaVillage .vspin,.dc-HanjaVillage .vplane{animation:none}
+}
+.dc-HanjaVillage .veh{transform:translate(var(--fx),var(--fy))}
+.dc-HanjaVillage .arr .veh{animation:HanjaVillage__vin 4.6s cubic-bezier(.25,.6,.3,1) .7s both}
+@keyframes HanjaVillage__vin{0%{transform:translate(var(--fx),var(--fy))}100%{transform:translate(0,0)}}
+.dc-HanjaVillage .rid{animation:HanjaVillage__ridb .5s ease-in-out infinite}
+.dc-HanjaVillage .veh .twh{animation:HanjaVillage__spin .5s linear .7s 9}
+@keyframes HanjaVillage__ridb{50%{transform:translateY(-4px)}}
+.dc-HanjaVillage .ab1,.dc-HanjaVillage .ab2,.dc-HanjaVillage .ab3a,.dc-HanjaVillage .ab3b,.dc-HanjaVillage .ptr,.dc-HanjaVillage .hia,.dc-HanjaVillage .hib{opacity:0}
+.dc-HanjaVillage .arr .ab1{animation:HanjaVillage__bin .5s cubic-bezier(.3,1.6,.5,1) 5.3s both,HanjaVillage__bout .3s ease 7.3s forwards}
+.dc-HanjaVillage .arr .ab2{animation:HanjaVillage__bin .5s cubic-bezier(.3,1.6,.5,1) 7.6s both}
+.dc-HanjaVillage .arr .ptr{animation:HanjaVillage__vptr .9s ease-in-out 7.9s infinite alternate}
+.dc-HanjaVillage .arr .pr2{animation-name:HanjaVillage__vptr2}
+@keyframes HanjaVillage__vptr{0%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(-14px)}}
+@keyframes HanjaVillage__vptr2{0%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(14px)}}
+@keyframes HanjaVillage__bin{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes HanjaVillage__bout{to{opacity:0}}
+.dc-HanjaVillage .pb{transform-box:fill-box;transform-origin:50% 100%;filter:drop-shadow(0 0 5px #FFF27A) drop-shadow(0 0 14px #FFD21F) drop-shadow(0 0 26px rgba(255,200,0,.55))}
+.dc-HanjaVillage .arr .pb{animation:HanjaVillage__pbop 2.4s ease-in-out 7.9s infinite}
+.dc-HanjaVillage .arr .pb2{animation-delay:9.1s}
+@keyframes HanjaVillage__pbop{0%,30%,100%{transform:translateY(0)}8%{transform:translateY(-12px) scale(1.03)}}
+.dc-HanjaVillage svg.arr.go{animation:none}
+.dc-HanjaVillage .go .ab2,.dc-HanjaVillage .go .ptr{animation:none;opacity:0}
+.dc-HanjaVillage .go .pb{animation:none}
+.dc-HanjaVillage .go-a .ab3a,.dc-HanjaVillage .go-b .ab3b,.dc-HanjaVillage .go-a .hia,.dc-HanjaVillage .go-b .hib{animation:HanjaVillage__bin .4s cubic-bezier(.3,1.6,.5,1) both}
+.dc-HanjaVillage .go .veh{animation:HanjaVillage__vleave 2.6s cubic-bezier(.5,0,.8,.6) 1.9s both}
+@keyframes HanjaVillage__vleave{0%{transform:translate(0,0)}100%{transform:translate(var(--lx),var(--ly))}}
+.dc-HanjaVillage .go-a .pb:not(.pb2),.dc-HanjaVillage .go-b .pb2{animation:HanjaVillage__pbop .9s ease-in-out infinite}
+.dc-HanjaVillage .vrays{animation:HanjaVillage__spin 14s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+.dc-HanjaVillage .sunb{animation:HanjaVillage__vbob 3s ease-in-out infinite}
+.dc-HanjaVillage .jsw{transform-box:fill-box;transform-origin:50% 100%;animation:HanjaVillage__jsw 1.6s ease-in-out infinite alternate}
+@keyframes HanjaVillage__jsw{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-4px)}}
+.dc-HanjaVillage .go .vhand{display:none}
+.dc-HanjaVillage .vpick{cursor:pointer;outline:none}
+@media (prefers-reduced-motion: reduce){.dc-HanjaVillage .arr .veh,.dc-HanjaVillage .go .veh,.dc-HanjaVillage .rid,.dc-HanjaVillage .arr .ptr,.dc-HanjaVillage .arr .pb,.dc-HanjaVillage .vrays,.dc-HanjaVillage .sunb{animation:none;transform:none}
+}

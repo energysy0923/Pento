@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>쑥쑥펜 디자인 기준</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap">
+<style>
+body{margin:0}
+.paper{background-color:#F6F3EA;background-image:linear-gradient(rgba(31,42,68,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.07) 1px,transparent 1px);background-size:28px 28px}
+.h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+</style>
+</helmet>
+<div class="paper" style="width: 1180px; height: 820px; box-sizing: border-box; padding: 48px 56px; font-family: 'Gowun Dodum', sans-serif; color: #1F2A44; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between">
+    <div>
+      <div class="h" style="font-size: 20px; color: #5B6478">디자인 기준 v0.1</div>
+      <h1 class="h" style="margin: 4px 0 0; font-size: 56px; line-height: 1">쑥쑥펜</h1>
+    </div>
+    <p style="margin: 0; width: 560px; font-size: 17px; line-height: 1.55; color: #3A4358">모눈 공책 바탕, 굵은 잉크 선, 아래로 떨어지는 납작한 그림자. 그라데이션, 하늘색 파스텔 배경, 동물 캐릭터는 쓰지 않는다. 참고 이미지와 배치·색·캐릭터가 겹치지 않게 한다.</p>
+  </div>
+
+  <div style="display: flex; gap: 28px; flex-grow: 1">
+    <div style="width: 400px; background: #FFFFFF; border: 3px solid #1F2A44; border-radius: 24px; box-shadow: 0 6px 0 #1F2A44; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+      <div class="h" style="font-size: 28px">캐릭터 · 펜토(가칭)</div>
+      <div style="display: flex; justify-content: center; padding: 4px 0">
+        <svg width="150" height="212" viewBox="0 0 120 170" role="img" aria-label="펜토: 새싹이 돋은 연필 캐릭터">
+          <path d="M60 34 C60 26 60 20 60 12" stroke="#1F2A44" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#A6D84A" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#A6D84A" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="30" y="32" width="60" height="18" rx="7" fill="#F7A9A2" stroke="#1F2A44" stroke-width="3"/>
+          <rect x="30" y="48" width="60" height="10" fill="#D5DAE2" stroke="#1F2A44" stroke-width="3"/>
+          <rect x="30" y="58" width="60" height="70" fill="#5CC08A" stroke="#1F2A44" stroke-width="3"/>
+          <circle cx="47" cy="84" r="6" fill="#1F2A44"/><circle cx="73" cy="84" r="6" fill="#1F2A44"/>
+          <circle cx="49" cy="82" r="2" fill="#FFFFFF"/><circle cx="75" cy="82" r="2" fill="#FFFFFF"/>
+          <ellipse cx="39" cy="98" rx="6" ry="4" fill="#F7A9A2"/><ellipse cx="81" cy="98" rx="6" ry="4" fill="#F7A9A2"/>
+          <path d="M52 98 Q60 106 68 98" stroke="#1F2A44" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M51 155 L69 155 L60 166 Z" fill="#1F2A44"/>
+        </svg>
+      </div>
+      <p style="margin: 0; font-size: 16px; line-height: 1.55">연필 몸통에 새싹이 돋은 친구. 아이가 문제를 맞히면 머리 위 새싹이 한 뼘씩 자란다.</p>
+      <div style="display: flex; gap: 12px; align-items: center">
+        <div style="font-size: 15px; color: #5B6478; width: 92px">프로필 색</div>
+        <div style="width: 44px; height: 44px; border-radius: 12px; background: #5CC08A; border: 3px solid #1F2A44"></div>
+        <div style="width: 44px; height: 44px; border-radius: 12px; background: #FFC845; border: 3px solid #1F2A44"></div>
+        <div style="width: 44px; height: 44px; border-radius: 12px; background: #FF8A6B; border: 3px solid #1F2A44"></div>
+      </div>
+    </div>
+
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 24px">
+      <div style="background: #FFFFFF; border: 3px solid #1F2A44; border-radius: 24px; box-shadow: 0 6px 0 #1F2A44; padding: 24px 28px">
+        <div class="h" style="font-size: 28px; margin-bottom: 16px">색</div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+          <div><div style="height: 56px; border-radius: 14px; background: #E8573A; border: 3px solid #1F2A44"></div><div class="h" style="font-size: 20px; margin-top: 8px">수학</div><div style="font-size: 13px; color: #5B6478">#E8573A</div></div>
+          <div><div style="height: 56px; border-radius: 14px; background: #1E9E7A; border: 3px solid #1F2A44"></div><div class="h" style="font-size: 20px; margin-top: 8px">한글</div><div style="font-size: 13px; color: #5B6478">#1E9E7A</div></div>
+          <div><div style="height: 56px; border-radius: 14px; background: #3A6FE0; border: 3px solid #1F2A44"></div><div class="h" style="font-size: 20px; margin-top: 8px">영어</div><div style="font-size: 13px; color: #5B6478">#3A6FE0</div></div>
+          <div><div style="height: 56px; border-radius: 14px; background: #8E57C8; border: 3px solid #1F2A44"></div><div class="h" style="font-size: 20px; margin-top: 8px">한자</div><div style="font-size: 13px; color: #5B6478">#8E57C8</div></div>
+          <div><div style="height: 40px; border-radius: 12px; background: #1F2A44"></div><div style="font-size: 15px; margin-top: 6px">잉크 · 글자</div><div style="font-size: 13px; color: #5B6478">#1F2A44</div></div>
+          <div><div style="height: 40px; border-radius: 12px; background: #F6F3EA; border: 3px solid #1F2A44; box-sizing: border-box"></div><div style="font-size: 15px; margin-top: 6px">종이 · 바탕</div><div style="font-size: 13px; color: #5B6478">#F6F3EA</div></div>
+          <div><div style="height: 40px; border-radius: 12px; background: #A6D84A; border: 3px solid #1F2A44; box-sizing: border-box"></div><div style="font-size: 15px; margin-top: 6px">새싹 · 정답</div><div style="font-size: 13px; color: #5B6478">#A6D84A</div></div>
+          <div><div style="height: 40px; border-radius: 12px; background: #FFC845; border: 3px solid #1F2A44; box-sizing: border-box"></div><div style="font-size: 15px; margin-top: 6px">해바라기 · 별</div><div style="font-size: 13px; color: #5B6478">#FFC845</div></div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 24px; flex-grow: 1">
+        <div style="flex: 1; background: #FFFFFF; border: 3px solid #1F2A44; border-radius: 24px; box-shadow: 0 6px 0 #1F2A44; padding: 24px 28px">
+          <div class="h" style="font-size: 28px; margin-bottom: 12px">글꼴</div>
+          <div class="h" style="font-size: 44px; line-height: 1.1">오늘도 쑥쑥!</div>
+          <div style="font-size: 14px; color: #5B6478; margin: 4px 0 14px">제목 · 도현체 44 / 32 / 24</div>
+          <div style="font-size: 22px; line-height: 1.5">딸기가 모두 몇 개일까요?</div>
+          <div style="font-size: 14px; color: #5B6478">지시문 · 고운돋움 22, 보조 16</div>
+        </div>
+        <div style="width: 300px; background: #FFFFFF; border: 3px solid #1F2A44; border-radius: 24px; box-shadow: 0 6px 0 #1F2A44; padding: 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+          <div class="h" style="font-size: 28px">버튼</div>
+          <button class="h" style="height: 72px; border: 3px solid #1F2A44; border-radius: 20px; background: #E8573A; color: #FFFFFF; font-size: 30px; box-shadow: 0 6px 0 #1F2A44; cursor: pointer">시작하기</button>
+          <div style="font-size: 15px; line-height: 1.5; color: #3A4358">누를 수 있는 것은 모두 64pt 이상. 누르면 그림자가 사라지며 6px 내려앉는다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

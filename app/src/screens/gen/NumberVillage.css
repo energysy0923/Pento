@@ -1,0 +1,115 @@
+.dc-NumberVillage{margin:0}
+.dc-NumberVillage .h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.dc-NumberVillage .village{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+.dc-NumberVillage .arrive .village{opacity:1}
+.dc-NumberVillage .arrive .homebg .bgimg{opacity:0;transition:opacity 1.6s ease}
+.dc-NumberVillage .vhouse{transform-box:fill-box;transform-origin:50% 100%;animation:NumberVillage__vhouse 3s ease-in-out infinite}
+@keyframes NumberVillage__vhouse{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
+.dc-NumberVillage .vsmoke{animation:NumberVillage__vsmoke 2.4s ease-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes NumberVillage__vsmoke{0%{transform:translate3d(0,10px,0) scale(.6);opacity:0}30%{opacity:1}100%{transform:translate3d(8px,-18px,0) scale(1.2);opacity:0}}
+.dc-NumberVillage .vcloud{animation:NumberVillage__vcloud 9s ease-in-out infinite}
+.dc-NumberVillage .vc2{animation-duration:12s}
+.dc-NumberVillage .vc3{animation-duration:7s}
+@keyframes NumberVillage__vcloud{50%{transform:translate3d(30px,0,0)}}
+.dc-NumberVillage .vball{animation:NumberVillage__vball 4s ease-in-out infinite}
+.dc-NumberVillage .vb2{animation-duration:5s;animation-delay:-1.5s}
+@keyframes NumberVillage__vball{50%{transform:translate3d(0,-14px,0)}}
+.dc-NumberVillage .varr{transform:translate(1500px,0)}
+.dc-NumberVillage .arrive .varr{animation:NumberVillage__varr 4.6s cubic-bezier(.25,.6,.3,1) .7s both}
+@keyframes NumberVillage__varr{0%{transform:translate(1500px,0)}100%{transform:translate(0,0)}}
+.dc-NumberVillage .varrbub{opacity:0}
+.dc-NumberVillage .vwk .e-smile,.dc-NumberVillage .vwk .m-idle,.dc-NumberVillage .vwk .m-o,.dc-NumberVillage .vwk .m-tng,.dc-NumberVillage .vwk .m-oops{display:none}
+.dc-NumberVillage .vwk .m-open{display:inline}
+.dc-NumberVillage .vw{opacity:0;pointer-events:none}
+.dc-NumberVillage .village.go-op .vw-op,.dc-NumberVillage .village:has(.vp-op:focus) .vw-op{opacity:1}
+.dc-NumberVillage .village.go-th .vw-th,.dc-NumberVillage .village:has(.vp2:focus) .vw-th{opacity:1}
+.dc-NumberVillage .village.go-op .varr .vrider,.dc-NumberVillage .village:has(.vp-op:focus) .varr .vrider,.dc-NumberVillage .village.go-th .varr .vrider,.dc-NumberVillage .village:has(.vp2:focus) .varr .vrider,.dc-NumberVillage .village.go-op .varrq,.dc-NumberVillage .village:has(.vp-op:focus) .varrq,.dc-NumberVillage .village.go-th .varrq,.dc-NumberVillage .village:has(.vp2:focus) .varrq,.dc-NumberVillage .village.go-op .varrbub,.dc-NumberVillage .village:has(.vp-op:focus) .varrbub,.dc-NumberVillage .village.go-th .varrbub,.dc-NumberVillage .village:has(.vp2:focus) .varrbub,.dc-NumberVillage .village.go-op .vptr,.dc-NumberVillage .village:has(.vp-op:focus) .vptr,.dc-NumberVillage .village.go-th .vptr,.dc-NumberVillage .village:has(.vp2:focus) .vptr,.dc-NumberVillage .village.go-op .vhand,.dc-NumberVillage .village:has(.vp-op:focus) .vhand,.dc-NumberVillage .village.go-th .vhand,.dc-NumberVillage .village:has(.vp2:focus) .vhand{visibility:hidden;animation:none}
+.dc-NumberVillage .village.go-op .varr,.dc-NumberVillage .village:has(.vp-op:focus) .varr,.dc-NumberVillage .village.go-th .varr,.dc-NumberVillage .village:has(.vp2:focus) .varr{animation:NumberVillage__vleave 2.6s cubic-bezier(.5,0,.8,.6) 1.9s both}
+@keyframes NumberVillage__vleave{0%{transform:translate(0,0)}100%{transform:translate(-1500px,0)}}
+.dc-NumberVillage .village.go-op .vbob,.dc-NumberVillage .village:has(.vp-op:focus) .vbob,.dc-NumberVillage .village.go-th .vbob,.dc-NumberVillage .village:has(.vp2:focus) .vbob{animation:none}
+.dc-NumberVillage .vsay{opacity:0}
+.dc-NumberVillage .village.go-op .vsay,.dc-NumberVillage .village:has(.vp-op:focus) .vsay,.dc-NumberVillage .village.go-th .vsay,.dc-NumberVillage .village:has(.vp2:focus) .vsay{animation:NumberVillage__vsay 2.6s ease both}
+@keyframes NumberVillage__vsay{0%{opacity:0}8%,85%{opacity:1}100%{opacity:0}}
+@keyframes NumberVillage__vride{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-3deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-4px) rotate(3deg)}}
+.dc-NumberVillage .varr .e-smile,.dc-NumberVillage .varr .m-open{display:inline}
+.dc-NumberVillage .varr .m-o,.dc-NumberVillage .varr .m-tng,.dc-NumberVillage .varr .m-oops{display:none}
+.dc-NumberVillage .varr .e-open{display:inline;transform-box:fill-box;transform-origin:center;animation:NumberVillage__vEo 4.4s infinite}
+.dc-NumberVillage .varr .m-idle{display:inline;animation:NumberVillage__vMi 4.4s infinite}
+.dc-NumberVillage .varr .e-smile,.dc-NumberVillage .varr .m-open{opacity:0;animation:NumberVillage__vEs 4.4s infinite}
+@keyframes NumberVillage__vEo{0%,16%,24%,52%{opacity:1;transform:scaleY(1)}20%{opacity:1;transform:scaleY(.1)}56%,86%{opacity:0;transform:scaleY(1)}90%,100%{opacity:1}}
+@keyframes NumberVillage__vMi{0%,52%{opacity:1}56%,86%{opacity:0}90%,100%{opacity:1}}
+@keyframes NumberVillage__vEs{0%,52%{opacity:0}56%,86%{opacity:1}90%,100%{opacity:0}}
+.dc-NumberVillage .varr .jeye{transform-box:fill-box;transform-origin:50% 50%;animation:NumberVillage__vjb 3.4s infinite;animation-delay:var(--jd,0s)}
+@keyframes NumberVillage__vjb{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.dc-NumberVillage .varrq{opacity:0}
+.dc-NumberVillage .arrive .varrq{animation:NumberVillage__varrbub .5s cubic-bezier(.3,1.6,.5,1) 7.6s both}
+.dc-NumberVillage .paper.arrive > :not(.homebg){pointer-events:none}
+.dc-NumberVillage .vpick{outline:none;cursor:pointer}
+.dc-NumberVillage .arrive .vpick{pointer-events:auto}
+.dc-NumberVillage .vbob{transform-box:fill-box;transform-origin:50% 100%;filter:drop-shadow(0 0 5px #FFF27A) drop-shadow(0 0 14px #FFD21F) drop-shadow(0 0 26px rgba(255,200,0,.55))}
+.dc-NumberVillage .arrive .vbob{animation:NumberVillage__vbob 2.4s ease-in-out 7.9s infinite}
+.dc-NumberVillage .arrive .vp2 .vbob{animation-delay:9.1s}
+@keyframes NumberVillage__vbob{0%,30%,100%{transform:translateY(0);filter:drop-shadow(0 0 5px #FFF27A) drop-shadow(0 0 14px #FFD21F) drop-shadow(0 0 26px rgba(255,200,0,.55))}8%{transform:translateY(-12px) scale(1.03);filter:drop-shadow(0 0 6px #FFF27A) drop-shadow(0 0 20px #FFD21F) drop-shadow(0 0 36px rgba(255,200,0,.7))}16%{transform:translateY(0);filter:drop-shadow(0 0 6px #FFF27A) drop-shadow(0 0 20px #FFD21F) drop-shadow(0 0 36px rgba(255,200,0,.7))}}
+.dc-NumberVillage .vptr{opacity:0}
+.dc-NumberVillage .arrive .vptr{animation:NumberVillage__vptr .9s ease-in-out 7.9s infinite alternate}
+.dc-NumberVillage .arrive .vpr2{animation-name:NumberVillage__vptr2}
+@keyframes NumberVillage__vptr{0%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(-14px)}}
+@keyframes NumberVillage__vptr2{0%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(14px)}}
+.dc-NumberVillage .vhand{opacity:0;pointer-events:none}
+.dc-NumberVillage .arrive .vhand{animation:NumberVillage__vhand 5s ease-in-out 12s infinite}
+@keyframes NumberVillage__vhand{0%{opacity:0;transform:translate(330px,480px)}8%{opacity:1;transform:translate(330px,480px)}14%{transform:translate(322px,472px)}20%{transform:translate(330px,480px)}26%{transform:translate(322px,472px)}34%{opacity:1;transform:translate(330px,480px)}58%{opacity:1;transform:translate(1022px,520px)}66%{transform:translate(1014px,512px)}72%{transform:translate(1022px,520px)}78%{transform:translate(1014px,512px)}90%{opacity:1;transform:translate(1022px,520px)}100%{opacity:0;transform:translate(1022px,520px)}}
+.dc-NumberVillage .vdrop{opacity:0}
+.dc-NumberVillage .vd1{animation:NumberVillage__vd1 5s ease-out infinite}
+.dc-NumberVillage .vd2{animation:NumberVillage__vd2 5s ease-out infinite}
+.dc-NumberVillage .vd3{animation:NumberVillage__vd3 5s ease-out infinite}
+@keyframes NumberVillage__vd1{0%,0%{transform:translateY(-34px);opacity:0}6%{transform:translateY(0);opacity:1}9%{transform:translateY(-4px)}12%,82%{transform:translateY(0);opacity:1}92%,100%{opacity:0}}
+@keyframes NumberVillage__vd2{0%,18%{transform:translateY(-34px);opacity:0}24%{transform:translateY(0);opacity:1}27%{transform:translateY(-4px)}30%,82%{transform:translateY(0);opacity:1}92%,100%{opacity:0}}
+@keyframes NumberVillage__vd3{0%,36%{transform:translateY(-34px);opacity:0}42%{transform:translateY(0);opacity:1}45%{transform:translateY(-4px)}48%,82%{transform:translateY(0);opacity:1}92%,100%{opacity:0}}
+.dc-NumberVillage .vpz2{animation:NumberVillage__vpz2 6s ease-in-out infinite}
+@keyframes NumberVillage__vpz2{0%{transform:translate(110px,-20px) rotate(-35deg);opacity:0}6%{opacity:1}34%,88%{transform:translate(0,0) rotate(0);opacity:1}97%,100%{transform:translate(0,0);opacity:0}}
+.dc-NumberVillage .vpz{animation:NumberVillage__vpz 6s ease-in-out infinite}
+@keyframes NumberVillage__vpz{0%{transform:translate(70px,-40px) rotate(40deg);opacity:0}6%{opacity:1}34%,88%{transform:translate(0,0) rotate(0);opacity:1}97%,100%{transform:translate(0,0);opacity:0}}
+.dc-NumberVillage .vq{animation:NumberVillage__vq 6s step-end infinite}
+.dc-NumberVillage .vex{opacity:0;animation:NumberVillage__vex 6s step-end infinite}
+@keyframes NumberVillage__vq{0%{opacity:1}34%{opacity:0}92%{opacity:1}}
+@keyframes NumberVillage__vex{0%{opacity:0}34%{opacity:1}92%{opacity:0}}
+.dc-NumberVillage .vbulb{opacity:0;animation:NumberVillage__vex 6s step-end infinite}
+.dc-NumberVillage .vbulbg{animation:NumberVillage__vbg 6s step-end infinite}
+@keyframes NumberVillage__vbg{0%{fill:#FFF6C2}34%{fill:#FFD84D}92%{fill:#FFF6C2}}
+.dc-NumberVillage .vdoor{transform-box:fill-box;transform-origin:0 50%;transition:transform .45s ease}
+.dc-NumberVillage .vhi{opacity:0;transition:opacity .3s}
+.dc-NumberVillage .vpick:focus .vdoor,.dc-NumberVillage .vpick.on .vdoor{animation:NumberVillage__vdoorgo 10s ease both}
+@keyframes NumberVillage__vdoorgo{0%{transform:scaleX(1)}4.5%,75%{transform:scaleX(.18)}79%,100%{transform:scaleX(1)}}
+.dc-NumberVillage .vpick:focus .vhi,.dc-NumberVillage .vpick.on .vhi{animation:NumberVillage__vhigo 10s ease both}
+@keyframes NumberVillage__vhigo{0%{opacity:0}3%,72%{opacity:1}75%,100%{opacity:0}}
+.dc-NumberVillage .vfade{opacity:0;pointer-events:none}
+.dc-NumberVillage .village:has(.vpick:focus) .vfade{animation:NumberVillage__vfadego 10s ease both}
+@keyframes NumberVillage__vfadego{0%,80%{opacity:0}90%,100%{opacity:1}}
+.dc-NumberVillage .vpick:focus .vbob,.dc-NumberVillage .vpick.on .vbob{animation:NumberVillage__vpop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes NumberVillage__vpop{0%{transform:scale(1);filter:drop-shadow(0 0 5px #FFF27A) drop-shadow(0 0 14px #FFD21F) drop-shadow(0 0 26px rgba(255,200,0,.55))}50%{transform:scale(1.08)}100%{transform:scale(1.04);filter:drop-shadow(0 0 6px #FFF27A) drop-shadow(0 0 20px #FFD21F) drop-shadow(0 0 36px rgba(255,200,0,.7))}}
+.dc-NumberVillage .vpick:focus ~ .vhand{display:none}
+.dc-NumberVillage .arrive .varrbub{animation:NumberVillage__varrbub .5s cubic-bezier(.3,1.6,.5,1) 5.3s both,NumberVillage__vout .3s ease 7.3s forwards}
+@keyframes NumberVillage__vout{to{opacity:0}}
+@keyframes NumberVillage__varrbub{0%{opacity:0;transform:translate(0,20px)}100%{opacity:1;transform:translate(0,0)}}
+.dc-NumberVillage .vflag{transform-box:fill-box;transform-origin:0 50%;animation:NumberVillage__vflag 1.2s ease-in-out infinite}
+@keyframes NumberVillage__vflag{50%{transform:scaleX(.82) skewY(5deg)}}
+.dc-NumberVillage .vwave{transform-box:fill-box;transform-origin:50% 100%;animation:NumberVillage__vwave 1.6s ease-in-out infinite}
+@keyframes NumberVillage__vwave{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.dc-NumberVillage .varm{transform-box:fill-box;transform-origin:0 100%;animation:NumberVillage__varm .5s ease-in-out infinite alternate}
+@keyframes NumberVillage__varm{to{transform:rotate(-25deg)}}
+.dc-NumberVillage .vhalo{animation:NumberVillage__vhalo 3s ease-in-out infinite}
+@keyframes NumberVillage__vhalo{0%,100%{opacity:.75}50%{opacity:1}}
+.dc-NumberVillage .vboing{transform-box:fill-box;transform-origin:50% 100%;animation:NumberVillage__vboing 2.2s ease-in-out infinite}
+@keyframes NumberVillage__vboing{0%,55%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(-12px) scale(.94,1.1)}20%{transform:translateY(0) scale(1.12,.86)}28%{transform:translateY(-5px) scale(.97,1.04)}36%{transform:translateY(0) scale(1.04,.96)}44%{transform:translateY(0) scale(1,1)}}
+.dc-NumberVillage .vb2{animation-delay:1.1s}
+.dc-NumberVillage .vtw{transform-box:fill-box;transform-origin:50% 50%;animation:NumberVillage__vtw 1.8s ease-in-out infinite}
+@keyframes NumberVillage__vtw{0%,100%{transform:scale(.5);opacity:.3}50%{transform:scale(1.1);opacity:1}}
+.dc-NumberVillage .vrays{animation:NumberVillage__vrays 14s linear infinite}
+@keyframes NumberVillage__vrays{to{transform:rotate(360deg)}}
+.dc-NumberVillage .vtree{transform-box:fill-box;transform-origin:50% 100%;animation:NumberVillage__vtree 4s ease-in-out infinite}
+@keyframes NumberVillage__vtree{50%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion: reduce){.dc-NumberVillage .vhouse,.dc-NumberVillage .vsmoke,.dc-NumberVillage .vcloud,.dc-NumberVillage .vrays,.dc-NumberVillage .vtree,.dc-NumberVillage .vball,.dc-NumberVillage .vflag,.dc-NumberVillage .vwave,.dc-NumberVillage .varm,.dc-NumberVillage .vtw,.dc-NumberVillage .vbob,.dc-NumberVillage .vptr,.dc-NumberVillage .vboing,.dc-NumberVillage .vride,.dc-NumberVillage .e-open,.dc-NumberVillage .m-idle,.dc-NumberVillage .e-smile,.dc-NumberVillage .m-open,.dc-NumberVillage .jeye,.dc-NumberVillage .vdrop,.dc-NumberVillage .vpz,.dc-NumberVillage .vpz2,.dc-NumberVillage .vq,.dc-NumberVillage .vex,.dc-NumberVillage .vbulb,.dc-NumberVillage .vbulbg{animation:none}
+.dc-NumberVillage .vptr{opacity:1}
+.dc-NumberVillage .vhand{display:none}
+}
+.dc-NumberVillage .village{opacity:1}

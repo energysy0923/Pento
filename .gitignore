@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+# 참고 자료(외부 학습지·이미지)는 저장소에 넣지 않음
+참고/

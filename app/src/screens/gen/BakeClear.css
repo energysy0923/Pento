@@ -1,0 +1,122 @@
+.dc-BakeClear{margin:0}
+.dc-BakeClear .h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.dc-BakeClear .e-smile,.dc-BakeClear .m-open,.dc-BakeClear .m-oops,.dc-BakeClear .m-o,.dc-BakeClear .m-tng{display:none}
+.dc-BakeClear .x-smile .e-open,.dc-BakeClear .x-smile .m-idle,.dc-BakeClear .x-happy .m-idle,.dc-BakeClear .x-oops .m-idle{display:none}
+.dc-BakeClear .x-smile .e-smile,.dc-BakeClear .x-smile .m-open,.dc-BakeClear .x-happy .m-open,.dc-BakeClear .x-oops .m-oops{display:inline}
+.dc-BakeClear .body{overflow:visible;animation:BakeClear__bob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-BakeClear .e-open{transform-box:fill-box;transform-origin:center;animation:BakeClear__blink 4.2s infinite;animation-delay:var(--d,0s)}
+.dc-BakeClear .leaf{transform-box:fill-box;transform-origin:50% 100%;animation:BakeClear__sway 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-BakeClear .x-happy .body{animation:BakeClear__jump .7s cubic-bezier(.3,1.6,.5,1) infinite}
+.dc-BakeClear .x-happy .leaf{animation:BakeClear__grow .7s ease-out infinite}
+.dc-BakeClear .x-oops .body{transform-origin:50% 100%;animation:BakeClear__tilt 2.2s ease-in-out infinite}
+.dc-BakeClear .cheer .body{animation:BakeClear__jump .7s cubic-bezier(.3,1.6,.5,1) 2}
+.dc-BakeClear .cheer .leaf{animation:BakeClear__grow .7s ease-out 2}
+@keyframes BakeClear__bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes BakeClear__blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes BakeClear__sway{0%,100%{transform:rotate(-20deg) scale(1)}25%{transform:rotate(0deg) scale(1.12,.92)}50%{transform:rotate(20deg) scale(1)}75%{transform:rotate(0deg) scale(.94,1.1)}}
+@keyframes BakeClear__jump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.92)}55%{transform:translateY(-26px) scale(.96,1.05)}}
+@keyframes BakeClear__grow{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@keyframes BakeClear__tilt{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-8deg)}}
+.dc-BakeClear .talk .body{transform-origin:50% 100%;animation:BakeClear__wobble 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-BakeClear .talk .m-idle{animation:BakeClear__q1 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-BakeClear .talk .m-open,.dc-BakeClear .talk .m-o,.dc-BakeClear .talk .m-tng{display:inline;opacity:0}
+.dc-BakeClear .talk .m-open{animation:BakeClear__q2 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-BakeClear .talk .m-o{animation:BakeClear__q3 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-BakeClear .talk .m-tng{animation:BakeClear__q4 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-BakeClear .pupil{animation:BakeClear__look 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes BakeClear__look{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-3px,0)}46%,62%{transform:translate(3px,-1px)}68%,84%{transform:translate(0,2px)}90%,100%{transform:translate(0,0)}}
+@keyframes BakeClear__q1{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
+@keyframes BakeClear__q2{0%,23%{opacity:0}25%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes BakeClear__q3{0%,48%{opacity:0}50%,73%{opacity:1}75%,100%{opacity:0}}
+@keyframes BakeClear__q4{0%,73%{opacity:0}75%,98%{opacity:1}100%{opacity:0}}
+@keyframes BakeClear__wobble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes BakeClear__mA{0%,20%,45%,70%,100%{opacity:1}22%,43%,72%,95%{opacity:0}}
+@keyframes BakeClear__mB{0%,20%,45%,70%,100%{opacity:0}22%,43%,72%,95%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-BakeClear .body,.dc-BakeClear .e-open,.dc-BakeClear .leaf,.dc-BakeClear .m-idle,.dc-BakeClear .m-open,.dc-BakeClear .m-o,.dc-BakeClear .m-tng,.dc-BakeClear .pupil{animation:none!important}
+.dc-BakeClear .talk .m-open,.dc-BakeClear .talk .m-o,.dc-BakeClear .talk .m-tng{opacity:0}
+.dc-BakeClear .talk .m-idle{opacity:1}
+}
+.dc-BakeClear .tb{animation:BakeClear__tbhop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes BakeClear__tbhop{0%,55%,100%{transform:translateY(0) scale(1,1)}62%{transform:translateY(0) scale(1.06,.92)}72%{transform:translateY(-7%) scale(.96,1.05)}82%{transform:translateY(0) scale(1.03,.97)}90%{transform:translateY(0) scale(1,1)}}
+.dc-BakeClear .tbl{animation:BakeClear__tbsway 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes BakeClear__tbsway{0%,100%{transform:rotate(0)}30%{transform:rotate(-1.6deg)}70%{transform:rotate(1.6deg)}}
+.dc-BakeClear .tbeye{animation:BakeClear__tbblink 3.6s infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes BakeClear__tbblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.dc-BakeClear .tbk{animation:BakeClear__tbsaw 1.1s ease-in-out infinite}
+@keyframes BakeClear__tbsaw{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-9px)}}
+@media (prefers-reduced-motion: reduce){.dc-BakeClear .tb,.dc-BakeClear .tbl,.dc-BakeClear .tbeye,.dc-BakeClear .tbk{animation:none}
+}
+.dc-BakeClear .press{cursor:pointer;transition:transform .12s}
+.dc-BakeClear .press:active{transform:translateY(3px)}
+.dc-BakeClear .go{animation:BakeClear__gopulse 1.8s ease-in-out infinite}
+@keyframes BakeClear__gopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.dc-BakeClear .bubw{animation:BakeClear__bubw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 60%}
+@keyframes BakeClear__bubw{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
+.dc-BakeClear .chefw{animation:BakeClear__chefsw 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes BakeClear__chefsw{0%,100%{transform:translateX(calc(var(--sw) * -1)) rotate(-4deg)}25%{transform:translateX(0) rotate(0)}50%{transform:translateX(var(--sw)) rotate(4deg)}75%{transform:translateX(0) rotate(0)}}
+.dc-BakeClear .chef .body{animation:none}
+.dc-BakeClear .chef{animation:BakeClear__bob 2.4s ease-in-out infinite}
+.dc-BakeClear .still .tb{animation:none}
+.dc-BakeClear .cur{animation:BakeClear__curb 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes BakeClear__curb{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.dc-BakeClear .halo{animation:BakeClear__halo 1.6s ease-in-out infinite}
+@keyframes BakeClear__halo{0%,100%{opacity:.55}50%{opacity:1}}
+.dc-BakeClear .ph{transform-box:fill-box;transform-origin:50% 100%;animation:BakeClear__phop 1.6s ease-in-out infinite}
+@keyframes BakeClear__phop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.dc-BakeClear .qm{animation:BakeClear__qm 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes BakeClear__qm{0%,100%{transform:scale(1)}50%{transform:scale(1.12) rotate(-6deg)}}
+.dc-BakeClear .fly{animation:BakeClear__fly 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes BakeClear__fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-8px) rotate(10deg)}}
+.dc-BakeClear .ink{stroke-dasharray:1;stroke-dashoffset:0;animation:BakeClear__inkd 1.1s ease-out .3s both}
+@keyframes BakeClear__inkd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.dc-BakeClear .ch .cb{fill:#FFFFFF;transition:fill .2s}
+.dc-BakeClear .ch.on .cb{fill:#FFE14D}
+.dc-BakeClear .ch.right .cb{fill:#B8EBC8}
+.dc-BakeClear .ch.no .cb{fill:#FFD9C7}
+.dc-BakeClear .cg{transform-box:fill-box;transform-origin:50% 100%;transition:transform .2s}
+.dc-BakeClear .ch.on .cg{animation:BakeClear__chb 1.2s ease-in-out infinite}
+@keyframes BakeClear__chb{0%,100%{transform:translateY(-4px)}50%{transform:translateY(-9px)}}
+.dc-BakeClear .ch.no .cg{animation:BakeClear__shake .45s ease-in-out 2}
+@keyframes BakeClear__shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px) rotate(-4deg)}75%{transform:translateX(7px) rotate(4deg)}}
+.dc-BakeClear .slotin{animation:BakeClear__okpop .35s cubic-bezier(.3,1.7,.5,1) both;transform-box:fill-box;transform-origin:50% 50%}
+.dc-BakeClear .cheer .slotin{animation:BakeClear__cheer .5s ease-in-out infinite}
+.dc-BakeClear .tool{cursor:pointer}
+.dc-BakeClear .tool .tb0{fill:#FFFFFF}
+.dc-BakeClear .tool.on .tb0{fill:#FFE14D}
+.dc-BakeClear .hintw{opacity:.55}
+.dc-BakeClear .spk{transform-box:fill-box;transform-origin:50% 50%;animation:BakeClear__spk 1.5s ease-in-out infinite}
+@keyframes BakeClear__spk{0%,100%{transform:scale(.4) rotate(0);opacity:.4}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+.dc-BakeClear .okw{opacity:0;pointer-events:none;transition:opacity .3s}
+.dc-BakeClear .okw.show{opacity:1}
+.dc-BakeClear .okw.show .okc{animation:BakeClear__okpop .5s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes BakeClear__okpop{from{transform:scale(.4)}to{transform:scale(1)}}
+.dc-BakeClear .okc{transform-box:fill-box;transform-origin:50% 50%}
+.dc-BakeClear .okw.show .pop{animation:BakeClear__pop .8s ease-out infinite}
+.dc-BakeClear .pop{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes BakeClear__pop{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1.2) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(60deg)}}
+.dc-BakeClear .cheer .chefw{animation:BakeClear__chefyay .55s ease-in-out infinite}
+.dc-BakeClear .cheer .chef{animation:none}
+@keyframes BakeClear__chefyay{0%,100%{transform:translateY(0) scale(1.06,.93)}35%{transform:translateY(-26px) scale(.96,1.06) rotate(-8deg)}60%{transform:translateY(-28px) rotate(8deg)}}
+.dc-BakeClear .cheer .pic .tb,.dc-BakeClear .cheer .pic .ph{animation:BakeClear__cheer .5s ease-in-out infinite}
+@keyframes BakeClear__cheer{0%,100%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-24%) scale(.95,1.07) rotate(-4deg)}60%{transform:translateY(-26%) rotate(4deg)}}
+@media (prefers-reduced-motion: reduce){.dc-BakeClear .bubw,.dc-BakeClear .chefw,.dc-BakeClear .chef,.dc-BakeClear .go,.dc-BakeClear .cur,.dc-BakeClear .halo,.dc-BakeClear .ph,.dc-BakeClear .qm,.dc-BakeClear .fly,.dc-BakeClear .ink,.dc-BakeClear .spk,.dc-BakeClear .tb{animation:none}
+}
+.dc-BakeClear .rays{animation:BakeClear__spin 18s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes BakeClear__spin{to{transform:rotate(360deg)}}
+.dc-BakeClear .newf{animation:BakeClear__newin .7s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes BakeClear__newin{from{transform:translateY(60%) scale(.3);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.dc-BakeClear .newh{animation:BakeClear__newh 1.1s ease-in-out .7s infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes BakeClear__newh{0%,100%{transform:translateY(0) scale(1.04,.96)}40%{transform:translateY(-12%) scale(.97,1.04) rotate(-4deg)}60%{transform:translateY(-12%) rotate(4deg)}}
+.dc-BakeClear .conf{animation:BakeClear__conf 3.2s linear infinite}
+@keyframes BakeClear__conf{from{transform:translateY(-60px) rotate(0)}to{transform:translateY(var(--fall)) rotate(540deg)}}
+.dc-BakeClear .zzan{animation:BakeClear__pop2 .6s cubic-bezier(.3,1.8,.5,1) .5s both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes BakeClear__pop2{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1) rotate(-8deg)}}
+.dc-BakeClear .badge{animation:BakeClear__badge 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes BakeClear__badge{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(6deg) scale(1.1)}}
+.dc-BakeClear .slot{cursor:pointer}
+.dc-BakeClear .pick{opacity:0;transition:opacity .2s}
+.dc-BakeClear .slot.on .pick{opacity:1}
+.dc-BakeClear .cheer2 .chefw{animation:BakeClear__chefyay .55s ease-in-out infinite}
+.dc-BakeClear .cheer2 .chef{animation:none}
+@media (prefers-reduced-motion: reduce){.dc-BakeClear .rays,.dc-BakeClear .newh,.dc-BakeClear .conf,.dc-BakeClear .badge,.dc-BakeClear .spk{animation:none}
+}

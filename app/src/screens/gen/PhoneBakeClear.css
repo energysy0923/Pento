@@ -1,0 +1,122 @@
+.dc-PhoneBakeClear{margin:0}
+.dc-PhoneBakeClear .h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.dc-PhoneBakeClear .e-smile,.dc-PhoneBakeClear .m-open,.dc-PhoneBakeClear .m-oops,.dc-PhoneBakeClear .m-o,.dc-PhoneBakeClear .m-tng{display:none}
+.dc-PhoneBakeClear .x-smile .e-open,.dc-PhoneBakeClear .x-smile .m-idle,.dc-PhoneBakeClear .x-happy .m-idle,.dc-PhoneBakeClear .x-oops .m-idle{display:none}
+.dc-PhoneBakeClear .x-smile .e-smile,.dc-PhoneBakeClear .x-smile .m-open,.dc-PhoneBakeClear .x-happy .m-open,.dc-PhoneBakeClear .x-oops .m-oops{display:inline}
+.dc-PhoneBakeClear .body{overflow:visible;animation:PhoneBakeClear__bob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-PhoneBakeClear .e-open{transform-box:fill-box;transform-origin:center;animation:PhoneBakeClear__blink 4.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneBakeClear .leaf{transform-box:fill-box;transform-origin:50% 100%;animation:PhoneBakeClear__sway 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-PhoneBakeClear .x-happy .body{animation:PhoneBakeClear__jump .7s cubic-bezier(.3,1.6,.5,1) infinite}
+.dc-PhoneBakeClear .x-happy .leaf{animation:PhoneBakeClear__grow .7s ease-out infinite}
+.dc-PhoneBakeClear .x-oops .body{transform-origin:50% 100%;animation:PhoneBakeClear__tilt 2.2s ease-in-out infinite}
+.dc-PhoneBakeClear .cheer .body{animation:PhoneBakeClear__jump .7s cubic-bezier(.3,1.6,.5,1) 2}
+.dc-PhoneBakeClear .cheer .leaf{animation:PhoneBakeClear__grow .7s ease-out 2}
+@keyframes PhoneBakeClear__bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes PhoneBakeClear__blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes PhoneBakeClear__sway{0%,100%{transform:rotate(-20deg) scale(1)}25%{transform:rotate(0deg) scale(1.12,.92)}50%{transform:rotate(20deg) scale(1)}75%{transform:rotate(0deg) scale(.94,1.1)}}
+@keyframes PhoneBakeClear__jump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.92)}55%{transform:translateY(-26px) scale(.96,1.05)}}
+@keyframes PhoneBakeClear__grow{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@keyframes PhoneBakeClear__tilt{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-8deg)}}
+.dc-PhoneBakeClear .talk .body{transform-origin:50% 100%;animation:PhoneBakeClear__wobble 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-PhoneBakeClear .talk .m-idle{animation:PhoneBakeClear__q1 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneBakeClear .talk .m-open,.dc-PhoneBakeClear .talk .m-o,.dc-PhoneBakeClear .talk .m-tng{display:inline;opacity:0}
+.dc-PhoneBakeClear .talk .m-open{animation:PhoneBakeClear__q2 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneBakeClear .talk .m-o{animation:PhoneBakeClear__q3 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneBakeClear .talk .m-tng{animation:PhoneBakeClear__q4 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneBakeClear .pupil{animation:PhoneBakeClear__look 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes PhoneBakeClear__look{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-3px,0)}46%,62%{transform:translate(3px,-1px)}68%,84%{transform:translate(0,2px)}90%,100%{transform:translate(0,0)}}
+@keyframes PhoneBakeClear__q1{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
+@keyframes PhoneBakeClear__q2{0%,23%{opacity:0}25%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes PhoneBakeClear__q3{0%,48%{opacity:0}50%,73%{opacity:1}75%,100%{opacity:0}}
+@keyframes PhoneBakeClear__q4{0%,73%{opacity:0}75%,98%{opacity:1}100%{opacity:0}}
+@keyframes PhoneBakeClear__wobble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes PhoneBakeClear__mA{0%,20%,45%,70%,100%{opacity:1}22%,43%,72%,95%{opacity:0}}
+@keyframes PhoneBakeClear__mB{0%,20%,45%,70%,100%{opacity:0}22%,43%,72%,95%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-PhoneBakeClear .body,.dc-PhoneBakeClear .e-open,.dc-PhoneBakeClear .leaf,.dc-PhoneBakeClear .m-idle,.dc-PhoneBakeClear .m-open,.dc-PhoneBakeClear .m-o,.dc-PhoneBakeClear .m-tng,.dc-PhoneBakeClear .pupil{animation:none!important}
+.dc-PhoneBakeClear .talk .m-open,.dc-PhoneBakeClear .talk .m-o,.dc-PhoneBakeClear .talk .m-tng{opacity:0}
+.dc-PhoneBakeClear .talk .m-idle{opacity:1}
+}
+.dc-PhoneBakeClear .tb{animation:PhoneBakeClear__tbhop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes PhoneBakeClear__tbhop{0%,55%,100%{transform:translateY(0) scale(1,1)}62%{transform:translateY(0) scale(1.06,.92)}72%{transform:translateY(-7%) scale(.96,1.05)}82%{transform:translateY(0) scale(1.03,.97)}90%{transform:translateY(0) scale(1,1)}}
+.dc-PhoneBakeClear .tbl{animation:PhoneBakeClear__tbsway 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes PhoneBakeClear__tbsway{0%,100%{transform:rotate(0)}30%{transform:rotate(-1.6deg)}70%{transform:rotate(1.6deg)}}
+.dc-PhoneBakeClear .tbeye{animation:PhoneBakeClear__tbblink 3.6s infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes PhoneBakeClear__tbblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.dc-PhoneBakeClear .tbk{animation:PhoneBakeClear__tbsaw 1.1s ease-in-out infinite}
+@keyframes PhoneBakeClear__tbsaw{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-9px)}}
+@media (prefers-reduced-motion: reduce){.dc-PhoneBakeClear .tb,.dc-PhoneBakeClear .tbl,.dc-PhoneBakeClear .tbeye,.dc-PhoneBakeClear .tbk{animation:none}
+}
+.dc-PhoneBakeClear .press{cursor:pointer;transition:transform .12s}
+.dc-PhoneBakeClear .press:active{transform:translateY(3px)}
+.dc-PhoneBakeClear .go{animation:PhoneBakeClear__gopulse 1.8s ease-in-out infinite}
+@keyframes PhoneBakeClear__gopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.dc-PhoneBakeClear .bubw{animation:PhoneBakeClear__bubw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 60%}
+@keyframes PhoneBakeClear__bubw{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
+.dc-PhoneBakeClear .chefw{animation:PhoneBakeClear__chefsw 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes PhoneBakeClear__chefsw{0%,100%{transform:translateX(calc(var(--sw) * -1)) rotate(-4deg)}25%{transform:translateX(0) rotate(0)}50%{transform:translateX(var(--sw)) rotate(4deg)}75%{transform:translateX(0) rotate(0)}}
+.dc-PhoneBakeClear .chef .body{animation:none}
+.dc-PhoneBakeClear .chef{animation:PhoneBakeClear__bob 2.4s ease-in-out infinite}
+.dc-PhoneBakeClear .still .tb{animation:none}
+.dc-PhoneBakeClear .cur{animation:PhoneBakeClear__curb 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes PhoneBakeClear__curb{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.dc-PhoneBakeClear .halo{animation:PhoneBakeClear__halo 1.6s ease-in-out infinite}
+@keyframes PhoneBakeClear__halo{0%,100%{opacity:.55}50%{opacity:1}}
+.dc-PhoneBakeClear .ph{transform-box:fill-box;transform-origin:50% 100%;animation:PhoneBakeClear__phop 1.6s ease-in-out infinite}
+@keyframes PhoneBakeClear__phop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.dc-PhoneBakeClear .qm{animation:PhoneBakeClear__qm 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes PhoneBakeClear__qm{0%,100%{transform:scale(1)}50%{transform:scale(1.12) rotate(-6deg)}}
+.dc-PhoneBakeClear .fly{animation:PhoneBakeClear__fly 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes PhoneBakeClear__fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-8px) rotate(10deg)}}
+.dc-PhoneBakeClear .ink{stroke-dasharray:1;stroke-dashoffset:0;animation:PhoneBakeClear__inkd 1.1s ease-out .3s both}
+@keyframes PhoneBakeClear__inkd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.dc-PhoneBakeClear .ch .cb{fill:#FFFFFF;transition:fill .2s}
+.dc-PhoneBakeClear .ch.on .cb{fill:#FFE14D}
+.dc-PhoneBakeClear .ch.right .cb{fill:#B8EBC8}
+.dc-PhoneBakeClear .ch.no .cb{fill:#FFD9C7}
+.dc-PhoneBakeClear .cg{transform-box:fill-box;transform-origin:50% 100%;transition:transform .2s}
+.dc-PhoneBakeClear .ch.on .cg{animation:PhoneBakeClear__chb 1.2s ease-in-out infinite}
+@keyframes PhoneBakeClear__chb{0%,100%{transform:translateY(-4px)}50%{transform:translateY(-9px)}}
+.dc-PhoneBakeClear .ch.no .cg{animation:PhoneBakeClear__shake .45s ease-in-out 2}
+@keyframes PhoneBakeClear__shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px) rotate(-4deg)}75%{transform:translateX(7px) rotate(4deg)}}
+.dc-PhoneBakeClear .slotin{animation:PhoneBakeClear__okpop .35s cubic-bezier(.3,1.7,.5,1) both;transform-box:fill-box;transform-origin:50% 50%}
+.dc-PhoneBakeClear .cheer .slotin{animation:PhoneBakeClear__cheer .5s ease-in-out infinite}
+.dc-PhoneBakeClear .tool{cursor:pointer}
+.dc-PhoneBakeClear .tool .tb0{fill:#FFFFFF}
+.dc-PhoneBakeClear .tool.on .tb0{fill:#FFE14D}
+.dc-PhoneBakeClear .hintw{opacity:.55}
+.dc-PhoneBakeClear .spk{transform-box:fill-box;transform-origin:50% 50%;animation:PhoneBakeClear__spk 1.5s ease-in-out infinite}
+@keyframes PhoneBakeClear__spk{0%,100%{transform:scale(.4) rotate(0);opacity:.4}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+.dc-PhoneBakeClear .okw{opacity:0;pointer-events:none;transition:opacity .3s}
+.dc-PhoneBakeClear .okw.show{opacity:1}
+.dc-PhoneBakeClear .okw.show .okc{animation:PhoneBakeClear__okpop .5s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes PhoneBakeClear__okpop{from{transform:scale(.4)}to{transform:scale(1)}}
+.dc-PhoneBakeClear .okc{transform-box:fill-box;transform-origin:50% 50%}
+.dc-PhoneBakeClear .okw.show .pop{animation:PhoneBakeClear__pop .8s ease-out infinite}
+.dc-PhoneBakeClear .pop{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes PhoneBakeClear__pop{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1.2) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(60deg)}}
+.dc-PhoneBakeClear .cheer .chefw{animation:PhoneBakeClear__chefyay .55s ease-in-out infinite}
+.dc-PhoneBakeClear .cheer .chef{animation:none}
+@keyframes PhoneBakeClear__chefyay{0%,100%{transform:translateY(0) scale(1.06,.93)}35%{transform:translateY(-26px) scale(.96,1.06) rotate(-8deg)}60%{transform:translateY(-28px) rotate(8deg)}}
+.dc-PhoneBakeClear .cheer .pic .tb,.dc-PhoneBakeClear .cheer .pic .ph{animation:PhoneBakeClear__cheer .5s ease-in-out infinite}
+@keyframes PhoneBakeClear__cheer{0%,100%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-24%) scale(.95,1.07) rotate(-4deg)}60%{transform:translateY(-26%) rotate(4deg)}}
+@media (prefers-reduced-motion: reduce){.dc-PhoneBakeClear .bubw,.dc-PhoneBakeClear .chefw,.dc-PhoneBakeClear .chef,.dc-PhoneBakeClear .go,.dc-PhoneBakeClear .cur,.dc-PhoneBakeClear .halo,.dc-PhoneBakeClear .ph,.dc-PhoneBakeClear .qm,.dc-PhoneBakeClear .fly,.dc-PhoneBakeClear .ink,.dc-PhoneBakeClear .spk,.dc-PhoneBakeClear .tb{animation:none}
+}
+.dc-PhoneBakeClear .rays{animation:PhoneBakeClear__spin 18s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes PhoneBakeClear__spin{to{transform:rotate(360deg)}}
+.dc-PhoneBakeClear .newf{animation:PhoneBakeClear__newin .7s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes PhoneBakeClear__newin{from{transform:translateY(60%) scale(.3);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.dc-PhoneBakeClear .newh{animation:PhoneBakeClear__newh 1.1s ease-in-out .7s infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes PhoneBakeClear__newh{0%,100%{transform:translateY(0) scale(1.04,.96)}40%{transform:translateY(-12%) scale(.97,1.04) rotate(-4deg)}60%{transform:translateY(-12%) rotate(4deg)}}
+.dc-PhoneBakeClear .conf{animation:PhoneBakeClear__conf 3.2s linear infinite}
+@keyframes PhoneBakeClear__conf{from{transform:translateY(-60px) rotate(0)}to{transform:translateY(var(--fall)) rotate(540deg)}}
+.dc-PhoneBakeClear .zzan{animation:PhoneBakeClear__pop2 .6s cubic-bezier(.3,1.8,.5,1) .5s both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes PhoneBakeClear__pop2{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1) rotate(-8deg)}}
+.dc-PhoneBakeClear .badge{animation:PhoneBakeClear__badge 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes PhoneBakeClear__badge{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(6deg) scale(1.1)}}
+.dc-PhoneBakeClear .slot{cursor:pointer}
+.dc-PhoneBakeClear .pick{opacity:0;transition:opacity .2s}
+.dc-PhoneBakeClear .slot.on .pick{opacity:1}
+.dc-PhoneBakeClear .cheer2 .chefw{animation:PhoneBakeClear__chefyay .55s ease-in-out infinite}
+.dc-PhoneBakeClear .cheer2 .chef{animation:none}
+@media (prefers-reduced-motion: reduce){.dc-PhoneBakeClear .rays,.dc-PhoneBakeClear .newh,.dc-PhoneBakeClear .conf,.dc-PhoneBakeClear .badge,.dc-PhoneBakeClear .spk{animation:none}
+}

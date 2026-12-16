@@ -1,0 +1,7 @@
+@import '@fontsource/do-hyeon';
+@import '@fontsource/gowun-dodum';
+html, body, #root { margin: 0; height: 100%; background: #1F2A44; overflow: hidden; }
+body { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.stage-wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+.stage { flex: none; transform-origin: center center; position: relative; overflow: hidden; background: #F6F3EA; }
+.dc-root { position: relative; overflow: hidden; }

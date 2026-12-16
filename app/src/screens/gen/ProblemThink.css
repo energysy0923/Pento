@@ -1,0 +1,103 @@
+.dc-ProblemThink{margin:0}
+.dc-ProblemThink .h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.dc-ProblemThink .e-smile,.dc-ProblemThink .m-open,.dc-ProblemThink .m-oops,.dc-ProblemThink .m-o,.dc-ProblemThink .m-tng{display:none}
+.dc-ProblemThink .x-smile .e-open,.dc-ProblemThink .x-smile .m-idle,.dc-ProblemThink .x-happy .m-idle,.dc-ProblemThink .x-oops .m-idle{display:none}
+.dc-ProblemThink .x-smile .e-smile,.dc-ProblemThink .x-smile .m-open,.dc-ProblemThink .x-happy .m-open,.dc-ProblemThink .x-oops .m-oops{display:inline}
+.dc-ProblemThink .body{overflow:visible;animation:ProblemThink__bob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-ProblemThink .e-open{transform-box:fill-box;transform-origin:center;animation:ProblemThink__blink 4.2s infinite;animation-delay:var(--d,0s)}
+.dc-ProblemThink .leaf{transform-box:fill-box;transform-origin:50% 100%;animation:ProblemThink__sway 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-ProblemThink .x-happy .body{animation:ProblemThink__jump .7s cubic-bezier(.3,1.6,.5,1) infinite}
+.dc-ProblemThink .x-happy .leaf{animation:ProblemThink__grow .7s ease-out infinite}
+.dc-ProblemThink .x-oops .body{transform-origin:50% 100%;animation:ProblemThink__tilt 2.2s ease-in-out infinite}
+.dc-ProblemThink .cheer .body{animation:ProblemThink__jump .7s cubic-bezier(.3,1.6,.5,1) 2}
+.dc-ProblemThink .cheer .leaf{animation:ProblemThink__grow .7s ease-out 2}
+@keyframes ProblemThink__bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ProblemThink__blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes ProblemThink__sway{0%,100%{transform:rotate(-20deg) scale(1)}25%{transform:rotate(0deg) scale(1.12,.92)}50%{transform:rotate(20deg) scale(1)}75%{transform:rotate(0deg) scale(.94,1.1)}}
+@keyframes ProblemThink__jump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.92)}55%{transform:translateY(-26px) scale(.96,1.05)}}
+@keyframes ProblemThink__grow{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@keyframes ProblemThink__tilt{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-8deg)}}
+.dc-ProblemThink .talk .body{transform-origin:50% 100%;animation:ProblemThink__wobble 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-ProblemThink .talk .m-idle{animation:ProblemThink__q1 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-ProblemThink .talk .m-open,.dc-ProblemThink .talk .m-o,.dc-ProblemThink .talk .m-tng{display:inline;opacity:0}
+.dc-ProblemThink .talk .m-open{animation:ProblemThink__q2 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-ProblemThink .talk .m-o{animation:ProblemThink__q3 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-ProblemThink .talk .m-tng{animation:ProblemThink__q4 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-ProblemThink .pupil{animation:ProblemThink__look 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes ProblemThink__look{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-3px,0)}46%,62%{transform:translate(3px,-1px)}68%,84%{transform:translate(0,2px)}90%,100%{transform:translate(0,0)}}
+@keyframes ProblemThink__q1{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
+@keyframes ProblemThink__q2{0%,23%{opacity:0}25%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes ProblemThink__q3{0%,48%{opacity:0}50%,73%{opacity:1}75%,100%{opacity:0}}
+@keyframes ProblemThink__q4{0%,73%{opacity:0}75%,98%{opacity:1}100%{opacity:0}}
+@keyframes ProblemThink__wobble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes ProblemThink__mA{0%,20%,45%,70%,100%{opacity:1}22%,43%,72%,95%{opacity:0}}
+@keyframes ProblemThink__mB{0%,20%,45%,70%,100%{opacity:0}22%,43%,72%,95%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-ProblemThink .body,.dc-ProblemThink .e-open,.dc-ProblemThink .leaf,.dc-ProblemThink .m-idle,.dc-ProblemThink .m-open,.dc-ProblemThink .m-o,.dc-ProblemThink .m-tng,.dc-ProblemThink .pupil{animation:none!important}
+.dc-ProblemThink .talk .m-open,.dc-ProblemThink .talk .m-o,.dc-ProblemThink .talk .m-tng{opacity:0}
+.dc-ProblemThink .talk .m-idle{opacity:1}
+}
+.dc-ProblemThink .tb{animation:ProblemThink__tbhop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes ProblemThink__tbhop{0%,55%,100%{transform:translateY(0) scale(1,1)}62%{transform:translateY(0) scale(1.06,.92)}72%{transform:translateY(-7%) scale(.96,1.05)}82%{transform:translateY(0) scale(1.03,.97)}90%{transform:translateY(0) scale(1,1)}}
+.dc-ProblemThink .tbl{animation:ProblemThink__tbsway 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes ProblemThink__tbsway{0%,100%{transform:rotate(0)}30%{transform:rotate(-1.6deg)}70%{transform:rotate(1.6deg)}}
+.dc-ProblemThink .tbeye{animation:ProblemThink__tbblink 3.6s infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes ProblemThink__tbblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.dc-ProblemThink .tbk{animation:ProblemThink__tbsaw 1.1s ease-in-out infinite}
+@keyframes ProblemThink__tbsaw{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-9px)}}
+@media (prefers-reduced-motion: reduce){.dc-ProblemThink .tb,.dc-ProblemThink .tbl,.dc-ProblemThink .tbeye,.dc-ProblemThink .tbk{animation:none}
+}
+.dc-ProblemThink .press{cursor:pointer;transition:transform .12s}
+.dc-ProblemThink .press:active{transform:translateY(3px)}
+.dc-ProblemThink .go{animation:ProblemThink__gopulse 1.8s ease-in-out infinite}
+@keyframes ProblemThink__gopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.dc-ProblemThink .bubw{animation:ProblemThink__bubw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 60%}
+@keyframes ProblemThink__bubw{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
+.dc-ProblemThink .chefw{animation:ProblemThink__chefsw 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes ProblemThink__chefsw{0%,100%{transform:translateX(calc(var(--sw) * -1)) rotate(-4deg)}25%{transform:translateX(0) rotate(0)}50%{transform:translateX(var(--sw)) rotate(4deg)}75%{transform:translateX(0) rotate(0)}}
+.dc-ProblemThink .chef .body{animation:none}
+.dc-ProblemThink .chef{animation:ProblemThink__bob 2.4s ease-in-out infinite}
+.dc-ProblemThink .still .tb{animation:none}
+.dc-ProblemThink .cur{animation:ProblemThink__curb 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes ProblemThink__curb{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.dc-ProblemThink .halo{animation:ProblemThink__halo 1.6s ease-in-out infinite}
+@keyframes ProblemThink__halo{0%,100%{opacity:.55}50%{opacity:1}}
+.dc-ProblemThink .ph{transform-box:fill-box;transform-origin:50% 100%;animation:ProblemThink__phop 1.6s ease-in-out infinite}
+@keyframes ProblemThink__phop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.dc-ProblemThink .qm{animation:ProblemThink__qm 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes ProblemThink__qm{0%,100%{transform:scale(1)}50%{transform:scale(1.12) rotate(-6deg)}}
+.dc-ProblemThink .fly{animation:ProblemThink__fly 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes ProblemThink__fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-8px) rotate(10deg)}}
+.dc-ProblemThink .ink{stroke-dasharray:1;stroke-dashoffset:0;animation:ProblemThink__inkd 1.1s ease-out .3s both}
+@keyframes ProblemThink__inkd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.dc-ProblemThink .ch .cb{fill:#FFFFFF;transition:fill .2s}
+.dc-ProblemThink .ch.on .cb{fill:#FFE14D}
+.dc-ProblemThink .ch.right .cb{fill:#B8EBC8}
+.dc-ProblemThink .ch.no .cb{fill:#FFD9C7}
+.dc-ProblemThink .cg{transform-box:fill-box;transform-origin:50% 100%;transition:transform .2s}
+.dc-ProblemThink .ch.on .cg{animation:ProblemThink__chb 1.2s ease-in-out infinite}
+@keyframes ProblemThink__chb{0%,100%{transform:translateY(-4px)}50%{transform:translateY(-9px)}}
+.dc-ProblemThink .ch.no .cg{animation:ProblemThink__shake .45s ease-in-out 2}
+@keyframes ProblemThink__shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px) rotate(-4deg)}75%{transform:translateX(7px) rotate(4deg)}}
+.dc-ProblemThink .slotin{animation:ProblemThink__okpop .35s cubic-bezier(.3,1.7,.5,1) both;transform-box:fill-box;transform-origin:50% 50%}
+.dc-ProblemThink .cheer .slotin{animation:ProblemThink__cheer .5s ease-in-out infinite}
+.dc-ProblemThink .tool{cursor:pointer}
+.dc-ProblemThink .tool .tb0{fill:#FFFFFF}
+.dc-ProblemThink .tool.on .tb0{fill:#FFE14D}
+.dc-ProblemThink .hintw{opacity:.55}
+.dc-ProblemThink .spk{transform-box:fill-box;transform-origin:50% 50%;animation:ProblemThink__spk 1.5s ease-in-out infinite}
+@keyframes ProblemThink__spk{0%,100%{transform:scale(.4) rotate(0);opacity:.4}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+.dc-ProblemThink .okw{opacity:0;pointer-events:none;transition:opacity .3s}
+.dc-ProblemThink .okw.show{opacity:1}
+.dc-ProblemThink .okw.show .okc{animation:ProblemThink__okpop .5s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes ProblemThink__okpop{from{transform:scale(.4)}to{transform:scale(1)}}
+.dc-ProblemThink .okc{transform-box:fill-box;transform-origin:50% 50%}
+.dc-ProblemThink .okw.show .pop{animation:ProblemThink__pop .8s ease-out infinite}
+.dc-ProblemThink .pop{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes ProblemThink__pop{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1.2) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(60deg)}}
+.dc-ProblemThink .cheer .chefw{animation:ProblemThink__chefyay .55s ease-in-out infinite}
+.dc-ProblemThink .cheer .chef{animation:none}
+@keyframes ProblemThink__chefyay{0%,100%{transform:translateY(0) scale(1.06,.93)}35%{transform:translateY(-26px) scale(.96,1.06) rotate(-8deg)}60%{transform:translateY(-28px) rotate(8deg)}}
+.dc-ProblemThink .cheer .pic .tb,.dc-ProblemThink .cheer .pic .ph{animation:ProblemThink__cheer .5s ease-in-out infinite}
+@keyframes ProblemThink__cheer{0%,100%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-24%) scale(.95,1.07) rotate(-4deg)}60%{transform:translateY(-26%) rotate(4deg)}}
+@media (prefers-reduced-motion: reduce){.dc-ProblemThink .bubw,.dc-ProblemThink .chefw,.dc-ProblemThink .chef,.dc-ProblemThink .go,.dc-ProblemThink .cur,.dc-ProblemThink .halo,.dc-ProblemThink .ph,.dc-ProblemThink .qm,.dc-ProblemThink .fly,.dc-ProblemThink .ink,.dc-ProblemThink .spk,.dc-ProblemThink .tb{animation:none}
+}
