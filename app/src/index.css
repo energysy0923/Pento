@@ -34,3 +34,23 @@ input.need { animation: need .5s; }
 .vhome:active { transform: translateY(4px); box-shadow: none; }
 .stage.phone .vhome { left: 14px; top: 14px; width: 44px; height: 44px; border-radius: 14px; }
 .stage.phone .vhome svg { width: 22px; height: 22px; }
+
+/* profile picker */
+.sheet { position: absolute; inset: 0; z-index: 300; background: rgba(31, 42, 68, .45); display: flex; align-items: center; justify-content: center; animation: soonIn .25s ease both; }
+.sheet-card { position: relative; background: #fff; border: 3px solid #1F2A44; border-radius: 28px; box-shadow: 0 8px 0 #1F2A44; padding: 32px 44px 40px; text-align: center; color: #1F2A44; }
+.sheet-t { font-size: 40px; margin-bottom: 24px; }
+.sheet-row { display: flex; gap: 20px; justify-content: center; }
+.pf { width: 150px; height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #F6F3EA; border: 3px solid #1F2A44; border-radius: 22px; box-shadow: 0 5px 0 #1F2A44; cursor: pointer; padding: 0; }
+.pf.on { background: #FFE9A8; border-color: #E8573A; }
+.pf:active, .sheet-x:active { transform: translateY(5px); box-shadow: none; }
+.pf-n { font-size: 26px; color: #1F2A44; max-width: 136px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-new { border-style: dashed; background: #fff; }
+.pf-plus { width: 72px; height: 72px; border-radius: 50%; background: #A6D84A; border: 3px solid #1F2A44; font: 48px/64px 'Do Hyeon', sans-serif; color: #1F2A44; }
+.sheet-x { position: absolute; right: -18px; top: -18px; width: 64px; height: 64px; border-radius: 50%; background: #fff; border: 3px solid #1F2A44; box-shadow: 0 4px 0 #1F2A44; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.stage.phone .sheet-card { padding: 16px 28px 22px; border-radius: 20px; }
+.stage.phone .sheet-t { font-size: 26px; margin-bottom: 12px; }
+.stage.phone .pf { width: 110px; height: 128px; gap: 4px; }
+.stage.phone .pf svg { width: 46px; height: 65px; }
+.stage.phone .pf-n { font-size: 20px; max-width: 100px; }
+.stage.phone .pf-plus { width: 54px; height: 54px; font-size: 36px; line-height: 48px; }
+.stage.phone .sheet-x { width: 44px; height: 44px; right: -14px; top: -14px; }

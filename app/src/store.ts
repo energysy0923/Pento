@@ -1,7 +1,8 @@
 // Saved on the device (IndexedDB). Up to 3 child profiles, each with its own id.
 import { get, set } from 'idb-keyval';
 
-export type CharKey = 'pento' | 'eraser' | 'scissors' | 'glue' | 'ruler';
+import type { CharKey } from './chars';
+export type { CharKey };
 export type Profile = { id: string; name: string; char: CharKey; createdAt: number };
 type Saved = { profiles: Profile[]; currentId: string | null };
 

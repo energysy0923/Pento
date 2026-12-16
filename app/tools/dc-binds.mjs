@@ -1,6 +1,12 @@
 // Literal text in a design screen that the app fills with real data.
 // Each entry: [text as it appears in the .dc.html, replacement with a {{value}} the app provides].
+// the friend picked at first run, in the name chip (top right)
+const chip = [/<span class="talk mini" role="img" aria-label="펜토" (style="[^"]*")><svg class="body" width="([\d.]+)" height="([\d.]+)"[^>]*>[\s\S]*?<\/svg>/, `<span class="talk mini" role="img" aria-label="{{charName}}" $1>{{charIcon}}`];
+// tapping the name chip opens the profile picker
+const chipBtn = [/<button (style="[^"]*")>(\s*<span class="talk mini")/, `<button onClick="{{openProfiles}}" aria-label="프로필 바꾸기" $1>$2`];
 const home = [
+  chipBtn,
+  chip,
   ['>이로빈<', '>{{profileName}}<'],
   ['오늘은 12월 16일 수요일', '오늘은 {{todayMD}} {{todayW}}요일'],
   ['>12월 16일<', '>{{todayMD}}<'],

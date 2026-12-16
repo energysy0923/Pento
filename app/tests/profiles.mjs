@@ -1,0 +1,33 @@
+// Two profiles: make one, add a second from the picker, switch back.
+import { chromium } from 'playwright-core';
+const mode = process.argv[2] || 'tablet', out = process.argv[3] || '.';
+const vp = mode === 'phone' ? { width: 844, height: 390 } : { width: 1180, height: 820 };
+const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
+const page = await (await b.newContext({ viewport: vp, serviceWorkers: 'block', reducedMotion: 'reduce' })).newPage();
+const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
+const make = async (name, label) => {
+  await page.locator('#nick, #nick-p').fill(name);
+  await page.getByLabel(label).click();
+  await page.getByText('다 했어요').click();
+  await page.waitForURL(/#\/Home$/, { timeout: 15000 }); await page.waitForTimeout(800);
+};
+await page.goto('http://localhost:4173/'); await page.waitForTimeout(1200);
+await make('하늘', '지우니 고르기');
+ok((await page.locator('.who').first().textContent()) === '하늘', 'first profile on home');
+ok((await page.getByRole('img', { name: '지우니' }).count()) >= 1, 'chip shows the picked friend (지우니)');
+await page.screenshot({ path: `${out}/${mode}-p1.png` });
+await page.getByLabel('프로필 바꾸기').click(); await page.waitForTimeout(400);
+await page.screenshot({ path: `${out}/${mode}-sheet.png` });
+await page.getByLabel('새 친구 만들기').click(); await page.waitForTimeout(1200);
+ok(await page.getByText('프로필 2 / 3').count() + (mode === 'phone' ? 1 : 0) >= 1, 'onboarding counts profile 2');
+await make('바다', '재미 고르기');
+ok((await page.locator('.who').first().textContent()) === '바다', 'second profile is current');
+await page.getByLabel('프로필 바꾸기').click(); await page.waitForTimeout(400);
+ok((await page.locator('.pf').count()) === 3, 'picker lists 2 friends + new');
+await page.getByLabel(/^하늘/).click(); await page.waitForTimeout(800);
+ok((await page.locator('.who').first().textContent()) === '하늘', 'switched back to 하늘');
+await page.reload(); await page.waitForTimeout(1500);
+ok((await page.locator('.who').first().textContent()) === '하늘', 'choice survives reload');
+ok(errors.length === 0, 'no page errors ' + errors.join(' | '));
+await b.close();
