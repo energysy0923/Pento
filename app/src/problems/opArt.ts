@@ -1,23 +1,10 @@
 // Draws the 셈 빵집 problem screen for any generated problem.
 // Ported from design/generators/prob.js (problemOp + choiceAnswer) so it looks exactly like ProblemOp.dc.html.
 import * as TO from './art/toast';
-import { CHARS } from '../chars';
-import { currentProfile } from '../store';
-import { HAT_DY } from '../CharIcon';
+import { ansRect, card, esc, helper, INK, numText, r, S, speaker, textW, type AnswerSpec, type Dev, type Result } from './kit';
 import { jo, SHORT, type OpProblem, type Pic, type Seg } from './op';
+export { textW };
 
-const INK = '#1F2A44';
-const S = (w = 3.5) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
-const r = (n: number) => Math.round(n * 10) / 10;
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const card = (x: number, y: number, w: number, h: number, rx: number, fill: string, sw = 3.5, sh = 5) =>
-  `<rect x="${x + 2}" y="${y + sh}" width="${w}" height="${h}" rx="${rx}" fill="${INK}" opacity=".16"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" ${S(sw)}/>`;
-const speaker = (x: number, y: number, s: number, bg: string) =>
-  `<g transform="translate(${x} ${y})"><rect width="${s}" height="${s}" rx="${s * 0.28}" fill="${bg}" ${S(3)}/><g transform="translate(${s * 0.16} ${s * 0.16}) scale(${s * 0.68 / 24})"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#FFFFFF" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/></g></g>`;
-const spark = (sx: number, sy: number, rr: number, dl: number, cls: string, sw = 1.6, fill = '#FFF3A0') =>
-  `<path class="${cls}" style="animation-delay: ${dl}s" d="M${r(sx)} ${r(sy - rr)} Q${r(sx)} ${r(sy)} ${r(sx + rr)} ${r(sy)} Q${r(sx)} ${r(sy)} ${r(sx)} ${r(sy + rr)} Q${r(sx)} ${r(sy)} ${r(sx - rr)} ${r(sy)} Q${r(sx)} ${r(sy)} ${r(sx)} ${r(sy - rr)} Z" fill="${fill}" stroke="#FFB020" stroke-width="${sw}"/>`;
-/** the friend the child picked, wearing the chef hat */
-const friendSvg = (w: number) => { const c = CHARS[currentProfile()?.char || 'pento'] || CHARS.pento; return `<svg class="body" width="${w}" height="${r(w * 170 / 120)}" viewBox="${c.viewBox}" aria-hidden="true">${c.inner}</svg>`; };
 const outline = (x: number, y: number, s: number) =>
   `<path transform="translate(${r(x)} ${r(y)}) scale(${r(s * 1000) / 1000})" d="${TO.SL}" fill="#FFFFFF" fill-opacity=".7" stroke="#C9A27A" stroke-width="${r(3 / s)}" stroke-dasharray="${r(8 / s)} ${r(6 / s)}"/>`;
 /** a bread slice with text on its face instead of a face */
@@ -26,27 +13,19 @@ const numSlice = (x: number, y: number, s: number, t: string, color = INK) => {
   return TO.slice(x, y, s, `<text x="0" y="${-50 + fs * 0.36}" text-anchor="middle" font-size="${fs}" class="h" fill="${color}">${esc(t)}</text>`);
 };
 
-/** rough width of a line of text in the title font (Do Hyeon) */
-export function textW(t: string, fs: number) {
-  let w = 0;
-  for (const ch of t) w += /[0-9]/.test(ch) ? 0.52 : ch === ' ' ? 0.26 : /[+\-−×=?,.]/.test(ch) ? 0.56 : /[a-zA-Z]/.test(ch) ? 0.55 : 0.96;
-  return w * fs;
-}
 
-export type Dev = 'pad' | 'phone';
 export type Geo = ReturnType<typeof geo>;
 export function geo(dev: Dev) {
   const pad = dev === 'pad';
   return pad ? {
     pad, W: 1180, H: 820, awn: 60, back: [28, 74, 60], sign: [104, 72, 250, 64, 30], prog: [420, 132, 66, 0.34],
-    q: [36, 152, 1110, 76], qfs: 32, pic: [36, 250, 560, 476], ans: [616, 250, 530, 476],
+    q: [36, 152, 1110, 76], qfs: 32, pic: [36, 250, 560, 476], ans: ansRect('pad'),
   } : {
     pad, W: 844, H: 390, awn: 34, back: [14, 40, 40], sign: [62, 36, 160, 44, 20], prog: [262, 80, 56, 0.22],
-    q: [14, 92, 816, 42], qfs: 19, pic: [14, 144, 392, 236], ans: [416, 144, 414, 236],
+    q: [14, 92, 816, 42], qfs: 19, pic: [14, 144, 392, 236], ans: ansRect('phone'),
   };
 }
 
-export type Result = 'first' | 'second' | 'miss' | null;
 
 // ------------------------------------------------------------------ static layer
 export function drawFrame(dev: Dev, p: OpProblem, idx: number, total: number, results: Result[]) {
@@ -214,76 +193,14 @@ function cards(C: Ctx, pic: Extract<Pic, { t: 'cards' }>) {
   }
   return g + `<g class="pic">${pics}</g>`;
 }
-
 function chefTip(C: Ctx, hint: string) {
-  const pad = C.pad, x = C.x, y = C.y, h = C.h, w = C.w;
-  const pw = pad ? 84 : 40, ph = pw * 170 / 120, ppx = pad ? x + 24 : x + 14, ppy = pad ? y + h - ph - 14 : y + 24, hk = pw / 120;
-  const hdy = HAT_DY[currentProfile()?.char || 'pento'] || 0;
-  const hat = `<g transform="translate(${ppx} ${ppy + hdy * hk}) scale(${hk})"><path d="M36 38 V22 C22 22 20 2 38 4 C42 -12 78 -12 82 4 C100 2 98 22 84 22 V38 Z" fill="#FFFFFF" ${S(3.5)}/><path d="M36 30 H84" stroke="${INK}" stroke-width="3"/></g>`;
-  let g = `<g class="chefw" style="--sw: ${pad ? 6 : 3}px"><g class="chef"><foreignObject x="${ppx}" y="${ppy}" width="${pw}" height="${r(ph)}" style="overflow: visible"><div xmlns="http://www.w3.org/1999/xhtml">${friendSvg(pw)}</div></foreignObject>${hat}</g></g>`;
-  const bx = ppx + pw + (pad ? 14 : 8), bh = pad ? 50 : 28, by = pad ? ppy + 56 : ppy + 12;
-  let fs = pad ? 22 : 13;
-  const maxW = x + w - bx - (pad ? 16 : 10);
-  let bw = Math.max(pad ? 250 : 150, textW(hint, fs) + (pad ? 36 : 20));
-  if (bw > maxW) { fs = (fs * (maxW - (pad ? 36 : 20))) / textW(hint, fs); bw = maxW; }
-  g += `<g class="bubw"><rect x="${bx}" y="${by}" width="${r(bw)}" height="${bh}" rx="${bh / 2}" fill="#FFFFFF" ${S(pad ? 3 : 2.2)}/><path d="M${bx + 2} ${by + bh * 0.62} L${bx - (pad ? 14 : 8)} ${by + bh * 0.8} L${bx + 6} ${by + bh * 0.36}" fill="#FFFFFF" ${S(pad ? 3 : 2.2)}/><rect x="${bx + 3}" y="${by + bh * 0.36}" width="8" height="${bh * 0.3}" fill="#FFFFFF"/><text x="${r(bx + bw / 2)}" y="${r(by + bh / 2 + fs * 0.36)}" text-anchor="middle" font-size="${r(fs)}" class="h" fill="${INK}">${esc(hint)}</text></g>`;
-  return g;
+  const pad = C.pad, pw = pad ? 84 : 40, ph = pw * 170 / 120;
+  const ppx = pad ? C.x + 24 : C.x + 14, ppy = pad ? C.y + C.h - ph - 14 : C.y + 24;
+  return helper(pad, ppx, ppy, pw, hint, C.x + C.w, true, pad ? 56 : 12);
 }
 
-// ------------------------------------------------------------------ answer panel
-export type AnsState = { sel: number | null; res: 'ok' | 'no' | 'reveal' | null };
-export type AnsGeo = { tiles: { x: number; y: number; s: number }[]; done: { x: number; y: number; w: number; h: number; fs: number } };
-
-export function answerGeo(dev: Dev, p: OpProblem): AnsGeo {
-  const P = geo(dev), pad = P.pad, [x, y, w, h] = P.ans;
-  const ss = pad ? 128 : 72, sy = y + (pad ? 30 : 12);
-  const n = p.choices.length, ts = pad ? (n > 3 ? 100 : 112) : (n > 3 ? 56 : 62), tg = pad ? 20 : 12, ty = sy + ss + (pad ? 40 : 16), tx0 = x + (w - (n * ts + (n - 1) * tg)) / 2;
-  return { tiles: p.choices.map((_, i) => ({ x: tx0 + i * (ts + tg), y: ty, s: ts })),
-    done: { x: x + (pad ? 24 : 14), y: y + h - (pad ? 104 : 58), w: w - (pad ? 48 : 28), h: pad ? 80 : 44, fs: pad ? 34 : 20 } };
-}
-
-const numText = (v: number, cx: number, cy: number, box: number, base: number) => {
-  const t = String(v), fs = Math.min(base, (box * 0.86) / (t.length * 0.54));
-  return `<text x="${r(cx)}" y="${r(cy + fs * 0.355)}" text-anchor="middle" font-size="${r(fs)}" class="h" fill="${INK}">${t}</text>`;
-};
-
-export function drawAnswer(dev: Dev, p: OpProblem, st: AnsState) {
-  const P = geo(dev), pad = P.pad, [x, y, w, h] = P.ans, color = '#E8573A';
-  let g = `<defs><pattern id="nb${dev}" width="${pad ? 28 : 18}" height="${pad ? 28 : 18}" patternUnits="userSpaceOnUse"><path d="M0 0 H${pad ? 28 : 18} M0 0 V${pad ? 28 : 18}" stroke="${INK}" stroke-opacity=".07" stroke-width="2"/></pattern></defs>`;
-  g += card(x, y, w, h, pad ? 26 : 16, '#FFFFFF', pad ? 3.5 : 2.5, pad ? 5 : 3) + `<rect x="${x + 2}" y="${y + 2}" width="${w - 4}" height="${h - 4}" rx="${pad ? 24 : 14}" fill="url(#nb${dev})"/>`;
-  // lead text + answer slot
-  const ss = pad ? 128 : 72, sy = y + (pad ? 30 : 12);
-  let lfs = pad ? 64 : 36;
-  const gap = pad ? 18 : 10, room = w - (pad ? 48 : 24) - ss - gap;
-  let leadW = textW(p.lead, lfs);
-  if (leadW > room) { lfs = (lfs * room) / leadW; leadW = room; }
-  const total = leadW + gap + ss, lx = x + (w - total) / 2, sx = lx + leadW + gap;
-  g += `<text x="${r(lx)}" y="${r(sy + ss / 2 + lfs * 0.36)}" font-size="${r(lfs)}" class="h" fill="${INK}">${esc(p.lead)}</text>`;
-  g += `<rect x="${r(sx)}" y="${sy}" width="${ss}" height="${ss}" rx="${ss * 0.2}" fill="#FFFBF2" stroke="${color}" stroke-width="${pad ? 4 : 3}" stroke-dasharray="${pad ? '12 8' : '7 5'}"/>`;
-  const shown = st.res === 'reveal' ? p.answer : st.sel != null ? p.choices[st.sel] : null;
-  if (shown == null) g += `<g class="qm"><text x="${r(sx + ss / 2)}" y="${r(sy + ss * 0.7)}" text-anchor="middle" font-size="${ss * 0.56}" class="h" fill="${color}" opacity=".6">?</text></g>`;
-  else g += `<g class="slotin" key="${shown}">${numText(shown, sx + ss / 2, sy + ss / 2, ss, 79.36 * ss / 128)}</g>`;
-  // choice tiles
-  const A = answerGeo(dev, p);
-  if (pad) g += `<text x="${x + w / 2}" y="${A.tiles[0].y - 12}" text-anchor="middle" font-size="18" fill="#7A7F8C">알맞은 것을 골라 보세요</text>`;
-  p.choices.forEach((v, i) => {
-    const { x: tx, y: ty, s: ts } = A.tiles[i];
-    const right = (st.res === 'ok' && st.sel === i) || (st.res === 'reveal' && v === p.answer);
-    const no = (st.res === 'no' || st.res === 'reveal') && st.sel === i && v !== p.answer;
-    const cls = 'ch' + (st.sel === i && st.res !== 'reveal' ? ' on' : '') + (right ? ' right' : '') + (no ? ' no' : '');
-    g += `<g class="${cls}"><g class="cg"><rect x="${tx + 2}" y="${ty + (pad ? 6 : 4)}" width="${ts}" height="${ts}" rx="${ts * 0.24}" fill="${INK}"/><rect class="cb" x="${tx}" y="${ty}" width="${ts}" height="${ts}" rx="${ts * 0.24}" ${S(pad ? 3.5 : 2.5)}/>${numText(v, tx + ts / 2, ty + ts / 2, ts, 62 * ts / 100)}</g></g>`;
-  });
-  // feedback banners
-  const bcx = x + w / 2, bcy = y + h * (pad ? 0.36 : 0.32);
-  g += banner(bcx, bcy, pad ? 360 : 220, pad ? 86 : 50, pad ? 38 : 22, '딩동댕! 맞았어', '#3DBE6B', st.res === 'ok', true);
-  const noTxt = st.res === 'reveal' ? `정답은 ${p.answer}${jo(p.answer, '이야', '야')}!` : '아깝다! 다시 골라 볼까?';
-  g += banner(bcx, bcy, pad ? 400 : 240, pad ? 86 : 50, pad ? 32 : 19, noTxt, '#FF9A3C', st.res === 'no' || st.res === 'reveal', false);
-  return g;
-}
-function banner(cx: number, cy: number, w: number, h: number, fs: number, txt: string, color: string, show: boolean, good: boolean) {
-  let g = `<g class="okw${show ? ' show' : ''}"><g class="okc"><rect x="${cx - w / 2 + 3}" y="${cy - h / 2 + 6}" width="${w}" height="${h}" rx="${h * 0.4}" fill="${INK}" opacity=".2"/><rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="${h * 0.4}" fill="#FFFFFF" ${S(4)}/>`;
-  g += `<circle cx="${cx - w / 2 + h * 0.62}" cy="${cy}" r="${h * 0.32}" fill="${color}" ${S(3)}/>` + (good ? `<path d="M${cx - w / 2 + h * 0.46} ${cy + 1} l${h * 0.12} ${h * 0.12} l${h * 0.22} -${h * 0.24}" fill="none" stroke="#FFFFFF" stroke-width="${h * 0.08}" stroke-linecap="round" stroke-linejoin="round"/>` : `<text x="${cx - w / 2 + h * 0.62}" y="${cy + h * 0.17}" text-anchor="middle" font-size="${h * 0.46}" class="h" fill="#FFFFFF">!</text>`);
-  g += `<text x="${cx + h * 0.4}" y="${cy + fs * 0.36}" text-anchor="middle" font-size="${fs}" class="h" fill="${INK}">${esc(txt)}</text></g>`;
-  if (good) ([[-0.5, -0.9, 0], [0.48, -0.8, 0.15], [-0.56, 0.8, 0.3], [0.52, 0.86, 0.45], [0, -1.05, 0.6]] as const).forEach(([a, b, dl]) => { g += spark(cx + w * a, cy + h * b, h * 0.2, dl, 'pop', 2); });
-  return g + '</g>';
+/** the right-hand answer panel for a bakery problem */
+export function opAnswer(p: OpProblem): AnswerSpec {
+  return { lead: p.lead, color: '#E8573A', choices: p.choices.map((v) => (cx: number, cy: number, box: number) => numText(v, cx, cy, box)),
+    answer: p.choices.indexOf(p.answer), reveal: `정답은 ${p.answer}${jo(p.answer, '이야', '야')}!` };
 }

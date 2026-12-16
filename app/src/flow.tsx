@@ -3,6 +3,7 @@
 import type { ScreenProps } from './dc/runtime';
 import { addProfile, type CharKey } from './store';
 import { session } from './session';
+import { THINK_READY } from './problems/think';
 
 type V = Record<string, any>;
 type Ctx = { go: (s: string) => void; onProfile: () => void };
@@ -78,6 +79,10 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
         // remember the pick for the problem screen
         if (route === 'Subject' && typeof v.bake === 'function') o.bake = () => { if (state?.t != null) session.op = { unit: state.t, level: state.l ?? 0 }; v.bake(); };
         if (typeof o.goLabel === 'string') o.goLabel = o.goLabel.replace(' 다시 굽기', ' 굽기').replace(' 다시 시작', ' 시작');
+        if (route === 'SubjectThink' && typeof v.bake === 'function') {
+          if (state?.t != null && !THINK_READY.includes(state.t)) { o.goLabel = '곧 만나요!'; o.goStyle = 'opacity: .5; pointer-events: none;'; }
+          else o.bake = () => { if (state?.t != null) session.think = { unit: state.t, level: state.l ?? 0 }; v.bake(); };
+        }
         return o;
       },
     };

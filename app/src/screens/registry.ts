@@ -9,6 +9,7 @@ const load = (n: string): L => lazy(g[`./gen/${n}.tsx`] as () => Promise<{ defau
 // screens written for the app (not converted from the design)
 const CUSTOM: Record<string, () => Promise<{ default: ComponentType<ScreenProps> }>> = {
   ProblemOp: () => import('./ProblemOpScreen'),
+  ProblemThink: () => import('./ProblemThinkScreen'),
 };
 
 const cache = new Map<string, L>();

@@ -21,9 +21,11 @@ const dialHit = (r) => [/(onClick="\{\{pick_l\d\}\}">)(<circle class="ring" cx="
 const friend = [/(<svg class="body" width="[\d.]+" height="[\d.]+" viewBox="0 0 120 170" aria-hidden="true")>[\s\S]*?<\/svg>/g, `$1 dc-html="{{charInner}}"></svg>`];
 // the chef hat sits a little lower on shorter friends
 const hat = [/(<path d="M36 38 V22[\s\S]*?)(<\/g>)/, `<g style="transform: translateY({{hatDy}}px)">$1</g>$2`];
+// 패턴 레벨 5: a made-up rule cannot be checked by choosing, so it is "find the rule around a blank"
+const ownRule = ['나만의 규칙 만들기', '빈 곳 규칙 찾기'];
 const friendName = [/aria-label="펜토"/g, 'aria-label="{{charName}}"'];
 export default {
-  Subject: [...unitCheck, dialHit(34), friend, hat], PhoneSubject: [...unitCheck, dialHit(24), friend, hat], SubjectThink: [...unitCheck, friend], PhoneSubjectThink: [...unitCheck, friend],
+  Subject: [...unitCheck, dialHit(34), friend, hat], PhoneSubject: [...unitCheck, dialHit(24), friend, hat], SubjectThink: [...unitCheck, friend, ownRule], PhoneSubjectThink: [...unitCheck, friend, ownRule],
   Home: [...home, friend, friendName], PhoneHome: [...home, friend, friendName],
   OnboardingBg: onboarding,
 };
