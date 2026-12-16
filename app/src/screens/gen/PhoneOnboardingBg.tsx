@@ -39,7 +39,7 @@ class Logic extends DCLogic {
 export const size = { w: 844, h: 390 };
 
 export default function PhoneOnboardingBgScreen(props: ScreenProps) {
-  const { v, go } = useDc(Logic, props);
+  const { v, go, setState } = useDc(Logic, props);
   return (
     <div className="dc-root dc-PhoneOnboardingBg" style={{ width: 844, height: 390 }}>
       <style>{css}</style>
@@ -834,6 +834,7 @@ export default function PhoneOnboardingBgScreen(props: ScreenProps) {
           </div>
         </div>
       </div>
+      {props.extra?.(v, setState)}
     </div>
   );
 }

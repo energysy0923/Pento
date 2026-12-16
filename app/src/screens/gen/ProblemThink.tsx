@@ -29,7 +29,7 @@ class Logic extends DCLogic {
 export const size = { w: 1180, h: 820 };
 
 export default function ProblemThinkScreen(props: ScreenProps) {
-  const { v, go } = useDc(Logic, props);
+  const { v, go, setState } = useDc(Logic, props);
   return (
     <div className="dc-root dc-ProblemThink" style={{ width: 1180, height: 820 }}>
       <style>{css}</style>
@@ -361,6 +361,7 @@ export default function ProblemThinkScreen(props: ScreenProps) {
           </span>
         </div>
       </div>
+      {props.extra?.(v, setState)}
     </div>
   );
 }

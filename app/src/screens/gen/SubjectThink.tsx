@@ -50,7 +50,7 @@ class Logic extends DCLogic {
 export const size = { w: 1180, h: 820 };
 
 export default function SubjectThinkScreen(props: ScreenProps) {
-  const { v, go } = useDc(Logic, props);
+  const { v, go, setState } = useDc(Logic, props);
   return (
     <div className="dc-root dc-SubjectThink" style={{ width: 1180, height: 820 }}>
       <style>{css}</style>
@@ -193,7 +193,7 @@ export default function SubjectThinkScreen(props: ScreenProps) {
               <text x="93" y="718.4" textAnchor="middle" fontSize="24" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" paintOrder="stroke" className="h">
                 {"1"}
               </text>
-              <g transform="translate(239 692) scale(0.85)">
+              <g transform="translate(239 692) scale(0.85)" className="ucheck">
                 <circle r="12" fill="#3DBE6B" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
                 <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
               </g>
@@ -1049,6 +1049,7 @@ export default function SubjectThinkScreen(props: ScreenProps) {
         <a id="go-prob" href="#" onClick={(e) => { e.preventDefault(); go("ProblemThink"); }} aria-hidden="true" tabIndex="-1" style={{"display":"none"}} />
         <div className={`bfade ${v.bakeCls}`} style={{"position":"absolute","left":"0","top":"0","width":"1180px","height":"820px","background":"#F1ECFF","opacity":"0","pointerEvents":"none"}} />
       </div>
+      {props.extra?.(v, setState)}
     </div>
   );
 }

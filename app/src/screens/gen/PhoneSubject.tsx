@@ -51,7 +51,7 @@ class Logic extends DCLogic {
 export const size = { w: 844, h: 390 };
 
 export default function PhoneSubjectScreen(props: ScreenProps) {
-  const { v, go } = useDc(Logic, props);
+  const { v, go, setState } = useDc(Logic, props);
   return (
     <div className="dc-root dc-PhoneSubject" style={{ width: 844, height: 390 }}>
       <style>{css}</style>
@@ -294,7 +294,7 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
               <text x="-50" y="18.5" textAnchor="middle" fontSize="15.6" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.2" paintOrder="stroke" className="h">
                 {"1"}
               </text>
-              <g transform="translate(50 2) scale(0.6)">
+              <g transform="translate(50 2) scale(0.6)" className="ucheck">
                 <circle r="12" fill="#3DBE6B" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
                 <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
               </g>
@@ -387,7 +387,7 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
               <text x="-50" y="18.5" textAnchor="middle" fontSize="15.6" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.2" paintOrder="stroke" className="h">
                 {"2"}
               </text>
-              <g transform="translate(50 2) scale(0.6)">
+              <g transform="translate(50 2) scale(0.6)" className="ucheck">
                 <circle r="12" fill="#3DBE6B" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
                 <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
               </g>
@@ -1703,6 +1703,7 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
           <path className="pop" style={{"animationDelay":"0.6s"}} d="M569 210.6 Q569 216.6 575 216.6 Q569 216.6 569 222.6 Q569 216.6 563 216.6 Q569 216.6 569 210.6 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="1.5" />
           <circle cx="727" cy="212" r="64.5" fill="none" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" opacity=".55" />
           <g className={v.cls_l0} role="button" tabIndex="0" aria-label="레벨 1" onClick={v.pick_l0}>
+            <circle className="hit" cx="700" cy="249.2" r="24" fill="transparent" />
             <circle className="ring" cx="700" cy="249.2" r="19.5" fill="#FFE14D" style={{"filter":"blur(4px)"}} />
             <circle className="nb" cx="700" cy="249.2" r="11.5" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
             <text x="700" y="254.6" textAnchor="middle" fontSize="15" className="h nt">
@@ -1716,6 +1717,7 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
             </>) : null}
           </g>
           <g className={v.cls_l1} role="button" tabIndex="0" aria-label="레벨 2" onClick={v.pick_l1}>
+            <circle className="hit" cx="683.3" cy="197.8" r="24" fill="transparent" />
             <circle className="ring" cx="683.3" cy="197.8" r="19.5" fill="#FFE14D" style={{"filter":"blur(4px)"}} />
             <circle className="nb" cx="683.3" cy="197.8" r="11.5" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
             <text x="683.3" y="203.2" textAnchor="middle" fontSize="15" className="h nt">
@@ -1729,6 +1731,7 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
             </>) : null}
           </g>
           <g className={v.cls_l2} role="button" tabIndex="0" aria-label="레벨 3" onClick={v.pick_l2}>
+            <circle className="hit" cx="727" cy="166" r="24" fill="transparent" />
             <circle className="ring" cx="727" cy="166" r="19.5" fill="#FFE14D" style={{"filter":"blur(4px)"}} />
             <circle className="nb" cx="727" cy="166" r="11.5" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
             <text x="727" y="171.4" textAnchor="middle" fontSize="15" className="h nt">
@@ -1742,6 +1745,7 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
             </>) : null}
           </g>
           <g className={v.cls_l3} role="button" tabIndex="0" aria-label="레벨 4" onClick={v.pick_l3}>
+            <circle className="hit" cx="770.7" cy="197.8" r="24" fill="transparent" />
             <circle className="ring" cx="770.7" cy="197.8" r="19.5" fill="#FFE14D" style={{"filter":"blur(4px)"}} />
             <circle className="nb" cx="770.7" cy="197.8" r="11.5" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
             <text x="770.7" y="203.2" textAnchor="middle" fontSize="15" className="h nt">
@@ -1755,6 +1759,7 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
             </>) : null}
           </g>
           <g className={v.cls_l4} role="button" tabIndex="0" aria-label="레벨 5" onClick={v.pick_l4}>
+            <circle className="hit" cx="754" cy="249.2" r="24" fill="transparent" />
             <circle className="ring" cx="754" cy="249.2" r="19.5" fill="#FFE14D" style={{"filter":"blur(4px)"}} />
             <circle className="nb" cx="754" cy="249.2" r="11.5" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
             <text x="754" y="254.6" textAnchor="middle" fontSize="15" className="h nt">
@@ -1793,6 +1798,7 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
         <a id="go-prob" href="#" onClick={(e) => { e.preventDefault(); go("ProblemOp"); }} aria-hidden="true" tabIndex="-1" style={{"display":"none"}} />
         <div className={`bfade ${v.bakeCls}`} style={{"position":"absolute","left":"0","top":"0","width":"844px","height":"390px","background":"#FFF4E2","opacity":"0","pointerEvents":"none"}} />
       </div>
+      {props.extra?.(v, setState)}
     </div>
   );
 }

@@ -24,7 +24,7 @@ class Logic extends DCLogic {
 export const size = { w: 1180, h: 820 };
 
 export default function HanjaVillageScreen(props: ScreenProps) {
-  const { v, go } = useDc(Logic, props);
+  const { v, go, setState } = useDc(Logic, props);
   return (
     <div className="dc-root dc-HanjaVillage" style={{ width: 1180, height: 820 }}>
       <style>{css}</style>
@@ -702,6 +702,7 @@ export default function HanjaVillageScreen(props: ScreenProps) {
         <div role="button" tabIndex="0" aria-label="첫째 장소로 가기" className="vpick" onClick={v.pick_a} style={{"position":"absolute","left":"89.6px","top":"200px","width":"340px","height":"310px"}} />
         <div role="button" tabIndex="0" aria-label="둘째 장소로 가기" className="vpick" onClick={v.pick_b} style={{"position":"absolute","left":"750.4px","top":"200px","width":"340px","height":"310px"}} />
       </div>
+      {props.extra?.(v, setState)}
     </div>
   );
 }

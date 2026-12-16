@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseDocument } from 'htmlparser2';
 import { fileURLToPath } from 'node:url';
+import BINDS from './dc-binds.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.resolve(ROOT, '../design/screens');
@@ -72,7 +73,11 @@ function renameAnim(body, kfMap) {
 
 function convert(name) {
   const file = path.join(SRC, name + '.dc.html');
-  const raw = fs.readFileSync(file, 'utf8');
+  let raw = fs.readFileSync(file, 'utf8');
+  for (const [a, b] of BINDS[name] || []) {
+    if (a instanceof RegExp) { if (!a.test(raw)) throw new Error('bind not found: ' + a); a.lastIndex = 0; raw = raw.replace(a, b); continue; }
+    if (!raw.includes(a)) throw new Error('bind not found: ' + a); raw = raw.split(a).join(b);
+  }
   const doc = parseDocument(raw, { lowerCaseTags: false, lowerCaseAttributeNames: false, recognizeSelfClosing: true, decodeEntities: true });
   const find = (node, pred) => { if (pred(node)) return node; for (const c of node.children || []) { const r = find(c, pred); if (r) return r; } return null; };
   const xdc = find(doc, (x) => x.name === 'x-dc');
@@ -177,11 +182,12 @@ ${logic}
 export const size = { w: ${W}, h: ${H} };
 
 export default function ${name}Screen(props: ScreenProps) {
-  const { v, go } = useDc(Logic, props);
+  const { v, go, setState } = useDc(Logic, props);
   return (
     <div className="dc-root ${scope}" style={{ width: ${W}, height: ${H} }}>
       <style>{css}</style>
-${body}    </div>
+${body}      {props.extra?.(v, setState)}
+    </div>
   );
 }
 `;

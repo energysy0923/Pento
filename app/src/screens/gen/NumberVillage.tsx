@@ -13,7 +13,7 @@ class Logic extends DCLogic { renderVals() { return {}; } }
 export const size = { w: 1180, h: 820 };
 
 export default function NumberVillageScreen(props: ScreenProps) {
-  const { v, go } = useDc(Logic, props);
+  const { v, go, setState } = useDc(Logic, props);
   return (
     <div className="dc-root dc-NumberVillage" style={{ width: 1180, height: 820 }}>
       <style>{css}</style>
@@ -1034,6 +1034,7 @@ export default function NumberVillageScreen(props: ScreenProps) {
           </svg>
         </div>
       </div>
+      {props.extra?.(v, setState)}
     </div>
   );
 }

@@ -5,3 +5,32 @@ body { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user
 .stage-wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
 .stage { flex: none; transform-origin: center center; position: relative; overflow: hidden; background: #F6F3EA; }
 .dc-root { position: relative; overflow: hidden; }
+
+/* "곧 만나요" for subjects that are not open yet */
+.h { font-family: 'Do Hyeon', sans-serif; font-weight: 400; }
+.soon { position: absolute; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
+  background-color: #F6F3EA; background-image: linear-gradient(rgba(31,42,68,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(31,42,68,.07) 1px, transparent 1px);
+  background-size: 28px 28px; animation: soonIn 1s ease both; }
+@keyframes soonIn { from { opacity: 0 } to { opacity: 1 } }
+.soon-card { background: #fff; border: 3px solid #1F2A44; border-radius: 28px; box-shadow: 0 8px 0 #1F2A44; padding: 40px 64px; text-align: center; color: #1F2A44; font-family: 'Gowun Dodum', sans-serif; }
+.soon-t { font-size: 32px; }
+.soon-big { font-size: 72px; color: #E8573A; margin: 4px 0 8px; }
+.soon-p { font-size: 22px; margin: 0 0 28px; color: #3A4358; }
+.btn { min-height: 72px; min-width: 200px; padding: 0 36px; border: 3px solid #1F2A44; border-radius: 22px; background: #FFC845; color: #1F2A44; font-size: 32px; box-shadow: 0 6px 0 #1F2A44; cursor: pointer; }
+.btn:active { transform: translateY(6px); box-shadow: none; }
+.stage.phone .soon-card { padding: 20px 40px; border-radius: 20px; }
+.stage.phone .soon-t { font-size: 22px; }
+.stage.phone .soon-big { font-size: 48px; }
+.stage.phone .soon-p { font-size: 16px; margin-bottom: 16px; }
+.stage.phone .btn { min-height: 56px; font-size: 26px; }
+input.need { animation: need .5s; }
+@keyframes need { 20%, 60% { transform: translateX(-8px) } 40%, 80% { transform: translateX(8px) } }
+/* cleared-unit badges stay hidden until real progress exists (stage 4) */
+.ucheck { display: none; }
+/* small corner buttons: a slightly larger invisible tap area (64pt tablet, 48pt phone) */
+.stage .press[aria-label]::after { content: ''; position: absolute; inset: -5px; }
+.vhome { position: absolute; z-index: 150; left: 28px; top: 28px; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 3px solid #1F2A44; border-radius: 20px; box-shadow: 0 4px 0 #1F2A44; cursor: pointer; padding: 0; animation: soonIn .8s ease both; }
+.vhome:active { transform: translateY(4px); box-shadow: none; }
+.stage.phone .vhome { left: 14px; top: 14px; width: 44px; height: 44px; border-radius: 14px; }
+.stage.phone .vhome svg { width: 22px; height: 22px; }

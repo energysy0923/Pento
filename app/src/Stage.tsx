@@ -21,10 +21,10 @@ export function useLayout() {
   return s;
 }
 
-export function Stage({ scale, d, children }: { scale: number; d: { w: number; h: number }; children: ReactNode }) {
+export function Stage({ scale, d, phone, children }: { scale: number; d: { w: number; h: number }; phone: boolean; children: ReactNode }) {
   return (
     <div className="stage-wrap">
-      <div className="stage" style={{ width: d.w, height: d.h, transform: `scale(${scale})` }}>{children}</div>
+      <div className={phone ? "stage phone" : "stage"} style={{ width: d.w, height: d.h, transform: `scale(${scale})` }}>{children}</div>
     </div>
   );
 }

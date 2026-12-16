@@ -39,7 +39,7 @@ class Logic extends DCLogic {
 export const size = { w: 1180, h: 820 };
 
 export default function OnboardingBgScreen(props: ScreenProps) {
-  const { v, go } = useDc(Logic, props);
+  const { v, go, setState } = useDc(Logic, props);
   return (
     <div className="dc-root dc-OnboardingBg" style={{ width: 1180, height: 820 }}>
       <style>{css}</style>
@@ -273,7 +273,7 @@ export default function OnboardingBgScreen(props: ScreenProps) {
         </svg>
         <div style={{"display":"flex","justifyContent":"flex-end","alignItems":"center"}}>
           <div style={{"fontSize":"16px","color":"#5B6478"}}>
-            {"프로필 1 / 3"}
+            {`프로필 ${v.profileNo} / 3`}
           </div>
         </div>
         <div style={{"display":"flex","gap":"48px","alignItems":"center","flexGrow":"1"}}>
@@ -858,6 +858,7 @@ export default function OnboardingBgScreen(props: ScreenProps) {
           </div>
         </div>
       </div>
+      {props.extra?.(v, setState)}
     </div>
   );
 }

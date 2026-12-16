@@ -49,7 +49,7 @@ class Logic extends DCLogic {
 export const size = { w: 844, h: 390 };
 
 export default function PhoneHomeScreen(props: ScreenProps) {
-  const { v, go } = useDc(Logic, props);
+  const { v, go, setState } = useDc(Logic, props);
   return (
     <div className="dc-root dc-PhoneHome" style={{ width: 844, height: 390 }}>
       <style>{css}</style>
@@ -1211,14 +1211,14 @@ export default function PhoneHomeScreen(props: ScreenProps) {
           </g>
         </svg>
         <div style={{"display":"flex","justifyContent":"space-between","alignItems":"center","gap":"12px"}}>
-          <div className="cal" role="img" aria-label="오늘은 12월 16일 수요일" style={{"flexShrink":"0","width":"86px","height":"44px","boxSizing":"border-box","background":"#FFFFFF","border":"3px solid #1F2A44","borderRadius":"10px","boxShadow":"0 0px 0 #1F2A44","overflow":"hidden","display":"flex","flexDirection":"column","textAlign":"center","color":"#1F2A44"}}>
+          <div className="cal" role="img" aria-label={`오늘은 ${v.todayMD} ${v.todayW}요일`} style={{"flexShrink":"0","width":"86px","height":"44px","boxSizing":"border-box","background":"#FFFFFF","border":"3px solid #1F2A44","borderRadius":"10px","boxShadow":"0 0px 0 #1F2A44","overflow":"hidden","display":"flex","flexDirection":"column","textAlign":"center","color":"#1F2A44"}}>
             <div className="h" style={{"height":"7px","flexShrink":"0","background":"#E8573A","borderBottom":"3px solid #1F2A44"}} />
             <div style={{"flex":"1","display":"flex","alignItems":"center","justifyContent":"center","gap":"3px"}}>
               <span className="h" style={{"fontSize":"15px","lineHeight":"1","whiteSpace":"nowrap"}}>
-                {"12월 16일"}
+                {v.todayMD}
               </span>
               <span className="h" style={{"fontSize":"13px","lineHeight":"1","color":"#B53A20"}}>
-                {"수"}
+                {v.todayW}
               </span>
             </div>
           </div>
@@ -1315,7 +1315,7 @@ export default function PhoneHomeScreen(props: ScreenProps) {
               </svg>
             </span>
             <span className="h who" style={{"fontSize":"20px"}}>
-              {"이로빈"}
+              {v.profileName}
             </span>
           </button>
         </div>
@@ -2395,6 +2395,7 @@ export default function PhoneHomeScreen(props: ScreenProps) {
           </div>
         </>) : null}
       </div>
+      {props.extra?.(v, setState)}
     </div>
   );
 }
