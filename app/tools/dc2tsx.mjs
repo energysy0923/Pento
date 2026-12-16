@@ -143,6 +143,7 @@ function convert(name) {
     const attrs = [];
     for (const [k, val] of Object.entries(node.attribs || {})) {
       if (k.startsWith('hint-')) continue;
+      if (k === 'dc-html') { attrs.push(`dangerouslySetInnerHTML={{ __html: ${tmpl(val)} }}`); continue; }
       if (/^on[A-Z]/.test(k)) { attrs.push(`${k}={${tmpl(val)}}`); continue; }
       if (tag === 'a' && k === 'href') {
         const m = /^(?:Phone)?([A-Za-z]+)\.dc\.html$/.exec(val);

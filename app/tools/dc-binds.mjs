@@ -17,8 +17,13 @@ const onboarding = [['프로필 1 / 3', '프로필 {{profileNo}} / 3']];
 const unitCheck = [['"><circle r="12" fill="#3DBE6B"', '" class="ucheck"><circle r="12" fill="#3DBE6B"']];
 // oven-dial levels: an invisible ring around each number so it is big enough to tap (64pt tablet, 48pt phone)
 const dialHit = (r) => [/(onClick="\{\{pick_l\d\}\}">)(<circle class="ring" cx="([\d.]+)" cy="([\d.]+)")/g, `$1<circle class="hit" cx="$3" cy="$4" r="${r}" fill="transparent"/>$2`];
+// every Pento drawing becomes the friend the child picked (chip handled above)
+const friend = [/(<svg class="body" width="[\d.]+" height="[\d.]+" viewBox="0 0 120 170" aria-hidden="true")>[\s\S]*?<\/svg>/g, `$1 dc-html="{{charInner}}"></svg>`];
+// the chef hat sits a little lower on shorter friends
+const hat = [/(<path d="M36 38 V22[\s\S]*?)(<\/g>)/, `<g style="transform: translateY({{hatDy}}px)">$1</g>$2`];
+const friendName = [/aria-label="펜토"/g, 'aria-label="{{charName}}"'];
 export default {
-  Subject: [...unitCheck, dialHit(34)], PhoneSubject: [...unitCheck, dialHit(24)], SubjectThink: unitCheck, PhoneSubjectThink: unitCheck,
-  Home: home, PhoneHome: home,
+  Subject: [...unitCheck, dialHit(34), friend, hat], PhoneSubject: [...unitCheck, dialHit(24), friend, hat], SubjectThink: [...unitCheck, friend], PhoneSubjectThink: [...unitCheck, friend],
+  Home: [...home, friend, friendName], PhoneHome: [...home, friend, friendName],
   OnboardingBg: onboarding,
 };

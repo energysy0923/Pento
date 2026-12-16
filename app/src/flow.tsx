@@ -2,6 +2,7 @@
 // saving the profile at first run, "곧 만나요" for subjects that are not open yet, real progress.
 import type { ScreenProps } from './dc/runtime';
 import { addProfile, type CharKey } from './store';
+import { session } from './session';
 
 type V = Record<string, any>;
 type Ctx = { go: (s: string) => void; onProfile: () => void };
@@ -70,10 +71,12 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
   if (route === 'Subject' || route === 'SubjectThink') {
     // nothing cleared yet for a new profile (real progress arrives in stage 4)
     return {
-      patch: (v: V, setState) => {
+      patch: (v: V, setState, state) => {
         const o: V = { ...v };
         for (let i = 0; i < 6; i++) o['pick_t' + i] = () => setState({ t: i, l: 0 });
         for (let i = 0; i < 5; i++) { o['done_l' + i] = false; o['cls_l' + i] = String(v['cls_l' + i] || '').replace(' done', ''); }
+        // remember the pick for the problem screen
+        if (route === 'Subject' && typeof v.bake === 'function') o.bake = () => { if (state?.t != null) session.op = { unit: state.t, level: state.l ?? 0 }; v.bake(); };
         if (typeof o.goLabel === 'string') o.goLabel = o.goLabel.replace(' 다시 굽기', ' 굽기').replace(' 다시 시작', ' 시작');
         return o;
       },

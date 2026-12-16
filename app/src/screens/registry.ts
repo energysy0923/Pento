@@ -6,8 +6,14 @@ type L = LazyExoticComponent<ComponentType<ScreenProps>>;
 const g = import.meta.glob('./gen/*.tsx');
 const load = (n: string): L => lazy(g[`./gen/${n}.tsx`] as () => Promise<{ default: ComponentType<ScreenProps> }>);
 
+// screens written for the app (not converted from the design)
+const CUSTOM: Record<string, () => Promise<{ default: ComponentType<ScreenProps> }>> = {
+  ProblemOp: () => import('./ProblemOpScreen'),
+};
+
 const cache = new Map<string, L>();
 export function screenFor(name: string, phone: boolean): L | null {
+  if (CUSTOM[name]) { if (!cache.has(name)) cache.set(name, lazy(CUSTOM[name])); return cache.get(name)!; }
   const file = (phone ? 'Phone' : '') + name;
   if (!g[`./gen/${file}.tsx`]) return null;
   if (!cache.has(file)) cache.set(file, load(file));

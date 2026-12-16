@@ -4,11 +4,12 @@ import { screenFor } from './screens/registry';
 import { AppVals } from './dc/runtime';
 import { currentProfile, loadStore, MAX_PROFILES, profiles, selectProfile } from './store';
 import { hooksFor } from './flow';
-import { CharIcon } from './CharIcon';
+import { CharIcon, HAT_DY } from './CharIcon';
 import { CHARS } from './chars';
 import { ProfileSheet } from './ProfileSheet';
 
-const readHash = () => decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+// "#/Screen?x=1" — the part after ? is for testing only
+const readHash = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('?')[0];
 const W = ['일', '월', '화', '수', '목', '금', '토'];
 
 export default function App() {
@@ -44,6 +45,8 @@ export default function App() {
       profileName: p?.name || '',
       profileNo: Math.min(profiles().length + 1, MAX_PROFILES),
       charName: CHARS[k].name,
+      charInner: CHARS[k].inner,
+      hatDy: HAT_DY[k] || 0,
       charIcon: <CharIcon k={k} w={phone ? 22 : 36} h={phone ? 31 : 51} />,
       openProfiles: () => setSheet(true),
       todayMD: `${now.getMonth() + 1}월 ${now.getDate()}일`,
@@ -62,7 +65,7 @@ export default function App() {
     <AppVals.Provider value={vals}>
       <Stage scale={scale} d={d} phone={phone}>
         <Suspense fallback={null}>
-          {Screen ? <Screen key={route + String(phone) + nonce + (route === 'Home' ? p?.id : '')} go={routeGo} init={init} {...hooks} /> : null}
+          {Screen ? <Screen key={route + String(phone) + nonce + (route === 'Home' ? p?.id : '')} go={routeGo} init={init} phone={phone} {...hooks} /> : null}
         </Suspense>
         {sheet && (
           <ProfileSheet

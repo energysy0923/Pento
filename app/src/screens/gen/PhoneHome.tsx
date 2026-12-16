@@ -735,42 +735,7 @@ export default function PhoneHomeScreen(props: ScreenProps) {
                   <animateTransform attributeName="transform" type="scale" additive="sum" values="1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.986;0.968;0.950;0.932;0.915;0.897;0.879;0.861;0.843;0.825;0.807;0.789;0.772;0.754;0.736;0.718;0.700;0.682;0.664;0.647;0.629;0.611;0.593;0.575;0.557;0.539;0.521;0.504;0.486;0.468;0.450;0.450" keyTimes="0.0000;0.0389;0.0465;0.0542;0.0618;0.0694;0.0771;0.0847;0.0924;0.1000;0.3082;0.3171;0.3259;0.3347;0.3436;0.3524;0.3612;0.3701;0.3789;0.3878;0.3966;0.4054;0.4143;0.4231;0.4319;0.4408;0.4496;0.4585;0.4673;0.4761;0.4850;0.4938;0.5026;0.5115;0.5203;0.5292;0.5380;0.5468;0.5557;0.5645;0.5733;0.5822;0.5910;0.5999;0.6087;0.6175;0.6264;0.6352;0.6441;0.6529;0.6617;0.6706;0.6794;0.6882;0.6971;0.7059;0.7148;0.7236;0.7324;0.7413;0.7501;0.7589;0.7678;0.7766;1" dur="9s" begin="vpOp.click" fill="freeze" />
                   <animate attributeName="opacity" values="1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0.94;0.63;0.31;0.00;0" keyTimes="0.0000;0.0389;0.0465;0.0542;0.0618;0.0694;0.0771;0.0847;0.0924;0.1000;0.3082;0.3171;0.3259;0.3347;0.3436;0.3524;0.3612;0.3701;0.3789;0.3878;0.3966;0.4054;0.4143;0.4231;0.4319;0.4408;0.4496;0.4585;0.4673;0.4761;0.4850;0.4938;0.5026;0.5115;0.5203;0.5292;0.5380;0.5468;0.5557;0.5645;0.5733;0.5822;0.5910;0.5999;0.6087;0.6175;0.6264;0.6352;0.6441;0.6529;0.6617;0.6706;0.6794;0.6882;0.6971;0.7059;0.7148;0.7236;0.7324;0.7413;0.7501;0.7589;0.7678;0.7766;1" dur="9s" begin="vpOp.click" fill="freeze" />
                   <g transform="translate(-46.4 -131.5)">
-                    <svg className="body" width="92.8" height="131.5" viewBox="0 0 120 170" aria-hidden="true">
-                      <path d="M60 34 C60 26 60 20 60 12" stroke="#1F2A44" strokeWidth="4" fill="none" strokeLinecap="round" />
-                      <g className="leaf">
-                        <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      </g>
-                      <rect x="30" y="32" width="60" height="18" rx="7" fill="#F7A9A2" stroke="#1F2A44" strokeWidth="3" />
-                      <rect x="30" y="48" width="60" height="10" fill="#D5DAE2" stroke="#1F2A44" strokeWidth="3" />
-                      <rect x="30" y="58" width="60" height="70" fill="#5CC08A" stroke="#1F2A44" strokeWidth="3" />
-                      <g className="e-open">
-                        <circle cx="47" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                        <circle cx="73" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                        <g className="pupil">
-                          <circle cx="48" cy="85" r="5" fill="#1F2A44" />
-                          <circle cx="74" cy="85" r="5" fill="#1F2A44" />
-                          <circle cx="49.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                          <circle cx="75.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                        </g>
-                      </g>
-                      <g className="e-smile" fill="none" stroke="#1F2A44" strokeWidth="3.5" strokeLinecap="round">
-                        <path d="M40 87 Q47 77 54 87" />
-                        <path d="M66 87 Q73 77 80 87" />
-                      </g>
-                      <ellipse cx="39" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                      <ellipse cx="81" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                      <path className="m-idle" d="M52 98 Q60 106 68 98" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                      <path className="m-open" d="M50 96 Q60 112 70 96 Z" stroke="#1F2A44" strokeWidth="3" fill="#FFFFFF" strokeLinejoin="round" />
-                      <ellipse className="m-o" cx="60" cy="102" rx="4.5" ry="5.5" fill="#1F2A44" />
-                      <g className="m-tng">
-                        <path d="M48 96 Q60 114 72 96 Z" fill="#8A2F3A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#F7A9A2" />
-                      </g>
-                      <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                      <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      <path d="M51 155 L69 155 L60 166 Z" fill="#1F2A44" />
-                    </svg>
+                    <svg className="body" width="92.8" height="131.5" viewBox="0 0 120 170" aria-hidden="true" dangerouslySetInnerHTML={{ __html: v.charInner }} />
                   </g>
                   <g className="vsay" transform="translate(0 -161.5)">
                     <rect x="-118" y="-26" width="236" height="48" rx="24" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
@@ -846,42 +811,7 @@ export default function PhoneHomeScreen(props: ScreenProps) {
                   <animateTransform attributeName="transform" type="scale" additive="sum" values="1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.985;0.968;0.951;0.935;0.918;0.901;0.884;0.868;0.851;0.834;0.818;0.801;0.784;0.768;0.751;0.734;0.717;0.701;0.684;0.667;0.651;0.634;0.617;0.600;0.584;0.567;0.550;0.534;0.517;0.500;0.483;0.467;0.450;0.450" keyTimes="0.0000;0.0389;0.0465;0.0542;0.0618;0.0694;0.0771;0.0847;0.0924;0.1000;0.3082;0.3171;0.3260;0.3349;0.3438;0.3527;0.3616;0.3704;0.3793;0.3882;0.3971;0.4060;0.4149;0.4238;0.4327;0.4416;0.4505;0.4593;0.4682;0.4771;0.4860;0.4949;0.5038;0.5127;0.5216;0.5305;0.5394;0.5483;0.5571;0.5660;0.5749;0.5838;0.5927;0.6016;0.6105;0.6194;0.6283;0.6372;0.6460;0.6549;0.6638;0.6727;0.6816;0.6905;0.6994;0.7083;0.7172;0.7261;0.7349;0.7438;0.7527;0.7616;0.7705;0.7794;0.7883;0.7972;1" dur="9s" begin="vpTh.click" fill="freeze" />
                   <animate attributeName="opacity" values="1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0.91;0.61;0.30;0.00;0" keyTimes="0.0000;0.0389;0.0465;0.0542;0.0618;0.0694;0.0771;0.0847;0.0924;0.1000;0.3082;0.3171;0.3260;0.3349;0.3438;0.3527;0.3616;0.3704;0.3793;0.3882;0.3971;0.4060;0.4149;0.4238;0.4327;0.4416;0.4505;0.4593;0.4682;0.4771;0.4860;0.4949;0.5038;0.5127;0.5216;0.5305;0.5394;0.5483;0.5571;0.5660;0.5749;0.5838;0.5927;0.6016;0.6105;0.6194;0.6283;0.6372;0.6460;0.6549;0.6638;0.6727;0.6816;0.6905;0.6994;0.7083;0.7172;0.7261;0.7349;0.7438;0.7527;0.7616;0.7705;0.7794;0.7883;0.7972;1" dur="9s" begin="vpTh.click" fill="freeze" />
                   <g transform="translate(-46.4 -131.5)">
-                    <svg className="body" width="92.8" height="131.5" viewBox="0 0 120 170" aria-hidden="true">
-                      <path d="M60 34 C60 26 60 20 60 12" stroke="#1F2A44" strokeWidth="4" fill="none" strokeLinecap="round" />
-                      <g className="leaf">
-                        <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      </g>
-                      <rect x="30" y="32" width="60" height="18" rx="7" fill="#F7A9A2" stroke="#1F2A44" strokeWidth="3" />
-                      <rect x="30" y="48" width="60" height="10" fill="#D5DAE2" stroke="#1F2A44" strokeWidth="3" />
-                      <rect x="30" y="58" width="60" height="70" fill="#5CC08A" stroke="#1F2A44" strokeWidth="3" />
-                      <g className="e-open">
-                        <circle cx="47" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                        <circle cx="73" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                        <g className="pupil">
-                          <circle cx="48" cy="85" r="5" fill="#1F2A44" />
-                          <circle cx="74" cy="85" r="5" fill="#1F2A44" />
-                          <circle cx="49.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                          <circle cx="75.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                        </g>
-                      </g>
-                      <g className="e-smile" fill="none" stroke="#1F2A44" strokeWidth="3.5" strokeLinecap="round">
-                        <path d="M40 87 Q47 77 54 87" />
-                        <path d="M66 87 Q73 77 80 87" />
-                      </g>
-                      <ellipse cx="39" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                      <ellipse cx="81" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                      <path className="m-idle" d="M52 98 Q60 106 68 98" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                      <path className="m-open" d="M50 96 Q60 112 70 96 Z" stroke="#1F2A44" strokeWidth="3" fill="#FFFFFF" strokeLinejoin="round" />
-                      <ellipse className="m-o" cx="60" cy="102" rx="4.5" ry="5.5" fill="#1F2A44" />
-                      <g className="m-tng">
-                        <path d="M48 96 Q60 114 72 96 Z" fill="#8A2F3A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#F7A9A2" />
-                      </g>
-                      <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                      <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      <path d="M51 155 L69 155 L60 166 Z" fill="#1F2A44" />
-                    </svg>
+                    <svg className="body" width="92.8" height="131.5" viewBox="0 0 120 170" aria-hidden="true" dangerouslySetInnerHTML={{ __html: v.charInner }} />
                   </g>
                   <g className="vsay" transform="translate(0 -161.5)">
                     <rect x="-118" y="-26" width="236" height="48" rx="24" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
@@ -955,42 +885,7 @@ export default function PhoneHomeScreen(props: ScreenProps) {
                 <g className="varr">
                   <g transform="translate(50 -14)">
                     <g className="vrider">
-                      <svg className="body" width="116" height="164.3" viewBox="0 0 120 170" aria-hidden="true">
-                        <path d="M60 34 C60 26 60 20 60 12" stroke="#1F2A44" strokeWidth="4" fill="none" strokeLinecap="round" />
-                        <g className="leaf">
-                          <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                          <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        </g>
-                        <rect x="30" y="32" width="60" height="18" rx="7" fill="#F7A9A2" stroke="#1F2A44" strokeWidth="3" />
-                        <rect x="30" y="48" width="60" height="10" fill="#D5DAE2" stroke="#1F2A44" strokeWidth="3" />
-                        <rect x="30" y="58" width="60" height="70" fill="#5CC08A" stroke="#1F2A44" strokeWidth="3" />
-                        <g className="e-open">
-                          <circle cx="47" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                          <circle cx="73" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                          <g className="pupil">
-                            <circle cx="48" cy="85" r="5" fill="#1F2A44" />
-                            <circle cx="74" cy="85" r="5" fill="#1F2A44" />
-                            <circle cx="49.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                            <circle cx="75.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                          </g>
-                        </g>
-                        <g className="e-smile" fill="none" stroke="#1F2A44" strokeWidth="3.5" strokeLinecap="round">
-                          <path d="M40 87 Q47 77 54 87" />
-                          <path d="M66 87 Q73 77 80 87" />
-                        </g>
-                        <ellipse cx="39" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                        <ellipse cx="81" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                        <path className="m-idle" d="M52 98 Q60 106 68 98" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                        <path className="m-open" d="M50 96 Q60 112 70 96 Z" stroke="#1F2A44" strokeWidth="3" fill="#FFFFFF" strokeLinejoin="round" />
-                        <ellipse className="m-o" cx="60" cy="102" rx="4.5" ry="5.5" fill="#1F2A44" />
-                        <g className="m-tng">
-                          <path d="M48 96 Q60 114 72 96 Z" fill="#8A2F3A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                          <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#F7A9A2" />
-                        </g>
-                        <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                        <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        <path d="M51 155 L69 155 L60 166 Z" fill="#1F2A44" />
-                      </svg>
+                      <svg className="body" width="116" height="164.3" viewBox="0 0 120 170" aria-hidden="true" dangerouslySetInnerHTML={{ __html: v.charInner }} />
                       <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0;0 -4;0 0" keyTimes="0;.25;.5;.75;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="1.2s" begin="0s" repeatCount="indefinite" additive="sum" />
                       <animateTransform attributeName="transform" type="rotate" values="0 58 164.3;-3 58 164.3;0 58 164.3;3 58 164.3;0 58 164.3" keyTimes="0;.25;.5;.75;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="1.2s" begin="0s" repeatCount="indefinite" additive="sum" />
                     </g>
@@ -1515,43 +1410,8 @@ export default function PhoneHomeScreen(props: ScreenProps) {
             <a id="go-next-th" href="#" onClick={(e) => { e.preventDefault(); go("SubjectThink"); }} aria-hidden="true" tabIndex="-1" style={{"display":"none"}} />
             <div style={{"position":"absolute","right":"22px","bottom":"10px","--j":"0.45"}}>
               <div className="home-acro">
-                <div className="talk" role="img" aria-label="펜토">
-                  <svg className="body" width="88" height="125" viewBox="0 0 120 170" aria-hidden="true">
-                    <path d="M60 34 C60 26 60 20 60 12" stroke="#1F2A44" strokeWidth="4" fill="none" strokeLinecap="round" />
-                    <g className="leaf">
-                      <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                    </g>
-                    <rect x="30" y="32" width="60" height="18" rx="7" fill="#F7A9A2" stroke="#1F2A44" strokeWidth="3" />
-                    <rect x="30" y="48" width="60" height="10" fill="#D5DAE2" stroke="#1F2A44" strokeWidth="3" />
-                    <rect x="30" y="58" width="60" height="70" fill="#5CC08A" stroke="#1F2A44" strokeWidth="3" />
-                    <g className="e-open">
-                      <circle cx="47" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                      <circle cx="73" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                      <g className="pupil">
-                        <circle cx="48" cy="85" r="5" fill="#1F2A44" />
-                        <circle cx="74" cy="85" r="5" fill="#1F2A44" />
-                        <circle cx="49.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                        <circle cx="75.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                      </g>
-                    </g>
-                    <g className="e-smile" fill="none" stroke="#1F2A44" strokeWidth="3.5" strokeLinecap="round">
-                      <path d="M40 87 Q47 77 54 87" />
-                      <path d="M66 87 Q73 77 80 87" />
-                    </g>
-                    <ellipse cx="39" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                    <ellipse cx="81" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                    <path className="m-idle" d="M52 98 Q60 106 68 98" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                    <path className="m-open" d="M50 96 Q60 112 70 96 Z" stroke="#1F2A44" strokeWidth="3" fill="#FFFFFF" strokeLinejoin="round" />
-                    <ellipse className="m-o" cx="60" cy="102" rx="4.5" ry="5.5" fill="#1F2A44" />
-                    <g className="m-tng">
-                      <path d="M48 96 Q60 114 72 96 Z" fill="#8A2F3A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#F7A9A2" />
-                    </g>
-                    <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                    <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                    <path d="M51 155 L69 155 L60 166 Z" fill="#1F2A44" />
-                  </svg>
+                <div className="talk" role="img" aria-label={v.charName}>
+                  <svg className="body" width="88" height="125" viewBox="0 0 120 170" aria-hidden="true" dangerouslySetInnerHTML={{ __html: v.charInner }} />
                 </div>
               </div>
             </div>
@@ -1857,42 +1717,7 @@ export default function PhoneHomeScreen(props: ScreenProps) {
               <div className="tgrp" style={{"left":"-4.5px","top":"149px","transform":"scale(0.55)"}}>
                 <div className="trd" style={{"left":"50px","top":"-14px","animation":"PhoneHome__tp_ko 1.3s linear 3.8s both"}}>
                   <div className="talk">
-                    <svg className="body" width="88" height="125" viewBox="0 0 120 170" aria-hidden="true">
-                      <path d="M60 34 C60 26 60 20 60 12" stroke="#1F2A44" strokeWidth="4" fill="none" strokeLinecap="round" />
-                      <g className="leaf">
-                        <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      </g>
-                      <rect x="30" y="32" width="60" height="18" rx="7" fill="#F7A9A2" stroke="#1F2A44" strokeWidth="3" />
-                      <rect x="30" y="48" width="60" height="10" fill="#D5DAE2" stroke="#1F2A44" strokeWidth="3" />
-                      <rect x="30" y="58" width="60" height="70" fill="#5CC08A" stroke="#1F2A44" strokeWidth="3" />
-                      <g className="e-open">
-                        <circle cx="47" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                        <circle cx="73" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                        <g className="pupil">
-                          <circle cx="48" cy="85" r="5" fill="#1F2A44" />
-                          <circle cx="74" cy="85" r="5" fill="#1F2A44" />
-                          <circle cx="49.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                          <circle cx="75.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                        </g>
-                      </g>
-                      <g className="e-smile" fill="none" stroke="#1F2A44" strokeWidth="3.5" strokeLinecap="round">
-                        <path d="M40 87 Q47 77 54 87" />
-                        <path d="M66 87 Q73 77 80 87" />
-                      </g>
-                      <ellipse cx="39" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                      <ellipse cx="81" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                      <path className="m-idle" d="M52 98 Q60 106 68 98" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                      <path className="m-open" d="M50 96 Q60 112 70 96 Z" stroke="#1F2A44" strokeWidth="3" fill="#FFFFFF" strokeLinejoin="round" />
-                      <ellipse className="m-o" cx="60" cy="102" rx="4.5" ry="5.5" fill="#1F2A44" />
-                      <g className="m-tng">
-                        <path d="M48 96 Q60 114 72 96 Z" fill="#8A2F3A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#F7A9A2" />
-                      </g>
-                      <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                      <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      <path d="M51 155 L69 155 L60 166 Z" fill="#1F2A44" />
-                    </svg>
+                    <svg className="body" width="88" height="125" viewBox="0 0 120 170" aria-hidden="true" dangerouslySetInnerHTML={{ __html: v.charInner }} />
                   </div>
                 </div>
                 <div className="trd" style={{"left":"163.1px","top":"33.6px","animation":"PhoneHome__tj_ko0 2s linear 5.20s both"}}>
@@ -1976,42 +1801,7 @@ export default function PhoneHomeScreen(props: ScreenProps) {
               <div className="tgrp" style={{"left":"-4.5px","top":"149px","transform":"scale(0.55)"}}>
                 <div className="trd" style={{"left":"50px","top":"-14px","animation":"PhoneHome__tp_ma 1.3s linear 3.8s both"}}>
                   <div className="talk">
-                    <svg className="body" width="88" height="125" viewBox="0 0 120 170" aria-hidden="true">
-                      <path d="M60 34 C60 26 60 20 60 12" stroke="#1F2A44" strokeWidth="4" fill="none" strokeLinecap="round" />
-                      <g className="leaf">
-                        <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      </g>
-                      <rect x="30" y="32" width="60" height="18" rx="7" fill="#F7A9A2" stroke="#1F2A44" strokeWidth="3" />
-                      <rect x="30" y="48" width="60" height="10" fill="#D5DAE2" stroke="#1F2A44" strokeWidth="3" />
-                      <rect x="30" y="58" width="60" height="70" fill="#5CC08A" stroke="#1F2A44" strokeWidth="3" />
-                      <g className="e-open">
-                        <circle cx="47" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                        <circle cx="73" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                        <g className="pupil">
-                          <circle cx="48" cy="85" r="5" fill="#1F2A44" />
-                          <circle cx="74" cy="85" r="5" fill="#1F2A44" />
-                          <circle cx="49.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                          <circle cx="75.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                        </g>
-                      </g>
-                      <g className="e-smile" fill="none" stroke="#1F2A44" strokeWidth="3.5" strokeLinecap="round">
-                        <path d="M40 87 Q47 77 54 87" />
-                        <path d="M66 87 Q73 77 80 87" />
-                      </g>
-                      <ellipse cx="39" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                      <ellipse cx="81" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                      <path className="m-idle" d="M52 98 Q60 106 68 98" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                      <path className="m-open" d="M50 96 Q60 112 70 96 Z" stroke="#1F2A44" strokeWidth="3" fill="#FFFFFF" strokeLinejoin="round" />
-                      <ellipse className="m-o" cx="60" cy="102" rx="4.5" ry="5.5" fill="#1F2A44" />
-                      <g className="m-tng">
-                        <path d="M48 96 Q60 114 72 96 Z" fill="#8A2F3A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#F7A9A2" />
-                      </g>
-                      <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                      <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      <path d="M51 155 L69 155 L60 166 Z" fill="#1F2A44" />
-                    </svg>
+                    <svg className="body" width="88" height="125" viewBox="0 0 120 170" aria-hidden="true" dangerouslySetInnerHTML={{ __html: v.charInner }} />
                   </div>
                 </div>
                 <div className="trd" style={{"left":"198.1px","top":"33.6px","animation":"PhoneHome__tj_ma3 2s linear 5.20s both"}}>
@@ -2143,42 +1933,7 @@ export default function PhoneHomeScreen(props: ScreenProps) {
               <div className="tgrp" style={{"left":"-4.5px","top":"149px","transform":"scale(0.55)"}}>
                 <div className="trd" style={{"left":"50px","top":"-14px","animation":"PhoneHome__tp_en 1.3s linear 3.8s both"}}>
                   <div className="talk">
-                    <svg className="body" width="88" height="125" viewBox="0 0 120 170" aria-hidden="true">
-                      <path d="M60 34 C60 26 60 20 60 12" stroke="#1F2A44" strokeWidth="4" fill="none" strokeLinecap="round" />
-                      <g className="leaf">
-                        <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      </g>
-                      <rect x="30" y="32" width="60" height="18" rx="7" fill="#F7A9A2" stroke="#1F2A44" strokeWidth="3" />
-                      <rect x="30" y="48" width="60" height="10" fill="#D5DAE2" stroke="#1F2A44" strokeWidth="3" />
-                      <rect x="30" y="58" width="60" height="70" fill="#5CC08A" stroke="#1F2A44" strokeWidth="3" />
-                      <g className="e-open">
-                        <circle cx="47" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                        <circle cx="73" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                        <g className="pupil">
-                          <circle cx="48" cy="85" r="5" fill="#1F2A44" />
-                          <circle cx="74" cy="85" r="5" fill="#1F2A44" />
-                          <circle cx="49.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                          <circle cx="75.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                        </g>
-                      </g>
-                      <g className="e-smile" fill="none" stroke="#1F2A44" strokeWidth="3.5" strokeLinecap="round">
-                        <path d="M40 87 Q47 77 54 87" />
-                        <path d="M66 87 Q73 77 80 87" />
-                      </g>
-                      <ellipse cx="39" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                      <ellipse cx="81" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                      <path className="m-idle" d="M52 98 Q60 106 68 98" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                      <path className="m-open" d="M50 96 Q60 112 70 96 Z" stroke="#1F2A44" strokeWidth="3" fill="#FFFFFF" strokeLinejoin="round" />
-                      <ellipse className="m-o" cx="60" cy="102" rx="4.5" ry="5.5" fill="#1F2A44" />
-                      <g className="m-tng">
-                        <path d="M48 96 Q60 114 72 96 Z" fill="#8A2F3A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#F7A9A2" />
-                      </g>
-                      <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                      <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      <path d="M51 155 L69 155 L60 166 Z" fill="#1F2A44" />
-                    </svg>
+                    <svg className="body" width="88" height="125" viewBox="0 0 120 170" aria-hidden="true" dangerouslySetInnerHTML={{ __html: v.charInner }} />
                   </div>
                 </div>
                 <div className="trd" style={{"left":"163.1px","top":"33.6px","animation":"PhoneHome__tj_en6 2s linear 5.20s both"}}>
@@ -2261,42 +2016,7 @@ export default function PhoneHomeScreen(props: ScreenProps) {
               <div className="tgrp" style={{"left":"-4.5px","top":"149px","transform":"scale(0.55)"}}>
                 <div className="trd" style={{"left":"50px","top":"-14px","animation":"PhoneHome__tp_ha 1.3s linear 3.8s both"}}>
                   <div className="talk">
-                    <svg className="body" width="88" height="125" viewBox="0 0 120 170" aria-hidden="true">
-                      <path d="M60 34 C60 26 60 20 60 12" stroke="#1F2A44" strokeWidth="4" fill="none" strokeLinecap="round" />
-                      <g className="leaf">
-                        <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      </g>
-                      <rect x="30" y="32" width="60" height="18" rx="7" fill="#F7A9A2" stroke="#1F2A44" strokeWidth="3" />
-                      <rect x="30" y="48" width="60" height="10" fill="#D5DAE2" stroke="#1F2A44" strokeWidth="3" />
-                      <rect x="30" y="58" width="60" height="70" fill="#5CC08A" stroke="#1F2A44" strokeWidth="3" />
-                      <g className="e-open">
-                        <circle cx="47" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                        <circle cx="73" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                        <g className="pupil">
-                          <circle cx="48" cy="85" r="5" fill="#1F2A44" />
-                          <circle cx="74" cy="85" r="5" fill="#1F2A44" />
-                          <circle cx="49.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                          <circle cx="75.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                        </g>
-                      </g>
-                      <g className="e-smile" fill="none" stroke="#1F2A44" strokeWidth="3.5" strokeLinecap="round">
-                        <path d="M40 87 Q47 77 54 87" />
-                        <path d="M66 87 Q73 77 80 87" />
-                      </g>
-                      <ellipse cx="39" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                      <ellipse cx="81" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                      <path className="m-idle" d="M52 98 Q60 106 68 98" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                      <path className="m-open" d="M50 96 Q60 112 70 96 Z" stroke="#1F2A44" strokeWidth="3" fill="#FFFFFF" strokeLinejoin="round" />
-                      <ellipse className="m-o" cx="60" cy="102" rx="4.5" ry="5.5" fill="#1F2A44" />
-                      <g className="m-tng">
-                        <path d="M48 96 Q60 114 72 96 Z" fill="#8A2F3A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#F7A9A2" />
-                      </g>
-                      <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                      <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      <path d="M51 155 L69 155 L60 166 Z" fill="#1F2A44" />
-                    </svg>
+                    <svg className="body" width="88" height="125" viewBox="0 0 120 170" aria-hidden="true" dangerouslySetInnerHTML={{ __html: v.charInner }} />
                   </div>
                 </div>
                 <div className="trd" style={{"left":"163.1px","top":"33.6px","animation":"PhoneHome__tj_ha9 2s linear 5.20s both"}}>
