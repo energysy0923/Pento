@@ -1,4 +1,5 @@
 .dc-PhoneSubject{margin:0}
+.dc-PhoneSubject .paper{background-color:#F6F3EA;background-image:linear-gradient(rgba(31,42,68,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.07) 1px,transparent 1px);background-size:28px 28px}
 .dc-PhoneSubject .h{font-family:'Do Hyeon',sans-serif;font-weight:400}
 .dc-PhoneSubject .e-smile,.dc-PhoneSubject .m-open,.dc-PhoneSubject .m-oops,.dc-PhoneSubject .m-o,.dc-PhoneSubject .m-tng{display:none}
 .dc-PhoneSubject .x-smile .e-open,.dc-PhoneSubject .x-smile .m-idle,.dc-PhoneSubject .x-happy .m-idle,.dc-PhoneSubject .x-oops .m-idle{display:none}
@@ -36,107 +37,42 @@
 .dc-PhoneSubject .talk .m-open,.dc-PhoneSubject .talk .m-o,.dc-PhoneSubject .talk .m-tng{opacity:0}
 .dc-PhoneSubject .talk .m-idle{opacity:1}
 }
-.dc-PhoneSubject .press{cursor:pointer;transition:transform .12s}
-.dc-PhoneSubject .press:active{transform:translateY(3px)}
-.dc-PhoneSubject .go{animation:PhoneSubject__gopulse 1.8s ease-in-out infinite}
-@keyframes PhoneSubject__gopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-.dc-PhoneSubject .it{cursor:pointer;outline:none}
-.dc-PhoneSubject .it .lift{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-.dc-PhoneSubject .it .glow{opacity:0;transition:opacity .25s}
-.dc-PhoneSubject .it.on .glow{opacity:1;animation:PhoneSubject__glowp 2s ease-in-out infinite}
-.dc-PhoneSubject .it.on .lift{animation:PhoneSubject__liftb 2s ease-in-out infinite}
-@keyframes PhoneSubject__glowp{0%,100%{opacity:.75}50%{opacity:1}}
-@keyframes PhoneSubject__liftb{0%,100%{transform:translateY(-6px) scale(1.06)}50%{transform:translateY(-12px) scale(1.06)}}
-.dc-PhoneSubject .it.on .tag{fill:#FFF1A8}
-.dc-PhoneSubject .sel{opacity:0;transition:opacity .25s}
-.dc-PhoneSubject .it.on .sel{opacity:1}
-.dc-PhoneSubject .spk{transform-box:fill-box;transform-origin:50% 50%}
-.dc-PhoneSubject .it.on .spk{animation:PhoneSubject__spk 1.5s ease-in-out infinite}
-@keyframes PhoneSubject__spk{0%,100%{transform:scale(.4) rotate(0);opacity:.4}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
-.dc-PhoneSubject .it.on .btag{fill:#FF7A3D}
-.dc-PhoneSubject .it.on .btt{fill:#FFFFFF}
-.dc-PhoneSubject .lv{cursor:pointer;outline:none}
-.dc-PhoneSubject .lv.off{cursor:default}
-.dc-PhoneSubject .lv .ring{opacity:0}
-.dc-PhoneSubject .lv.on .ring{opacity:1}
-.dc-PhoneSubject .lv.on .lvb{animation:PhoneSubject__lvbob 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes PhoneSubject__lvbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.dc-PhoneSubject .steam{animation:PhoneSubject__steam 2.4s ease-in-out infinite;opacity:0}
-.dc-PhoneSubject .s2{animation-delay:.8s}
-.dc-PhoneSubject .s3{animation-delay:1.6s}
-@keyframes PhoneSubject__steam{0%{opacity:0;transform:translateY(6px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-18px)}}
-.dc-PhoneSubject .qf{animation:PhoneSubject__qbob 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes PhoneSubject__qbob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-6px)}}
-.dc-PhoneSubject .chef .body{animation:none}
-.dc-PhoneSubject .chef{animation:PhoneSubject__bob 2.4s ease-in-out infinite}
-.dc-PhoneSubject .yay,.dc-PhoneSubject .pop{opacity:0}
-.dc-PhoneSubject .yay{transform-box:fill-box;transform-origin:50% 100%}
-.dc-PhoneSubject .pop{transform-box:fill-box;transform-origin:50% 50%}
-.dc-PhoneSubject .baking .yay{animation:PhoneSubject__yay .5s cubic-bezier(.3,1.7,.5,1) .1s forwards,PhoneSubject__yaydance .55s ease-in-out .6s infinite}
-@keyframes PhoneSubject__yaydance{0%,100%{opacity:1;transform:translateY(0) rotate(-7deg) scale(1)}50%{opacity:1;transform:translateY(-8px) rotate(7deg) scale(1.12)}}
-@keyframes PhoneSubject__yay{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
-.dc-PhoneSubject .baking .pop{animation:PhoneSubject__pop .7s ease-out infinite}
-@keyframes PhoneSubject__pop{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(60deg)}}
-.dc-PhoneSubject .baking .ovart .tb,.dc-PhoneSubject .baking .ovart .tbm,.dc-PhoneSubject .baking .ovart .tbkn{animation:PhoneSubject__cheer .5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-.dc-PhoneSubject .baking .ovart .tbkn{animation-duration:.6s}
-.dc-PhoneSubject .baking .ovart .tbl{animation:PhoneSubject__cheer .6s ease-in-out infinite}
-@keyframes PhoneSubject__cheer{0%,100%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-28%) scale(.95,1.07) rotate(-4deg)}60%{transform:translateY(-30%) scale(.97,1.05) rotate(4deg)}}
-.dc-PhoneSubject .baking .heat{opacity:1 !important}
-.dc-PhoneSubject .baking .coil{stroke:#FFD27A}
-.dc-PhoneSubject .baking .chefw{animation:PhoneSubject__chefyay .55s ease-in-out infinite}
-.dc-PhoneSubject .baking .chef{animation:none}
-@keyframes PhoneSubject__chefyay{0%,100%{transform:translateY(0) scale(1.06,.93) rotate(0)}30%{transform:translateY(-34px) scale(.96,1.06) rotate(-9deg)}55%{transform:translateY(-38px) scale(.96,1.06) rotate(9deg)}80%{transform:translateY(-6px) scale(1,1) rotate(0)}}
-.dc-PhoneSubject .bfade.baking{animation:PhoneSubject__bfade 1.5s ease-in 1.3s forwards}
-@keyframes PhoneSubject__bfade{to{opacity:1}}
-.dc-PhoneSubject .bubw{animation:PhoneSubject__bubw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 60%}
-@keyframes PhoneSubject__bubw{0%,100%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-5px) rotate(-1.5deg) scale(1.03)}50%{transform:translateY(0) rotate(0) scale(1)}75%{transform:translateY(-3px) rotate(1deg) scale(1.015)}}
-.dc-PhoneSubject .chefw{animation:PhoneSubject__chefsw 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes PhoneSubject__chefsw{0%,100%{transform:translateX(calc(var(--sw) * -1)) rotate(-4deg)}25%{transform:translateX(0) rotate(0)}50%{transform:translateX(var(--sw)) rotate(4deg)}75%{transform:translateX(0) rotate(0)}}
-.dc-PhoneSubject .dl .nb{fill:#FFFFFF}
-.dc-PhoneSubject .dl.done .nb{fill:#F0BA68}
-.dc-PhoneSubject .dl.off .nb{fill:#E9E2D6}
-.dc-PhoneSubject .nt{fill:#1F2A44}
-.dc-PhoneSubject .dl.off .nt{fill:#A89A86}
-.dc-PhoneSubject .dl.on .nb{fill:#FFE14D}
-.dc-PhoneSubject .knob{transform-box:fill-box;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
-.dc-PhoneSubject .heat{transition:opacity .5s;animation:PhoneSubject__flick 1.6s ease-in-out infinite}
-@keyframes PhoneSubject__flick{50%{filter:blur(18px) brightness(1.15)}}
-.dc-PhoneSubject .therm{transition:stroke-dasharray .5s}
-.dc-PhoneSubject .gl{filter:drop-shadow(0 0 5px #FFF27A) drop-shadow(0 0 14px #FFD21F)}
-.dc-PhoneSubject .tb{animation:PhoneSubject__tbhop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes PhoneSubject__tbhop{0%,55%,100%{transform:translateY(0) scale(1,1)}62%{transform:translateY(0) scale(1.06,.92)}72%{transform:translateY(-7%) scale(.96,1.05)}82%{transform:translateY(0) scale(1.03,.97)}90%{transform:translateY(0) scale(1,1)}}
-.dc-PhoneSubject .tbl{animation:PhoneSubject__tbsway 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes PhoneSubject__tbsway{0%,100%{transform:rotate(0)}30%{transform:rotate(-1.6deg)}70%{transform:rotate(1.6deg)}}
-.dc-PhoneSubject .tbeye{animation:PhoneSubject__tbblink 3.6s infinite;transform-box:fill-box;transform-origin:50% 50%}
-@keyframes PhoneSubject__tbblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-.dc-PhoneSubject .tbk{animation:PhoneSubject__tbsaw 1.1s ease-in-out infinite}
-@keyframes PhoneSubject__tbsaw{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-9px)}}
-@media (prefers-reduced-motion: reduce){.dc-PhoneSubject .tb,.dc-PhoneSubject .tbl,.dc-PhoneSubject .tbeye,.dc-PhoneSubject .tbk{animation:none}
+.dc-PhoneSubject .tb{transform-origin:50% 100%;animation:PhoneSubject__tbbob 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes PhoneSubject__tbbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.dc-PhoneSubject .eye{transform-box:fill-box;transform-origin:center;animation:PhoneSubject__tbblink 4s infinite}
+@keyframes PhoneSubject__tbblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.dc-PhoneSubject .gl{position:absolute;left:12%;top:8%;width:76%;height:40%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.dc-PhoneSubject .gl::before{content:'';position:absolute;left:4%;top:14%;width:14%;height:22%;border-radius:50%;background:#FFFFFF;opacity:.9}
+.dc-PhoneSubject .bub{animation:PhoneSubject__bubw 2.4s ease-in-out infinite}
+@keyframes PhoneSubject__bubw{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion: reduce){.dc-PhoneSubject .tb,.dc-PhoneSubject .eye,.dc-PhoneSubject .bub{animation:none}
 }
-.dc-PhoneSubject .coil{animation:PhoneSubject__coilg 1.8s ease-in-out infinite}
-@keyframes PhoneSubject__coilg{50%{stroke:#FFC06A}}
-.dc-PhoneSubject .ph{transform-box:fill-box;transform-origin:50% 100%;animation:PhoneSubject__phop 2s ease-in-out infinite}
-@keyframes PhoneSubject__phop{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.dc-PhoneSubject .fl.on .ph{animation-duration:.8s}
-.dc-PhoneSubject .it.on .pl{transform:translateY(-6px)}
-.dc-PhoneSubject .pl{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-.dc-PhoneSubject .fly{animation:PhoneSubject__fly 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
-@keyframes PhoneSubject__fly{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate(8px,-10px) rotate(12deg)}66%{transform:translate(-7px,6px) rotate(-9deg)}}
-.dc-PhoneSubject .vbulb{animation:PhoneSubject__glowp 1.6s ease-in-out infinite}
-.dc-PhoneSubject .pz{cursor:pointer;outline:none}
-.dc-PhoneSubject .pz.idle{cursor:default;opacity:.6}
-.dc-PhoneSubject .pz .pb{fill:#FFFFFF}
-.dc-PhoneSubject .pz.done .pb{fill:var(--pc)}
-.dc-PhoneSubject .pz.on .pb{fill:#FFE14D}
-.dc-PhoneSubject .pz .ring{opacity:0}
-.dc-PhoneSubject .pz.on .ring{opacity:1}
-.dc-PhoneSubject .pnt{fill:#1F2A44}
-.dc-PhoneSubject .pz.on .pzb{animation:PhoneSubject__lvbob 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-.dc-PhoneSubject .baking .pz .pzb{animation:PhoneSubject__cheer .5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-.dc-PhoneSubject .baking .pvart .ph{animation:PhoneSubject__cheer .5s ease-in-out infinite}
-.dc-PhoneSubject .baking .qf{animation:none}
-.dc-PhoneSubject .flagw{transform-box:fill-box;transform-origin:0% 50%;animation:PhoneSubject__flagw 1.6s ease-in-out infinite}
-@keyframes PhoneSubject__flagw{50%{transform:scaleX(.85) skewY(-5deg)}}
-.dc-PhoneSubject .cone{animation:PhoneSubject__glowp 2s ease-in-out infinite}
-@media (prefers-reduced-motion: reduce){.dc-PhoneSubject .fly,.dc-PhoneSubject .ph,.dc-PhoneSubject .pz.on .pzb,.dc-PhoneSubject .flagw,.dc-PhoneSubject .cone,.dc-PhoneSubject .bubw,.dc-PhoneSubject .chefw,.dc-PhoneSubject .chef,.dc-PhoneSubject .go,.dc-PhoneSubject .it.on .lift,.dc-PhoneSubject .it.on .glow,.dc-PhoneSubject .lv.on .lvb,.dc-PhoneSubject .steam,.dc-PhoneSubject .qf,.dc-PhoneSubject .body,.dc-PhoneSubject .e-open,.dc-PhoneSubject .leaf{animation:none}
+.dc-PhoneSubject a.press,.dc-PhoneSubject button.press{cursor:pointer;transition:transform .12s}
+.dc-PhoneSubject a.press:active,.dc-PhoneSubject button.press:active{transform:translateY(3px)}
+.dc-PhoneSubject .glw{opacity:0;transition:opacity .3s}
+.dc-PhoneSubject .it.on .glw{opacity:1}
+.dc-PhoneSubject .lbl{background:#FFFFFF;color:#2B3560;box-shadow:0 2px 0 #EBCFAE;transition:transform .2s}
+.dc-PhoneSubject .it.on .lbl{background:linear-gradient(180deg,#FF9A7A,#F2663F);color:#FFFFFF;box-shadow:0 2px 0 #C94A27;transform:translateY(-2px) scale(1.04)}
+.dc-PhoneSubject .lv{background:linear-gradient(180deg,#FFFFFF,#EEF2F6);color:#2B3560;box-shadow:0 3px 0 #B9D9CD}
+.dc-PhoneSubject .lv::after{content:'';position:absolute;inset:-9px;border-radius:50%}
+.dc-PhoneSubject .lv .ck{display:none}
+.dc-PhoneSubject .lv.done{background:linear-gradient(180deg,#FFE2BE,#FFC58A);color:#9A5A1E;box-shadow:0 3px 0 #E2A15C}
+.dc-PhoneSubject .lv.done .ck{display:flex}
+.dc-PhoneSubject .lv.on{background:linear-gradient(180deg,#FFE066,#FFB81F);color:#FFFFFF;text-shadow:0 2px 0 #D98E00;box-shadow:0 3px 0 #D98E00,0 0 0 4px rgba(255,255,255,.9),0 0 12px 4px rgba(255,214,80,.8)}
+.dc-PhoneSubject .off .lv{opacity:.45;pointer-events:none}
+.dc-PhoneSubject .heatw{transition:opacity .4s}
+.dc-PhoneSubject .yay{opacity:0;pointer-events:none}
+.dc-PhoneSubject .baking .yay{animation:PhoneSubject__yay .5s cubic-bezier(.3,1.7,.5,1) .1s forwards}
+@keyframes PhoneSubject__yay{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
+.dc-PhoneSubject .baking .ovart .tb{animation:PhoneSubject__cheer .5s ease-in-out infinite}
+@keyframes PhoneSubject__cheer{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.dc-PhoneSubject .baking .heatw{opacity:1!important;animation:PhoneSubject__wglow .5s ease-in-out infinite}
+.dc-PhoneSubject .baking .go{pointer-events:none}
+.dc-PhoneSubject .baking .bfade{animation:PhoneSubject__bfade 1.5s ease-in 1.3s forwards}
+@keyframes PhoneSubject__bfade{to{opacity:1}}
+.dc-PhoneSubject .go{transition:transform .15s}
+.dc-PhoneSubject .go:active{transform:translateY(4px)}
+.dc-PhoneSubject .wglow{animation:PhoneSubject__wglow 1.6s ease-in-out infinite}
+@keyframes PhoneSubject__wglow{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-PhoneSubject .wglow{animation:none}
 }

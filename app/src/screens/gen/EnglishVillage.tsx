@@ -28,7 +28,7 @@ export default function EnglishVillageScreen(props: ScreenProps) {
   return (
     <div className="dc-root dc-EnglishVillage" style={{ width: 1180, height: 820 }}>
       <style>{css}</style>
-      <div style={{"position":"relative","width":"1180px","height":"820px","overflow":"hidden","fontFamily":"'Gowun Dodum', sans-serif","color":"#1F2A44"}}>
+      <div style={{"position":"relative","width":"1180px","height":"820px","overflow":"hidden","fontFamily":"'Gowun Dodum', sans-serif","color":"#2B3560"}}>
         <svg className={v.rootCls} width="1180" height="820" viewBox="0 0 1180 820" style={{"position":"absolute","left":"0","top":"0"}}>
           <defs>
             <linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1">
@@ -41,22 +41,22 @@ export default function EnglishVillageScreen(props: ScreenProps) {
             <g transform="translate(1050.2 108) scale(0.85)">
               <g className="sunb">
                 <g className="vrays">
-                  <path transform="rotate(0)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFE14D" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                  <path transform="rotate(40)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFB347" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                  <path transform="rotate(80)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFE14D" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                  <path transform="rotate(120)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFB347" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                  <path transform="rotate(160)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFE14D" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                  <path transform="rotate(200)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFB347" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                  <path transform="rotate(240)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFE14D" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                  <path transform="rotate(280)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFB347" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                  <path transform="rotate(320)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFE14D" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+                  <path transform="rotate(0)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFE14D" />
+                  <path transform="rotate(40)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFB347" />
+                  <path transform="rotate(80)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFE14D" />
+                  <path transform="rotate(120)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFB347" />
+                  <path transform="rotate(160)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFE14D" />
+                  <path transform="rotate(200)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFB347" />
+                  <path transform="rotate(240)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFE14D" />
+                  <path transform="rotate(280)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFB347" />
+                  <path transform="rotate(320)" d="M-12 -58 Q0 -92 12 -58 Z" fill="#FFE14D" />
                 </g>
-                <circle r="52" fill="#FFD84D" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-                <path d="M-36 -14 H36" stroke="#1F2A44" strokeWidth="3.5" />
-                <rect x="-34" y="-16" width="28" height="20" rx="9" fill="#5B6B8C" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                <rect x="6" y="-16" width="28" height="20" rx="9" fill="#5B6B8C" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+                <circle r="52" fill="#FFD84D" />
+                <path d="M-36 -14 H36" stroke="#3B2A1E" strokeWidth="3.5" />
+                <rect x="-34" y="-16" width="28" height="20" rx="9" fill="#5B6B8C" />
+                <rect x="6" y="-16" width="28" height="20" rx="9" fill="#5B6B8C" />
                 <path d="M-28 -11 l8 0 M12 -11 l8 0" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
-                <path d="M-12 16 Q0 28 12 16" stroke="#1F2A44" strokeWidth="3.5" fill="#FF8FA3" strokeLinecap="round" />
+                <path d="M-12 16 Q0 28 12 16" fill="#FF8FA3" />
                 <ellipse cx="-30" cy="14" rx="7" ry="4" fill="#FF8FA3" opacity=".8" />
                 <ellipse cx="30" cy="14" rx="7" ry="4" fill="#FF8FA3" opacity=".8" />
               </g>
@@ -64,17 +64,17 @@ export default function EnglishVillageScreen(props: ScreenProps) {
           </g>
           <g className="vcloud" style={{"animationDelay":"-0s"}}>
             <g transform="translate(94.4 90) scale(0.9)">
-              <path d="M-50 10 C-64 10 -64 -14 -44 -12 C-42 -34 -10 -36 -4 -18 C6 -38 38 -32 36 -10 C56 -12 58 10 40 10 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+              <path d="M-50 10 C-64 10 -64 -14 -44 -12 C-42 -34 -10 -36 -4 -18 C6 -38 38 -32 36 -10 C56 -12 58 10 40 10 Z" fill="#FFFFFF" />
             </g>
           </g>
           <g className="vcloud" style={{"animationDelay":"-4s"}}>
             <g transform="translate(495.6 150) scale(0.6)">
-              <path d="M-50 10 C-64 10 -64 -14 -44 -12 C-42 -34 -10 -36 -4 -18 C6 -38 38 -32 36 -10 C56 -12 58 10 40 10 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+              <path d="M-50 10 C-64 10 -64 -14 -44 -12 C-42 -34 -10 -36 -4 -18 C6 -38 38 -32 36 -10 C56 -12 58 10 40 10 Z" fill="#FFFFFF" />
             </g>
           </g>
           <g className="vcloud" style={{"animationDelay":"-2s"}}>
             <g transform="translate(778.8 60) scale(0.5)">
-              <path d="M-50 10 C-64 10 -64 -14 -44 -12 C-42 -34 -10 -36 -4 -18 C6 -38 38 -32 36 -10 C56 -12 58 10 40 10 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+              <path d="M-50 10 C-64 10 -64 -14 -44 -12 C-42 -34 -10 -36 -4 -18 C6 -38 38 -32 36 -10 C56 -12 58 10 40 10 Z" fill="#FFFFFF" />
             </g>
           </g>
           <g>
@@ -92,190 +92,189 @@ export default function EnglishVillageScreen(props: ScreenProps) {
           <g>
             <g transform="translate(424.8 250) scale(0.5)">
               <g className="vfloat">
-                <path d="M0 -40 C30 -40 38 -8 20 14 L8 30 H-8 L-20 14 C-38 -8 -30 -40 0 -40 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
-                <rect x="-8" y="36" width="16" height="12" rx="3" fill="#C98B5A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                <path d="M-8 30 V36 M8 30 V36" stroke="#1F2A44" strokeWidth="3" />
+                <path d="M0 -40 C30 -40 38 -8 20 14 L8 30 H-8 L-20 14 C-38 -8 -30 -40 0 -40 Z" fill="#FF8FA3" />
+                <rect x="-8" y="36" width="16" height="12" rx="3" fill="#C98B5A" />
+                <path d="M-8 30 V36 M8 30 V36" stroke="#3B2A1E" strokeWidth="3" />
               </g>
             </g>
           </g>
-          <path d="M0 500 Q84.3 436 168.6 500 Q252.9 454 337.1 492 Q421.4 436 505.7 484 Q590 454 674.3 500 Q758.6 436 842.9 492 Q927.1 454 1011.4 484 Q1095.7 436 1180 500 V820 H0 Z" fill="#F4F8FF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M0 630 Q98.3 566 196.7 630 Q295 584 393.3 622 Q491.7 566 590 614 Q688.3 584 786.7 630 Q885 566 983.3 622 Q1081.7 584 1180 614 V820 H0 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M590 830 C590 760 590 700 590 640 M590 640 C495.6 560 354 545 259.6 478 M590 640 C684.4 560 826 545 880.4 478" stroke="#1F2A44" strokeWidth="46" fill="none" strokeLinecap="round" />
+          <path d="M0 500 Q84.3 436 168.6 500 Q252.9 454 337.1 492 Q421.4 436 505.7 484 Q590 454 674.3 500 Q758.6 436 842.9 492 Q927.1 454 1011.4 484 Q1095.7 436 1180 500 V820 H0 Z" fill="#F4F8FF" />
+          <path d="M0 630 Q98.3 566 196.7 630 Q295 584 393.3 622 Q491.7 566 590 614 Q688.3 584 786.7 630 Q885 566 983.3 622 Q1081.7 584 1180 614 V820 H0 Z" fill="#FFFFFF" />
           <path d="M590 830 C590 760 590 700 590 640 M590 640 C495.6 560 354 545 259.6 478 M590 640 C684.4 560 826 545 880.4 478" stroke="#FF9EC4" strokeWidth="38" fill="none" strokeLinecap="round" />
           <path d="M590 830 C590 760 590 700 590 640 M590 640 C495.6 560 354 545 259.6 478 M590 640 C684.4 560 826 545 880.4 478" stroke="#FFE07A" strokeWidth="26" fill="none" strokeLinecap="round" />
           <path d="M590 830 C590 760 590 700 590 640 M590 640 C495.6 560 354 545 259.6 478 M590 640 C684.4 560 826 545 880.4 478" stroke="#8CCBFF" strokeWidth="14" fill="none" strokeLinecap="round" />
           <circle className="halo" cx="259.6" cy="360" r="210" fill="url(#vh)" />
           <g className="pb">
             <g transform="translate(259.6 480) scale(1)">
-              <path d="M-96 -158 L-43.2 -112" stroke="#1F2A44" strokeWidth="2.4" />
-              <path d="M0 -208 L0 -112" stroke="#1F2A44" strokeWidth="2.4" />
-              <path d="M96 -152 L43.2 -112" stroke="#1F2A44" strokeWidth="2.4" />
+              <path d="M-96 -158 L-43.2 -112" stroke="#3B2A1E" strokeWidth="2.4" />
+              <path d="M0 -208 L0 -112" stroke="#3B2A1E" strokeWidth="2.4" />
+              <path d="M96 -152 L43.2 -112" stroke="#3B2A1E" strokeWidth="2.4" />
               <g className="vfloat" style={{"animationDelay":"-0s"}}>
-                <path d="M-96 -278 C-50 -278 -44 -230 -70 -196 L-84 -178 H-108 L-122 -196 C-148 -230 -142 -278 -96 -278 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                <path d="M-96 -278 C-80 -262 -80 -202 -88 -178 M-96 -278 C-112 -262 -112 -202 -104 -178" stroke="#1F2A44" strokeWidth="2" fill="none" opacity=".35" />
-                <path d="M-108 -178 V-172 M-84 -178 V-172" stroke="#1F2A44" strokeWidth="2.4" />
-                <rect x="-110" y="-172" width="28" height="16" rx="4" fill="#C98B5A" stroke="#1F2A44" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-                <text x="-96" y="-220" textAnchor="middle" fontSize="44" className="h" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" paintOrder="stroke">
+                <path d="M-96 -278 C-50 -278 -44 -230 -70 -196 L-84 -178 H-108 L-122 -196 C-148 -230 -142 -278 -96 -278 Z" fill="#FF8FA3" />
+                <path d="M-96 -278 C-80 -262 -80 -202 -88 -178 M-96 -278 C-112 -262 -112 -202 -104 -178" stroke="#3B2A1E" strokeWidth="2" fill="none" opacity=".35" />
+                <path d="M-108 -178 V-172 M-84 -178 V-172" stroke="#3B2A1E" strokeWidth="2.4" />
+                <rect x="-110" y="-172" width="28" height="16" rx="4" fill="#C98B5A" />
+                <text x="-96" y="-220" textAnchor="middle" fontSize="44" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="4" paintOrder="stroke">
                   {"A"}
                 </text>
               </g>
               <g className="vfloat" style={{"animationDelay":"-0.8s"}}>
-                <path d="M0 -328 C46 -328 52 -280 26 -246 L12 -228 H-12 L-26 -246 C-52 -280 -46 -328 0 -328 Z" fill="#FFC845" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                <path d="M0 -328 C16 -312 16 -252 8 -228 M0 -328 C-16 -312 -16 -252 -8 -228" stroke="#1F2A44" strokeWidth="2" fill="none" opacity=".35" />
-                <path d="M-12 -228 V-222 M12 -228 V-222" stroke="#1F2A44" strokeWidth="2.4" />
-                <rect x="-14" y="-222" width="28" height="16" rx="4" fill="#C98B5A" stroke="#1F2A44" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-                <text x="0" y="-270" textAnchor="middle" fontSize="44" className="h" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" paintOrder="stroke">
+                <path d="M0 -328 C46 -328 52 -280 26 -246 L12 -228 H-12 L-26 -246 C-52 -280 -46 -328 0 -328 Z" fill="#FFC845" />
+                <path d="M0 -328 C16 -312 16 -252 8 -228 M0 -328 C-16 -312 -16 -252 -8 -228" stroke="#3B2A1E" strokeWidth="2" fill="none" opacity=".35" />
+                <path d="M-12 -228 V-222 M12 -228 V-222" stroke="#3B2A1E" strokeWidth="2.4" />
+                <rect x="-14" y="-222" width="28" height="16" rx="4" fill="#C98B5A" />
+                <text x="0" y="-270" textAnchor="middle" fontSize="44" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="4" paintOrder="stroke">
                   {"B"}
                 </text>
               </g>
               <g className="vfloat" style={{"animationDelay":"-1.6s"}}>
-                <path d="M96 -272 C142 -272 148 -224 122 -190 L108 -172 H84 L70 -190 C44 -224 50 -272 96 -272 Z" fill="#7FD6A8" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                <path d="M96 -272 C112 -256 112 -196 104 -172 M96 -272 C80 -256 80 -196 88 -172" stroke="#1F2A44" strokeWidth="2" fill="none" opacity=".35" />
-                <path d="M84 -172 V-166 M108 -172 V-166" stroke="#1F2A44" strokeWidth="2.4" />
-                <rect x="82" y="-166" width="28" height="16" rx="4" fill="#C98B5A" stroke="#1F2A44" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-                <text x="96" y="-214" textAnchor="middle" fontSize="44" className="h" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" paintOrder="stroke">
+                <path d="M96 -272 C142 -272 148 -224 122 -190 L108 -172 H84 L70 -190 C44 -224 50 -272 96 -272 Z" fill="#7FD6A8" />
+                <path d="M96 -272 C112 -256 112 -196 104 -172 M96 -272 C80 -256 80 -196 88 -172" stroke="#3B2A1E" strokeWidth="2" fill="none" opacity=".35" />
+                <path d="M84 -172 V-166 M108 -172 V-166" stroke="#3B2A1E" strokeWidth="2.4" />
+                <rect x="82" y="-166" width="28" height="16" rx="4" fill="#C98B5A" />
+                <text x="96" y="-214" textAnchor="middle" fontSize="44" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="4" paintOrder="stroke">
                   {"C"}
                 </text>
               </g>
-              <rect x="-66" y="-96" width="132" height="96" fill="#FFF4DC" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M-80 -94 Q0 -176 80 -94 Z" fill="#6FB6F0" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+              <rect x="-66" y="-96" width="132" height="96" fill="#FFF4DC" />
+              <path d="M-80 -94 Q0 -176 80 -94 Z" fill="#6FB6F0" />
               <path d="M-40 -116 Q0 -150 40 -116" stroke="#FFFFFF" strokeWidth="6" fill="none" strokeLinecap="round" opacity=".7" />
-              <rect x="-20" y="-62" width="40" height="62" rx="20" fill="#C98B5A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-              <circle cx="-44" cy="-56" r="12" fill="#FFF3C4" stroke="#1F2A44" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
-              <circle cx="44" cy="-56" r="12" fill="#FFF3C4" stroke="#1F2A44" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+              <rect x="-20" y="-62" width="40" height="62" rx="20" fill="#C98B5A" />
+              <circle cx="-44" cy="-56" r="12" fill="#FFF3C4" stroke="#EADCC8" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+              <circle cx="44" cy="-56" r="12" fill="#FFF3C4" stroke="#EADCC8" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
             </g>
           </g>
           <circle className="halo" cx="920.4" cy="360" r="200" fill="url(#vh)" />
           <g className="pb pb2">
             <g transform="translate(920.4 480) scale(1)">
-              <path d="M-74 -206 Q-37 -190 0 -140" stroke="#1F2A44" strokeWidth="2.2" fill="none" />
-              <path d="M0 -250 Q0 -212 0 -140" stroke="#1F2A44" strokeWidth="2.2" fill="none" />
-              <path d="M74 -202 Q37 -188 0 -140" stroke="#1F2A44" strokeWidth="2.2" fill="none" />
+              <path d="M-74 -206 Q-37 -190 0 -140" stroke="#3B2A1E" strokeWidth="2.2" fill="none" />
+              <path d="M0 -250 Q0 -212 0 -140" stroke="#3B2A1E" strokeWidth="2.2" fill="none" />
+              <path d="M74 -202 Q37 -188 0 -140" stroke="#3B2A1E" strokeWidth="2.2" fill="none" />
               <g className="vfloat" style={{"animationDelay":"-0.3s"}}>
-                <ellipse cx="-74" cy="-240" rx="30" ry="34" fill="#FF8A6B" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                <path d="M-80 -200 L-74 -207 L-68 -200 Z" fill="#FF8A6B" stroke="#1F2A44" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+                <ellipse cx="-74" cy="-240" rx="30" ry="34" fill="#FF8A6B" />
+                <path d="M-80 -200 L-74 -207 L-68 -200 Z" fill="#FF8A6B" stroke="#bd664f" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
                 <ellipse cx="-85" cy="-254" rx="6" ry="9" fill="#FFFFFF" opacity=".55" />
-                <text x="-74" y="-229" textAnchor="middle" fontSize="32" className="h" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3.4" paintOrder="stroke">
+                <text x="-74" y="-229" textAnchor="middle" fontSize="32" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3.4" paintOrder="stroke">
                   {"C"}
                 </text>
               </g>
               <g className="vfloat" style={{"animationDelay":"-1.1s"}}>
-                <ellipse cx="0" cy="-284" rx="30" ry="34" fill="#FFC845" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                <path d="M-6 -244 L0 -251 L6 -244 Z" fill="#FFC845" stroke="#1F2A44" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+                <ellipse cx="0" cy="-284" rx="30" ry="34" fill="#FFC845" />
+                <path d="M-6 -244 L0 -251 L6 -244 Z" fill="#FFC845" stroke="#bd9433" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
                 <ellipse cx="-11" cy="-298" rx="6" ry="9" fill="#FFFFFF" opacity=".55" />
-                <text x="0" y="-273" textAnchor="middle" fontSize="32" className="h" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3.4" paintOrder="stroke">
+                <text x="0" y="-273" textAnchor="middle" fontSize="32" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3.4" paintOrder="stroke">
                   {"A"}
                 </text>
               </g>
               <g className="vfloat" style={{"animationDelay":"-1.9s"}}>
-                <ellipse cx="74" cy="-236" rx="30" ry="34" fill="#B79CF0" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-                <path d="M68 -196 L74 -203 L80 -196 Z" fill="#B79CF0" stroke="#1F2A44" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+                <ellipse cx="74" cy="-236" rx="30" ry="34" fill="#B79CF0" />
+                <path d="M68 -196 L74 -203 L80 -196 Z" fill="#B79CF0" stroke="#8773b2" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
                 <ellipse cx="63" cy="-250" rx="6" ry="9" fill="#FFFFFF" opacity=".55" />
-                <text x="74" y="-225" textAnchor="middle" fontSize="32" className="h" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3.4" paintOrder="stroke">
+                <text x="74" y="-225" textAnchor="middle" fontSize="32" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3.4" paintOrder="stroke">
                   {"T"}
                 </text>
               </g>
-              <rect x="-96" y="-120" width="192" height="120" fill="#FFE0EE" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M-104 -128 a17.3 16 0 0 0 34.7 0" fill="#B79CF0" stroke="#1F2A44" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M-69.3 -128 a17.3 16 0 0 0 34.7 0" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M-34.599999999999994 -128 a17.3 16 0 0 0 34.7 0" fill="#B79CF0" stroke="#1F2A44" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M0.10000000000000853 -128 a17.3 16 0 0 0 34.7 0" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M34.80000000000001 -128 a17.3 16 0 0 0 34.7 0" fill="#B79CF0" stroke="#1F2A44" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M69.5 -128 a17.3 16 0 0 0 34.7 0" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round" />
-              <rect x="-106" y="-140" width="212" height="14" rx="5" fill="#B79CF0" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-              <rect x="-64" y="-78" width="48" height="78" rx="22" fill="#C98B5A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-              <circle cx="-28" cy="-38" r="3" fill="#1F2A44" />
-              <rect x="2" y="-88" width="80" height="54" rx="10" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M20 -50 V-40" stroke="#1F2A44" strokeWidth="1.6" />
-              <ellipse cx="20" cy="-62" rx="9" ry="11" fill="#FF8A6B" stroke="#1F2A44" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M42 -50 V-40" stroke="#1F2A44" strokeWidth="1.6" />
-              <ellipse cx="42" cy="-62" rx="9" ry="11" fill="#FFC845" stroke="#1F2A44" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M64 -50 V-40" stroke="#1F2A44" strokeWidth="1.6" />
-              <ellipse cx="64" cy="-62" rx="9" ry="11" fill="#7FD6A8" stroke="#1F2A44" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+              <rect x="-96" y="-120" width="192" height="120" fill="#FFE0EE" />
+              <path d="M-104 -128 a17.3 16 0 0 0 34.7 0" fill="#B79CF0" />
+              <path d="M-69.3 -128 a17.3 16 0 0 0 34.7 0" fill="#FFFFFF" />
+              <path d="M-34.599999999999994 -128 a17.3 16 0 0 0 34.7 0" fill="#B79CF0" />
+              <path d="M0.10000000000000853 -128 a17.3 16 0 0 0 34.7 0" fill="#FFFFFF" />
+              <path d="M34.80000000000001 -128 a17.3 16 0 0 0 34.7 0" fill="#B79CF0" />
+              <path d="M69.5 -128 a17.3 16 0 0 0 34.7 0" fill="#FFFFFF" />
+              <rect x="-106" y="-140" width="212" height="14" rx="5" fill="#B79CF0" />
+              <rect x="-64" y="-78" width="48" height="78" rx="22" fill="#C98B5A" />
+              <circle cx="-28" cy="-38" r="3" fill="#2E2A3A" />
+              <rect x="2" y="-88" width="80" height="54" rx="10" fill="#FFFFFF" />
+              <path d="M20 -50 V-40" stroke="#3B2A1E" strokeWidth="1.6" />
+              <ellipse cx="20" cy="-62" rx="9" ry="11" fill="#FF8A6B" stroke="#bd664f" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+              <path d="M42 -50 V-40" stroke="#3B2A1E" strokeWidth="1.6" />
+              <ellipse cx="42" cy="-62" rx="9" ry="11" fill="#FFC845" stroke="#bd9433" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+              <path d="M64 -50 V-40" stroke="#3B2A1E" strokeWidth="1.6" />
+              <ellipse cx="64" cy="-62" rx="9" ry="11" fill="#7FD6A8" stroke="#5e9e7c" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
             </g>
           </g>
           <g className="pb">
             <g transform="translate(449.6 350) scale(1)">
-              <rect x="-68.5" y="-19" width="141" height="46" rx="23" fill="#1F2A44" />
-              <rect x="-70.5" y="-23" width="141" height="46" rx="23" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-              <circle cx="-45.5" cy="0" r="16" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="-45.5" y="7" textAnchor="middle" fontSize="19" className="h" fill="#1F2A44">
+              <rect x="-68.5" y="-19" width="141" height="46" rx="23" fill="#2E2A3A" />
+              <rect x="-70.5" y="-23" width="141" height="46" rx="23" fill="#FF8FA3" />
+              <circle cx="-45.5" cy="0" r="16" fill="#FFFFFF" />
+              <text x="-45.5" y="7" textAnchor="middle" fontSize="19" className="h" fill="#2B3560">
                 {"A"}
               </text>
-              <text x="-20.5" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.6" paintOrder="stroke">
+              <text x="-20.5" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="2.6" paintOrder="stroke">
                 {"알파벳"}
               </text>
             </g>
           </g>
           <g className="pb pb2">
             <g transform="translate(734.4 368) scale(1)">
-              <rect x="-56" y="-19" width="116" height="46" rx="23" fill="#1F2A44" />
-              <rect x="-58" y="-23" width="116" height="46" rx="23" fill="#9C7FE0" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-              <circle cx="-33" cy="0" r="16" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="-33" y="7" textAnchor="middle" fontSize="19" className="h" fill="#1F2A44">
+              <rect x="-56" y="-19" width="116" height="46" rx="23" fill="#2E2A3A" />
+              <rect x="-58" y="-23" width="116" height="46" rx="23" fill="#9C7FE0" />
+              <circle cx="-33" cy="0" r="16" fill="#FFFFFF" />
+              <text x="-33" y="7" textAnchor="middle" fontSize="19" className="h" fill="#2B3560">
                 {"✿"}
               </text>
-              <text x="-8" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.6" paintOrder="stroke">
+              <text x="-8" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="2.6" paintOrder="stroke">
                 {"단어"}
               </text>
             </g>
           </g>
           <g transform="translate(590 566) scale(1.05)">
-            <path d="M-62 0 C-70 -20 -40 -26 -30 -16 C-20 -32 20 -32 30 -16 C40 -26 70 -20 62 0 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M-62 0 C-70 -20 -40 -26 -30 -16 C-20 -32 20 -32 30 -16 C40 -26 70 -20 62 0 Z" fill="#FFFFFF" />
             <path d="M-50 -6 Q0 6 50 -6" stroke="#8CCBFF" strokeWidth="4" fill="none" strokeLinecap="round" />
           </g>
-          <ellipse cx="562.7" cy="553.4" rx="23.1" ry="4.2" fill="#1F2A44" opacity=".12" />
+          <ellipse cx="562.7" cy="553.4" rx="23.1" ry="4.2" fill="#2E2A3A" opacity=".12" />
           <g transform="translate(562.7 551.3) scale(1.05)">
             <g>
               <animateTransform attributeName="transform" type="translate" values="0 0;0 -40;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".2 .7 .4 1;.6 0 .8 .3" dur="1.2s" begin="0s" repeatCount="indefinite" additive="sum" />
-              <text y="0" textAnchor="middle" fontSize="64" className="h" fill="#FF8A6B" stroke="#1F2A44" strokeWidth="5" paintOrder="stroke">
+              <text y="0" textAnchor="middle" fontSize="64" className="h" fill="#FF8A6B" stroke="rgba(120, 60, 20, .22)" strokeWidth="5" paintOrder="stroke">
                 {"a"}
               </text>
-              <circle cx="-3.5" cy="-20" r="1.7" fill="#1F2A44" />
-              <circle cx="3.5" cy="-20" r="1.7" fill="#1F2A44" />
-              <path d="M-2.2 -17.8 Q0 -15.4 2.2 -17.8" stroke="#1F2A44" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+              <circle cx="-3.5" cy="-20" r="1.7" fill="#2E2A3A" />
+              <circle cx="3.5" cy="-20" r="1.7" fill="#2E2A3A" />
+              <path d="M-2.2 -17.8 Q0 -15.4 2.2 -17.8" stroke="#3B2A1E" strokeWidth="1.3" fill="none" strokeLinecap="round" />
               <ellipse cx="-6.2" cy="-17.8" rx="1.7" ry="1" fill="#FF8FA3" opacity=".8" />
               <ellipse cx="6.2" cy="-17.8" rx="1.7" ry="1" fill="#FF8FA3" opacity=".8" />
             </g>
           </g>
-          <ellipse cx="617.3" cy="553.4" rx="23.1" ry="4.2" fill="#1F2A44" opacity=".12" />
+          <ellipse cx="617.3" cy="553.4" rx="23.1" ry="4.2" fill="#2E2A3A" opacity=".12" />
           <g transform="translate(617.3 551.3) scale(1.05)">
             <g>
               <animateTransform attributeName="transform" type="translate" values="0 0;0 -40;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".2 .7 .4 1;.6 0 .8 .3" dur="1.2s" begin="0.6s" repeatCount="indefinite" additive="sum" />
-              <text y="0" textAnchor="middle" fontSize="64" className="h" fill="#5BC0EB" stroke="#1F2A44" strokeWidth="5" paintOrder="stroke">
+              <text y="0" textAnchor="middle" fontSize="64" className="h" fill="#5BC0EB" stroke="rgba(120, 60, 20, .22)" strokeWidth="5" paintOrder="stroke">
                 {"b"}
               </text>
-              <circle cx="-3.5" cy="-20" r="1.7" fill="#1F2A44" />
-              <circle cx="3.5" cy="-20" r="1.7" fill="#1F2A44" />
-              <path d="M-2.2 -17.8 Q0 -15.4 2.2 -17.8" stroke="#1F2A44" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+              <circle cx="-3.5" cy="-20" r="1.7" fill="#2E2A3A" />
+              <circle cx="3.5" cy="-20" r="1.7" fill="#2E2A3A" />
+              <path d="M-2.2 -17.8 Q0 -15.4 2.2 -17.8" stroke="#3B2A1E" strokeWidth="1.3" fill="none" strokeLinecap="round" />
               <ellipse cx="-6.2" cy="-17.8" rx="1.7" ry="1" fill="#FF8FA3" opacity=".8" />
               <ellipse cx="6.2" cy="-17.8" rx="1.7" ry="1" fill="#FF8FA3" opacity=".8" />
             </g>
           </g>
-          <ellipse cx="299.1" cy="702.1" rx="23.1" ry="4.2" fill="#1F2A44" opacity=".12" />
+          <ellipse cx="299.1" cy="702.1" rx="23.1" ry="4.2" fill="#2E2A3A" opacity=".12" />
           <g transform="translate(299.1 700) scale(1.05)">
             <g>
               <animateTransform attributeName="transform" type="rotate" values="-9 0 0;9 0 0;-9 0 0" dur="0.9s" begin="0s" repeatCount="indefinite" additive="sum" />
-              <text y="0" textAnchor="middle" fontSize="64" className="h" fill="#A6D84A" stroke="#1F2A44" strokeWidth="5" paintOrder="stroke">
+              <text y="0" textAnchor="middle" fontSize="64" className="h" fill="#A6D84A" stroke="rgba(120, 60, 20, .22)" strokeWidth="5" paintOrder="stroke">
                 {"c"}
               </text>
-              <circle cx="-3.5" cy="-20" r="1.7" fill="#1F2A44" />
-              <circle cx="3.5" cy="-20" r="1.7" fill="#1F2A44" />
-              <path d="M-2.2 -17.8 Q0 -15.4 2.2 -17.8" stroke="#1F2A44" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+              <circle cx="-3.5" cy="-20" r="1.7" fill="#2E2A3A" />
+              <circle cx="3.5" cy="-20" r="1.7" fill="#2E2A3A" />
+              <path d="M-2.2 -17.8 Q0 -15.4 2.2 -17.8" stroke="#3B2A1E" strokeWidth="1.3" fill="none" strokeLinecap="round" />
               <ellipse cx="-6.2" cy="-17.8" rx="1.7" ry="1" fill="#FF8FA3" opacity=".8" />
               <ellipse cx="6.2" cy="-17.8" rx="1.7" ry="1" fill="#FF8FA3" opacity=".8" />
             </g>
           </g>
-          <ellipse cx="479.7" cy="702.1" rx="23.1" ry="4.2" fill="#1F2A44" opacity=".12" />
+          <ellipse cx="479.7" cy="702.1" rx="23.1" ry="4.2" fill="#2E2A3A" opacity=".12" />
           <g transform="translate(479.7 700) scale(1.05)">
             <g>
               <animateTransform attributeName="transform" type="rotate" values="-9 0 0;9 0 0;-9 0 0" dur="0.9s" begin="0.45s" repeatCount="indefinite" additive="sum" />
-              <text y="0" textAnchor="middle" fontSize="64" className="h" fill="#B79CF0" stroke="#1F2A44" strokeWidth="5" paintOrder="stroke">
+              <text y="0" textAnchor="middle" fontSize="64" className="h" fill="#B79CF0" stroke="rgba(120, 60, 20, .22)" strokeWidth="5" paintOrder="stroke">
                 {"d"}
               </text>
-              <circle cx="-3.5" cy="-20" r="1.7" fill="#1F2A44" />
-              <circle cx="3.5" cy="-20" r="1.7" fill="#1F2A44" />
-              <path d="M-2.2 -17.8 Q0 -15.4 2.2 -17.8" stroke="#1F2A44" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+              <circle cx="-3.5" cy="-20" r="1.7" fill="#2E2A3A" />
+              <circle cx="3.5" cy="-20" r="1.7" fill="#2E2A3A" />
+              <path d="M-2.2 -17.8 Q0 -15.4 2.2 -17.8" stroke="#3B2A1E" strokeWidth="1.3" fill="none" strokeLinecap="round" />
               <ellipse cx="-6.2" cy="-17.8" rx="1.7" ry="1" fill="#FF8FA3" opacity=".8" />
               <ellipse cx="6.2" cy="-17.8" rx="1.7" ry="1" fill="#FF8FA3" opacity=".8" />
             </g>
@@ -283,16 +282,16 @@ export default function EnglishVillageScreen(props: ScreenProps) {
           <path d="M320.1 668.5 Q389.4 574 458.7 668.5" stroke="#E8573A" strokeWidth="3.5" fill="none" strokeLinecap="round">
             <animate attributeName="d" values="M320.1 668.5 Q389.4 574 458.7 668.5;M320.1 668.5 Q389.4 731.5 458.7 668.5;M320.1 668.5 Q389.4 574 458.7 668.5" dur="0.9s" repeatCount="indefinite" />
           </path>
-          <ellipse cx="389.4" cy="702.1" rx="23.1" ry="4.2" fill="#1F2A44" opacity=".12" />
+          <ellipse cx="389.4" cy="702.1" rx="23.1" ry="4.2" fill="#2E2A3A" opacity=".12" />
           <g transform="translate(389.4 700) scale(1.05)">
             <g>
               <animateTransform attributeName="transform" type="translate" values="0 0;0 -40;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".2 .7 .4 1;.6 0 .8 .3" dur="0.9s" begin="0s" repeatCount="indefinite" additive="sum" />
-              <text y="0" textAnchor="middle" fontSize="64" className="h" fill="#FFC845" stroke="#1F2A44" strokeWidth="5" paintOrder="stroke">
+              <text y="0" textAnchor="middle" fontSize="64" className="h" fill="#FFC845" stroke="rgba(120, 60, 20, .22)" strokeWidth="5" paintOrder="stroke">
                 {"E"}
               </text>
-              <circle cx="-3.5" cy="-20" r="1.7" fill="#1F2A44" />
-              <circle cx="3.5" cy="-20" r="1.7" fill="#1F2A44" />
-              <path d="M-2.2 -17.8 Q0 -15.4 2.2 -17.8" stroke="#1F2A44" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+              <circle cx="-3.5" cy="-20" r="1.7" fill="#2E2A3A" />
+              <circle cx="3.5" cy="-20" r="1.7" fill="#2E2A3A" />
+              <path d="M-2.2 -17.8 Q0 -15.4 2.2 -17.8" stroke="#3B2A1E" strokeWidth="1.3" fill="none" strokeLinecap="round" />
               <ellipse cx="-6.2" cy="-17.8" rx="1.7" ry="1" fill="#FF8FA3" opacity=".8" />
               <ellipse cx="6.2" cy="-17.8" rx="1.7" ry="1" fill="#FF8FA3" opacity=".8" />
             </g>
@@ -300,10 +299,10 @@ export default function EnglishVillageScreen(props: ScreenProps) {
           <g className="jsw">
             <g>
               <g transform="translate(118 660) scale(1)">
-                <path d="M-46 0 V70 M46 0 V70" stroke="#1F2A44" strokeWidth="12" strokeLinecap="round" />
+                <path d="M-46 0 V70 M46 0 V70" stroke="rgba(160, 110, 60, .28)" strokeWidth="2.6" strokeLinecap="round" />
                 <path d="M-46 0 V70 M46 0 V70" stroke="#B57847" strokeWidth="7" strokeLinecap="round" />
-                <rect x="-68" y="-34" width="136" height="62" rx="12" fill="#FFF8EC" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-                <text y="8" textAnchor="middle" fontSize="28" className="h" fill="#1F2A44">
+                <rect x="-68" y="-34" width="136" height="62" rx="12" fill="#FFF8EC" />
+                <text y="8" textAnchor="middle" fontSize="28" className="h" fill="#2B3560">
                   {"영어 마을"}
                 </text>
               </g>
@@ -311,12 +310,12 @@ export default function EnglishVillageScreen(props: ScreenProps) {
           </g>
           <g transform="translate(353.6 436) scale(1)">
             <g className="ptr">
-              <path d="M0 0 L22 -16 V-7 H46 V7 H22 V16 Z" fill="#FFC845" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+              <path d="M0 0 L22 -16 V-7 H46 V7 H22 V16 Z" fill="#FFC845" />
             </g>
           </g>
           <g className="hia">
             <g transform="translate(449.6 320) scale(1)">
-              <rect x="-74" y="-50" width="148" height="50" rx="25" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+              <rect x="-74" y="-50" width="148" height="50" rx="25" fill="#FFFFFF" />
               <text x="0" y="-16" textAnchor="middle" fontSize="26" className="h" fill="#E8573A">
                 {"어서 와!"}
               </text>
@@ -324,12 +323,12 @@ export default function EnglishVillageScreen(props: ScreenProps) {
           </g>
           <g transform="translate(770.4 436) scale(1)">
             <g className="ptr pr2">
-              <path d="M0 0 L-22 -16 V-7 H-46 V7 H-22 V16 Z" fill="#FFC845" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+              <path d="M0 0 L-22 -16 V-7 H-46 V7 H-22 V16 Z" fill="#FFC845" />
             </g>
           </g>
           <g className="hib">
             <g transform="translate(734.4 338) scale(1)">
-              <rect x="-74" y="-50" width="148" height="50" rx="25" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+              <rect x="-74" y="-50" width="148" height="50" rx="25" fill="#FFFFFF" />
               <text x="0" y="-16" textAnchor="middle" fontSize="26" className="h" fill="#E8573A">
                 {"어서 와!"}
               </text>
@@ -341,7 +340,7 @@ export default function EnglishVillageScreen(props: ScreenProps) {
               <animateTransform attributeName="transform" type="translate" values="260 450;260 450;252 442;260 450;252 442;260 450;880 446;872 438;880 446;872 438;880 446;880 446" keyTimes="0;.08;.14;.2;.26;.34;.58;.66;.72;.78;.9;1" dur="5s" begin="9s" repeatCount="indefinite" />
               <g transform="scale(1) translate(0 30)">
                 <circle cx="0" cy="-30" r="16" fill="#FFFFFF" opacity=".55" />
-                <path d="M-6 -2 V-30 a6 6 0 0 1 12 0 V-8 l14 2 a7 7 0 0 1 6 8 l-3 18 a10 10 0 0 1 -10 8 H-2 a10 10 0 0 1 -8 -4 L-20 2 a5 5 0 0 1 7 -7 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" opacity=".92" />
+                <path d="M-6 -2 V-30 a6 6 0 0 1 12 0 V-8 l14 2 a7 7 0 0 1 6 8 l-3 18 a10 10 0 0 1 -10 8 H-2 a10 10 0 0 1 -8 -4 L-20 2 a5 5 0 0 1 7 -7 Z" fill="#FFFFFF" opacity=".92" />
               </g>
             </g>
           </g>
@@ -352,40 +351,50 @@ export default function EnglishVillageScreen(props: ScreenProps) {
                   <foreignObject x="50" y="-14" width="116" height="164.7" style={{"overflow":"visible"}}>
                     <div xmlns="http://www.w3.org/1999/xhtml">
                       <svg className="body" width="116" height="164.3" viewBox="0 0 120 170" aria-hidden="true">
-                        <path d="M60 34 C60 26 60 20 60 12" stroke="#1F2A44" strokeWidth="4" fill="none" strokeLinecap="round" />
+                        <path d="M60 34 C60 26 60 20 60 12" stroke="#5DA632" strokeWidth="4" fill="none" strokeLinecap="round" />
                         <g className="leaf">
-                          <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                          <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
+                          <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#9BD94A" />
+                          <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#8ACF3C" />
+                          <path d="M43 15 C47 11 52 11 55 15" stroke="#FFFFFF" strokeOpacity=".75" strokeWidth="2.4" fill="none" strokeLinecap="round" />
                         </g>
-                        <rect x="30" y="32" width="60" height="18" rx="7" fill="#F7A9A2" stroke="#1F2A44" strokeWidth="3" />
-                        <rect x="30" y="48" width="60" height="10" fill="#D5DAE2" stroke="#1F2A44" strokeWidth="3" />
-                        <rect x="30" y="58" width="60" height="70" fill="#5CC08A" stroke="#1F2A44" strokeWidth="3" />
+                        <path d="M30 50 V40 Q30 32 38 32 H82 Q90 32 90 40 V50 Z" fill="#F7A9A2" />
+                        <path d="M80 32 H82 Q90 32 90 40 V50 H80 Z" fill="#E88A82" />
+                        <path d="M34 38 Q36 35 42 35" stroke="#FFFFFF" strokeOpacity=".75" strokeWidth="3" fill="none" strokeLinecap="round" />
+                        <rect x="30" y="48" width="60" height="11" fill="#DCE1EA" />
+                        <rect x="80" y="48" width="10" height="11" fill="#BFC7D4" />
+                        <path d="M30 52 H90 M30 55.5 H90" stroke="#FFFFFF" strokeOpacity=".85" strokeWidth="1.4" />
+                        <rect x="30" y="58" width="60" height="70" fill="#5CC08A" />
+                        <rect x="78" y="58" width="12" height="70" fill="#45A874" />
+                        <rect x="36" y="63" width="7" height="58" rx="3.5" fill="#FFFFFF" opacity=".42" />
                         <g className="e-open">
-                          <circle cx="47" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                          <circle cx="73" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
+                          <ellipse cx="47" cy="85" rx="9.6" ry="10" fill="#2E2A3A" opacity=".1" />
+                          <ellipse cx="73" cy="85" rx="9.6" ry="10" fill="#2E2A3A" opacity=".1" />
+                          <ellipse cx="47" cy="84" rx="9" ry="9.5" fill="#FFFFFF" />
+                          <ellipse cx="73" cy="84" rx="9" ry="9.5" fill="#FFFFFF" />
                           <g className="pupil">
-                            <circle cx="48" cy="85" r="5" fill="#1F2A44" />
-                            <circle cx="74" cy="85" r="5" fill="#1F2A44" />
-                            <circle cx="49.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                            <circle cx="75.8" cy="83.2" r="1.8" fill="#FFFFFF" />
+                            <circle cx="48" cy="85" r="5.6" fill="#2E2A3A" />
+                            <circle cx="74" cy="85" r="5.6" fill="#2E2A3A" />
+                            <circle cx="50" cy="82.6" r="2.1" fill="#FFFFFF" />
+                            <circle cx="76" cy="82.6" r="2.1" fill="#FFFFFF" />
                           </g>
                         </g>
-                        <g className="e-smile" fill="none" stroke="#1F2A44" strokeWidth="3.5" strokeLinecap="round">
+                        <g className="e-smile" fill="none" stroke="#2E2A3A" strokeWidth="3.4" strokeLinecap="round">
                           <path d="M40 87 Q47 77 54 87" />
                           <path d="M66 87 Q73 77 80 87" />
                         </g>
-                        <ellipse cx="39" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                        <ellipse cx="81" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                        <path className="m-idle" d="M52 98 Q60 106 68 98" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                        <path className="m-open" d="M50 96 Q60 112 70 96 Z" stroke="#1F2A44" strokeWidth="3" fill="#FFFFFF" strokeLinejoin="round" />
-                        <ellipse className="m-o" cx="60" cy="102" rx="4.5" ry="5.5" fill="#1F2A44" />
+                        <ellipse cx="39" cy="98" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                        <ellipse cx="81" cy="98" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                        <path className="m-idle" d="M53 98 Q60 105 67 98" stroke="#2E2A3A" strokeWidth="3" fill="none" strokeLinecap="round" />
+                        <path className="m-open" d="M51 96 Q60 111 69 96 Z" fill="#8A2F3A" />
+                        <ellipse className="m-o" cx="60" cy="102" rx="4.3" ry="5.2" fill="#2E2A3A" />
                         <g className="m-tng">
-                          <path d="M48 96 Q60 114 72 96 Z" fill="#8A2F3A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                          <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#F7A9A2" />
+                          <path d="M49 96 Q60 113 71 96 Z" fill="#8A2F3A" />
+                          <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#FF9DB0" />
                         </g>
-                        <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                        <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                        <path d="M51 155 L69 155 L60 166 Z" fill="#1F2A44" />
+                        <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#2E2A3A" strokeWidth="3" fill="none" strokeLinecap="round" />
+                        <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" />
+                        <path d="M60 128 L90 128 L60 166 Z" fill="#E4B97E" />
+                        <path d="M51 155 L69 155 L60 166 Z" fill="#2E2A3A" />
                       </svg>
                     </div>
                   </foreignObject>
@@ -393,82 +402,79 @@ export default function EnglishVillageScreen(props: ScreenProps) {
                 <g className="rid" style={{"animationDelay":"-0.17s"}}>
                   <g transform="translate(164 36) scale(1.85)">
                     <svg width="33" height="40" viewBox="0 0 40 48" overflow="visible">
-                      <path d="M7 43 L20 6 L33 43 M12.5 30 H27.5" stroke="#1F2A44" strokeWidth="17" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                       <path d="M7 43 L20 6 L33 43 M12.5 30 H27.5" stroke="#3A6FE0" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                       <g className="jeye">
-                        <circle cx="17.6" cy="14.5" r="2" fill="#1F2A44" />
+                        <circle cx="17.6" cy="14.5" r="2" fill="#2E2A3A" />
                         <circle cx="18.3" cy="13.8" r="0.7" fill="#FFFFFF" />
                       </g>
                       <g className="jeye">
-                        <circle cx="22.4" cy="14.5" r="2" fill="#1F2A44" />
+                        <circle cx="22.4" cy="14.5" r="2" fill="#2E2A3A" />
                         <circle cx="23.099999999999998" cy="13.8" r="0.7" fill="#FFFFFF" />
                       </g>
-                      <path d="M18.1 18.2 Q20 20.29 21.9 18.2" stroke="#1F2A44" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                      <path d="M18.1 18.2 Q20 20.29 21.9 18.2" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
                     </svg>
                   </g>
                 </g>
                 <g className="rid" style={{"animationDelay":"-0.34s"}}>
                   <g transform="translate(226 36) scale(1.85)">
                     <svg width="33" height="40" viewBox="0 0 40 48" overflow="visible">
-                      <path d="M10 6 V42 M10 6 H19 C31 6 31 23 19 23 H10 M19 23 C34 23 34 42 19 42 H10" stroke="#1F2A44" strokeWidth="17" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                       <path d="M10 6 V42 M10 6 H19 C31 6 31 23 19 23 H10 M19 23 C34 23 34 42 19 42 H10" stroke="#1E9E7A" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                       <g className="jeye">
-                        <circle cx="14.6" cy="22" r="2.3" fill="#1F2A44" />
+                        <circle cx="14.6" cy="22" r="2.3" fill="#2E2A3A" />
                         <circle cx="15.405" cy="21.195" r="0.8049999999999999" fill="#FFFFFF" />
                       </g>
                       <g className="jeye">
-                        <circle cx="21.2" cy="22" r="2.3" fill="#1F2A44" />
+                        <circle cx="21.2" cy="22" r="2.3" fill="#2E2A3A" />
                         <circle cx="22.005" cy="21.195" r="0.8049999999999999" fill="#FFFFFF" />
                       </g>
-                      <path d="M15.7 25 Q17.9 27.42 20.099999999999998 25" stroke="#1F2A44" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                      <path d="M15.7 25 Q17.9 27.42 20.099999999999998 25" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
                     </svg>
                   </g>
                 </g>
                 <g className="rid" style={{"animationDelay":"-0.51s"}}>
                   <g transform="translate(288 36) scale(1.85)">
                     <svg width="33" height="40" viewBox="0 0 40 48" overflow="visible">
-                      <path d="M32 12 C26 3 9 4 9 24 C9 44 26 45 32 36" stroke="#1F2A44" strokeWidth="17" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                       <path d="M32 12 C26 3 9 4 9 24 C9 44 26 45 32 36" stroke="#FFC845" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                       <g className="jeye">
-                        <circle cx="15.5" cy="7.6" r="2.3" fill="#1F2A44" />
+                        <circle cx="15.5" cy="7.6" r="2.3" fill="#2E2A3A" />
                         <circle cx="16.305" cy="6.795" r="0.8049999999999999" fill="#FFFFFF" />
                       </g>
                       <g className="jeye">
-                        <circle cx="22.5" cy="6.6" r="2.3" fill="#1F2A44" />
+                        <circle cx="22.5" cy="6.6" r="2.3" fill="#2E2A3A" />
                         <circle cx="23.305" cy="5.795" r="0.8049999999999999" fill="#FFFFFF" />
                       </g>
-                      <path d="M16.8 10.4 Q19 12.82 21.2 10.4" stroke="#1F2A44" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                      <path d="M16.8 10.4 Q19 12.82 21.2 10.4" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
                     </svg>
                   </g>
                 </g>
                 <g transform="translate(420 0) scale(-1 1)">
                   <svg width="420" height="200" viewBox="0 0 420 200" overflow="visible" aria-hidden="true">
-                    <path d="M22 40 L46 40 L66 108 H42 Z" fill="#E8573A" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" />
-                    <path d="M40 108 H370 Q420 108 420 134 Q420 160 370 160 H72 Q40 160 40 134 Z" fill="#F6F3EA" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" />
+                    <path d="M22 40 L46 40 L66 108 H42 Z" fill="#E8573A" />
+                    <path d="M40 108 H370 Q420 108 420 134 Q420 160 370 160 H72 Q40 160 40 134 Z" fill="#F6F3EA" />
                     <path d="M54 120 H350" stroke="#5BC0EB" strokeWidth="5" strokeLinecap="round" />
-                    <ellipse cx="220" cy="150" rx="90" ry="17" fill="#FFC845" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" />
+                    <ellipse cx="220" cy="150" rx="90" ry="17" fill="#FFC845" />
                     <g className="tprop" style={{"transformOrigin":"426px 134px"}}>
-                      <ellipse cx="426" cy="134" rx="7" ry="42" fill="#F6F3EA" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" />
+                      <ellipse cx="426" cy="134" rx="7" ry="42" fill="#F6F3EA" />
                     </g>
-                    <circle cx="422" cy="134" r="8" fill="#E8573A" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" />
-                    <path d="M160 160 L152 182 M285 160 L293 182" stroke="#1F2A44" strokeWidth="4" />
+                    <circle cx="422" cy="134" r="8" fill="#E8573A" />
+                    <path d="M160 160 L152 182 M285 160 L293 182" stroke="#3B2A1E" strokeWidth="4" />
                     <g className="twh" style={{"transformOrigin":"152px 184px"}}>
-                      <circle cx="152" cy="184" r="12" fill="#3A4358" stroke="#1F2A44" strokeWidth="4" />
-                      <circle cx="152" cy="184" r="5.04" fill="#F6F3EA" stroke="#1F2A44" strokeWidth="3" />
-                      <path d="M146.96 184 H157.04" stroke="#1F2A44" strokeWidth="3" />
+                      <circle cx="152" cy="184" r="12" fill="#3A4358" />
+                      <circle cx="152" cy="184" r="5.04" fill="#F6F3EA" />
+                      <path d="M146.96 184 H157.04" stroke="#3B2A1E" strokeWidth="3" />
                     </g>
                     <g className="twh" style={{"transformOrigin":"293px 184px"}}>
-                      <circle cx="293" cy="184" r="12" fill="#3A4358" stroke="#1F2A44" strokeWidth="4" />
-                      <circle cx="293" cy="184" r="5.04" fill="#F6F3EA" stroke="#1F2A44" strokeWidth="3" />
-                      <path d="M287.96 184 H298.04" stroke="#1F2A44" strokeWidth="3" />
+                      <circle cx="293" cy="184" r="12" fill="#3A4358" />
+                      <circle cx="293" cy="184" r="5.04" fill="#F6F3EA" />
+                      <path d="M287.96 184 H298.04" stroke="#3B2A1E" strokeWidth="3" />
                     </g>
                   </svg>
                 </g>
               </g>
               <g className="ab1">
                 <g transform="translate(-40 -250) scale(1.1111)">
-                  <rect x="-65" y="-28" width="130" height="52" rx="26" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
-                  <path d="M-12 22 L0 38 L12 22" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+                  <rect x="-65" y="-28" width="130" height="52" rx="26" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                  <path d="M-12 22 L0 38 L12 22" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
                   <rect x="-14" y="18" width="28" height="7" fill="#FFFFFF" />
                   <text x="0" y="9" textAnchor="middle" fontSize="28" fill="#E8573A" className="h">
                     {"도착!"}
@@ -477,30 +483,30 @@ export default function EnglishVillageScreen(props: ScreenProps) {
               </g>
               <g className="ab2">
                 <g transform="translate(-40 -250) scale(1.1111)">
-                  <rect x="-100" y="-28" width="200" height="52" rx="26" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
-                  <path d="M-12 22 L0 38 L12 22" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+                  <rect x="-100" y="-28" width="200" height="52" rx="26" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                  <path d="M-12 22 L0 38 L12 22" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
                   <rect x="-14" y="18" width="28" height="7" fill="#FFFFFF" />
-                  <text x="0" y="9" textAnchor="middle" fontSize="28" fill="#1F2A44" className="h">
+                  <text x="0" y="9" textAnchor="middle" fontSize="28" fill="#2B3560" className="h">
                     {"어디로 갈까?"}
                   </text>
                 </g>
               </g>
               <g className="ab3a">
                 <g transform="translate(-40 -250) scale(1.1111)">
-                  <rect x="-200" y="-28" width="400" height="52" rx="26" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
-                  <path d="M-12 22 L0 38 L12 22" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+                  <rect x="-200" y="-28" width="400" height="52" rx="26" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                  <path d="M-12 22 L0 38 L12 22" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
                   <rect x="-14" y="18" width="28" height="7" fill="#FFFFFF" />
-                  <text x="0" y="9" textAnchor="middle" fontSize="28" fill="#1F2A44" className="h">
+                  <text x="0" y="9" textAnchor="middle" fontSize="28" fill="#2B3560" className="h">
                     {"열기구 타고 알파벳 만나자!"}
                   </text>
                 </g>
               </g>
               <g className="ab3b">
                 <g transform="translate(-40 -250) scale(1.1111)">
-                  <rect x="-200" y="-28" width="400" height="52" rx="26" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
-                  <path d="M-12 22 L0 38 L12 22" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+                  <rect x="-200" y="-28" width="400" height="52" rx="26" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                  <path d="M-12 22 L0 38 L12 22" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
                   <rect x="-14" y="18" width="28" height="7" fill="#FFFFFF" />
-                  <text x="0" y="9" textAnchor="middle" fontSize="28" fill="#1F2A44" className="h">
+                  <text x="0" y="9" textAnchor="middle" fontSize="28" fill="#2B3560" className="h">
                     {"풍선 가게에서 단어 만들자!"}
                   </text>
                 </g>
@@ -512,40 +518,50 @@ export default function EnglishVillageScreen(props: ScreenProps) {
               <foreignObject x="50" y="-14" width="116" height="164.7" style={{"overflow":"visible"}}>
                 <div xmlns="http://www.w3.org/1999/xhtml">
                   <svg className="body" width="116" height="164.3" viewBox="0 0 120 170" aria-hidden="true">
-                    <path d="M60 34 C60 26 60 20 60 12" stroke="#1F2A44" strokeWidth="4" fill="none" strokeLinecap="round" />
+                    <path d="M60 34 C60 26 60 20 60 12" stroke="#5DA632" strokeWidth="4" fill="none" strokeLinecap="round" />
                     <g className="leaf">
-                      <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
+                      <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#9BD94A" />
+                      <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#8ACF3C" />
+                      <path d="M43 15 C47 11 52 11 55 15" stroke="#FFFFFF" strokeOpacity=".75" strokeWidth="2.4" fill="none" strokeLinecap="round" />
                     </g>
-                    <rect x="30" y="32" width="60" height="18" rx="7" fill="#F7A9A2" stroke="#1F2A44" strokeWidth="3" />
-                    <rect x="30" y="48" width="60" height="10" fill="#D5DAE2" stroke="#1F2A44" strokeWidth="3" />
-                    <rect x="30" y="58" width="60" height="70" fill="#5CC08A" stroke="#1F2A44" strokeWidth="3" />
+                    <path d="M30 50 V40 Q30 32 38 32 H82 Q90 32 90 40 V50 Z" fill="#F7A9A2" />
+                    <path d="M80 32 H82 Q90 32 90 40 V50 H80 Z" fill="#E88A82" />
+                    <path d="M34 38 Q36 35 42 35" stroke="#FFFFFF" strokeOpacity=".75" strokeWidth="3" fill="none" strokeLinecap="round" />
+                    <rect x="30" y="48" width="60" height="11" fill="#DCE1EA" />
+                    <rect x="80" y="48" width="10" height="11" fill="#BFC7D4" />
+                    <path d="M30 52 H90 M30 55.5 H90" stroke="#FFFFFF" strokeOpacity=".85" strokeWidth="1.4" />
+                    <rect x="30" y="58" width="60" height="70" fill="#5CC08A" />
+                    <rect x="78" y="58" width="12" height="70" fill="#45A874" />
+                    <rect x="36" y="63" width="7" height="58" rx="3.5" fill="#FFFFFF" opacity=".42" />
                     <g className="e-open">
-                      <circle cx="47" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                      <circle cx="73" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
+                      <ellipse cx="47" cy="85" rx="9.6" ry="10" fill="#2E2A3A" opacity=".1" />
+                      <ellipse cx="73" cy="85" rx="9.6" ry="10" fill="#2E2A3A" opacity=".1" />
+                      <ellipse cx="47" cy="84" rx="9" ry="9.5" fill="#FFFFFF" />
+                      <ellipse cx="73" cy="84" rx="9" ry="9.5" fill="#FFFFFF" />
                       <g className="pupil">
-                        <circle cx="48" cy="85" r="5" fill="#1F2A44" />
-                        <circle cx="74" cy="85" r="5" fill="#1F2A44" />
-                        <circle cx="49.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                        <circle cx="75.8" cy="83.2" r="1.8" fill="#FFFFFF" />
+                        <circle cx="48" cy="85" r="5.6" fill="#2E2A3A" />
+                        <circle cx="74" cy="85" r="5.6" fill="#2E2A3A" />
+                        <circle cx="50" cy="82.6" r="2.1" fill="#FFFFFF" />
+                        <circle cx="76" cy="82.6" r="2.1" fill="#FFFFFF" />
                       </g>
                     </g>
-                    <g className="e-smile" fill="none" stroke="#1F2A44" strokeWidth="3.5" strokeLinecap="round">
+                    <g className="e-smile" fill="none" stroke="#2E2A3A" strokeWidth="3.4" strokeLinecap="round">
                       <path d="M40 87 Q47 77 54 87" />
                       <path d="M66 87 Q73 77 80 87" />
                     </g>
-                    <ellipse cx="39" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                    <ellipse cx="81" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                    <path className="m-idle" d="M52 98 Q60 106 68 98" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                    <path className="m-open" d="M50 96 Q60 112 70 96 Z" stroke="#1F2A44" strokeWidth="3" fill="#FFFFFF" strokeLinejoin="round" />
-                    <ellipse className="m-o" cx="60" cy="102" rx="4.5" ry="5.5" fill="#1F2A44" />
+                    <ellipse cx="39" cy="98" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                    <ellipse cx="81" cy="98" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                    <path className="m-idle" d="M53 98 Q60 105 67 98" stroke="#2E2A3A" strokeWidth="3" fill="none" strokeLinecap="round" />
+                    <path className="m-open" d="M51 96 Q60 111 69 96 Z" fill="#8A2F3A" />
+                    <ellipse className="m-o" cx="60" cy="102" rx="4.3" ry="5.2" fill="#2E2A3A" />
                     <g className="m-tng">
-                      <path d="M48 96 Q60 114 72 96 Z" fill="#8A2F3A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#F7A9A2" />
+                      <path d="M49 96 Q60 113 71 96 Z" fill="#8A2F3A" />
+                      <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#FF9DB0" />
                     </g>
-                    <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                    <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                    <path d="M51 155 L69 155 L60 166 Z" fill="#1F2A44" />
+                    <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#2E2A3A" strokeWidth="3" fill="none" strokeLinecap="round" />
+                    <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" />
+                    <path d="M60 128 L90 128 L60 166 Z" fill="#E4B97E" />
+                    <path d="M51 155 L69 155 L60 166 Z" fill="#2E2A3A" />
                   </svg>
                 </div>
               </foreignObject>
@@ -556,40 +572,50 @@ export default function EnglishVillageScreen(props: ScreenProps) {
               <foreignObject x="50" y="-14" width="116" height="164.7" style={{"overflow":"visible"}}>
                 <div xmlns="http://www.w3.org/1999/xhtml">
                   <svg className="body" width="116" height="164.3" viewBox="0 0 120 170" aria-hidden="true">
-                    <path d="M60 34 C60 26 60 20 60 12" stroke="#1F2A44" strokeWidth="4" fill="none" strokeLinecap="round" />
+                    <path d="M60 34 C60 26 60 20 60 12" stroke="#5DA632" strokeWidth="4" fill="none" strokeLinecap="round" />
                     <g className="leaf">
-                      <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
+                      <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#9BD94A" />
+                      <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#8ACF3C" />
+                      <path d="M43 15 C47 11 52 11 55 15" stroke="#FFFFFF" strokeOpacity=".75" strokeWidth="2.4" fill="none" strokeLinecap="round" />
                     </g>
-                    <rect x="30" y="32" width="60" height="18" rx="7" fill="#F7A9A2" stroke="#1F2A44" strokeWidth="3" />
-                    <rect x="30" y="48" width="60" height="10" fill="#D5DAE2" stroke="#1F2A44" strokeWidth="3" />
-                    <rect x="30" y="58" width="60" height="70" fill="#5CC08A" stroke="#1F2A44" strokeWidth="3" />
+                    <path d="M30 50 V40 Q30 32 38 32 H82 Q90 32 90 40 V50 Z" fill="#F7A9A2" />
+                    <path d="M80 32 H82 Q90 32 90 40 V50 H80 Z" fill="#E88A82" />
+                    <path d="M34 38 Q36 35 42 35" stroke="#FFFFFF" strokeOpacity=".75" strokeWidth="3" fill="none" strokeLinecap="round" />
+                    <rect x="30" y="48" width="60" height="11" fill="#DCE1EA" />
+                    <rect x="80" y="48" width="10" height="11" fill="#BFC7D4" />
+                    <path d="M30 52 H90 M30 55.5 H90" stroke="#FFFFFF" strokeOpacity=".85" strokeWidth="1.4" />
+                    <rect x="30" y="58" width="60" height="70" fill="#5CC08A" />
+                    <rect x="78" y="58" width="12" height="70" fill="#45A874" />
+                    <rect x="36" y="63" width="7" height="58" rx="3.5" fill="#FFFFFF" opacity=".42" />
                     <g className="e-open">
-                      <circle cx="47" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                      <circle cx="73" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
+                      <ellipse cx="47" cy="85" rx="9.6" ry="10" fill="#2E2A3A" opacity=".1" />
+                      <ellipse cx="73" cy="85" rx="9.6" ry="10" fill="#2E2A3A" opacity=".1" />
+                      <ellipse cx="47" cy="84" rx="9" ry="9.5" fill="#FFFFFF" />
+                      <ellipse cx="73" cy="84" rx="9" ry="9.5" fill="#FFFFFF" />
                       <g className="pupil">
-                        <circle cx="48" cy="85" r="5" fill="#1F2A44" />
-                        <circle cx="74" cy="85" r="5" fill="#1F2A44" />
-                        <circle cx="49.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                        <circle cx="75.8" cy="83.2" r="1.8" fill="#FFFFFF" />
+                        <circle cx="48" cy="85" r="5.6" fill="#2E2A3A" />
+                        <circle cx="74" cy="85" r="5.6" fill="#2E2A3A" />
+                        <circle cx="50" cy="82.6" r="2.1" fill="#FFFFFF" />
+                        <circle cx="76" cy="82.6" r="2.1" fill="#FFFFFF" />
                       </g>
                     </g>
-                    <g className="e-smile" fill="none" stroke="#1F2A44" strokeWidth="3.5" strokeLinecap="round">
+                    <g className="e-smile" fill="none" stroke="#2E2A3A" strokeWidth="3.4" strokeLinecap="round">
                       <path d="M40 87 Q47 77 54 87" />
                       <path d="M66 87 Q73 77 80 87" />
                     </g>
-                    <ellipse cx="39" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                    <ellipse cx="81" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                    <path className="m-idle" d="M52 98 Q60 106 68 98" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                    <path className="m-open" d="M50 96 Q60 112 70 96 Z" stroke="#1F2A44" strokeWidth="3" fill="#FFFFFF" strokeLinejoin="round" />
-                    <ellipse className="m-o" cx="60" cy="102" rx="4.5" ry="5.5" fill="#1F2A44" />
+                    <ellipse cx="39" cy="98" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                    <ellipse cx="81" cy="98" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                    <path className="m-idle" d="M53 98 Q60 105 67 98" stroke="#2E2A3A" strokeWidth="3" fill="none" strokeLinecap="round" />
+                    <path className="m-open" d="M51 96 Q60 111 69 96 Z" fill="#8A2F3A" />
+                    <ellipse className="m-o" cx="60" cy="102" rx="4.3" ry="5.2" fill="#2E2A3A" />
                     <g className="m-tng">
-                      <path d="M48 96 Q60 114 72 96 Z" fill="#8A2F3A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#F7A9A2" />
+                      <path d="M49 96 Q60 113 71 96 Z" fill="#8A2F3A" />
+                      <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#FF9DB0" />
                     </g>
-                    <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                    <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                    <path d="M51 155 L69 155 L60 166 Z" fill="#1F2A44" />
+                    <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#2E2A3A" strokeWidth="3" fill="none" strokeLinecap="round" />
+                    <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" />
+                    <path d="M60 128 L90 128 L60 166 Z" fill="#E4B97E" />
+                    <path d="M51 155 L69 155 L60 166 Z" fill="#2E2A3A" />
                   </svg>
                 </div>
               </foreignObject>
@@ -599,17 +625,16 @@ export default function EnglishVillageScreen(props: ScreenProps) {
             <g transform="translate(-194.5 -110)">
               <g transform="translate(164 36) scale(1.85)">
                 <svg width="33" height="40" viewBox="0 0 40 48" overflow="visible">
-                  <path d="M7 43 L20 6 L33 43 M12.5 30 H27.5" stroke="#1F2A44" strokeWidth="17" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   <path d="M7 43 L20 6 L33 43 M12.5 30 H27.5" stroke="#3A6FE0" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   <g className="jeye">
-                    <circle cx="17.6" cy="14.5" r="2" fill="#1F2A44" />
+                    <circle cx="17.6" cy="14.5" r="2" fill="#2E2A3A" />
                     <circle cx="18.3" cy="13.8" r="0.7" fill="#FFFFFF" />
                   </g>
                   <g className="jeye">
-                    <circle cx="22.4" cy="14.5" r="2" fill="#1F2A44" />
+                    <circle cx="22.4" cy="14.5" r="2" fill="#2E2A3A" />
                     <circle cx="23.099999999999998" cy="13.8" r="0.7" fill="#FFFFFF" />
                   </g>
-                  <path d="M18.1 18.2 Q20 20.29 21.9 18.2" stroke="#1F2A44" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                  <path d="M18.1 18.2 Q20 20.29 21.9 18.2" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
                 </svg>
               </g>
             </g>
@@ -618,17 +643,16 @@ export default function EnglishVillageScreen(props: ScreenProps) {
             <g transform="translate(-194.5 -110)">
               <g transform="translate(164 36) scale(1.85)">
                 <svg width="33" height="40" viewBox="0 0 40 48" overflow="visible">
-                  <path d="M7 43 L20 6 L33 43 M12.5 30 H27.5" stroke="#1F2A44" strokeWidth="17" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   <path d="M7 43 L20 6 L33 43 M12.5 30 H27.5" stroke="#3A6FE0" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   <g className="jeye">
-                    <circle cx="17.6" cy="14.5" r="2" fill="#1F2A44" />
+                    <circle cx="17.6" cy="14.5" r="2" fill="#2E2A3A" />
                     <circle cx="18.3" cy="13.8" r="0.7" fill="#FFFFFF" />
                   </g>
                   <g className="jeye">
-                    <circle cx="22.4" cy="14.5" r="2" fill="#1F2A44" />
+                    <circle cx="22.4" cy="14.5" r="2" fill="#2E2A3A" />
                     <circle cx="23.099999999999998" cy="13.8" r="0.7" fill="#FFFFFF" />
                   </g>
-                  <path d="M18.1 18.2 Q20 20.29 21.9 18.2" stroke="#1F2A44" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                  <path d="M18.1 18.2 Q20 20.29 21.9 18.2" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
                 </svg>
               </g>
             </g>
@@ -637,17 +661,16 @@ export default function EnglishVillageScreen(props: ScreenProps) {
             <g transform="translate(-256.5 -110)">
               <g transform="translate(226 36) scale(1.85)">
                 <svg width="33" height="40" viewBox="0 0 40 48" overflow="visible">
-                  <path d="M10 6 V42 M10 6 H19 C31 6 31 23 19 23 H10 M19 23 C34 23 34 42 19 42 H10" stroke="#1F2A44" strokeWidth="17" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   <path d="M10 6 V42 M10 6 H19 C31 6 31 23 19 23 H10 M19 23 C34 23 34 42 19 42 H10" stroke="#1E9E7A" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   <g className="jeye">
-                    <circle cx="14.6" cy="22" r="2.3" fill="#1F2A44" />
+                    <circle cx="14.6" cy="22" r="2.3" fill="#2E2A3A" />
                     <circle cx="15.405" cy="21.195" r="0.8049999999999999" fill="#FFFFFF" />
                   </g>
                   <g className="jeye">
-                    <circle cx="21.2" cy="22" r="2.3" fill="#1F2A44" />
+                    <circle cx="21.2" cy="22" r="2.3" fill="#2E2A3A" />
                     <circle cx="22.005" cy="21.195" r="0.8049999999999999" fill="#FFFFFF" />
                   </g>
-                  <path d="M15.7 25 Q17.9 27.42 20.099999999999998 25" stroke="#1F2A44" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                  <path d="M15.7 25 Q17.9 27.42 20.099999999999998 25" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
                 </svg>
               </g>
             </g>
@@ -656,17 +679,16 @@ export default function EnglishVillageScreen(props: ScreenProps) {
             <g transform="translate(-256.5 -110)">
               <g transform="translate(226 36) scale(1.85)">
                 <svg width="33" height="40" viewBox="0 0 40 48" overflow="visible">
-                  <path d="M10 6 V42 M10 6 H19 C31 6 31 23 19 23 H10 M19 23 C34 23 34 42 19 42 H10" stroke="#1F2A44" strokeWidth="17" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   <path d="M10 6 V42 M10 6 H19 C31 6 31 23 19 23 H10 M19 23 C34 23 34 42 19 42 H10" stroke="#1E9E7A" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   <g className="jeye">
-                    <circle cx="14.6" cy="22" r="2.3" fill="#1F2A44" />
+                    <circle cx="14.6" cy="22" r="2.3" fill="#2E2A3A" />
                     <circle cx="15.405" cy="21.195" r="0.8049999999999999" fill="#FFFFFF" />
                   </g>
                   <g className="jeye">
-                    <circle cx="21.2" cy="22" r="2.3" fill="#1F2A44" />
+                    <circle cx="21.2" cy="22" r="2.3" fill="#2E2A3A" />
                     <circle cx="22.005" cy="21.195" r="0.8049999999999999" fill="#FFFFFF" />
                   </g>
-                  <path d="M15.7 25 Q17.9 27.42 20.099999999999998 25" stroke="#1F2A44" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                  <path d="M15.7 25 Q17.9 27.42 20.099999999999998 25" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
                 </svg>
               </g>
             </g>
@@ -675,17 +697,16 @@ export default function EnglishVillageScreen(props: ScreenProps) {
             <g transform="translate(-318.5 -110)">
               <g transform="translate(288 36) scale(1.85)">
                 <svg width="33" height="40" viewBox="0 0 40 48" overflow="visible">
-                  <path d="M32 12 C26 3 9 4 9 24 C9 44 26 45 32 36" stroke="#1F2A44" strokeWidth="17" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   <path d="M32 12 C26 3 9 4 9 24 C9 44 26 45 32 36" stroke="#FFC845" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   <g className="jeye">
-                    <circle cx="15.5" cy="7.6" r="2.3" fill="#1F2A44" />
+                    <circle cx="15.5" cy="7.6" r="2.3" fill="#2E2A3A" />
                     <circle cx="16.305" cy="6.795" r="0.8049999999999999" fill="#FFFFFF" />
                   </g>
                   <g className="jeye">
-                    <circle cx="22.5" cy="6.6" r="2.3" fill="#1F2A44" />
+                    <circle cx="22.5" cy="6.6" r="2.3" fill="#2E2A3A" />
                     <circle cx="23.305" cy="5.795" r="0.8049999999999999" fill="#FFFFFF" />
                   </g>
-                  <path d="M16.8 10.4 Q19 12.82 21.2 10.4" stroke="#1F2A44" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                  <path d="M16.8 10.4 Q19 12.82 21.2 10.4" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
                 </svg>
               </g>
             </g>
@@ -694,17 +715,16 @@ export default function EnglishVillageScreen(props: ScreenProps) {
             <g transform="translate(-318.5 -110)">
               <g transform="translate(288 36) scale(1.85)">
                 <svg width="33" height="40" viewBox="0 0 40 48" overflow="visible">
-                  <path d="M32 12 C26 3 9 4 9 24 C9 44 26 45 32 36" stroke="#1F2A44" strokeWidth="17" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   <path d="M32 12 C26 3 9 4 9 24 C9 44 26 45 32 36" stroke="#FFC845" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   <g className="jeye">
-                    <circle cx="15.5" cy="7.6" r="2.3" fill="#1F2A44" />
+                    <circle cx="15.5" cy="7.6" r="2.3" fill="#2E2A3A" />
                     <circle cx="16.305" cy="6.795" r="0.8049999999999999" fill="#FFFFFF" />
                   </g>
                   <g className="jeye">
-                    <circle cx="22.5" cy="6.6" r="2.3" fill="#1F2A44" />
+                    <circle cx="22.5" cy="6.6" r="2.3" fill="#2E2A3A" />
                     <circle cx="23.305" cy="5.795" r="0.8049999999999999" fill="#FFFFFF" />
                   </g>
-                  <path d="M16.8 10.4 Q19 12.82 21.2 10.4" stroke="#1F2A44" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                  <path d="M16.8 10.4 Q19 12.82 21.2 10.4" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
                 </svg>
               </g>
             </g>

@@ -10,6 +10,9 @@ const load = (n: string): L => lazy(g[`./gen/${n}.tsx`] as () => Promise<{ defau
 const CUSTOM: Record<string, () => Promise<{ default: ComponentType<ScreenProps> }>> = {
   ProblemOp: () => import('./ProblemOpScreen'),
   ProblemThink: () => import('./ProblemThinkScreen'),
+  BakeClear: () => import('./BakeClearScreen'),
+  BreadShelf: () => import('./BreadShelfScreen'),
+  PuzzleClear: () => import('./PuzzleClearScreen'),
 };
 
 const cache = new Map<string, L>();
@@ -19,4 +22,11 @@ export function screenFor(name: string, phone: boolean): L | null {
   if (!g[`./gen/${file}.tsx`]) return null;
   if (!cache.has(file)) cache.set(file, load(file));
   return cache.get(file)!;
+}
+
+/** start loading a screen's code early (so a fade-in has something to show) */
+export function preloadScreen(name: string, phone: boolean) {
+  if (CUSTOM[name]) { void CUSTOM[name](); return; }
+  const f = g[`./gen/${phone ? 'Phone' : ''}${name}.tsx`];
+  if (f) void f();
 }

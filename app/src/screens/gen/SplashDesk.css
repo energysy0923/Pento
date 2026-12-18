@@ -1,0 +1,59 @@
+.dc-SplashDesk{margin:0}
+.dc-SplashDesk .paper{background-color:#F6F3EA;background-image:linear-gradient(rgba(31,42,68,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.07) 1px,transparent 1px);background-size:28px 28px}
+.dc-SplashDesk .h{font-family:'Jua',sans-serif;font-weight:400}
+.dc-SplashDesk .e-smile,.dc-SplashDesk .m-open,.dc-SplashDesk .m-oops,.dc-SplashDesk .m-o,.dc-SplashDesk .m-tng{display:none}
+.dc-SplashDesk .x-smile .e-open,.dc-SplashDesk .x-smile .m-idle,.dc-SplashDesk .x-happy .m-idle,.dc-SplashDesk .x-oops .m-idle{display:none}
+.dc-SplashDesk .x-smile .e-smile,.dc-SplashDesk .x-smile .m-open,.dc-SplashDesk .x-happy .m-open,.dc-SplashDesk .x-oops .m-oops{display:inline}
+.dc-SplashDesk .body{overflow:visible;animation:SplashDesk__bob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-SplashDesk .e-open{transform-box:fill-box;transform-origin:center;animation:SplashDesk__blink 4.2s infinite;animation-delay:var(--d,0s)}
+.dc-SplashDesk .leaf{transform-box:fill-box;transform-origin:50% 100%;animation:SplashDesk__sway 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-SplashDesk .x-happy .body{animation:SplashDesk__jump .7s cubic-bezier(.3,1.6,.5,1) infinite}
+.dc-SplashDesk .x-happy .leaf{animation:SplashDesk__grow .7s ease-out infinite}
+.dc-SplashDesk .x-oops .body{transform-origin:50% 100%;animation:SplashDesk__tilt 2.2s ease-in-out infinite}
+.dc-SplashDesk .cheer .body{animation:SplashDesk__jump .7s cubic-bezier(.3,1.6,.5,1) 2}
+.dc-SplashDesk .cheer .leaf{animation:SplashDesk__grow .7s ease-out 2}
+@keyframes SplashDesk__bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes SplashDesk__blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes SplashDesk__sway{0%,100%{transform:rotate(-20deg) scale(1)}25%{transform:rotate(0deg) scale(1.12,.92)}50%{transform:rotate(20deg) scale(1)}75%{transform:rotate(0deg) scale(.94,1.1)}}
+@keyframes SplashDesk__jump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.92)}55%{transform:translateY(-26px) scale(.96,1.05)}}
+@keyframes SplashDesk__grow{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@keyframes SplashDesk__tilt{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-8deg)}}
+.dc-SplashDesk .talk .body{transform-origin:50% 100%;animation:SplashDesk__wobble 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-SplashDesk .talk .m-idle{animation:SplashDesk__q1 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-SplashDesk .talk .m-open,.dc-SplashDesk .talk .m-o,.dc-SplashDesk .talk .m-tng{display:inline;opacity:0}
+.dc-SplashDesk .talk .m-open{animation:SplashDesk__q2 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-SplashDesk .talk .m-o{animation:SplashDesk__q3 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-SplashDesk .talk .m-tng{animation:SplashDesk__q4 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-SplashDesk .pupil{animation:SplashDesk__look 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes SplashDesk__look{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-3px,0)}46%,62%{transform:translate(3px,-1px)}68%,84%{transform:translate(0,2px)}90%,100%{transform:translate(0,0)}}
+@keyframes SplashDesk__q1{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
+@keyframes SplashDesk__q2{0%,23%{opacity:0}25%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes SplashDesk__q3{0%,48%{opacity:0}50%,73%{opacity:1}75%,100%{opacity:0}}
+@keyframes SplashDesk__q4{0%,73%{opacity:0}75%,98%{opacity:1}100%{opacity:0}}
+@keyframes SplashDesk__wobble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes SplashDesk__mA{0%,20%,45%,70%,100%{opacity:1}22%,43%,72%,95%{opacity:0}}
+@keyframes SplashDesk__mB{0%,20%,45%,70%,100%{opacity:0}22%,43%,72%,95%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-SplashDesk .body,.dc-SplashDesk .e-open,.dc-SplashDesk .leaf,.dc-SplashDesk .m-idle,.dc-SplashDesk .m-open,.dc-SplashDesk .m-o,.dc-SplashDesk .m-tng,.dc-SplashDesk .pupil{animation:none!important}
+.dc-SplashDesk .talk .m-open,.dc-SplashDesk .talk .m-o,.dc-SplashDesk .talk .m-tng{opacity:0}
+.dc-SplashDesk .talk .m-idle{opacity:1}
+}
+.dc-SplashDesk .ib{transform-box:fill-box;transform-origin:50% 100%;animation:SplashDesk__wob 2.4s ease-in-out infinite}
+.dc-SplashDesk .mA{animation:SplashDesk__mA 2.4s infinite}
+.dc-SplashDesk .mB{opacity:0;animation:SplashDesk__mB 2.4s infinite}
+@keyframes SplashDesk__wob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-5deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-4px) rotate(5deg)}}
+@keyframes SplashDesk__mA{0%,20%,45%,70%,100%{opacity:1}22%,43%,72%,95%{opacity:0}}
+@keyframes SplashDesk__mB{0%,20%,45%,70%,100%{opacity:0}22%,43%,72%,95%{opacity:1}}
+.dc-SplashDesk .pop{animation:SplashDesk__pop .7s cubic-bezier(.3,1.6,.5,1) both}
+.dc-SplashDesk .rise{animation:SplashDesk__rise .6s ease-out both;animation-delay:var(--r,.25s)}
+.dc-SplashDesk .draw{stroke-dasharray:100;stroke-dashoffset:100;animation:SplashDesk__draw 1.8s ease-in-out infinite}
+@keyframes SplashDesk__pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes SplashDesk__rise{0%{transform:translateY(16px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes SplashDesk__draw{0%{stroke-dashoffset:100}70%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.dc-SplashDesk .pop,.dc-SplashDesk .rise,.dc-SplashDesk .draw,.dc-SplashDesk .ib,.dc-SplashDesk .mA,.dc-SplashDesk .mB{animation:none!important;stroke-dashoffset:0}
+}
+.dc-SplashDesk .flag{animation:SplashDesk__flag 2.6s ease-in-out infinite alternate;animation-delay:var(--f,0s)}
+@keyframes SplashDesk__flag{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.dc-SplashDesk .lamp{animation:SplashDesk__lamp 3s ease-in-out infinite}
+@keyframes SplashDesk__lamp{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion: reduce){.dc-SplashDesk .flag,.dc-SplashDesk .lamp{animation:none!important}
+}

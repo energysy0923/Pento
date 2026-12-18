@@ -25,7 +25,7 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
   return (
     <div className="dc-root dc-PhoneBreadShelf" style={{ width: 844, height: 390 }}>
       <style>{css}</style>
-      <div style={{"position":"relative","width":"844px","height":"390px","overflow":"hidden","fontFamily":"'Gowun Dodum', sans-serif","color":"#1F2A44"}}>
+      <div style={{"position":"relative","width":"844px","height":"390px","overflow":"hidden","fontFamily":"'Gowun Dodum', sans-serif","color":"#2B3560"}}>
         <svg width="844" height="390" viewBox="0 0 844 390" style={{"position":"absolute","left":"0","top":"0"}}>
           <defs>
             <radialGradient id="gold">
@@ -59,31 +59,31 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
           <rect x="756" y="0" width="18" height="390" fill="#FFE9CC" opacity=".7" />
           <rect x="792" y="0" width="18" height="390" fill="#FFE9CC" opacity=".7" />
           <rect x="828" y="0" width="18" height="390" fill="#FFE9CC" opacity=".7" />
-          <path d="M0 0 H36.7 V21.08 A18.3 12.92 0 0 1 0 21.08 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M36.7 0 H73.4 V21.08 A18.3 12.92 0 0 1 36.7 21.08 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M73.4 0 H110.1 V21.08 A18.3 12.92 0 0 1 73.4 21.08 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M110.1 0 H146.8 V21.08 A18.3 12.92 0 0 1 110.1 21.08 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M146.8 0 H183.5 V21.08 A18.3 12.92 0 0 1 146.8 21.08 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M183.5 0 H220.2 V21.08 A18.3 12.92 0 0 1 183.5 21.08 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M220.2 0 H256.9 V21.08 A18.3 12.92 0 0 1 220.2 21.08 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M256.9 0 H293.6 V21.08 A18.3 12.92 0 0 1 256.9 21.08 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M293.6 0 H330.3 V21.08 A18.3 12.92 0 0 1 293.6 21.08 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M330.3 0 H367 V21.08 A18.3 12.92 0 0 1 330.3 21.08 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M367 0 H403.7 V21.08 A18.3 12.92 0 0 1 367 21.08 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M403.7 0 H440.3 V21.08 A18.3 12.92 0 0 1 403.7 21.08 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M440.3 0 H477 V21.08 A18.3 12.92 0 0 1 440.3 21.08 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M477 0 H513.7 V21.08 A18.3 12.92 0 0 1 477 21.08 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M513.7 0 H550.4 V21.08 A18.3 12.92 0 0 1 513.7 21.08 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M550.4 0 H587.1 V21.08 A18.3 12.92 0 0 1 550.4 21.08 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M587.1 0 H623.8 V21.08 A18.3 12.92 0 0 1 587.1 21.08 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M623.8 0 H660.5 V21.08 A18.3 12.92 0 0 1 623.8 21.08 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M660.5 0 H697.2 V21.08 A18.3 12.92 0 0 1 660.5 21.08 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M697.2 0 H733.9 V21.08 A18.3 12.92 0 0 1 697.2 21.08 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M733.9 0 H770.6 V21.08 A18.3 12.92 0 0 1 733.9 21.08 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M770.6 0 H807.3 V21.08 A18.3 12.92 0 0 1 770.6 21.08 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M807.3 0 H844 V21.08 A18.3 12.92 0 0 1 807.3 21.08 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M111 18 V36 M209 18 V36" stroke="#1F2A44" strokeWidth="3" />
-          <rect x="62" y="36" width="196" height="44" rx="13.2" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M0 0 H36.7 V21.08 A18.3 12.92 0 0 1 0 21.08 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M36.7 0 H73.4 V21.08 A18.3 12.92 0 0 1 36.7 21.08 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M73.4 0 H110.1 V21.08 A18.3 12.92 0 0 1 73.4 21.08 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M110.1 0 H146.8 V21.08 A18.3 12.92 0 0 1 110.1 21.08 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M146.8 0 H183.5 V21.08 A18.3 12.92 0 0 1 146.8 21.08 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M183.5 0 H220.2 V21.08 A18.3 12.92 0 0 1 183.5 21.08 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M220.2 0 H256.9 V21.08 A18.3 12.92 0 0 1 220.2 21.08 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M256.9 0 H293.6 V21.08 A18.3 12.92 0 0 1 256.9 21.08 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M293.6 0 H330.3 V21.08 A18.3 12.92 0 0 1 293.6 21.08 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M330.3 0 H367 V21.08 A18.3 12.92 0 0 1 330.3 21.08 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M367 0 H403.7 V21.08 A18.3 12.92 0 0 1 367 21.08 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M403.7 0 H440.3 V21.08 A18.3 12.92 0 0 1 403.7 21.08 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M440.3 0 H477 V21.08 A18.3 12.92 0 0 1 440.3 21.08 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M477 0 H513.7 V21.08 A18.3 12.92 0 0 1 477 21.08 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M513.7 0 H550.4 V21.08 A18.3 12.92 0 0 1 513.7 21.08 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M550.4 0 H587.1 V21.08 A18.3 12.92 0 0 1 550.4 21.08 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M587.1 0 H623.8 V21.08 A18.3 12.92 0 0 1 587.1 21.08 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M623.8 0 H660.5 V21.08 A18.3 12.92 0 0 1 623.8 21.08 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M660.5 0 H697.2 V21.08 A18.3 12.92 0 0 1 660.5 21.08 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M697.2 0 H733.9 V21.08 A18.3 12.92 0 0 1 697.2 21.08 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M733.9 0 H770.6 V21.08 A18.3 12.92 0 0 1 733.9 21.08 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M770.6 0 H807.3 V21.08 A18.3 12.92 0 0 1 770.6 21.08 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M807.3 0 H844 V21.08 A18.3 12.92 0 0 1 807.3 21.08 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M111 18 V36 M209 18 V36" stroke="#3B2A1E" strokeWidth="3" />
+          <rect x="62" y="36" width="196" height="44" rx="13.2" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
           <g transform="translate(88.4 73.84) scale(0.3142857142857143)">
             <g className="tb" style={{"animationDelay":"-2.12s"}}>
               <g transform="translate(0 0) scale(1)">
@@ -97,21 +97,21 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
                 <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                 <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                 <g className="tbeye">
-                  <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                  <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                 </g>
-                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                 <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
               </g>
             </g>
           </g>
-          <text x="184.2" y="65.92" textAnchor="middle" fontSize="20" fill="#FFFFFF" className="h" stroke="#1F2A44" strokeWidth="2" paintOrder="stroke">
+          <text x="184.2" y="65.92" textAnchor="middle" fontSize="20" fill="#FFFFFF" className="h" stroke="rgba(120, 60, 20, .22)" strokeWidth="2" paintOrder="stroke">
             {"빵 친구 진열장"}
           </text>
-          <rect x="604" y="42" width="226" height="40" rx="20" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+          <rect x="604" y="42" width="226" height="40" rx="20" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
           <g transform="translate(626 76.4) scale(0.26666666666666666)">
             <g className="tb" style={{"animationDelay":"-0.25s"}}>
               <g transform="translate(0 0) scale(1)">
@@ -125,29 +125,29 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
                 <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                 <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                 <g className="tbeye">
-                  <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                  <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                 </g>
-                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                 <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
               </g>
             </g>
           </g>
-          <text x="652" y="68.4" fontSize="16.8" className="h" fill="#1F2A44">
+          <text x="652" y="68.4" fontSize="16.8" className="h" fill="#2B3560">
             <tspan fill="#E8573A">
               {"7"}
             </tspan>
             {" / 30 모았어요"}
           </text>
-          <rect x="17" y="98" width="552" height="290" rx="14" fill="#1F2A44" opacity=".18" />
-          <rect x="14" y="92" width="552" height="290" rx="14" fill="#C98B5A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <rect x="24" y="106" width="532" height="266" rx="8" fill="#FFF7E8" stroke="#1F2A44" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
-          <rect x="24" y="176.66666666666669" width="532" height="18" fill="#E2AA74" stroke="#1F2A44" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
-          <rect x="30" y="111" width="70" height="18" rx="9" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-          <text x="65" y="123.96" textAnchor="middle" fontSize="11.16" className="h" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="1.08" paintOrder="stroke">
+          <rect x="17" y="98" width="552" height="290" rx="14" fill="#2E2A3A" opacity=".18" />
+          <rect x="14" y="92" width="552" height="290" rx="14" fill="#C98B5A" stroke="#956743" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <rect x="24" y="106" width="532" height="266" rx="8" fill="#FFF7E8" stroke="#EADCC8" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+          <rect x="24" y="176.66666666666669" width="532" height="18" fill="#E2AA74" stroke="#a77e56" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+          <rect x="30" y="111" width="70" height="18" rx="9" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+          <text x="65" y="123.96" textAnchor="middle" fontSize="11.16" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="1.08" paintOrder="stroke">
             {"① 수 세기"}
           </text>
           <circle cx="77.2" cy="156.42666666666668" r="28.16" fill="url(#gold)" className="halo" />
@@ -172,26 +172,26 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
                   <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                   <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                   <g className="tbeye">
-                    <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                    <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                     <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                    <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                    <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                     <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                   </g>
-                  <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                  <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                   <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                   <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 </g>
               </g>
             </g>
           </g>
-          <text x="77.2" y="189.6266666666667" textAnchor="middle" fontSize="10" className="h" fill="#1F2A44">
+          <text x="77.2" y="189.6266666666667" textAnchor="middle" fontSize="10" className="h" fill="#2B3560">
             {"식빵 ★"}
           </text>
           <g className={`slot ${v.cls_danpat}`}>
             <ellipse className="pick" cx="183.60000000000002" cy="174.66666666666669" rx="44.688" ry="7" fill="#FFE14D" />
           </g>
           <g transform="translate(183.6 175.7) scale(0.44)">
-            <ellipse cx="0" cy="-40" rx="48" ry="38" fill="#C7783A" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+            <ellipse cx="0" cy="-40" rx="48" ry="38" fill="#C7783A" stroke="#93592b" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
             <ellipse cx="-16" cy="-62" rx="17" ry="7" fill="#E39A55" transform="rotate(-14 -16 -62)" />
             <g fill="#FFF3D6">
               <ellipse cx="-4" cy="-70" rx="2.4" ry="1.4" transform="rotate(30 -4 -70)" />
@@ -199,15 +199,15 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
               <ellipse cx="2" cy="-64" rx="2.4" ry="1.4" transform="rotate(30 2 -64)" />
               <ellipse cx="14" cy="-66" rx="2.4" ry="1.4" transform="rotate(30 14 -66)" />
             </g>
-            <circle cx="-9.9" cy="-34" r="3.8" fill="#1F2A44" />
+            <circle cx="-9.9" cy="-34" r="3.8" fill="#2E2A3A" />
             <circle cx="-8.8" cy="-35.4" r="1.4" fill="#fff" />
-            <circle cx="9.9" cy="-34" r="3.8" fill="#1F2A44" />
+            <circle cx="9.9" cy="-34" r="3.8" fill="#2E2A3A" />
             <circle cx="11" cy="-35.4" r="1.4" fill="#fff" />
-            <path d="M-4.5 -26.8 Q0 -21.8 4.5 -26.8" fill="none" stroke="#1F2A44" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M-4.5 -26.8 Q0 -21.8 4.5 -26.8" fill="none" stroke="#3B2A1E" strokeWidth="2.5" strokeLinecap="round" />
             <ellipse cx="-17.1" cy="-25.9" rx="4.5" ry="2.7" fill="#FF8FA3" opacity=".85" />
             <ellipse cx="17.1" cy="-25.9" rx="4.5" ry="2.7" fill="#FF8FA3" opacity=".85" />
           </g>
-          <text x="183.60000000000002" y="189.6266666666667" textAnchor="middle" fontSize="10" className="h" fill="#1F2A44">
+          <text x="183.60000000000002" y="189.6266666666667" textAnchor="middle" fontSize="10" className="h" fill="#2B3560">
             {"단팥빵"}
           </text>
           <g className={`slot ${v.cls_melon}`}>
@@ -219,17 +219,17 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
             </clipPath>
             <path d="M-50 -4 C-52 -80 52 -80 50 -4 Q0 5 -50 -4 Z" fill="#F4E58C" />
             <path clipPath="url(#ml2)" d="M-138 -84 L-54 4 M-38 -84 L-122 4 M-116 -84 L-32 4 M-16 -84 L-100 4 M-94 -84 L-10 4 M6 -84 L-78 4 M-72 -84 L12 4 M28 -84 L-56 4 M-50 -84 L34 4 M50 -84 L-34 4 M-28 -84 L56 4 M72 -84 L-12 4 M-6 -84 L78 4 M94 -84 L10 4 M16 -84 L100 4 M116 -84 L32 4 M38 -84 L122 4 M138 -84 L54 4 " stroke="#D8C45A" strokeWidth="3" />
-            <path d="M-50 -4 C-52 -80 52 -80 50 -4 Q0 5 -50 -4 Z" fill="none" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M-50 -4 C-52 -80 52 -80 50 -4 Q0 5 -50 -4 Z" fill="none" stroke="#3B2A1E" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
             <path d="M-30 -56 Q-18 -66 -4 -68" stroke="#FFFBD8" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <circle cx="-9.9" cy="-28" r="3.8" fill="#1F2A44" />
+            <circle cx="-9.9" cy="-28" r="3.8" fill="#2E2A3A" />
             <circle cx="-8.8" cy="-29.4" r="1.4" fill="#fff" />
-            <circle cx="9.9" cy="-28" r="3.8" fill="#1F2A44" />
+            <circle cx="9.9" cy="-28" r="3.8" fill="#2E2A3A" />
             <circle cx="11" cy="-29.4" r="1.4" fill="#fff" />
-            <path d="M-4.5 -20.8 Q0 -15.8 4.5 -20.8" fill="none" stroke="#1F2A44" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M-4.5 -20.8 Q0 -15.8 4.5 -20.8" fill="none" stroke="#3B2A1E" strokeWidth="2.5" strokeLinecap="round" />
             <ellipse cx="-17.1" cy="-19.9" rx="4.5" ry="2.7" fill="#FF8FA3" opacity=".85" />
             <ellipse cx="17.1" cy="-19.9" rx="4.5" ry="2.7" fill="#FF8FA3" opacity=".85" />
           </g>
-          <text x="290" y="189.6266666666667" textAnchor="middle" fontSize="10" className="h" fill="#1F2A44">
+          <text x="290" y="189.6266666666667" textAnchor="middle" fontSize="10" className="h" fill="#2B3560">
             {"멜론빵"}
           </text>
           <g className={`slot ${v.cls_sora}`}>
@@ -238,47 +238,47 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
           <g transform="translate(396.4 175.7) scale(0.44)">
             <path d="M-54 -18 L30 -74 L30 -6 Z" fill="#E3A050" strokeLinejoin="round" />
             <path d="M-30 -34 Q-22 -24.3 -30 -14.6 M-8 -48.7 Q0 -30 -8 -11.4 M14 -63.3 Q22 -35.8 14 -8.3 " stroke="#C47A30" strokeWidth="3.5" fill="none" />
-            <path d="M-54 -18 L30 -74 M-54 -18 L30 -6" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" fill="none" />
-            <ellipse cx="32" cy="-40" rx="16" ry="34" fill="#E3A050" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-            <ellipse cx="34" cy="-40" rx="11" ry="27" fill="#7A4A2A" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M-54 -18 L30 -74 M-54 -18 L30 -6" stroke="#3B2A1E" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" fill="none" />
+            <ellipse cx="32" cy="-40" rx="16" ry="34" fill="#E3A050" stroke="#a8763b" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+            <ellipse cx="34" cy="-40" rx="11" ry="27" fill="#7A4A2A" stroke="#5a371f" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
             <path d="M30 -56 Q40 -48 31 -40 Q24 -32 34 -24" stroke="#A86A42" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <circle cx="-11.9" cy="-38" r="3" fill="#1F2A44" />
+            <circle cx="-11.9" cy="-38" r="3" fill="#2E2A3A" />
             <circle cx="-11.1" cy="-39.2" r="1.1" fill="#fff" />
-            <circle cx="3.9" cy="-38" r="3" fill="#1F2A44" />
+            <circle cx="3.9" cy="-38" r="3" fill="#2E2A3A" />
             <circle cx="4.8" cy="-39.2" r="1.1" fill="#fff" />
-            <path d="M-7.6 -32.2 Q-4 -28.3 -0.4 -32.2" fill="none" stroke="#1F2A44" strokeWidth="2" strokeLinecap="round" />
+            <path d="M-7.6 -32.2 Q-4 -28.3 -0.4 -32.2" fill="none" stroke="#3B2A1E" strokeWidth="2" strokeLinecap="round" />
             <ellipse cx="-17.7" cy="-31.5" rx="3.6" ry="2.2" fill="#FF8FA3" opacity=".85" />
             <ellipse cx="9.7" cy="-31.5" rx="3.6" ry="2.2" fill="#FF8FA3" opacity=".85" />
           </g>
-          <text x="396.40000000000003" y="189.6266666666667" textAnchor="middle" fontSize="10" className="h" fill="#1F2A44">
+          <text x="396.40000000000003" y="189.6266666666667" textAnchor="middle" fontSize="10" className="h" fill="#2B3560">
             {"소라빵"}
           </text>
           <g className={`slot ${v.cls_donut}`}>
             <ellipse className="pick" cx="502.8" cy="174.66666666666669" rx="44.688" ry="7" fill="#FFE14D" />
           </g>
           <g transform="translate(502.8 175.7) scale(0.44)">
-            <path d="M-44 -46 a44 44 0 1 0 88 0 a44 44 0 1 0 -88 0 Z M-14 -46 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0 Z" fill="#E7A35A" fillRule="evenodd" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-            <path d="M-37 -46 a37 37 0 1 0 74 0 a37 37 0 1 0 -74 0 Z M-19 -46 a19 19 0 1 1 38 0 a19 19 0 1 1 -38 0 Z" fill="#FF9EC4" fillRule="evenodd" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M-44 -46 a44 44 0 1 0 88 0 a44 44 0 1 0 -88 0 Z M-14 -46 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0 Z" fill="#E7A35A" fillRule="evenodd" stroke="#ab7943" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M-37 -46 a37 37 0 1 0 74 0 a37 37 0 1 0 -74 0 Z M-19 -46 a19 19 0 1 1 38 0 a19 19 0 1 1 -38 0 Z" fill="#FF9EC4" fillRule="evenodd" stroke="#bd7591" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
             <rect x="-28" y="-71.6" width="8" height="3.2" rx="1.6" fill="#5BC0EB" transform="rotate(30 -24 -70)" />
             <rect x="-10" y="-81.6" width="8" height="3.2" rx="1.6" fill="#FFE14D" transform="rotate(-20 -6 -80)" />
             <rect x="12" y="-77.6" width="8" height="3.2" rx="1.6" fill="#A6D84A" transform="rotate(50 16 -76)" />
             <rect x="26" y="-61.6" width="8" height="3.2" rx="1.6" fill="#FFFFFF" transform="rotate(-40 30 -60)" />
             <rect x="-36" y="-51.6" width="8" height="3.2" rx="1.6" fill="#FFE14D" transform="rotate(70 -32 -50)" />
             <rect x="24" y="-41.6" width="8" height="3.2" rx="1.6" fill="#5BC0EB" transform="rotate(10 28 -40)" />
-            <circle cx="-6.8" cy="-16" r="2.6" fill="#1F2A44" />
+            <circle cx="-6.8" cy="-16" r="2.6" fill="#2E2A3A" />
             <circle cx="-6.1" cy="-17" r="0.9" fill="#fff" />
-            <circle cx="6.8" cy="-16" r="2.6" fill="#1F2A44" />
+            <circle cx="6.8" cy="-16" r="2.6" fill="#2E2A3A" />
             <circle cx="7.6" cy="-17" r="0.9" fill="#fff" />
-            <path d="M-3.1 -11 Q0 -7.6 3.1 -11" fill="none" stroke="#1F2A44" strokeWidth="1.7" strokeLinecap="round" />
+            <path d="M-3.1 -11 Q0 -7.6 3.1 -11" fill="none" stroke="#3B2A1E" strokeWidth="1.7" strokeLinecap="round" />
             <ellipse cx="-11.8" cy="-10.4" rx="3.1" ry="1.9" fill="#FF8FA3" opacity=".85" />
             <ellipse cx="11.8" cy="-10.4" rx="3.1" ry="1.9" fill="#FF8FA3" opacity=".85" />
           </g>
-          <text x="502.8" y="189.6266666666667" textAnchor="middle" fontSize="10" className="h" fill="#1F2A44">
+          <text x="502.8" y="189.6266666666667" textAnchor="middle" fontSize="10" className="h" fill="#2B3560">
             {"도넛"}
           </text>
-          <rect x="24" y="265.33333333333337" width="532" height="18" fill="#E2AA74" stroke="#1F2A44" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
-          <rect x="30" y="199.66666666666669" width="70" height="18" rx="9" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-          <text x="65" y="212.6266666666667" textAnchor="middle" fontSize="11.16" className="h" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="1.08" paintOrder="stroke">
+          <rect x="24" y="265.33333333333337" width="532" height="18" fill="#E2AA74" stroke="#a77e56" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+          <rect x="30" y="199.66666666666669" width="70" height="18" rx="9" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+          <text x="65" y="212.6266666666667" textAnchor="middle" fontSize="11.16" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="1.08" paintOrder="stroke">
             {"② 덧셈"}
           </text>
           <g className={`slot ${v.cls_baguette}`}>
@@ -286,20 +286,20 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
           </g>
           <g transform="translate(77.2 264.3) scale(0.44)">
             <g transform="rotate(-16 0 -36)">
-              <rect x="-62" y="-54" width="124" height="36" rx="18" fill="#E2A055" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+              <rect x="-62" y="-54" width="124" height="36" rx="18" fill="#E2A055" stroke="#a7763f" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
               <path d="M-42 -44 Q-32 -40 -22 -28" stroke="#F6CF8E" strokeWidth="5" fill="none" strokeLinecap="round" />
               <path d="M-12 -44 Q-2 -40 8 -28" stroke="#F6CF8E" strokeWidth="5" fill="none" strokeLinecap="round" />
               <path d="M18 -44 Q28 -40 38 -28" stroke="#F6CF8E" strokeWidth="5" fill="none" strokeLinecap="round" />
             </g>
-            <circle cx="-7.7" cy="-36" r="2.9" fill="#1F2A44" />
+            <circle cx="-7.7" cy="-36" r="2.9" fill="#2E2A3A" />
             <circle cx="-6.9" cy="-37.1" r="1" fill="#fff" />
-            <circle cx="7.7" cy="-36" r="2.9" fill="#1F2A44" />
+            <circle cx="7.7" cy="-36" r="2.9" fill="#2E2A3A" />
             <circle cx="8.5" cy="-37.1" r="1" fill="#fff" />
-            <path d="M-3.5 -30.4 Q0 -26.5 3.5 -30.4" fill="none" stroke="#1F2A44" strokeWidth="2" strokeLinecap="round" />
+            <path d="M-3.5 -30.4 Q0 -26.5 3.5 -30.4" fill="none" stroke="#3B2A1E" strokeWidth="2" strokeLinecap="round" />
             <ellipse cx="-13.3" cy="-29.7" rx="3.5" ry="2.1" fill="#FF8FA3" opacity=".85" />
             <ellipse cx="13.3" cy="-29.7" rx="3.5" ry="2.1" fill="#FF8FA3" opacity=".85" />
           </g>
-          <text x="77.2" y="278.29333333333335" textAnchor="middle" fontSize="10" className="h" fill="#1F2A44">
+          <text x="77.2" y="278.29333333333335" textAnchor="middle" fontSize="10" className="h" fill="#2B3560">
             {"바게트"}
           </text>
           <g className={`slot ${v.cls_croissant}`}>
@@ -307,34 +307,34 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
           </g>
           <g className="newh">
             <g transform="translate(183.6 264.3) scale(0.44)">
-              <ellipse cx="-48" cy="-16" rx="11" ry="16" transform="rotate(-58 -48 -16)" fill="#E8A048" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-              <ellipse cx="48" cy="-16" rx="11" ry="16" transform="rotate(58 48 -16)" fill="#E8A048" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-              <ellipse cx="-28" cy="-28" rx="17" ry="23" transform="rotate(-30 -28 -28)" fill="#E8A048" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-              <ellipse cx="28" cy="-28" rx="17" ry="23" transform="rotate(30 28 -28)" fill="#E8A048" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-              <ellipse cx="0" cy="-36" rx="22" ry="28" transform="rotate(0 0 -36)" fill="#E8A048" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+              <ellipse cx="-48" cy="-16" rx="11" ry="16" transform="rotate(-58 -48 -16)" fill="#E8A048" stroke="#ac7635" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+              <ellipse cx="48" cy="-16" rx="11" ry="16" transform="rotate(58 48 -16)" fill="#E8A048" stroke="#ac7635" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+              <ellipse cx="-28" cy="-28" rx="17" ry="23" transform="rotate(-30 -28 -28)" fill="#E8A048" stroke="#ac7635" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+              <ellipse cx="28" cy="-28" rx="17" ry="23" transform="rotate(30 28 -28)" fill="#E8A048" stroke="#ac7635" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+              <ellipse cx="0" cy="-36" rx="22" ry="28" transform="rotate(0 0 -36)" fill="#E8A048" stroke="#ac7635" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
               <path d="M-34 -42 Q-28 -30 -34 -16 M34 -42 Q28 -30 34 -16" stroke="#C47A30" strokeWidth="3" fill="none" strokeLinecap="round" />
               <path d="M-12 -66 Q-4 -70 6 -68" stroke="#FFD89A" strokeWidth="5" fill="none" strokeLinecap="round" />
-              <circle cx="-8.6" cy="-32" r="3.3" fill="#1F2A44" />
+              <circle cx="-8.6" cy="-32" r="3.3" fill="#2E2A3A" />
               <circle cx="-7.6" cy="-33.2" r="1.2" fill="#fff" />
-              <circle cx="8.6" cy="-32" r="3.3" fill="#1F2A44" />
+              <circle cx="8.6" cy="-32" r="3.3" fill="#2E2A3A" />
               <circle cx="9.5" cy="-33.2" r="1.2" fill="#fff" />
-              <path d="M-3.9 -25.8 Q0 -21.5 3.9 -25.8" fill="none" stroke="#1F2A44" strokeWidth="2.2" strokeLinecap="round" />
+              <path d="M-3.9 -25.8 Q0 -21.5 3.9 -25.8" fill="none" stroke="#3B2A1E" strokeWidth="2.2" strokeLinecap="round" />
               <ellipse cx="-14.8" cy="-25" rx="3.9" ry="2.3" fill="#FF8FA3" opacity=".85" />
               <ellipse cx="14.8" cy="-25" rx="3.9" ry="2.3" fill="#FF8FA3" opacity=".85" />
             </g>
           </g>
           <g className="badge">
-            <path d="M229.5 212.7 L224.8 216.5 L225.4 222.6 L219.3 221.9 L215.5 226.7 L211.7 221.9 L205.6 222.6 L206.3 216.5 L201.5 212.7 L206.3 208.8 L205.6 202.8 L211.7 203.4 L215.5 198.7 L219.3 203.4 L225.4 202.8 L224.8 208.8 Z" fill="#FFE14D" stroke="#1F2A44" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M229.5 212.7 L224.8 216.5 L225.4 222.6 L219.3 221.9 L215.5 226.7 L211.7 221.9 L205.6 222.6 L206.3 216.5 L201.5 212.7 L206.3 208.8 L205.6 202.8 L211.7 203.4 L215.5 198.7 L219.3 203.4 L225.4 202.8 L224.8 208.8 Z" fill="#FFE14D" stroke="#bda739" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
             <text x="215.52000000000004" y="215.66666666666669" textAnchor="middle" fontSize="8" className="h" fill="#E8573A">
               {"NEW"}
             </text>
           </g>
-          <text x="183.60000000000002" y="278.29333333333335" textAnchor="middle" fontSize="10" className="h" fill="#1F2A44">
+          <text x="183.60000000000002" y="278.29333333333335" textAnchor="middle" fontSize="10" className="h" fill="#2B3560">
             {"크루아상"}
           </text>
           <g style={{"filter":"brightness(0)","opacity":".14"}}>
             <g transform="translate(290 264.3) scale(0.44)">
-              <path d="M-26 -10 C-62 -30 -54 -88 -14 -78 C8 -72 10 -46 0 -34 C-10 -46 -8 -72 14 -78 C54 -88 62 -30 26 -10 M-26 -10 L14 -42 M26 -10 L-14 -42" stroke="#1F2A44" strokeWidth="24" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M-26 -10 C-62 -30 -54 -88 -14 -78 C8 -72 10 -46 0 -34 C-10 -46 -8 -72 14 -78 C54 -88 62 -30 26 -10 M-26 -10 L14 -42 M26 -10 L-14 -42" stroke="rgba(160, 110, 60, .28)" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M-26 -10 C-62 -30 -54 -88 -14 -78 C8 -72 10 -46 0 -34 C-10 -46 -8 -72 14 -78 C54 -88 62 -30 26 -10 M-26 -10 L14 -42 M26 -10 L-14 -42" stroke="#C7783A" strokeWidth="17" fill="none" strokeLinecap="round" strokeLinejoin="round" />
             </g>
           </g>
@@ -346,7 +346,7 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
           </text>
           <g style={{"filter":"brightness(0)","opacity":".14"}}>
             <g transform="translate(396.4 264.3) scale(0.44)">
-              <rect x="-44" y="-80" width="88" height="76" rx="16" fill="#F0B35A" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+              <rect x="-44" y="-80" width="88" height="76" rx="16" fill="#F0B35A" stroke="#b28443" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
               <path d="M-22 -76 V-8" stroke="#C98B3A" strokeWidth="3" />
               <path d="M0 -76 V-8" stroke="#C98B3A" strokeWidth="3" />
               <path d="M22 -76 V-8" stroke="#C98B3A" strokeWidth="3" />
@@ -363,7 +363,7 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
           </text>
           <g style={{"filter":"brightness(0)","opacity":".14"}}>
             <g transform="translate(502.8 264.3) scale(0.44)">
-              <path d="M-48 -8 C-48 -74 48 -74 48 -8 Q0 2 -48 -8 Z" fill="#F2C266" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+              <path d="M-48 -8 C-48 -74 48 -74 48 -8 Q0 2 -48 -8 Z" fill="#F2C266" stroke="#b3904b" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
             </g>
           </g>
           <text x="502.8" y="244.05333333333337" textAnchor="middle" fontSize="20" className="h" fill="#C9A27A">
@@ -372,9 +372,9 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
           <text x="502.8" y="278.29333333333335" textAnchor="middle" fontSize="10" className="h" fill="#B9A58C">
             {"???"}
           </text>
-          <rect x="24" y="354.00000000000006" width="532" height="18" fill="#E2AA74" stroke="#1F2A44" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
-          <rect x="30" y="288.33333333333337" width="70" height="18" rx="9" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-          <text x="65" y="301.29333333333335" textAnchor="middle" fontSize="11.16" className="h" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="1.08" paintOrder="stroke">
+          <rect x="24" y="354.00000000000006" width="532" height="18" fill="#E2AA74" stroke="#a77e56" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+          <rect x="30" y="288.33333333333337" width="70" height="18" rx="9" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+          <text x="65" y="301.29333333333335" textAnchor="middle" fontSize="11.16" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="1.08" paintOrder="stroke">
             {"③ 뺄셈"}
           </text>
           <rect x="45.28" y="304.3466666666667" width="63.84" height="44.333333333333336" rx="8" fill="none" stroke="#D9C2A2" strokeWidth="2" strokeDasharray="5 4" />
@@ -413,8 +413,8 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
             {"???"}
           </text>
           <path d="M66.56 106 L34.64 372 M321.92 106 L290 372" stroke="#FFFFFF" strokeOpacity=".28" strokeWidth="6" />
-          <rect x="580" y="95" width="252" height="214" rx="14" fill="#1F2A44" opacity=".16" />
-          <rect x="578" y="92" width="252" height="214" rx="14" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+          <rect x="580" y="95" width="252" height="214" rx="14" fill="#2E2A3A" opacity=".16" />
+          <rect x="578" y="92" width="252" height="214" rx="14" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
           {v.show_sik ? (<>
             <g>
               <ellipse cx="704" cy="202" rx="80.64" ry="7" fill="#FFE9CC" />
@@ -437,19 +437,19 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
                       <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                       <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                       <g className="tbeye">
-                        <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                        <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                         <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                        <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                        <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                         <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                       </g>
-                      <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                      <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                       <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                       <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                     </g>
                   </g>
                 </g>
               </g>
-              <text x="704" y="232" textAnchor="middle" fontSize="20" className="h" fill="#1F2A44">
+              <text x="704" y="232" textAnchor="middle" fontSize="20" className="h" fill="#2B3560">
                 {"식빵"}
               </text>
               <text x="704" y="252" textAnchor="middle" fontSize="11" fill="#7A7F8C">
@@ -464,7 +464,7 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
             <g>
               <ellipse cx="704" cy="202" rx="80.64" ry="7" fill="#FFE9CC" />
               <g transform="translate(704 202) scale(0.9)">
-                <ellipse cx="0" cy="-40" rx="48" ry="38" fill="#C7783A" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+                <ellipse cx="0" cy="-40" rx="48" ry="38" fill="#C7783A" stroke="#93592b" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
                 <ellipse cx="-16" cy="-62" rx="17" ry="7" fill="#E39A55" transform="rotate(-14 -16 -62)" />
                 <g fill="#FFF3D6">
                   <ellipse cx="-4" cy="-70" rx="2.4" ry="1.4" transform="rotate(30 -4 -70)" />
@@ -472,15 +472,15 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
                   <ellipse cx="2" cy="-64" rx="2.4" ry="1.4" transform="rotate(30 2 -64)" />
                   <ellipse cx="14" cy="-66" rx="2.4" ry="1.4" transform="rotate(30 14 -66)" />
                 </g>
-                <circle cx="-9.9" cy="-34" r="3.8" fill="#1F2A44" />
+                <circle cx="-9.9" cy="-34" r="3.8" fill="#2E2A3A" />
                 <circle cx="-8.8" cy="-35.4" r="1.4" fill="#fff" />
-                <circle cx="9.9" cy="-34" r="3.8" fill="#1F2A44" />
+                <circle cx="9.9" cy="-34" r="3.8" fill="#2E2A3A" />
                 <circle cx="11" cy="-35.4" r="1.4" fill="#fff" />
-                <path d="M-4.5 -26.8 Q0 -21.8 4.5 -26.8" fill="none" stroke="#1F2A44" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M-4.5 -26.8 Q0 -21.8 4.5 -26.8" fill="none" stroke="#3B2A1E" strokeWidth="2.5" strokeLinecap="round" />
                 <ellipse cx="-17.1" cy="-25.9" rx="4.5" ry="2.7" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="17.1" cy="-25.9" rx="4.5" ry="2.7" fill="#FF8FA3" opacity=".85" />
               </g>
-              <text x="704" y="232" textAnchor="middle" fontSize="20" className="h" fill="#1F2A44">
+              <text x="704" y="232" textAnchor="middle" fontSize="20" className="h" fill="#2B3560">
                 {"단팥빵"}
               </text>
               <text x="704" y="252" textAnchor="middle" fontSize="11" fill="#7A7F8C">
@@ -497,17 +497,17 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
                 </clipPath>
                 <path d="M-50 -4 C-52 -80 52 -80 50 -4 Q0 5 -50 -4 Z" fill="#F4E58C" />
                 <path clipPath="url(#ml3)" d="M-138 -84 L-54 4 M-38 -84 L-122 4 M-116 -84 L-32 4 M-16 -84 L-100 4 M-94 -84 L-10 4 M6 -84 L-78 4 M-72 -84 L12 4 M28 -84 L-56 4 M-50 -84 L34 4 M50 -84 L-34 4 M-28 -84 L56 4 M72 -84 L-12 4 M-6 -84 L78 4 M94 -84 L10 4 M16 -84 L100 4 M116 -84 L32 4 M38 -84 L122 4 M138 -84 L54 4 " stroke="#D8C45A" strokeWidth="3" />
-                <path d="M-50 -4 C-52 -80 52 -80 50 -4 Q0 5 -50 -4 Z" fill="none" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M-50 -4 C-52 -80 52 -80 50 -4 Q0 5 -50 -4 Z" fill="none" stroke="#3B2A1E" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
                 <path d="M-30 -56 Q-18 -66 -4 -68" stroke="#FFFBD8" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <circle cx="-9.9" cy="-28" r="3.8" fill="#1F2A44" />
+                <circle cx="-9.9" cy="-28" r="3.8" fill="#2E2A3A" />
                 <circle cx="-8.8" cy="-29.4" r="1.4" fill="#fff" />
-                <circle cx="9.9" cy="-28" r="3.8" fill="#1F2A44" />
+                <circle cx="9.9" cy="-28" r="3.8" fill="#2E2A3A" />
                 <circle cx="11" cy="-29.4" r="1.4" fill="#fff" />
-                <path d="M-4.5 -20.8 Q0 -15.8 4.5 -20.8" fill="none" stroke="#1F2A44" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M-4.5 -20.8 Q0 -15.8 4.5 -20.8" fill="none" stroke="#3B2A1E" strokeWidth="2.5" strokeLinecap="round" />
                 <ellipse cx="-17.1" cy="-19.9" rx="4.5" ry="2.7" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="17.1" cy="-19.9" rx="4.5" ry="2.7" fill="#FF8FA3" opacity=".85" />
               </g>
-              <text x="704" y="232" textAnchor="middle" fontSize="20" className="h" fill="#1F2A44">
+              <text x="704" y="232" textAnchor="middle" fontSize="20" className="h" fill="#2B3560">
                 {"멜론빵"}
               </text>
               <text x="704" y="252" textAnchor="middle" fontSize="11" fill="#7A7F8C">
@@ -521,19 +521,19 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
               <g transform="translate(704 202) scale(0.9)">
                 <path d="M-54 -18 L30 -74 L30 -6 Z" fill="#E3A050" strokeLinejoin="round" />
                 <path d="M-30 -34 Q-22 -24.3 -30 -14.6 M-8 -48.7 Q0 -30 -8 -11.4 M14 -63.3 Q22 -35.8 14 -8.3 " stroke="#C47A30" strokeWidth="3.5" fill="none" />
-                <path d="M-54 -18 L30 -74 M-54 -18 L30 -6" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" fill="none" />
-                <ellipse cx="32" cy="-40" rx="16" ry="34" fill="#E3A050" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-                <ellipse cx="34" cy="-40" rx="11" ry="27" fill="#7A4A2A" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M-54 -18 L30 -74 M-54 -18 L30 -6" stroke="#3B2A1E" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" fill="none" />
+                <ellipse cx="32" cy="-40" rx="16" ry="34" fill="#E3A050" stroke="#a8763b" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <ellipse cx="34" cy="-40" rx="11" ry="27" fill="#7A4A2A" stroke="#5a371f" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
                 <path d="M30 -56 Q40 -48 31 -40 Q24 -32 34 -24" stroke="#A86A42" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <circle cx="-11.9" cy="-38" r="3" fill="#1F2A44" />
+                <circle cx="-11.9" cy="-38" r="3" fill="#2E2A3A" />
                 <circle cx="-11.1" cy="-39.2" r="1.1" fill="#fff" />
-                <circle cx="3.9" cy="-38" r="3" fill="#1F2A44" />
+                <circle cx="3.9" cy="-38" r="3" fill="#2E2A3A" />
                 <circle cx="4.8" cy="-39.2" r="1.1" fill="#fff" />
-                <path d="M-7.6 -32.2 Q-4 -28.3 -0.4 -32.2" fill="none" stroke="#1F2A44" strokeWidth="2" strokeLinecap="round" />
+                <path d="M-7.6 -32.2 Q-4 -28.3 -0.4 -32.2" fill="none" stroke="#3B2A1E" strokeWidth="2" strokeLinecap="round" />
                 <ellipse cx="-17.7" cy="-31.5" rx="3.6" ry="2.2" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="9.7" cy="-31.5" rx="3.6" ry="2.2" fill="#FF8FA3" opacity=".85" />
               </g>
-              <text x="704" y="232" textAnchor="middle" fontSize="20" className="h" fill="#1F2A44">
+              <text x="704" y="232" textAnchor="middle" fontSize="20" className="h" fill="#2B3560">
                 {"소라빵"}
               </text>
               <text x="704" y="252" textAnchor="middle" fontSize="11" fill="#7A7F8C">
@@ -545,23 +545,23 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
             <g>
               <ellipse cx="704" cy="202" rx="80.64" ry="7" fill="#FFE9CC" />
               <g transform="translate(704 202) scale(0.9)">
-                <path d="M-44 -46 a44 44 0 1 0 88 0 a44 44 0 1 0 -88 0 Z M-14 -46 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0 Z" fill="#E7A35A" fillRule="evenodd" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-                <path d="M-37 -46 a37 37 0 1 0 74 0 a37 37 0 1 0 -74 0 Z M-19 -46 a19 19 0 1 1 38 0 a19 19 0 1 1 -38 0 Z" fill="#FF9EC4" fillRule="evenodd" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M-44 -46 a44 44 0 1 0 88 0 a44 44 0 1 0 -88 0 Z M-14 -46 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0 Z" fill="#E7A35A" fillRule="evenodd" stroke="#ab7943" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M-37 -46 a37 37 0 1 0 74 0 a37 37 0 1 0 -74 0 Z M-19 -46 a19 19 0 1 1 38 0 a19 19 0 1 1 -38 0 Z" fill="#FF9EC4" fillRule="evenodd" stroke="#bd7591" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
                 <rect x="-28" y="-71.6" width="8" height="3.2" rx="1.6" fill="#5BC0EB" transform="rotate(30 -24 -70)" />
                 <rect x="-10" y="-81.6" width="8" height="3.2" rx="1.6" fill="#FFE14D" transform="rotate(-20 -6 -80)" />
                 <rect x="12" y="-77.6" width="8" height="3.2" rx="1.6" fill="#A6D84A" transform="rotate(50 16 -76)" />
                 <rect x="26" y="-61.6" width="8" height="3.2" rx="1.6" fill="#FFFFFF" transform="rotate(-40 30 -60)" />
                 <rect x="-36" y="-51.6" width="8" height="3.2" rx="1.6" fill="#FFE14D" transform="rotate(70 -32 -50)" />
                 <rect x="24" y="-41.6" width="8" height="3.2" rx="1.6" fill="#5BC0EB" transform="rotate(10 28 -40)" />
-                <circle cx="-6.8" cy="-16" r="2.6" fill="#1F2A44" />
+                <circle cx="-6.8" cy="-16" r="2.6" fill="#2E2A3A" />
                 <circle cx="-6.1" cy="-17" r="0.9" fill="#fff" />
-                <circle cx="6.8" cy="-16" r="2.6" fill="#1F2A44" />
+                <circle cx="6.8" cy="-16" r="2.6" fill="#2E2A3A" />
                 <circle cx="7.6" cy="-17" r="0.9" fill="#fff" />
-                <path d="M-3.1 -11 Q0 -7.6 3.1 -11" fill="none" stroke="#1F2A44" strokeWidth="1.7" strokeLinecap="round" />
+                <path d="M-3.1 -11 Q0 -7.6 3.1 -11" fill="none" stroke="#3B2A1E" strokeWidth="1.7" strokeLinecap="round" />
                 <ellipse cx="-11.8" cy="-10.4" rx="3.1" ry="1.9" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="11.8" cy="-10.4" rx="3.1" ry="1.9" fill="#FF8FA3" opacity=".85" />
               </g>
-              <text x="704" y="232" textAnchor="middle" fontSize="20" className="h" fill="#1F2A44">
+              <text x="704" y="232" textAnchor="middle" fontSize="20" className="h" fill="#2B3560">
                 {"도넛"}
               </text>
               <text x="704" y="252" textAnchor="middle" fontSize="11" fill="#7A7F8C">
@@ -574,20 +574,20 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
               <ellipse cx="704" cy="202" rx="80.64" ry="7" fill="#FFE9CC" />
               <g transform="translate(704 202) scale(0.9)">
                 <g transform="rotate(-16 0 -36)">
-                  <rect x="-62" y="-54" width="124" height="36" rx="18" fill="#E2A055" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+                  <rect x="-62" y="-54" width="124" height="36" rx="18" fill="#E2A055" stroke="#a7763f" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
                   <path d="M-42 -44 Q-32 -40 -22 -28" stroke="#F6CF8E" strokeWidth="5" fill="none" strokeLinecap="round" />
                   <path d="M-12 -44 Q-2 -40 8 -28" stroke="#F6CF8E" strokeWidth="5" fill="none" strokeLinecap="round" />
                   <path d="M18 -44 Q28 -40 38 -28" stroke="#F6CF8E" strokeWidth="5" fill="none" strokeLinecap="round" />
                 </g>
-                <circle cx="-7.7" cy="-36" r="2.9" fill="#1F2A44" />
+                <circle cx="-7.7" cy="-36" r="2.9" fill="#2E2A3A" />
                 <circle cx="-6.9" cy="-37.1" r="1" fill="#fff" />
-                <circle cx="7.7" cy="-36" r="2.9" fill="#1F2A44" />
+                <circle cx="7.7" cy="-36" r="2.9" fill="#2E2A3A" />
                 <circle cx="8.5" cy="-37.1" r="1" fill="#fff" />
-                <path d="M-3.5 -30.4 Q0 -26.5 3.5 -30.4" fill="none" stroke="#1F2A44" strokeWidth="2" strokeLinecap="round" />
+                <path d="M-3.5 -30.4 Q0 -26.5 3.5 -30.4" fill="none" stroke="#3B2A1E" strokeWidth="2" strokeLinecap="round" />
                 <ellipse cx="-13.3" cy="-29.7" rx="3.5" ry="2.1" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="13.3" cy="-29.7" rx="3.5" ry="2.1" fill="#FF8FA3" opacity=".85" />
               </g>
-              <text x="704" y="232" textAnchor="middle" fontSize="20" className="h" fill="#1F2A44">
+              <text x="704" y="232" textAnchor="middle" fontSize="20" className="h" fill="#2B3560">
                 {"바게트"}
               </text>
               <text x="704" y="252" textAnchor="middle" fontSize="11" fill="#7A7F8C">
@@ -599,26 +599,26 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
             <g>
               <ellipse cx="704" cy="202" rx="80.64" ry="7" fill="#FFE9CC" />
               <g transform="translate(704 202) scale(0.9)">
-                <ellipse cx="-48" cy="-16" rx="11" ry="16" transform="rotate(-58 -48 -16)" fill="#E8A048" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-                <ellipse cx="48" cy="-16" rx="11" ry="16" transform="rotate(58 48 -16)" fill="#E8A048" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-                <ellipse cx="-28" cy="-28" rx="17" ry="23" transform="rotate(-30 -28 -28)" fill="#E8A048" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-                <ellipse cx="28" cy="-28" rx="17" ry="23" transform="rotate(30 28 -28)" fill="#E8A048" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-                <ellipse cx="0" cy="-36" rx="22" ry="28" transform="rotate(0 0 -36)" fill="#E8A048" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+                <ellipse cx="-48" cy="-16" rx="11" ry="16" transform="rotate(-58 -48 -16)" fill="#E8A048" stroke="#ac7635" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <ellipse cx="48" cy="-16" rx="11" ry="16" transform="rotate(58 48 -16)" fill="#E8A048" stroke="#ac7635" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <ellipse cx="-28" cy="-28" rx="17" ry="23" transform="rotate(-30 -28 -28)" fill="#E8A048" stroke="#ac7635" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <ellipse cx="28" cy="-28" rx="17" ry="23" transform="rotate(30 28 -28)" fill="#E8A048" stroke="#ac7635" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <ellipse cx="0" cy="-36" rx="22" ry="28" transform="rotate(0 0 -36)" fill="#E8A048" stroke="#ac7635" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
                 <path d="M-34 -42 Q-28 -30 -34 -16 M34 -42 Q28 -30 34 -16" stroke="#C47A30" strokeWidth="3" fill="none" strokeLinecap="round" />
                 <path d="M-12 -66 Q-4 -70 6 -68" stroke="#FFD89A" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <circle cx="-8.6" cy="-32" r="3.3" fill="#1F2A44" />
+                <circle cx="-8.6" cy="-32" r="3.3" fill="#2E2A3A" />
                 <circle cx="-7.6" cy="-33.2" r="1.2" fill="#fff" />
-                <circle cx="8.6" cy="-32" r="3.3" fill="#1F2A44" />
+                <circle cx="8.6" cy="-32" r="3.3" fill="#2E2A3A" />
                 <circle cx="9.5" cy="-33.2" r="1.2" fill="#fff" />
-                <path d="M-3.9 -25.8 Q0 -21.5 3.9 -25.8" fill="none" stroke="#1F2A44" strokeWidth="2.2" strokeLinecap="round" />
+                <path d="M-3.9 -25.8 Q0 -21.5 3.9 -25.8" fill="none" stroke="#3B2A1E" strokeWidth="2.2" strokeLinecap="round" />
                 <ellipse cx="-14.8" cy="-25" rx="3.9" ry="2.3" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="14.8" cy="-25" rx="3.9" ry="2.3" fill="#FF8FA3" opacity=".85" />
               </g>
-              <rect x="670" y="102" width="68" height="20" rx="10" fill="#FFE14D" stroke="#1F2A44" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="704" y="116" textAnchor="middle" fontSize="11" className="h" fill="#1F2A44">
+              <rect x="670" y="102" width="68" height="20" rx="10" fill="#FFE14D" stroke="#bda739" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+              <text x="704" y="116" textAnchor="middle" fontSize="11" className="h" fill="#2B3560">
                 {"새로 온 친구"}
               </text>
-              <text x="704" y="232" textAnchor="middle" fontSize="20" className="h" fill="#1F2A44">
+              <text x="704" y="232" textAnchor="middle" fontSize="20" className="h" fill="#2B3560">
                 {"크루아상"}
               </text>
               <text x="704" y="252" textAnchor="middle" fontSize="11" fill="#7A7F8C">
@@ -627,8 +627,8 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
             </g>
           </>) : null}
         </svg>
-        <a href="#" onClick={(e) => { e.preventDefault(); go("Subject"); }} aria-label="그만하고 돌아가기" className="press" style={{"position":"absolute","left":"14px","top":"40px","width":"40px","height":"40px","boxSizing":"border-box","display":"flex","alignItems":"center","justifyContent":"center","background":"#FFFFFF","border":"3px solid #1F2A44","borderRadius":"12.8px","boxShadow":"0 4px 0 #1F2A44"}}>
-          <svg width="16.8" height="16.8" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+        <a href="#" onClick={(e) => { e.preventDefault(); go("Subject"); }} aria-label="그만하고 돌아가기" className="press" style={{"position":"absolute","left":"14px","top":"40px","width":"40px","height":"40px","boxSizing":"border-box","display":"flex","alignItems":"center","justifyContent":"center","background":"#FFFFFF","border":"3px solid transparent","borderRadius":"12.8px","boxShadow":"0 4px 0 rgba(43, 53, 96, .16)"}}>
+          <svg width="16.8" height="16.8" viewBox="0 0 24 24" fill="none" stroke="#3B2A1E" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </a>
@@ -639,7 +639,7 @@ export default function PhoneBreadShelfScreen(props: ScreenProps) {
         <div role="button" tabIndex="0" aria-label="도넛" onClick={v.pick_donut} className="press" style={{"position":"absolute","left":"449.6px","top":"128px","width":"106.4px","height":"66.66666666666667px"}} />
         <div role="button" tabIndex="0" aria-label="바게트" onClick={v.pick_baguette} className="press" style={{"position":"absolute","left":"24px","top":"216.66666666666669px","width":"106.4px","height":"66.66666666666667px"}} />
         <div role="button" tabIndex="0" aria-label="크루아상" onClick={v.pick_croissant} className="press" style={{"position":"absolute","left":"130.40000000000003px","top":"216.66666666666669px","width":"106.4px","height":"66.66666666666667px"}} />
-        <a href="#" onClick={(e) => { e.preventDefault(); go("Subject"); }} className="h press go" style={{"position":"absolute","left":"578px","top":"318px","width":"252px","height":"56px","boxSizing":"border-box","display":"flex","alignItems":"center","justifyContent":"center","background":"#E8573A","color":"#FFFFFF","textDecoration":"none","border":"3px solid #1F2A44","borderRadius":"17.92px","boxShadow":"0 4.48px 0 #1F2A44","fontSize":"20px"}}>
+        <a href="#" onClick={(e) => { e.preventDefault(); go("Subject"); }} className="h press go" style={{"position":"absolute","left":"578px","top":"318px","width":"252px","height":"56px","boxSizing":"border-box","display":"flex","alignItems":"center","justifyContent":"center","background":"#E8573A","color":"#FFFFFF","textDecoration":"none","border":"3px solid transparent","borderRadius":"17.92px","boxShadow":"0 4.48px 0 rgba(43, 53, 96, .16)","fontSize":"20px"}}>
           {"빵 구우러 가기"}
         </a>
       </div>

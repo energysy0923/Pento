@@ -18,6 +18,19 @@ export function thinkGeo(dev: Dev) {
   };
 }
 
+
+/** lilac puzzle background with a bunting garland */
+export function thinkBg(dev: Dev, W: number, H: number, gar: number) {
+  let g = `<defs><pattern id="pz${dev}" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 0 H30 A10 10 0 1 1 50 0 H80 M0 40 H80" fill="none" stroke="#DED3FB" stroke-width="2"/><path d="M40 0 V20 A10 10 0 1 0 40 40 V80" fill="none" stroke="#DED3FB" stroke-width="2"/></pattern></defs>`;
+  g += `<rect width="${W}" height="${H}" fill="#F1ECFF"/><rect width="${W}" height="${H}" fill="url(#pz${dev})"/>`;
+  { const ga = gar, half = W / 2, yy = (x: number) => 6 + ga * 0.34 * Math.sin(Math.PI * ((x % half) / half));
+    let d = `M0 ${yy(0)}`; for (let x = 8; x <= W; x += 8) d += ` L${x} ${r(yy(x === W ? W - 0.01 : x))}`;
+    g += `<path d="${d}" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
+    const PC = ['#FFC845', '#FF8A6B', '#5BC0EB', '#A6D84A', '#B79CF0'], pw = ga * 0.62, st = ga * 0.95;
+    for (let i = 0, x = st / 2; x < W - pw / 2; i++, x += st) { const y = yy(x); g += `<path d="M${r(x - pw / 2)} ${r(y)} L${r(x + pw / 2)} ${r(y)} L${r(x)} ${r(y + ga * 0.62)} Z" fill="${PC[i % 5]}" ${S(2.5)}/>`; } }
+  return g;
+}
+
 // ------------------------------------------------------------------ things
 const face = (x: number, y: number, k: number) => `<circle cx="${r(x - 3.2 * k)}" cy="${r(y)}" r="${r(1.5 * k)}" fill="${INK}"/><circle cx="${r(x + 3.2 * k)}" cy="${r(y)}" r="${r(1.5 * k)}" fill="${INK}"/><path d="M${r(x - 2 * k)} ${r(y + 2 * k)} Q${r(x)} ${r(y + 4.2 * k)} ${r(x + 2 * k)} ${r(y + 2 * k)}" stroke="${INK}" stroke-width="${r(1.2 * k)}" fill="none" stroke-linecap="round"/><ellipse cx="${r(x - 5.6 * k)}" cy="${r(y + 2 * k)}" rx="${r(1.5 * k)}" ry="${r(0.9 * k)}" fill="#FF8FA3" opacity=".8"/><ellipse cx="${r(x + 5.6 * k)}" cy="${r(y + 2 * k)}" rx="${r(1.5 * k)}" ry="${r(0.9 * k)}" fill="#FF8FA3" opacity=".8"/>`;
 const sw = (s: number) => r(Math.min(3.5, 1.6 + s * 0.4));
@@ -96,13 +109,7 @@ export function drawThing(t: Thing, cx: number, cy: number, box: number): string
 // ------------------------------------------------------------------ frame
 export function drawThinkFrame(dev: Dev, p: ThinkProblem, idx: number, total: number, results: Result[]) {
   const P = thinkGeo(dev), pad = P.pad, W = P.W, H = P.H;
-  let g = `<defs><pattern id="pz${dev}" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 0 H30 A10 10 0 1 1 50 0 H80 M0 40 H80" fill="none" stroke="#DED3FB" stroke-width="2"/><path d="M40 0 V20 A10 10 0 1 0 40 40 V80" fill="none" stroke="#DED3FB" stroke-width="2"/></pattern></defs>`;
-  g += `<rect width="${W}" height="${H}" fill="#F1ECFF"/><rect width="${W}" height="${H}" fill="url(#pz${dev})"/>`;
-  { const ga = P.gar, half = W / 2, yy = (x: number) => 6 + ga * 0.34 * Math.sin(Math.PI * ((x % half) / half));
-    let d = `M0 ${yy(0)}`; for (let x = 8; x <= W; x += 8) d += ` L${x} ${r(yy(x === W ? W - 0.01 : x))}`;
-    g += `<path d="${d}" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
-    const PC = ['#FFC845', '#FF8A6B', '#5BC0EB', '#A6D84A', '#B79CF0'], pw = ga * 0.62, st = ga * 0.95;
-    for (let i = 0, x = st / 2; x < W - pw / 2; i++, x += st) { const y = yy(x); g += `<path d="M${r(x - pw / 2)} ${r(y)} L${r(x + pw / 2)} ${r(y)} L${r(x)} ${r(y + ga * 0.62)} Z" fill="${PC[i % 5]}" ${S(2.5)}/>`; } }
+  let g = thinkBg(dev, W, H, P.gar);
   const [sx, sy, sw2, sh, sfs] = P.sign, title = `${THINK_UNITS[p.unit]} · 레벨 ${p.level + 1}`;
   const tfs = Math.min(sfs, (sfs * (sw2 - sh * 1.2)) / textW(title, sfs));
   g += `<path d="M${sx + sw2 * 0.25} ${sy - 18} V${sy} M${sx + sw2 * 0.75} ${sy - 18} V${sy}" stroke="${INK}" stroke-width="3"/><rect x="${sx}" y="${sy}" width="${sw2}" height="${sh}" rx="${sh * 0.3}" fill="${ACCENT}" ${S(3.5)}/><path transform="translate(${sx + sh * 0.22} ${sy + sh * 0.24}) scale(${sh * 0.0052})" d="${PZ}" fill="#FFC845" ${S(3.5 / (sh * 0.0052))}/><text x="${r(sx + sh * 1.1 + (sw2 - sh * 1.1) / 2)}" y="${r(sy + sh / 2 + tfs * 0.36)}" text-anchor="middle" font-size="${r(tfs)}" fill="#FFFFFF" class="h" stroke="${INK}" stroke-width="${r(tfs * 0.1)}" paint-order="stroke">${title}</text>`;

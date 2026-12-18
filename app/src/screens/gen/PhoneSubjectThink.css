@@ -1,5 +1,5 @@
 .dc-PhoneSubjectThink{margin:0}
-.dc-PhoneSubjectThink .h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.dc-PhoneSubjectThink .h{font-family:'Jua',sans-serif;font-weight:400}
 .dc-PhoneSubjectThink .e-smile,.dc-PhoneSubjectThink .m-open,.dc-PhoneSubjectThink .m-oops,.dc-PhoneSubjectThink .m-o,.dc-PhoneSubjectThink .m-tng{display:none}
 .dc-PhoneSubjectThink .x-smile .e-open,.dc-PhoneSubjectThink .x-smile .m-idle,.dc-PhoneSubjectThink .x-happy .m-idle,.dc-PhoneSubjectThink .x-oops .m-idle{display:none}
 .dc-PhoneSubjectThink .x-smile .e-smile,.dc-PhoneSubjectThink .x-smile .m-open,.dc-PhoneSubjectThink .x-happy .m-open,.dc-PhoneSubjectThink .x-oops .m-oops{display:inline}
@@ -95,7 +95,7 @@
 .dc-PhoneSubjectThink .dl .nb{fill:#FFFFFF}
 .dc-PhoneSubjectThink .dl.done .nb{fill:#F0BA68}
 .dc-PhoneSubjectThink .dl.off .nb{fill:#E9E2D6}
-.dc-PhoneSubjectThink .nt{fill:#1F2A44}
+.dc-PhoneSubjectThink .nt{fill:#2B3560}
 .dc-PhoneSubjectThink .dl.off .nt{fill:#A89A86}
 .dc-PhoneSubjectThink .dl.on .nb{fill:#FFE14D}
 .dc-PhoneSubjectThink .knob{transform-box:fill-box;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
@@ -130,7 +130,7 @@
 .dc-PhoneSubjectThink .pz.on .pb{fill:#FFE14D}
 .dc-PhoneSubjectThink .pz .ring{opacity:0}
 .dc-PhoneSubjectThink .pz.on .ring{opacity:1}
-.dc-PhoneSubjectThink .pnt{fill:#1F2A44}
+.dc-PhoneSubjectThink .pnt{fill:#2B3560}
 .dc-PhoneSubjectThink .pz.on .pzb{animation:PhoneSubjectThink__lvbob 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 .dc-PhoneSubjectThink .baking .pz .pzb{animation:PhoneSubjectThink__cheer .5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 .dc-PhoneSubjectThink .baking .pvart .ph{animation:PhoneSubjectThink__cheer .5s ease-in-out infinite}

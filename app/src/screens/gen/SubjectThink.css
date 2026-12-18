@@ -1,5 +1,5 @@
 .dc-SubjectThink{margin:0}
-.dc-SubjectThink .h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.dc-SubjectThink .h{font-family:'Jua',sans-serif;font-weight:400}
 .dc-SubjectThink .e-smile,.dc-SubjectThink .m-open,.dc-SubjectThink .m-oops,.dc-SubjectThink .m-o,.dc-SubjectThink .m-tng{display:none}
 .dc-SubjectThink .x-smile .e-open,.dc-SubjectThink .x-smile .m-idle,.dc-SubjectThink .x-happy .m-idle,.dc-SubjectThink .x-oops .m-idle{display:none}
 .dc-SubjectThink .x-smile .e-smile,.dc-SubjectThink .x-smile .m-open,.dc-SubjectThink .x-happy .m-open,.dc-SubjectThink .x-oops .m-oops{display:inline}
@@ -95,7 +95,7 @@
 .dc-SubjectThink .dl .nb{fill:#FFFFFF}
 .dc-SubjectThink .dl.done .nb{fill:#F0BA68}
 .dc-SubjectThink .dl.off .nb{fill:#E9E2D6}
-.dc-SubjectThink .nt{fill:#1F2A44}
+.dc-SubjectThink .nt{fill:#2B3560}
 .dc-SubjectThink .dl.off .nt{fill:#A89A86}
 .dc-SubjectThink .dl.on .nb{fill:#FFE14D}
 .dc-SubjectThink .knob{transform-box:fill-box;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
@@ -130,7 +130,7 @@
 .dc-SubjectThink .pz.on .pb{fill:#FFE14D}
 .dc-SubjectThink .pz .ring{opacity:0}
 .dc-SubjectThink .pz.on .ring{opacity:1}
-.dc-SubjectThink .pnt{fill:#1F2A44}
+.dc-SubjectThink .pnt{fill:#2B3560}
 .dc-SubjectThink .pz.on .pzb{animation:SubjectThink__lvbob 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 .dc-SubjectThink .baking .pz .pzb{animation:SubjectThink__cheer .5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 .dc-SubjectThink .baking .pvart .ph{animation:SubjectThink__cheer .5s ease-in-out infinite}

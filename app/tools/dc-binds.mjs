@@ -25,7 +25,7 @@ const hat = [/(<path d="M36 38 V22[\s\S]*?)(<\/g>)/, `<g style="transform: trans
 const ownRule = ['나만의 규칙 만들기', '빈 곳 규칙 찾기'];
 const friendName = [/aria-label="펜토"/g, 'aria-label="{{charName}}"'];
 export default {
-  Subject: [...unitCheck, dialHit(34), friend, hat], PhoneSubject: [...unitCheck, dialHit(24), friend, hat], SubjectThink: [...unitCheck, friend, ownRule], PhoneSubjectThink: [...unitCheck, friend, ownRule],
+  Subject: [friend], PhoneSubject: [friend], SubjectThink: [...unitCheck, friend, ownRule], PhoneSubjectThink: [...unitCheck, friend, ownRule],
   Home: [...home, friend, friendName], PhoneHome: [...home, friend, friendName],
   OnboardingBg: onboarding,
 };

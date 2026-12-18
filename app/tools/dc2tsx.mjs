@@ -13,7 +13,7 @@ const SRC = path.resolve(ROOT, '../design/screens');
 const OUT = path.resolve(ROOT, 'src/screens/gen');
 
 const SCREENS = process.argv.slice(2).length ? process.argv.slice(2) : [
-  'OnboardingBg', 'PhoneOnboardingBg', 'Home', 'PhoneHome', 'NumberVillage', 'PhoneNumberVillage',
+  'SplashDesk', 'PhoneSplashDesk', 'OnboardingBg', 'PhoneOnboardingBg', 'Home', 'PhoneHome', 'NumberVillage', 'PhoneNumberVillage',
   'HangulVillage', 'PhoneHangulVillage', 'EnglishVillage', 'PhoneEnglishVillage', 'HanjaVillage', 'PhoneHanjaVillage',
   'Subject', 'PhoneSubject', 'SubjectThink', 'PhoneSubjectThink', 'ProblemOp', 'PhoneProblemOp',
   'ProblemThink', 'PhoneProblemThink', 'BakeClear', 'PhoneBakeClear', 'BreadShelf', 'PhoneBreadShelf',

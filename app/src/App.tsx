@@ -1,8 +1,8 @@
-import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Stage, useLayout } from './Stage';
-import { screenFor } from './screens/registry';
+import { preloadScreen, screenFor } from './screens/registry';
 import { AppVals } from './dc/runtime';
-import { currentProfile, loadStore, MAX_PROFILES, profiles, selectProfile } from './store';
+import { currentProfile, loadProgress, loadStore, MAX_PROFILES, profiles, resetAll, selectProfile } from './store';
 import { hooksFor } from './flow';
 import { CharIcon, HAT_DY } from './CharIcon';
 import { CHARS } from './chars';
@@ -10,20 +10,48 @@ import { ProfileSheet } from './ProfileSheet';
 
 // "#/Screen?x=1" — the part after ? is for testing only
 const readHash = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('?')[0];
+const SPLASH_MS = 4500, FADE_MS = 1000;
 const W = ['일', '월', '화', '수', '목', '금', '토'];
 
 export default function App() {
   const { phone, scale, d } = useLayout();
+  const phoneRef = useRef(phone);
+  phoneRef.current = phone;
   const [ready, setReady] = useState(false);
   const [route, setRoute] = useState(readHash);
   const [nonce, setNonce] = useState(0);
   const [rev, setRev] = useState(0);
   const [sheet, setSheet] = useState(false);
+  const afterSplash = useRef('Home');
+  const leaving = useRef(false);
+  const [shown, setShown] = useState(true); // false while the screen is faded out
+
+  // start screen -> fade out, switch, fade in
+  const leaveSplash = useCallback(() => {
+    if (leaving.current) return;
+    leaving.current = true;
+    const target = afterSplash.current;
+    preloadScreen(target, phoneRef.current);
+    setShown(false);
+    setTimeout(() => {
+      setRoute((r) => (r === 'SplashDesk' ? target : r));
+      setTimeout(() => setShown(true), 80);
+    }, FADE_MS);
+  }, []);
 
   useEffect(() => {
-    loadStore().then(() => {
-      if (!currentProfile()) setRoute('OnboardingBg');
-      else if (!readHash() || (readHash() === 'OnboardingBg' && profiles().length >= MAX_PROFILES)) setRoute('Home');
+    // TESTING: on the dev server every reload starts over from the first-run screen.
+    // Automated checks (navigator.webdriver) keep their data. Remove before release.
+    const fresh = import.meta.env.DEV && !navigator.webdriver;
+    if (fresh) history.replaceState(null, '', location.pathname);
+    (fresh ? resetAll() : Promise.resolve()).then(loadStore).then(loadProgress).then(() => {
+      let target = readHash();
+      if (!currentProfile()) target = 'OnboardingBg';
+      else if (!target || (target === 'OnboardingBg' && profiles().length >= MAX_PROFILES)) target = 'Home';
+      afterSplash.current = target;
+      // the start screen (쑥쑥펜 logo) first, then on by itself; automated checks skip it
+      if (navigator.webdriver) setRoute(target);
+      else { setRoute('SplashDesk'); preloadScreen(target, phoneRef.current); setTimeout(leaveSplash, SPLASH_MS); }
       setReady(true);
     });
     const on = () => setRoute(readHash() || 'Home');
@@ -56,7 +84,7 @@ export default function App() {
 
   // "Village" = the home screen already arrived in the number village (back from the bakery or the tower)
   const isVillage = route === 'Village';
-  const hooks = useMemo(() => hooksFor(isVillage ? 'Home' : route, { go, onProfile: () => setRev((r) => r + 1) }), [route, isVillage, go]);
+  const hooks = useMemo(() => hooksFor(isVillage ? 'Home' : route, { go, onProfile: () => setRev((r) => r + 1) }), [route, isVillage, go, ready]); // ready: saved progress is loaded
   const Screen = ready ? screenFor(isVillage ? 'Home' : route, phone) : null;
   const init = isVillage ? { sub: 'ma', trip: true, leave: true, arrive: true } : undefined;
   const routeGo = (s: string) => go(s === 'Home' && /^Subject/.test(route) ? 'Village' : s);
@@ -64,9 +92,14 @@ export default function App() {
   return (
     <AppVals.Provider value={vals}>
       <Stage scale={scale} d={d} phone={phone}>
+        <div style={{ opacity: shown ? 1 : 0, transition: `opacity ${FADE_MS}ms ease` }}>
         <Suspense fallback={null}>
           {Screen ? <Screen key={route + String(phone) + nonce + (route === 'Home' ? p?.id : '')} go={routeGo} init={init} phone={phone} {...hooks} /> : null}
         </Suspense>
+        </div>
+        {route === 'SplashDesk' && (
+          <div role="button" aria-label="시작하기" onClick={leaveSplash} style={{ position: 'absolute', inset: 0, cursor: 'pointer' }} />
+        )}
         {sheet && (
           <ProfileSheet
             list={profiles()}

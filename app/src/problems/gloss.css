@@ -1,0 +1,10 @@
+/* glossy style for both problem screens (셈 빵집, 퍼즐 탑) */
+.gprob .h { font-family: 'Jua', sans-serif; }
+.gprob .ch .ring { opacity: 0; transition: opacity .2s; }
+.gprob .ch.on .ring, .gprob .ch.right .ring { opacity: 1; }
+.gprob .ch .cg { transition: transform .2s, opacity .3s, filter .3s; }
+.gprob .ch.no .cg { filter: saturate(.25); opacity: .6; }
+.gprob .ch.dim .cg { opacity: .45; }
+.gprob .gbtn { border: none; color: #FFFFFF; position: relative; overflow: hidden; }
+.gprob .gbtn .gl { position: absolute; left: 6%; top: 8%; width: 88%; height: 38%; border-radius: 999px; background: rgba(255, 255, 255, .3); pointer-events: none; }
+.gprob .gback { background: #FFFFFF; border-radius: 50%; }

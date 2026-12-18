@@ -9,7 +9,9 @@ import phone from './gen/PhoneProblemOp.css?inline';
 
 const kit: ProblemKit<OpProblem> = {
   scope: 'dc-ProblemOp', css: { pad, phone }, back: 'Subject',
-  make: () => { const p = hashPick(session.op || { unit: 3, level: 0 }); return makeSet(p.unit, p.level); },
+  kind: 'op', clearRoute: 'BakeClear',
+  pick: () => hashPick(session.op || { unit: 3, level: 0 }),
+  make: makeSet,
   frame: drawFrame,
   answer: opAnswer,
   say: (p) => sayText(p.q),

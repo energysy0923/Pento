@@ -10,7 +10,7 @@ export function ProfileSheet({ list, currentId, onPick, onNew, onClose }: Props)
     <div className="sheet" onClick={onClose}>
       <div className="sheet-card" role="dialog" aria-label="누가 공부할까?" onClick={(e) => e.stopPropagation()}>
         <button className="press sheet-x" aria-label="닫기" onClick={onClose}>
-          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="#1F2A44" strokeWidth="3" strokeLinecap="round" /></svg>
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="#C7A27A" strokeWidth="3" strokeLinecap="round" /></svg>
         </button>
         <div className="h sheet-t">누가 공부할까?</div>
         <div className="sheet-row">

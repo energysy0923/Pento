@@ -1,5 +1,5 @@
 // Saved on the device (IndexedDB). Up to 3 child profiles, each with its own id.
-import { get, set } from 'idb-keyval';
+import { clear, get, set } from 'idb-keyval';
 
 import type { CharKey } from './chars';
 export type { CharKey };
@@ -33,4 +33,52 @@ export async function addProfile(name: string, char: CharKey): Promise<Profile |
 export async function selectProfile(id: string) {
   cache = { ...cache, currentId: id };
   await set(KEY, cache);
+}
+
+// ------------------------------------------------------------------ progress (per profile)
+// levels: "op:3:0" = 셈 빵집 unit 3 level 0, "think:0:2" = 퍼즐 탑 unit 0 level 2
+export type LevelRec = { clears: number; best: number; shiny: boolean; at: number };
+export type Progress = { levels: Record<string, LevelRec>; days: string[] };
+export type Kind = 'op' | 'think';
+const PKEY = (id: string) => 'ssukssuk/progress/' + id;
+const prog = new Map<string, Progress>();
+const empty = (): Progress => ({ levels: {}, days: [] });
+
+/** load every profile's progress (call after loadStore) */
+export async function loadProgress() {
+  await Promise.all(cache.profiles.map(async (p) => prog.set(p.id, (await get<Progress>(PKEY(p.id))) || empty())));
+}
+export const progress = (): Progress => { const p = currentProfile(); return (p && prog.get(p.id)) || empty(); };
+export const levelKey = (kind: Kind, unit: number, level: number) => `${kind}:${unit}:${level}`;
+export const isCleared = (kind: Kind, unit: number, level: number) => !!progress().levels[levelKey(kind, unit, level)];
+export const unitCleared = (kind: Kind, unit: number) => [0, 1, 2, 3, 4].every((l) => isCleared(kind, unit, l));
+export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+export type SetResult = { kind: Kind; unit: number; level: number; firstTry: number; total: number; firstClear: boolean; shiny: boolean; newShiny: boolean };
+/** a finished set of problems: the level counts as cleared; all first-try right = shiny */
+export async function recordSet(kind: Kind, unit: number, level: number, firstTry: number, total: number): Promise<SetResult> {
+  const p = currentProfile();
+  const cur = progress(), k = levelKey(kind, unit, level), old = cur.levels[k];
+  const shiny = firstTry === total;
+  const rec: LevelRec = { clears: (old?.clears || 0) + 1, best: Math.max(old?.best || 0, firstTry), shiny: !!old?.shiny || shiny, at: Date.now() };
+  const today = dayKey();
+  const next: Progress = { levels: { ...cur.levels, [k]: rec }, days: cur.days.includes(today) ? cur.days : [...cur.days, today].slice(-400) };
+  if (p) { prog.set(p.id, next); await set(PKEY(p.id), next); }
+  return { kind, unit, level, firstTry, total, firstClear: !old, shiny, newShiny: shiny && !old?.shiny };
+}
+
+/** the level this profile finished most recently (of one kind if given), or null */
+export function lastPlayed(only?: Kind): { kind: Kind; unit: number; level: number } | null {
+  let best: [number, string] | null = null;
+  for (const [k, rec] of Object.entries(progress().levels)) if ((!only || k.startsWith(only + ':')) && (!best || rec.at > best[0])) best = [rec.at, k];
+  if (!best) return null;
+  const [kind, u, l] = best[1].split(':');
+  return { kind: kind as Kind, unit: +u, level: +l };
+}
+
+/** wipe every profile and all progress (testing: start from the first-run screen) */
+export async function resetAll() {
+  await clear();
+  cache = { profiles: [], currentId: null };
+  prog.clear();
 }

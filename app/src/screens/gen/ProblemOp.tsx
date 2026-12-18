@@ -33,7 +33,7 @@ export default function ProblemOpScreen(props: ScreenProps) {
   return (
     <div className="dc-root dc-ProblemOp" style={{ width: 1180, height: 820 }}>
       <style>{css}</style>
-      <div style={{"position":"relative","width":"1180px","height":"820px","overflow":"hidden","fontFamily":"'Gowun Dodum', sans-serif","color":"#1F2A44"}}>
+      <div style={{"position":"relative","width":"1180px","height":"820px","overflow":"hidden","fontFamily":"'Gowun Dodum', sans-serif","color":"#2B3560"}}>
         <svg className={v.rootCls} width="1180" height="820" viewBox="0 0 1180 820" style={{"position":"absolute","left":"0","top":"0"}}>
           <rect width="1180" height="820" fill="#FFF4E2" />
           <rect x="0" y="0" width="30" height="820" fill="#FFE9CC" opacity=".7" />
@@ -56,26 +56,26 @@ export default function ProblemOpScreen(props: ScreenProps) {
           <rect x="1020" y="0" width="30" height="820" fill="#FFE9CC" opacity=".7" />
           <rect x="1080" y="0" width="30" height="820" fill="#FFE9CC" opacity=".7" />
           <rect x="1140" y="0" width="30" height="820" fill="#FFE9CC" opacity=".7" />
-          <path d="M0 0 H65.6 V37.2 A32.8 22.8 0 0 1 0 37.2 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M65.6 0 H131.1 V37.2 A32.8 22.8 0 0 1 65.6 37.2 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M131.1 0 H196.7 V37.2 A32.8 22.8 0 0 1 131.1 37.2 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M196.7 0 H262.2 V37.2 A32.8 22.8 0 0 1 196.7 37.2 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M262.2 0 H327.8 V37.2 A32.8 22.8 0 0 1 262.2 37.2 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M327.8 0 H393.3 V37.2 A32.8 22.8 0 0 1 327.8 37.2 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M393.3 0 H458.9 V37.2 A32.8 22.8 0 0 1 393.3 37.2 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M458.9 0 H524.4 V37.2 A32.8 22.8 0 0 1 458.9 37.2 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M524.4 0 H590 V37.2 A32.8 22.8 0 0 1 524.4 37.2 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M590 0 H655.6 V37.2 A32.8 22.8 0 0 1 590 37.2 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M655.6 0 H721.1 V37.2 A32.8 22.8 0 0 1 655.6 37.2 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M721.1 0 H786.7 V37.2 A32.8 22.8 0 0 1 721.1 37.2 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M786.7 0 H852.2 V37.2 A32.8 22.8 0 0 1 786.7 37.2 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M852.2 0 H917.8 V37.2 A32.8 22.8 0 0 1 852.2 37.2 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M917.8 0 H983.3 V37.2 A32.8 22.8 0 0 1 917.8 37.2 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M983.3 0 H1048.9 V37.2 A32.8 22.8 0 0 1 983.3 37.2 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M1048.9 0 H1114.4 V37.2 A32.8 22.8 0 0 1 1048.9 37.2 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M1114.4 0 H1180 V37.2 A32.8 22.8 0 0 1 1114.4 37.2 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-          <path d="M166.5 54 V72 M291.5 54 V72" stroke="#1F2A44" strokeWidth="3" />
-          <rect x="104" y="72" width="250" height="64" rx="19.2" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M0 0 H65.6 V37.2 A32.8 22.8 0 0 1 0 37.2 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M65.6 0 H131.1 V37.2 A32.8 22.8 0 0 1 65.6 37.2 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M131.1 0 H196.7 V37.2 A32.8 22.8 0 0 1 131.1 37.2 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M196.7 0 H262.2 V37.2 A32.8 22.8 0 0 1 196.7 37.2 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M262.2 0 H327.8 V37.2 A32.8 22.8 0 0 1 262.2 37.2 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M327.8 0 H393.3 V37.2 A32.8 22.8 0 0 1 327.8 37.2 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M393.3 0 H458.9 V37.2 A32.8 22.8 0 0 1 393.3 37.2 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M458.9 0 H524.4 V37.2 A32.8 22.8 0 0 1 458.9 37.2 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M524.4 0 H590 V37.2 A32.8 22.8 0 0 1 524.4 37.2 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M590 0 H655.6 V37.2 A32.8 22.8 0 0 1 590 37.2 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M655.6 0 H721.1 V37.2 A32.8 22.8 0 0 1 655.6 37.2 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M721.1 0 H786.7 V37.2 A32.8 22.8 0 0 1 721.1 37.2 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M786.7 0 H852.2 V37.2 A32.8 22.8 0 0 1 786.7 37.2 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M852.2 0 H917.8 V37.2 A32.8 22.8 0 0 1 852.2 37.2 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M917.8 0 H983.3 V37.2 A32.8 22.8 0 0 1 917.8 37.2 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M983.3 0 H1048.9 V37.2 A32.8 22.8 0 0 1 983.3 37.2 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M1048.9 0 H1114.4 V37.2 A32.8 22.8 0 0 1 1048.9 37.2 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M1114.4 0 H1180 V37.2 A32.8 22.8 0 0 1 1114.4 37.2 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M166.5 54 V72 M291.5 54 V72" stroke="#3B2A1E" strokeWidth="3" />
+          <rect x="104" y="72" width="250" height="64" rx="19.2" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
           <g transform="translate(142.4 127.03999999999999) scale(0.45714285714285713)">
             <g className="tb" style={{"animationDelay":"-0.00s"}}>
               <g transform="translate(0 0) scale(1)">
@@ -89,18 +89,18 @@ export default function ProblemOpScreen(props: ScreenProps) {
                 <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                 <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                 <g className="tbeye">
-                  <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                  <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                 </g>
-                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                 <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
               </g>
             </g>
           </g>
-          <text x="264.2" y="115.52000000000001" textAnchor="middle" fontSize="30" fill="#FFFFFF" className="h" stroke="#1F2A44" strokeWidth="3" paintOrder="stroke">
+          <text x="264.2" y="115.52000000000001" textAnchor="middle" fontSize="30" fill="#FFFFFF" className="h" stroke="rgba(120, 60, 20, .22)" strokeWidth="3" paintOrder="stroke">
             {"덧셈 · 레벨 2"}
           </text>
           <g className="still">
@@ -116,12 +116,12 @@ export default function ProblemOpScreen(props: ScreenProps) {
                 <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                 <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                 <g className="tbeye">
-                  <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                  <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                 </g>
-                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                 <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
               </g>
@@ -140,12 +140,12 @@ export default function ProblemOpScreen(props: ScreenProps) {
                 <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                 <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                 <g className="tbeye">
-                  <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                  <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                 </g>
-                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                 <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
               </g>
@@ -164,12 +164,12 @@ export default function ProblemOpScreen(props: ScreenProps) {
                 <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                 <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                 <g className="tbeye">
-                  <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                  <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                 </g>
-                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                 <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
               </g>
@@ -190,12 +190,12 @@ export default function ProblemOpScreen(props: ScreenProps) {
                   <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                   <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                   <g className="tbeye">
-                    <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                    <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                     <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                    <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                    <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                     <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                   </g>
-                  <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                  <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                   <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                   <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 </g>
@@ -211,16 +211,16 @@ export default function ProblemOpScreen(props: ScreenProps) {
           <text x="1060.2" y="124" fontSize="22" className="h" fill="#B9794A">
             {"4 / 10"}
           </text>
-          <rect x="38" y="157" width="1110" height="76" rx="22.8" fill="#1F2A44" opacity=".16" />
-          <rect x="36" y="152" width="1110" height="76" rx="22.8" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+          <rect x="38" y="157" width="1110" height="76" rx="22.8" fill="#2E2A3A" opacity=".16" />
+          <rect x="36" y="152" width="1110" height="76" rx="22.8" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
           <g transform="translate(45.879999999999995 161.88)">
-            <rect width="56.24" height="56.24" rx="15.747200000000001" fill="#FFC845" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+            <rect width="56.24" height="56.24" rx="15.747200000000001" fill="#FFC845" stroke="#bd9433" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
             <g transform="translate(8.9984 8.9984) scale(1.5934666666666668)">
-              <path d="M4 9h4l5-4v14l-5-4H4z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.4" strokeLinejoin="round" />
-              <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#1F2A44" strokeWidth="2.4" strokeLinecap="round" />
+              <path d="M4 9h4l5-4v14l-5-4H4z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.4" strokeLinejoin="round" />
+              <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#3B2A1E" strokeWidth="2.4" strokeLinecap="round" />
             </g>
           </g>
-          <text x="122" y="201.52" fontSize="32" className="h" fill="#1F2A44">
+          <text x="122" y="201.52" fontSize="32" className="h" fill="#2B3560">
             {"식빵 "}
             <tspan fill="#E8573A">
               {"3"}
@@ -231,22 +231,22 @@ export default function ProblemOpScreen(props: ScreenProps) {
             </tspan>
             {"개가 있어요. 모두 몇 개일까요?"}
           </text>
-          <rect x="38" y="255" width="560" height="476" rx="26" fill="#1F2A44" opacity=".16" />
-          <rect x="36" y="250" width="560" height="476" rx="26" fill="#FFF9EE" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+          <rect x="38" y="255" width="560" height="476" rx="26" fill="#2E2A3A" opacity=".16" />
+          <rect x="36" y="250" width="560" height="476" rx="26" fill="#FFF9EE" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
           <clipPath id="pcpad">
             <rect x="38" y="252" width="556" height="472" rx="24" />
           </clipPath>
           <g clipPath="url(#pcpad)">
-            <path d="M38 250 H107.5 V270.4 A34.8 13.6 0 0 1 38 270.4 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-            <path d="M107.5 250 H177 V270.4 A34.8 13.6 0 0 1 107.5 270.4 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-            <path d="M177 250 H246.5 V270.4 A34.8 13.6 0 0 1 177 270.4 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-            <path d="M246.5 250 H316 V270.4 A34.8 13.6 0 0 1 246.5 270.4 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-            <path d="M316 250 H385.5 V270.4 A34.8 13.6 0 0 1 316 270.4 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-            <path d="M385.5 250 H455 V270.4 A34.8 13.6 0 0 1 385.5 270.4 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-            <path d="M455 250 H524.5 V270.4 A34.8 13.6 0 0 1 455 270.4 Z" fill="#FF8FA3" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-            <path d="M524.5 250 H594 V270.4 A34.8 13.6 0 0 1 524.5 270.4 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-            <path d="M50 556.0799999999999 L76 526.0799999999999 H556 L582 556.0799999999999 Z" fill="#E2AA74" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-            <rect x="50" y="556.0799999999999" width="532" height="64" fill="#C98B5A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M38 250 H107.5 V270.4 A34.8 13.6 0 0 1 38 270.4 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M107.5 250 H177 V270.4 A34.8 13.6 0 0 1 107.5 270.4 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M177 250 H246.5 V270.4 A34.8 13.6 0 0 1 177 270.4 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M246.5 250 H316 V270.4 A34.8 13.6 0 0 1 246.5 270.4 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M316 250 H385.5 V270.4 A34.8 13.6 0 0 1 316 270.4 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M385.5 250 H455 V270.4 A34.8 13.6 0 0 1 385.5 270.4 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M455 250 H524.5 V270.4 A34.8 13.6 0 0 1 455 270.4 Z" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M524.5 250 H594 V270.4 A34.8 13.6 0 0 1 524.5 270.4 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M50 556.0799999999999 L76 526.0799999999999 H556 L582 556.0799999999999 Z" fill="#E2AA74" stroke="#a77e56" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+            <rect x="50" y="556.0799999999999" width="532" height="64" fill="#C98B5A" stroke="#956743" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
             <path d="M138.7 560.0799999999999 V616.0799999999999" stroke="#B57847" strokeWidth="2" />
             <path d="M227.3 560.0799999999999 V616.0799999999999" stroke="#B57847" strokeWidth="2" />
             <path d="M316 560.0799999999999 V616.0799999999999" stroke="#B57847" strokeWidth="2" />
@@ -255,7 +255,7 @@ export default function ProblemOpScreen(props: ScreenProps) {
           </g>
           <g transform="translate(192.8 542.5799999999999)">
             <ellipse cx="3" cy="8" rx="116.00000000000001" ry="12" fill="#8A5A33" opacity=".25" />
-            <ellipse cx="0" cy="0" rx="112.00000000000001" ry="14" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+            <ellipse cx="0" cy="0" rx="112.00000000000001" ry="14" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
             <ellipse cx="0" cy="1" rx="80.64" ry="9" fill="#F6F1EA" stroke="#E6DCD0" strokeWidth="2" />
           </g>
           <g className="pic">
@@ -271,12 +271,12 @@ export default function ProblemOpScreen(props: ScreenProps) {
                 <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                 <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                 <g className="tbeye">
-                  <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                  <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                 </g>
-                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                 <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
               </g>
@@ -293,12 +293,12 @@ export default function ProblemOpScreen(props: ScreenProps) {
                 <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                 <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                 <g className="tbeye">
-                  <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                  <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                 </g>
-                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                 <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
               </g>
@@ -315,12 +315,12 @@ export default function ProblemOpScreen(props: ScreenProps) {
                 <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                 <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                 <g className="tbeye">
-                  <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                  <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                 </g>
-                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                 <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
               </g>
@@ -328,7 +328,7 @@ export default function ProblemOpScreen(props: ScreenProps) {
           </g>
           <g transform="translate(428 542.5799999999999)">
             <ellipse cx="3" cy="8" rx="138.4" ry="12" fill="#8A5A33" opacity=".25" />
-            <ellipse cx="0" cy="0" rx="134.4" ry="14" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+            <ellipse cx="0" cy="0" rx="134.4" ry="14" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
             <ellipse cx="0" cy="1" rx="96.768" ry="9" fill="#F6F1EA" stroke="#E6DCD0" strokeWidth="2" />
           </g>
           <g className="pic">
@@ -344,12 +344,12 @@ export default function ProblemOpScreen(props: ScreenProps) {
                 <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                 <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                 <g className="tbeye">
-                  <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                  <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                 </g>
-                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                 <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
               </g>
@@ -366,12 +366,12 @@ export default function ProblemOpScreen(props: ScreenProps) {
                 <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                 <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                 <g className="tbeye">
-                  <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                  <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                 </g>
-                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                 <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
               </g>
@@ -388,12 +388,12 @@ export default function ProblemOpScreen(props: ScreenProps) {
                 <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                 <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                 <g className="tbeye">
-                  <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                  <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                 </g>
-                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                 <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
               </g>
@@ -410,27 +410,27 @@ export default function ProblemOpScreen(props: ScreenProps) {
                 <path d="M-40 0 L-40 -50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 L40 0 Z" fill="#E7A957" />
                 <path d="M-36.8 -4.8 L-36.8 -50.8 C-51.52 -54.48 -53.36 -82.08 -33.12 -87.6 C-20.24 -98.64 20.24 -98.64 33.12 -87.6 C53.36 -82.08 51.52 -54.48 36.8 -50.8 L36.8 -4.8 Z" fill="#FCEFD3" />
                 <g className="tbeye">
-                  <circle cx="-12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="-12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="-10.8" cy="-51.6" r="1.5" fill="#fff" />
-                  <circle cx="12" cy="-50" r="4.2" fill="#1F2A44" />
+                  <circle cx="12" cy="-50" r="4.2" fill="#2E2A3A" />
                   <circle cx="13.2" cy="-51.6" r="1.5" fill="#fff" />
                 </g>
-                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#1F2A44" strokeWidth="2.8" strokeLinecap="round" />
+                <path d="M-5 -41 Q0 -35.5 5 -41" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" />
                 <ellipse cx="-21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
                 <ellipse cx="21" cy="-40" rx="5" ry="3" fill="#FF8FA3" opacity=".85" />
               </g>
             </g>
           </g>
           <g transform="translate(304.4 422.0799999999999)">
-            <circle r="20" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+            <circle r="20" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
             <path d="M0 -9 V9 M-9 0 H9" stroke="#E8573A" strokeWidth="5" strokeLinecap="round" />
           </g>
-          <rect x="154.8" y="571.0799999999999" width="76" height="34" rx="10.2" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-          <text x="192.8" y="595.56" textAnchor="middle" fontSize="24" className="h" fill="#1F2A44">
+          <rect x="154.8" y="571.0799999999999" width="76" height="34" rx="10.2" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+          <text x="192.8" y="595.56" textAnchor="middle" fontSize="24" className="h" fill="#2B3560">
             {"3개"}
           </text>
-          <rect x="390" y="571.0799999999999" width="76" height="34" rx="10.2" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-          <text x="428" y="595.56" textAnchor="middle" fontSize="24" className="h" fill="#1F2A44">
+          <rect x="390" y="571.0799999999999" width="76" height="34" rx="10.2" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+          <text x="428" y="595.56" textAnchor="middle" fontSize="24" className="h" fill="#2B3560">
             {"4개"}
           </text>
           <g className="chefw" style={{"--sw":"6px"}}>
@@ -438,66 +438,76 @@ export default function ProblemOpScreen(props: ScreenProps) {
               <foreignObject x="60" y="593" width="84" height="119" style={{"overflow":"visible"}}>
                 <div xmlns="http://www.w3.org/1999/xhtml">
                   <svg className="body" width="84" height="119" viewBox="0 0 120 170" aria-hidden="true">
-                    <path d="M60 34 C60 26 60 20 60 12" stroke="#1F2A44" strokeWidth="4" fill="none" strokeLinecap="round" />
+                    <path d="M60 34 C60 26 60 20 60 12" stroke="#5DA632" strokeWidth="4" fill="none" strokeLinecap="round" />
                     <g className="leaf">
-                      <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#A6D84A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
+                      <path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#9BD94A" />
+                      <path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#8ACF3C" />
+                      <path d="M43 15 C47 11 52 11 55 15" stroke="#FFFFFF" strokeOpacity=".75" strokeWidth="2.4" fill="none" strokeLinecap="round" />
                     </g>
-                    <rect x="30" y="32" width="60" height="18" rx="7" fill="#F7A9A2" stroke="#1F2A44" strokeWidth="3" />
-                    <rect x="30" y="48" width="60" height="10" fill="#D5DAE2" stroke="#1F2A44" strokeWidth="3" />
-                    <rect x="30" y="58" width="60" height="70" fill="#5CC08A" stroke="#1F2A44" strokeWidth="3" />
+                    <path d="M30 50 V40 Q30 32 38 32 H82 Q90 32 90 40 V50 Z" fill="#F7A9A2" />
+                    <path d="M80 32 H82 Q90 32 90 40 V50 H80 Z" fill="#E88A82" />
+                    <path d="M34 38 Q36 35 42 35" stroke="#FFFFFF" strokeOpacity=".75" strokeWidth="3" fill="none" strokeLinecap="round" />
+                    <rect x="30" y="48" width="60" height="11" fill="#DCE1EA" />
+                    <rect x="80" y="48" width="10" height="11" fill="#BFC7D4" />
+                    <path d="M30 52 H90 M30 55.5 H90" stroke="#FFFFFF" strokeOpacity=".85" strokeWidth="1.4" />
+                    <rect x="30" y="58" width="60" height="70" fill="#5CC08A" />
+                    <rect x="78" y="58" width="12" height="70" fill="#45A874" />
+                    <rect x="36" y="63" width="7" height="58" rx="3.5" fill="#FFFFFF" opacity=".42" />
                     <g className="e-open">
-                      <circle cx="47" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
-                      <circle cx="73" cy="84" r="8.5" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="2.5" />
+                      <ellipse cx="47" cy="85" rx="9.6" ry="10" fill="#2E2A3A" opacity=".1" />
+                      <ellipse cx="73" cy="85" rx="9.6" ry="10" fill="#2E2A3A" opacity=".1" />
+                      <ellipse cx="47" cy="84" rx="9" ry="9.5" fill="#FFFFFF" />
+                      <ellipse cx="73" cy="84" rx="9" ry="9.5" fill="#FFFFFF" />
                       <g className="pupil">
-                        <circle cx="48" cy="85" r="5" fill="#1F2A44" />
-                        <circle cx="74" cy="85" r="5" fill="#1F2A44" />
-                        <circle cx="49.8" cy="83.2" r="1.8" fill="#FFFFFF" />
-                        <circle cx="75.8" cy="83.2" r="1.8" fill="#FFFFFF" />
+                        <circle cx="48" cy="85" r="5.6" fill="#2E2A3A" />
+                        <circle cx="74" cy="85" r="5.6" fill="#2E2A3A" />
+                        <circle cx="50" cy="82.6" r="2.1" fill="#FFFFFF" />
+                        <circle cx="76" cy="82.6" r="2.1" fill="#FFFFFF" />
                       </g>
                     </g>
-                    <g className="e-smile" fill="none" stroke="#1F2A44" strokeWidth="3.5" strokeLinecap="round">
+                    <g className="e-smile" fill="none" stroke="#2E2A3A" strokeWidth="3.4" strokeLinecap="round">
                       <path d="M40 87 Q47 77 54 87" />
                       <path d="M66 87 Q73 77 80 87" />
                     </g>
-                    <ellipse cx="39" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                    <ellipse cx="81" cy="98" rx="6" ry="4" fill="#F7A9A2" />
-                    <path className="m-idle" d="M52 98 Q60 106 68 98" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                    <path className="m-open" d="M50 96 Q60 112 70 96 Z" stroke="#1F2A44" strokeWidth="3" fill="#FFFFFF" strokeLinejoin="round" />
-                    <ellipse className="m-o" cx="60" cy="102" rx="4.5" ry="5.5" fill="#1F2A44" />
+                    <ellipse cx="39" cy="98" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                    <ellipse cx="81" cy="98" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                    <path className="m-idle" d="M53 98 Q60 105 67 98" stroke="#2E2A3A" strokeWidth="3" fill="none" strokeLinecap="round" />
+                    <path className="m-open" d="M51 96 Q60 111 69 96 Z" fill="#8A2F3A" />
+                    <ellipse className="m-o" cx="60" cy="102" rx="4.3" ry="5.2" fill="#2E2A3A" />
                     <g className="m-tng">
-                      <path d="M48 96 Q60 114 72 96 Z" fill="#8A2F3A" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                      <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#F7A9A2" />
+                      <path d="M49 96 Q60 113 71 96 Z" fill="#8A2F3A" />
+                      <ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#FF9DB0" />
                     </g>
-                    <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#1F2A44" strokeWidth="3" fill="none" strokeLinecap="round" />
-                    <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" />
-                    <path d="M51 155 L69 155 L60 166 Z" fill="#1F2A44" />
+                    <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#2E2A3A" strokeWidth="3" fill="none" strokeLinecap="round" />
+                    <path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B" />
+                    <path d="M60 128 L90 128 L60 166 Z" fill="#E4B97E" />
+                    <path d="M51 155 L69 155 L60 166 Z" fill="#2E2A3A" />
                   </svg>
                 </div>
               </foreignObject>
               <g transform="translate(60 593) scale(0.7)">
-                <path d="M36 38 V22 C22 22 20 2 38 4 C42 -12 78 -12 82 4 C100 2 98 22 84 22 V38 Z" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-                <path d="M36 30 H84" stroke="#1F2A44" strokeWidth="3" />
+                <path d="M36 38 V22 C22 22 20 2 38 4 C42 -12 78 -12 82 4 C100 2 98 22 84 22 V38 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M36 30 H84" stroke="#3B2A1E" strokeWidth="3" />
               </g>
             </g>
           </g>
           <g className="bubw">
-            <rect x="158" y="649" width="250" height="50" rx="25" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-            <path d="M160 680 L144 689 L164 667" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+            <rect x="158" y="649" width="250" height="50" rx="25" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M160 680 L144 689 L164 667" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
             <rect x="161" y="667" width="8" height="15" fill="#FFFFFF" />
-            <text x="283" y="682" textAnchor="middle" fontSize="22" className="h" fill="#1F2A44">
+            <text x="283" y="682" textAnchor="middle" fontSize="22" className="h" fill="#2B3560">
               {"하나씩 손가락으로 세어 봐!"}
             </text>
           </g>
           <defs>
             <pattern id="nbpad" width="28" height="28" patternUnits="userSpaceOnUse">
-              <path d="M0 0 H28 M0 0 V28" stroke="#1F2A44" strokeOpacity=".07" strokeWidth="2" />
+              <path d="M0 0 H28 M0 0 V28" stroke="#3B2A1E" strokeOpacity=".07" strokeWidth="2" />
             </pattern>
           </defs>
-          <rect x="618" y="255" width="530" height="476" rx="26" fill="#1F2A44" opacity=".16" />
-          <rect x="616" y="250" width="530" height="476" rx="26" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+          <rect x="618" y="255" width="530" height="476" rx="26" fill="#2E2A3A" opacity=".16" />
+          <rect x="616" y="250" width="530" height="476" rx="26" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
           <rect x="618" y="252" width="526" height="472" rx="24" fill="url(#nbpad)" />
-          <text x="690" y="367.04" fontSize="64" className="h" fill="#1F2A44">
+          <text x="690" y="367.04" fontSize="64" className="h" fill="#2B3560">
             {"3 + 4 ="}
           </text>
           <rect x="944" y="280" width="128" height="128" rx="25.6" fill="#FFFBF2" stroke="#E8573A" strokeWidth="4" strokeDasharray="12 8" />
@@ -510,28 +520,28 @@ export default function ProblemOpScreen(props: ScreenProps) {
           </>) : null}
           {v.sel_0 ? (<>
             <g className="slotin">
-              <text x="1008" y="372.16" textAnchor="middle" fontSize="79.36" className="h" fill="#1F2A44">
+              <text x="1008" y="372.16" textAnchor="middle" fontSize="79.36" className="h" fill="#2B3560">
                 {"5"}
               </text>
             </g>
           </>) : null}
           {v.sel_1 ? (<>
             <g className="slotin">
-              <text x="1008" y="372.16" textAnchor="middle" fontSize="79.36" className="h" fill="#1F2A44">
+              <text x="1008" y="372.16" textAnchor="middle" fontSize="79.36" className="h" fill="#2B3560">
                 {"6"}
               </text>
             </g>
           </>) : null}
           {v.sel_2 ? (<>
             <g className="slotin">
-              <text x="1008" y="372.16" textAnchor="middle" fontSize="79.36" className="h" fill="#1F2A44">
+              <text x="1008" y="372.16" textAnchor="middle" fontSize="79.36" className="h" fill="#2B3560">
                 {"7"}
               </text>
             </g>
           </>) : null}
           {v.sel_3 ? (<>
             <g className="slotin">
-              <text x="1008" y="372.16" textAnchor="middle" fontSize="79.36" className="h" fill="#1F2A44">
+              <text x="1008" y="372.16" textAnchor="middle" fontSize="79.36" className="h" fill="#2B3560">
                 {"8"}
               </text>
             </g>
@@ -541,47 +551,47 @@ export default function ProblemOpScreen(props: ScreenProps) {
           </text>
           <g className={v.cls_c0}>
             <g className="cg">
-              <rect x="653" y="454" width="100" height="100" rx="24" fill="#1F2A44" />
-              <rect className="cb" x="651" y="448" width="100" height="100" rx="24" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="701" y="520" textAnchor="middle" fontSize="62" className="h" fill="#1F2A44">
+              <rect x="653" y="454" width="100" height="100" rx="24" fill="#2E2A3A" />
+              <rect className="cb" x="651" y="448" width="100" height="100" rx="24" stroke="rgba(160, 110, 60, .28)" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+              <text x="701" y="520" textAnchor="middle" fontSize="62" className="h" fill="#2B3560">
                 {"5"}
               </text>
             </g>
           </g>
           <g className={v.cls_c1}>
             <g className="cg">
-              <rect x="773" y="454" width="100" height="100" rx="24" fill="#1F2A44" />
-              <rect className="cb" x="771" y="448" width="100" height="100" rx="24" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="821" y="520" textAnchor="middle" fontSize="62" className="h" fill="#1F2A44">
+              <rect x="773" y="454" width="100" height="100" rx="24" fill="#2E2A3A" />
+              <rect className="cb" x="771" y="448" width="100" height="100" rx="24" stroke="rgba(160, 110, 60, .28)" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+              <text x="821" y="520" textAnchor="middle" fontSize="62" className="h" fill="#2B3560">
                 {"6"}
               </text>
             </g>
           </g>
           <g className={v.cls_c2}>
             <g className="cg">
-              <rect x="893" y="454" width="100" height="100" rx="24" fill="#1F2A44" />
-              <rect className="cb" x="891" y="448" width="100" height="100" rx="24" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="941" y="520" textAnchor="middle" fontSize="62" className="h" fill="#1F2A44">
+              <rect x="893" y="454" width="100" height="100" rx="24" fill="#2E2A3A" />
+              <rect className="cb" x="891" y="448" width="100" height="100" rx="24" stroke="rgba(160, 110, 60, .28)" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+              <text x="941" y="520" textAnchor="middle" fontSize="62" className="h" fill="#2B3560">
                 {"7"}
               </text>
             </g>
           </g>
           <g className={v.cls_c3}>
             <g className="cg">
-              <rect x="1013" y="454" width="100" height="100" rx="24" fill="#1F2A44" />
-              <rect className="cb" x="1011" y="448" width="100" height="100" rx="24" stroke="#1F2A44" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="1061" y="520" textAnchor="middle" fontSize="62" className="h" fill="#1F2A44">
+              <rect x="1013" y="454" width="100" height="100" rx="24" fill="#2E2A3A" />
+              <rect className="cb" x="1011" y="448" width="100" height="100" rx="24" stroke="rgba(160, 110, 60, .28)" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+              <text x="1061" y="520" textAnchor="middle" fontSize="62" className="h" fill="#2B3560">
                 {"8"}
               </text>
             </g>
           </g>
           <g className={`okw ${v.okCls}`}>
             <g className="okc">
-              <rect x="704" y="384.36" width="360" height="86" rx="34.4" fill="#1F2A44" opacity=".2" />
-              <rect x="701" y="378.36" width="360" height="86" rx="34.4" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
-              <circle cx="754.32" cy="421.36" r="27.52" fill="#3DBE6B" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+              <rect x="704" y="384.36" width="360" height="86" rx="34.4" fill="#2E2A3A" opacity=".2" />
+              <rect x="701" y="378.36" width="360" height="86" rx="34.4" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+              <circle cx="754.32" cy="421.36" r="27.52" fill="#3DBE6B" stroke="#2d8d4f" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
               <path d="M740.56 422.36 l10.32 10.32 l18.92 -20.64" fill="none" stroke="#FFFFFF" strokeWidth="6.88" strokeLinecap="round" strokeLinejoin="round" />
-              <text x="915.4" y="435.04" textAnchor="middle" fontSize="38" className="h" fill="#1F2A44">
+              <text x="915.4" y="435.04" textAnchor="middle" fontSize="38" className="h" fill="#2B3560">
                 {"딩동댕! 맞았어"}
               </text>
             </g>
@@ -593,20 +603,20 @@ export default function ProblemOpScreen(props: ScreenProps) {
           </g>
           <g className={`okw ${v.noCls}`}>
             <g className="okc">
-              <rect x="684" y="384.36" width="400" height="86" rx="34.4" fill="#1F2A44" opacity=".2" />
-              <rect x="681" y="378.36" width="400" height="86" rx="34.4" fill="#FFFFFF" stroke="#1F2A44" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
-              <circle cx="734.32" cy="421.36" r="27.52" fill="#FF9A3C" stroke="#1F2A44" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+              <rect x="684" y="384.36" width="400" height="86" rx="34.4" fill="#2E2A3A" opacity=".2" />
+              <rect x="681" y="378.36" width="400" height="86" rx="34.4" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+              <circle cx="734.32" cy="421.36" r="27.52" fill="#FF9A3C" stroke="#bd722c" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
               <text x="734.32" y="435.98" textAnchor="middle" fontSize="39.56" className="h" fill="#FFFFFF">
                 {"!"}
               </text>
-              <text x="915.4" y="432.88" textAnchor="middle" fontSize="32" className="h" fill="#1F2A44">
+              <text x="915.4" y="432.88" textAnchor="middle" fontSize="32" className="h" fill="#2B3560">
                 {"아깝다! 다시 골라 볼까?"}
               </text>
             </g>
           </g>
         </svg>
-        <a href="#" onClick={(e) => { e.preventDefault(); go("Subject"); }} aria-label="그만하고 돌아가기" className="press" style={{"position":"absolute","left":"28px","top":"74px","width":"60px","height":"60px","boxSizing":"border-box","display":"flex","alignItems":"center","justifyContent":"center","background":"#FFFFFF","border":"3px solid #1F2A44","borderRadius":"19.2px","boxShadow":"0 4px 0 #1F2A44"}}>
-          <svg width="25.2" height="25.2" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+        <a href="#" onClick={(e) => { e.preventDefault(); go("Subject"); }} aria-label="그만하고 돌아가기" className="press" style={{"position":"absolute","left":"28px","top":"74px","width":"60px","height":"60px","boxSizing":"border-box","display":"flex","alignItems":"center","justifyContent":"center","background":"#FFFFFF","border":"3px solid transparent","borderRadius":"19.2px","boxShadow":"0 4px 0 rgba(43, 53, 96, .16)"}}>
+          <svg width="25.2" height="25.2" viewBox="0 0 24 24" fill="none" stroke="#3B2A1E" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </a>
@@ -614,7 +624,7 @@ export default function ProblemOpScreen(props: ScreenProps) {
         <div role="button" tabIndex="0" aria-label="6" onClick={v.pick_c1} className="press" style={{"position":"absolute","left":"771px","top":"448px","width":"100px","height":"100px"}} />
         <div role="button" tabIndex="0" aria-label="7" onClick={v.pick_c2} className="press" style={{"position":"absolute","left":"891px","top":"448px","width":"100px","height":"100px"}} />
         <div role="button" tabIndex="0" aria-label="8" onClick={v.pick_c3} className="press" style={{"position":"absolute","left":"1011px","top":"448px","width":"100px","height":"100px"}} />
-        <div role="button" tabIndex="0" onClick={v.done} className="h press go" style={sx(`position: absolute; left: 640px; top: 622px; width: 482px; height: 80px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 10.2px; background: #E8573A; color: #FFFFFF; border: 3px solid #1F2A44; border-radius: 25.6px; box-shadow: 0 6.4px 0 #1F2A44; font-size: 34px; ${v.doneStyle}`, KF)}>
+        <div role="button" tabIndex="0" onClick={v.done} className="h press go" style={sx(`position: absolute; left: 640px; top: 622px; width: 482px; height: 80px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 10.2px; background: #E8573A; color: #FFFFFF; border: 3px solid transparent; border-radius: 25.6px; box-shadow: 0 6.4px 0 rgba(43, 53, 96, .16); font-size: 34px; ${v.doneStyle}`, KF)}>
           <svg width="28.9" height="28.9" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

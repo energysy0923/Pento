@@ -1,13 +1,14 @@
 // App-level behaviour layered on top of the design screens:
 // saving the profile at first run, "곧 만나요" for subjects that are not open yet, real progress.
 import type { ScreenProps } from './dc/runtime';
-import { addProfile, type CharKey } from './store';
+import { addProfile, isCleared, lastPlayed, unitCleared, type CharKey } from './store';
 import { session } from './session';
-import { THINK_READY } from './problems/think';
+import { THINK_READY, THINK_UNITS } from './problems/think';
+import { SHORT as OP_SHORT } from './problems/op';
 
 type V = Record<string, any>;
 type Ctx = { go: (s: string) => void; onProfile: () => void };
-export type RouteHooks = Pick<ScreenProps, 'patch' | 'extra'>;
+export type RouteHooks = Pick<ScreenProps, 'patch' | 'extra' | 'init'>;
 
 const CHARS: CharKey[] = ['pento', 'eraser', 'scissors', 'glue', 'ruler'];
 const OPEN_SUBJECTS = ['숫자']; // release build: only the number village is open
@@ -40,10 +41,12 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
     return {
       patch: (v: V) => {
         const open = OPEN_SUBJECTS.includes(v.subName);
-        // no fake "지난번엔 … 했어" until real progress exists (stage 4)
-        return open
-          ? { ...v, tagA: '오늘도 ', tagHi: v.subName + ' 마을', tagB: ' 가 볼까?', tagC: '출발을 눌러 봐!' }
-          : { ...v, tagA: '', tagHi: '곧 만나요', tagB: '', tagC: '출발하면 마을 앞까지 가 볼 수 있어!' };
+        // the memo only tells where the child got to; the one way in is the 출발 button
+        const last = open ? lastPlayed() : null;
+        const memo = !open ? { tagA: '', tagHi: '곧 만나요', tagB: '', tagC: '출발하면 마을 앞까지 가 볼 수 있어!' }
+          : last ? { tagA: '지난번엔 ', tagHi: `${(last.kind === 'op' ? OP_SHORT : THINK_UNITS)[last.unit]} 레벨 ${last.level + 1}`, tagB: '까지 했어!', tagC: '오늘도 출발을 눌러 봐!' }
+          : { tagA: '오늘도 ', tagHi: v.subName + ' 마을', tagB: ' 가 볼까?', tagC: '출발을 눌러 봐!' };
+        return { ...v, ...memo, memoSnd: () => {} };
       },
       extra: (v: V) => {
         if (OPEN_SUBJECTS.includes(v.subName)) {
@@ -51,7 +54,7 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
           if (!/\barrive\b/.test(v.paperCls || '')) return null;
           return (
             <button className="press vhome" aria-label="홈으로" onClick={() => ctx.go('Home')}>
-              <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 L12 3 L21 11 M6 9 V20 H18 V9" fill="none" stroke="#1F2A44" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 L12 3 L21 11 M6 9 V20 H18 V9" fill="none" stroke="#5C8FC4" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
           );
         }
@@ -70,15 +73,26 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
     };
   }
   if (route === 'Subject' || route === 'SubjectThink') {
-    // nothing cleared yet for a new profile (real progress arrives in stage 4)
+    // cleared levels come from this profile's saved progress
+    const kind = route === 'Subject' ? 'op' : 'think';
+    const firstOpen = (t: number) => { const i = [0, 1, 2, 3, 4].findIndex((l) => !isCleared(kind, t, l)); return i < 0 ? 0 : i; };
+    // something played here before: open on that unit, at its first level not cleared yet
+    const last = lastPlayed(kind);
     return {
+      ...(last ? { init: { t: last.unit, l: firstOpen(last.unit) } } : {}),
       patch: (v: V, setState, state) => {
         const o: V = { ...v };
-        for (let i = 0; i < 6; i++) o['pick_t' + i] = () => setState({ t: i, l: 0 });
-        for (let i = 0; i < 5; i++) { o['done_l' + i] = false; o['cls_l' + i] = String(v['cls_l' + i] || '').replace(' done', ''); }
+        for (let i = 0; i < 6; i++) { o['pick_t' + i] = () => setState({ t: i, l: firstOpen(i) }); o['uc_' + i] = unitCleared(kind, i); }
+        const t = state?.t ?? null, l = state?.l ?? 0;
+        for (let i = 0; i < 5; i++) {
+          const done = t != null && isCleared(kind, t, i);
+          o['done_l' + i] = done;
+          o['cls_l' + i] = String(v['cls_l' + i] || '').replace(' done', '') + (done ? ' done' : '');
+        }
         // remember the pick for the problem screen
         if (route === 'Subject' && typeof v.bake === 'function') o.bake = () => { if (state?.t != null) session.op = { unit: state.t, level: state.l ?? 0 }; v.bake(); };
-        if (typeof o.goLabel === 'string') o.goLabel = o.goLabel.replace(' 다시 굽기', ' 굽기').replace(' 다시 시작', ' 시작');
+        if (t != null) o.therm = [0, 1, 2, 3, 4].filter((i) => isCleared(kind, t, i)).length * 20;
+        if (t != null) o.goLabel = `레벨 ${l + 1} ` + (isCleared(kind, t, l) ? '다시 ' : '') + (kind === 'op' ? '굽기' : '시작');
         if (route === 'SubjectThink' && typeof v.bake === 'function') {
           if (state?.t != null && !THINK_READY.includes(state.t)) { o.goLabel = '곧 만나요!'; o.goStyle = 'opacity: .5; pointer-events: none;'; }
           else o.bake = () => { if (state?.t != null) session.think = { unit: state.t, level: state.l ?? 0 }; v.bake(); };

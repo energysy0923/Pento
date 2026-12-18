@@ -1,22 +1,23 @@
+@import '@fontsource/jua';
 @import '@fontsource/do-hyeon';
 @import '@fontsource/gowun-dodum';
-html, body, #root { margin: 0; height: 100%; background: #1F2A44; overflow: hidden; }
+html, body, #root { margin: 0; height: 100%; background: #2B3560; overflow: hidden; }
 body { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
 .stage-wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
 .stage { flex: none; transform-origin: center center; position: relative; overflow: hidden; background: #F6F3EA; }
 .dc-root { position: relative; overflow: hidden; }
 
 /* "곧 만나요" for subjects that are not open yet */
-.h { font-family: 'Do Hyeon', sans-serif; font-weight: 400; }
+.h { font-family: 'Jua', sans-serif; font-weight: 400; }
 .soon { position: absolute; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
   background-color: #F6F3EA; background-image: linear-gradient(rgba(31,42,68,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(31,42,68,.07) 1px, transparent 1px);
   background-size: 28px 28px; animation: soonIn 1s ease both; }
 @keyframes soonIn { from { opacity: 0 } to { opacity: 1 } }
-.soon-card { background: #fff; border: 3px solid #1F2A44; border-radius: 28px; box-shadow: 0 8px 0 #1F2A44; padding: 40px 64px; text-align: center; color: #1F2A44; font-family: 'Gowun Dodum', sans-serif; }
+.soon-card { background: #fff; border: 3px solid transparent; border-radius: 28px; box-shadow: 0 8px 0 rgba(43, 53, 96, .16); padding: 40px 64px; text-align: center; color: #2B3560; font-family: 'Gowun Dodum', sans-serif; }
 .soon-t { font-size: 32px; }
 .soon-big { font-size: 72px; color: #E8573A; margin: 4px 0 8px; }
 .soon-p { font-size: 22px; margin: 0 0 28px; color: #3A4358; }
-.btn { min-height: 72px; min-width: 200px; padding: 0 36px; border: 3px solid #1F2A44; border-radius: 22px; background: #FFC845; color: #1F2A44; font-size: 32px; box-shadow: 0 6px 0 #1F2A44; cursor: pointer; }
+.btn { min-height: 72px; min-width: 200px; padding: 0 36px; border: 3px solid transparent; border-radius: 22px; background: #FFC845; color: #2B3560; font-size: 32px; box-shadow: 0 6px 0 rgba(43, 53, 96, .16); cursor: pointer; }
 .btn:active { transform: translateY(6px); box-shadow: none; }
 .stage.phone .soon-card { padding: 20px 40px; border-radius: 20px; }
 .stage.phone .soon-t { font-size: 22px; }
@@ -30,23 +31,23 @@ input.need { animation: need .5s; }
 /* small corner buttons: a slightly larger invisible tap area (64pt tablet, 48pt phone) */
 .stage .press[aria-label]::after { content: ''; position: absolute; inset: -5px; }
 .vhome { position: absolute; z-index: 150; left: 28px; top: 28px; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
-  background: #fff; border: 3px solid #1F2A44; border-radius: 20px; box-shadow: 0 4px 0 #1F2A44; cursor: pointer; padding: 0; animation: soonIn .8s ease both; }
+  background: #fff; border: 3px solid transparent; border-radius: 50%; box-shadow: 0 4px 0 rgba(43, 53, 96, .16); cursor: pointer; padding: 0; animation: soonIn .8s ease both; }
 .vhome:active { transform: translateY(4px); box-shadow: none; }
-.stage.phone .vhome { left: 14px; top: 14px; width: 44px; height: 44px; border-radius: 14px; }
+.stage.phone .vhome { left: 14px; top: 14px; width: 44px; height: 44px; border-radius: 50%; }
 .stage.phone .vhome svg { width: 22px; height: 22px; }
 
 /* profile picker */
 .sheet { position: absolute; inset: 0; z-index: 300; background: rgba(31, 42, 68, .45); display: flex; align-items: center; justify-content: center; animation: soonIn .25s ease both; }
-.sheet-card { position: relative; background: #fff; border: 3px solid #1F2A44; border-radius: 28px; box-shadow: 0 8px 0 #1F2A44; padding: 32px 44px 40px; text-align: center; color: #1F2A44; }
+.sheet-card { position: relative; background: #fff; border: 3px solid transparent; border-radius: 28px; box-shadow: 0 8px 0 rgba(43, 53, 96, .16); padding: 32px 44px 40px; text-align: center; color: #2B3560; }
 .sheet-t { font-size: 40px; margin-bottom: 24px; }
 .sheet-row { display: flex; gap: 20px; justify-content: center; }
-.pf { width: 150px; height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #F6F3EA; border: 3px solid #1F2A44; border-radius: 22px; box-shadow: 0 5px 0 #1F2A44; cursor: pointer; padding: 0; }
+.pf { width: 150px; height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #F6F3EA; border: 3px solid transparent; border-radius: 22px; box-shadow: 0 5px 0 rgba(43, 53, 96, .16); cursor: pointer; padding: 0; }
 .pf.on { background: #FFE9A8; border-color: #E8573A; }
 .pf:active, .sheet-x:active { transform: translateY(5px); box-shadow: none; }
-.pf-n { font-size: 26px; color: #1F2A44; max-width: 136px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-n { font-size: 26px; color: #2B3560; max-width: 136px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pf-new { border-style: dashed; background: #fff; }
-.pf-plus { width: 72px; height: 72px; border-radius: 50%; background: #A6D84A; border: 3px solid #1F2A44; font: 48px/64px 'Do Hyeon', sans-serif; color: #1F2A44; }
-.sheet-x { position: absolute; right: -18px; top: -18px; width: 64px; height: 64px; border-radius: 50%; background: #fff; border: 3px solid #1F2A44; box-shadow: 0 4px 0 #1F2A44; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.pf-plus { width: 72px; height: 72px; border-radius: 50%; background: #A6D84A; border: 3px solid transparent; font: 48px/64px 'Jua', sans-serif; color: #2B3560; }
+.sheet-x { position: absolute; right: -18px; top: -18px; width: 64px; height: 64px; border-radius: 50%; background: #fff; border: 3px solid transparent; box-shadow: 0 4px 0 rgba(43, 53, 96, .16); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
 .stage.phone .sheet-card { padding: 16px 28px 22px; border-radius: 20px; }
 .stage.phone .sheet-t { font-size: 26px; margin-bottom: 12px; }
 .stage.phone .pf { width: 110px; height: 128px; gap: 4px; }
@@ -54,3 +55,26 @@ input.need { animation: need .5s; }
 .stage.phone .pf-n { font-size: 20px; max-width: 100px; }
 .stage.phone .pf-plus { width: 54px; height: 54px; font-size: 36px; line-height: 48px; }
 .stage.phone .sheet-x { width: 44px; height: 44px; right: -14px; top: -14px; }
+
+/* home memo is a note only (no tap): 출발 is the one way in */
+.dc-Home .memo, .dc-PhoneHome .memo { cursor: default; }
+.dc-Home .memo .tap, .dc-PhoneHome .memo .tap { display: none; }
+
+/* problem screens: "다시 골라 볼까?" fades away and the wrong pick fades out before it is cleared */
+.dc-root svg.leaving .okw.show { opacity: 0; transition: opacity .5s ease; }
+.dc-root svg.leaving .slotin { opacity: 0; transition: opacity .5s ease; }
+.dc-root svg.leaving .ch .cb { fill: #FFFFFF; transition: fill .5s ease; }
+
+/* problem screens: opening (blurred screen, big 시작!, then the problem clears into view) */
+.pintro { transition: opacity 1s ease, filter 1s ease; }
+.pintro.clear { opacity: 1; filter: blur(0); } /* blur(0), not none: blur -> none would snap instead of fading */
+.pintro.dim, .pintro.ready, .pintro.go { opacity: .55; filter: blur(6px); }
+.pintro.dim { animation: pintro-in .45s ease both; }
+@keyframes pintro-in { from { opacity: 0; } to { opacity: .55; } }
+.pstart { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: auto; }
+.pstart span { opacity: 0; -webkit-text-stroke: .05em #FFFFFF; paint-order: stroke fill; text-shadow: 0 .06em .02em rgba(43, 53, 96, .25); letter-spacing: .02em; }
+.pstart.ready span, .pstart.go span { animation: pstart-pop .6s cubic-bezier(.3,1.6,.5,1) both; }
+.pstart.clear span { opacity: 1; animation: pstart-out .6s ease both; }
+@keyframes pstart-pop { 0% { opacity: 0; transform: scale(.3) rotate(-8deg); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(1) rotate(-4deg); } }
+@keyframes pstart-out { from { opacity: 1; transform: scale(1) rotate(-4deg); } to { opacity: 0; transform: scale(1.35) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .pintro, .pstart span { animation: none !important; transition: none; filter: none; } .pstart.ready span, .pstart.go span { opacity: 1; } }

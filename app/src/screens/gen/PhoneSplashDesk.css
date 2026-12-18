@@ -1,0 +1,59 @@
+.dc-PhoneSplashDesk{margin:0}
+.dc-PhoneSplashDesk .paper{background-color:#F6F3EA;background-image:linear-gradient(rgba(31,42,68,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.07) 1px,transparent 1px);background-size:28px 28px}
+.dc-PhoneSplashDesk .h{font-family:'Jua',sans-serif;font-weight:400}
+.dc-PhoneSplashDesk .e-smile,.dc-PhoneSplashDesk .m-open,.dc-PhoneSplashDesk .m-oops,.dc-PhoneSplashDesk .m-o,.dc-PhoneSplashDesk .m-tng{display:none}
+.dc-PhoneSplashDesk .x-smile .e-open,.dc-PhoneSplashDesk .x-smile .m-idle,.dc-PhoneSplashDesk .x-happy .m-idle,.dc-PhoneSplashDesk .x-oops .m-idle{display:none}
+.dc-PhoneSplashDesk .x-smile .e-smile,.dc-PhoneSplashDesk .x-smile .m-open,.dc-PhoneSplashDesk .x-happy .m-open,.dc-PhoneSplashDesk .x-oops .m-oops{display:inline}
+.dc-PhoneSplashDesk .body{overflow:visible;animation:PhoneSplashDesk__bob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-PhoneSplashDesk .e-open{transform-box:fill-box;transform-origin:center;animation:PhoneSplashDesk__blink 4.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneSplashDesk .leaf{transform-box:fill-box;transform-origin:50% 100%;animation:PhoneSplashDesk__sway 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-PhoneSplashDesk .x-happy .body{animation:PhoneSplashDesk__jump .7s cubic-bezier(.3,1.6,.5,1) infinite}
+.dc-PhoneSplashDesk .x-happy .leaf{animation:PhoneSplashDesk__grow .7s ease-out infinite}
+.dc-PhoneSplashDesk .x-oops .body{transform-origin:50% 100%;animation:PhoneSplashDesk__tilt 2.2s ease-in-out infinite}
+.dc-PhoneSplashDesk .cheer .body{animation:PhoneSplashDesk__jump .7s cubic-bezier(.3,1.6,.5,1) 2}
+.dc-PhoneSplashDesk .cheer .leaf{animation:PhoneSplashDesk__grow .7s ease-out 2}
+@keyframes PhoneSplashDesk__bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes PhoneSplashDesk__blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes PhoneSplashDesk__sway{0%,100%{transform:rotate(-20deg) scale(1)}25%{transform:rotate(0deg) scale(1.12,.92)}50%{transform:rotate(20deg) scale(1)}75%{transform:rotate(0deg) scale(.94,1.1)}}
+@keyframes PhoneSplashDesk__jump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.92)}55%{transform:translateY(-26px) scale(.96,1.05)}}
+@keyframes PhoneSplashDesk__grow{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@keyframes PhoneSplashDesk__tilt{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-8deg)}}
+.dc-PhoneSplashDesk .talk .body{transform-origin:50% 100%;animation:PhoneSplashDesk__wobble 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dc-PhoneSplashDesk .talk .m-idle{animation:PhoneSplashDesk__q1 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneSplashDesk .talk .m-open,.dc-PhoneSplashDesk .talk .m-o,.dc-PhoneSplashDesk .talk .m-tng{display:inline;opacity:0}
+.dc-PhoneSplashDesk .talk .m-open{animation:PhoneSplashDesk__q2 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneSplashDesk .talk .m-o{animation:PhoneSplashDesk__q3 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneSplashDesk .talk .m-tng{animation:PhoneSplashDesk__q4 3.2s infinite;animation-delay:var(--d,0s)}
+.dc-PhoneSplashDesk .pupil{animation:PhoneSplashDesk__look 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes PhoneSplashDesk__look{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-3px,0)}46%,62%{transform:translate(3px,-1px)}68%,84%{transform:translate(0,2px)}90%,100%{transform:translate(0,0)}}
+@keyframes PhoneSplashDesk__q1{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
+@keyframes PhoneSplashDesk__q2{0%,23%{opacity:0}25%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes PhoneSplashDesk__q3{0%,48%{opacity:0}50%,73%{opacity:1}75%,100%{opacity:0}}
+@keyframes PhoneSplashDesk__q4{0%,73%{opacity:0}75%,98%{opacity:1}100%{opacity:0}}
+@keyframes PhoneSplashDesk__wobble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes PhoneSplashDesk__mA{0%,20%,45%,70%,100%{opacity:1}22%,43%,72%,95%{opacity:0}}
+@keyframes PhoneSplashDesk__mB{0%,20%,45%,70%,100%{opacity:0}22%,43%,72%,95%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-PhoneSplashDesk .body,.dc-PhoneSplashDesk .e-open,.dc-PhoneSplashDesk .leaf,.dc-PhoneSplashDesk .m-idle,.dc-PhoneSplashDesk .m-open,.dc-PhoneSplashDesk .m-o,.dc-PhoneSplashDesk .m-tng,.dc-PhoneSplashDesk .pupil{animation:none!important}
+.dc-PhoneSplashDesk .talk .m-open,.dc-PhoneSplashDesk .talk .m-o,.dc-PhoneSplashDesk .talk .m-tng{opacity:0}
+.dc-PhoneSplashDesk .talk .m-idle{opacity:1}
+}
+.dc-PhoneSplashDesk .ib{transform-box:fill-box;transform-origin:50% 100%;animation:PhoneSplashDesk__wob 2.4s ease-in-out infinite}
+.dc-PhoneSplashDesk .mA{animation:PhoneSplashDesk__mA 2.4s infinite}
+.dc-PhoneSplashDesk .mB{opacity:0;animation:PhoneSplashDesk__mB 2.4s infinite}
+@keyframes PhoneSplashDesk__wob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-5deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-4px) rotate(5deg)}}
+@keyframes PhoneSplashDesk__mA{0%,20%,45%,70%,100%{opacity:1}22%,43%,72%,95%{opacity:0}}
+@keyframes PhoneSplashDesk__mB{0%,20%,45%,70%,100%{opacity:0}22%,43%,72%,95%{opacity:1}}
+.dc-PhoneSplashDesk .pop{animation:PhoneSplashDesk__pop .7s cubic-bezier(.3,1.6,.5,1) both}
+.dc-PhoneSplashDesk .rise{animation:PhoneSplashDesk__rise .6s ease-out both;animation-delay:var(--r,.25s)}
+.dc-PhoneSplashDesk .draw{stroke-dasharray:100;stroke-dashoffset:100;animation:PhoneSplashDesk__draw 1.8s ease-in-out infinite}
+@keyframes PhoneSplashDesk__pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes PhoneSplashDesk__rise{0%{transform:translateY(16px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes PhoneSplashDesk__draw{0%{stroke-dashoffset:100}70%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.dc-PhoneSplashDesk .pop,.dc-PhoneSplashDesk .rise,.dc-PhoneSplashDesk .draw,.dc-PhoneSplashDesk .ib,.dc-PhoneSplashDesk .mA,.dc-PhoneSplashDesk .mB{animation:none!important;stroke-dashoffset:0}
+}
+.dc-PhoneSplashDesk .flag{animation:PhoneSplashDesk__flag 2.6s ease-in-out infinite alternate;animation-delay:var(--f,0s)}
+@keyframes PhoneSplashDesk__flag{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.dc-PhoneSplashDesk .lamp{animation:PhoneSplashDesk__lamp 3s ease-in-out infinite}
+@keyframes PhoneSplashDesk__lamp{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion: reduce){.dc-PhoneSplashDesk .flag,.dc-PhoneSplashDesk .lamp{animation:none!important}
+}

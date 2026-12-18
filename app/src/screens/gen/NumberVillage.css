@@ -1,5 +1,5 @@
 .dc-NumberVillage{margin:0}
-.dc-NumberVillage .h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.dc-NumberVillage .h{font-family:'Jua',sans-serif;font-weight:400}
 .dc-NumberVillage .village{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
 .dc-NumberVillage .arrive .village{opacity:1}
 .dc-NumberVillage .arrive .homebg .bgimg{opacity:0;transition:opacity 1.6s ease}
