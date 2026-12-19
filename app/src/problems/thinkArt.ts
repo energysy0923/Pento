@@ -1,5 +1,6 @@
 // Draws the 퍼즐 탑 problem screen for any generated problem.
 // Frame ported from design/generators/prob.js (problemThink) so it looks like ProblemThink.dc.html.
+import { SOUND } from '../speech';
 import { card, esc, helper, INK, numText, r, S, speaker, textW, type AnswerSpec, type Dev, type Result } from './kit';
 import { THINK_UNITS, thingName, josa, type ColorKey, type ShapeKey, type Thing, type ThinkProblem } from './think';
 
@@ -124,9 +125,9 @@ export function drawThinkFrame(dev: Dev, p: ThinkProblem, idx: number, total: nu
   { const [qx, qy, qw, qh] = P.q, s = qh * 0.74;
     g += card(qx, qy, qw, qh, qh * 0.3, '#FFFFFF', pad ? 3.5 : 2.5, pad ? 5 : 3) + speaker(qx + (qh - s) / 2, qy + (qh - s) / 2, s, '#B79CF0');
     const plain = p.q.map((x) => (typeof x === 'string' ? x : String(x.n))).join('');
-    const maxW = qw - qh - 30, fs = Math.min(P.qfs, (P.qfs * maxW) / Math.max(1, textW(plain, P.qfs)));
+    const lead = SOUND ? qh : qh * 0.35, maxW = qw - lead - 30, fs = Math.min(P.qfs, (P.qfs * maxW) / Math.max(1, textW(plain, P.qfs)));
     const html = esc(plain).replace(/ \? /g, ` <tspan fill="${ACCENT}">?</tspan> `);
-    g += `<text x="${qx + qh + (pad ? 10 : 6)}" y="${r(qy + qh / 2 + fs * 0.36)}" font-size="${r(fs)}" class="h" fill="${INK}">${html}</text>`; }
+    g += `<text x="${qx + lead + (pad ? 10 : 6)}" y="${r(qy + qh / 2 + fs * 0.36)}" font-size="${r(fs)}" class="h" fill="${INK}">${html}</text>`; }
   g += picture(P, p);
   return g;
 }

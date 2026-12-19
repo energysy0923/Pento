@@ -73,7 +73,7 @@ export default function SubjectThinkScreen(props: ScreenProps) {
           <rect width="1180" height="820" fill="#F1ECFF" />
           <rect width="1180" height="820" fill="url(#pzpad)" />
           <rect x="0" y="744" width="1180" height="76" fill="#B7A6E6" />
-          <path d="M0 744 H1180" stroke="#3B2A1E" strokeWidth="4" />
+          <path d="M0 746 H1180" stroke="#D3C7F5" strokeWidth="4" />
           <path d="M60 754 V820" stroke="#A190D6" strokeWidth="2.5" />
           <path d="M200 754 V820" stroke="#A190D6" strokeWidth="2.5" />
           <path d="M340 754 V820" stroke="#A190D6" strokeWidth="2.5" />
@@ -103,482 +103,512 @@ export default function SubjectThinkScreen(props: ScreenProps) {
           <path d="M978.9 22.8 L1016.1 22.8 L997.5 60 Z" fill="#5BC0EB" stroke="#438eae" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
           <path d="M1035.9 18.6 L1073.1 18.6 L1054.5 55.8 Z" fill="#A6D84A" stroke="#7ba037" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
           <path d="M1092.9 13.3 L1130.1 13.3 L1111.5 50.5 Z" fill="#B79CF0" stroke="#8773b2" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-          <ellipse cx="366" cy="748" rx="340" ry="12" fill="#8F7CCB" opacity=".45" />
-          <g transform="translate(366 266) scale(1)">
-            <path d="M0 0 V-62" stroke="#3B2A1E" strokeWidth="4" strokeLinecap="round" />
-            <g className="flagw">
-              <path d="M2 -60 Q24 -68 40 -54 Q24 -40 2 -46 Z" fill="#A6D84A" stroke="#7ba037" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-            </g>
-          </g>
-          <g className="fly" style={{"animationDuration":"2.60s","animationDelay":"-0.0s"}}>
-            <g transform="translate(108 214) rotate(-18) scale(0.42)">
-              <path d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" transform="translate(-50 -50)" fill="#B79CF0" stroke="#8773b2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-            </g>
-          </g>
-          <g className="fly" style={{"animationDuration":"3.05s","animationDelay":"-0.7s"}}>
-            <g transform="translate(204 330) rotate(14) scale(0.32)">
-              <path d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" transform="translate(-50 -50)" fill="#FFC845" stroke="#bd9433" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-            </g>
-          </g>
-          <g className="fly" style={{"animationDuration":"3.50s","animationDelay":"-1.4s"}}>
-            <g transform="translate(548 206) rotate(22) scale(0.38)">
-              <path d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" transform="translate(-50 -50)" fill="#5BC0EB" stroke="#438eae" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-            </g>
-          </g>
-          <g className="fly" style={{"animationDuration":"3.95s","animationDelay":"-2.1s"}}>
-            <g transform="translate(644 326) rotate(-12) scale(0.3)">
-              <path d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" transform="translate(-50 -50)" fill="#FF9EC4" stroke="#bd7591" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-            </g>
-          </g>
-          <g className="fly" style={{"animationDuration":"4.40s","animationDelay":"-2.8s"}}>
-            <g transform="translate(470 150) rotate(8) scale(0.28)">
-              <path d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" transform="translate(-50 -50)" fill="#A6D84A" stroke="#7ba037" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-            </g>
-          </g>
-          <g className={v.cls_t0} role="button" tabIndex="0" aria-label="패턴" onClick={v.pick_t0}>
-            <g className="pl">
-              <rect x="66" y="584" width="200" height="160" rx="6" fill="#FFC845" stroke="#bd9433" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M74 591 H258" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".45" />
-              <rect x="68" y="734" width="196" height="8" fill="#D9A21F" opacity=".5" />
-              <rect x="88" y="600" width="156" height="80" rx="12" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M90 602 L97 609 V671 L90 678 Z" fill="#E9E1FF" />
-              <path d="M242 602 L235 609 V671 L242 678 Z" fill="#E2D8FB" />
-              <path d="M90 678 L97 671 H235 L242 678 Z" fill="#D8CCF6" />
-              <rect className="sel" x="90" y="602" width="152" height="76" rx="10" fill="url(#wlitpad)" />
-              <g transform="translate(166 642)">
-                <g className="ph" style={{"animationDelay":"0s"}}>
-                  <circle cx="-56" cy="0" r="11.2" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <circle cx="-59" cy="-1.1" r="1.4" fill="#2E2A3A" />
-                  <circle cx="-53" cy="-1.1" r="1.4" fill="#2E2A3A" />
-                  <path d="M-57.9 0.8 Q-56 2.9 -54.1 0.8" stroke="#3B2A1E" strokeWidth="1.1" fill="none" strokeLinecap="round" />
-                  <ellipse cx="-61.3" cy="0.8" rx="1.4" ry="0.9" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="-50.7" cy="0.8" rx="1.4" ry="0.9" fill="#FF8FA3" opacity=".8" />
-                </g>
-                <g className="ph" style={{"animationDelay":"0.15s"}}>
-                  <path d="M-28 -13.4 L-15.7 10.1 L-40.3 10.1 Z" fill="#5BC0EB" stroke="#438eae" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <circle cx="-30.5" cy="2.8" r="1.2" fill="#2E2A3A" />
-                  <circle cx="-25.5" cy="2.8" r="1.2" fill="#2E2A3A" />
-                  <path d="M-29.6 4.4 Q-28 6.1 -26.4 4.4" stroke="#3B2A1E" strokeWidth="0.9" fill="none" strokeLinecap="round" />
-                  <ellipse cx="-32.4" cy="4.4" rx="1.2" ry="0.7" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="-23.6" cy="4.4" rx="1.2" ry="0.7" fill="#FF8FA3" opacity=".8" />
-                </g>
-                <g className="ph" style={{"animationDelay":"0.3s"}}>
-                  <circle cx="0" cy="0" r="11.2" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <circle cx="-3" cy="-1.1" r="1.4" fill="#2E2A3A" />
-                  <circle cx="3" cy="-1.1" r="1.4" fill="#2E2A3A" />
-                  <path d="M-1.9 0.8 Q0 2.9 1.9 0.8" stroke="#3B2A1E" strokeWidth="1.1" fill="none" strokeLinecap="round" />
-                  <ellipse cx="-5.3" cy="0.8" rx="1.4" ry="0.9" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="5.3" cy="0.8" rx="1.4" ry="0.9" fill="#FF8FA3" opacity=".8" />
-                </g>
-                <g className="ph" style={{"animationDelay":"0.45s"}}>
-                  <path d="M28 -13.4 L40.3 10.1 L15.7 10.1 Z" fill="#5BC0EB" stroke="#438eae" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <circle cx="25.5" cy="2.8" r="1.2" fill="#2E2A3A" />
-                  <circle cx="30.5" cy="2.8" r="1.2" fill="#2E2A3A" />
-                  <path d="M26.4 4.4 Q28 6.1 29.6 4.4" stroke="#3B2A1E" strokeWidth="0.9" fill="none" strokeLinecap="round" />
-                  <ellipse cx="23.6" cy="4.4" rx="1.2" ry="0.7" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="32.4" cy="4.4" rx="1.2" ry="0.7" fill="#FF8FA3" opacity=".8" />
-                </g>
-                <g className="ph" style={{"animationDelay":"0.6s"}}>
-                  <rect x="43.7" y="-14.6" width="26.9" height="29.1" rx="5.6" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeDasharray="4 3" />
-                  <text x="57.1" y="8.4" textAnchor="middle" fontSize="21.3" className="h" fill="#2B3560">
-                    {"?"}
-                  </text>
-                </g>
-              </g>
-              <rect className="btag" x="91" y="690" width="150" height="40" rx="20" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <text className="h btt" x="173.2" y="718" textAnchor="middle" fontSize="23" fill="#2B3560">
-                {"패턴"}
-              </text>
-              <circle cx="93" cy="710" r="20" fill="#8E7CF0" stroke="#695cb2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="93" y="718.4" textAnchor="middle" fontSize="24" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3" paintOrder="stroke" className="h">
-                {"1"}
-              </text>
-              <g transform="translate(239 692) scale(0.85)" className="ucheck">
-                <circle r="12" fill="#3DBE6B" stroke="#2d8d4f" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-              </g>
-              <g className="sel">
-                <path className="spk" style={{"animationDelay":"0s"}} d="M81 683 Q81 692 90 692 Q81 692 81 701 Q81 692 72 692 Q81 692 81 683 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
-                <path className="spk" style={{"animationDelay":"0.5s"}} d="M249 721 Q249 728 256 728 Q249 728 249 735 Q249 728 242 728 Q249 728 249 721 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
-                <path className="spk" style={{"animationDelay":"1s"}} d="M232 605 Q232 612 239 612 Q232 612 232 619 Q232 612 225 612 Q232 612 232 605 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+          <g transform="translate(0 -28)">
+            <ellipse cx="366" cy="748" rx="340" ry="12" fill="#8F7CCB" opacity=".45" />
+            <g transform="translate(366 266) scale(1)">
+              <path d="M0 0 V-62" stroke="#3B2A1E" strokeWidth="4" strokeLinecap="round" />
+              <g className="flagw">
+                <path d="M2 -60 Q24 -68 40 -54 Q24 -40 2 -46 Z" fill="#A6D84A" stroke="#7ba037" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
               </g>
             </g>
-          </g>
-          <g className={v.cls_t1} role="button" tabIndex="0" aria-label="비교와 분류" onClick={v.pick_t1}>
-            <g className="pl">
-              <rect x="266" y="584" width="200" height="160" rx="6" fill="#FF8A6B" stroke="#bd664f" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M274 591 H458" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".45" />
-              <rect x="268" y="734" width="196" height="8" fill="#D9654A" opacity=".5" />
-              <rect x="288" y="600" width="156" height="80" rx="12" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M290 602 L297 609 V671 L290 678 Z" fill="#E9E1FF" />
-              <path d="M442 602 L435 609 V671 L442 678 Z" fill="#E2D8FB" />
-              <path d="M290 678 L297 671 H435 L442 678 Z" fill="#D8CCF6" />
-              <rect className="sel" x="290" y="602" width="152" height="76" rx="10" fill="url(#wlitpad)" />
-              <g transform="translate(366 642)">
-                <g className="ph" style={{"animationDelay":"0s"}}>
-                  <circle cx="-47" cy="-10.1" r="9" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <circle cx="-49.5" cy="-11" r="1.1" fill="#2E2A3A" />
-                  <circle cx="-44.6" cy="-11" r="1.1" fill="#2E2A3A" />
-                  <path d="M-48.6 -9.5 Q-47 -7.8 -45.5 -9.5" stroke="#3B2A1E" strokeWidth="0.9" fill="none" strokeLinecap="round" />
-                  <ellipse cx="-51.3" cy="-9.5" rx="1.1" ry="0.7" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="-42.8" cy="-9.5" rx="1.1" ry="0.7" fill="#FF8FA3" opacity=".8" />
-                  <circle cx="-24.6" cy="-10.1" r="9" fill="#FFC845" stroke="#bd9433" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <circle cx="-27.1" cy="-11" r="1.1" fill="#2E2A3A" />
-                  <circle cx="-22.2" cy="-11" r="1.1" fill="#2E2A3A" />
-                  <path d="M-26.2 -9.5 Q-24.6 -7.8 -23.1 -9.5" stroke="#3B2A1E" strokeWidth="0.9" fill="none" strokeLinecap="round" />
-                  <ellipse cx="-28.9" cy="-9.5" rx="1.1" ry="0.7" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="-20.4" cy="-9.5" rx="1.1" ry="0.7" fill="#FF8FA3" opacity=".8" />
-                </g>
-                <path d="M-66.1 -1.1 H-5.6 L-12.3 21.3 H-59.4 Z" fill="#E7C089" stroke="#ab8e65" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                <path d="M-62.7 6.7 H-9 M-60.5 14 H-11.2" stroke="#C99A5E" strokeWidth="1.6" />
-                <g className="ph" style={{"animationDelay":"0.3s"}}>
-                  <path d="M24.6 -20.8 L34.5 -2 L14.8 -2 Z" fill="#5BC0EB" stroke="#438eae" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <circle cx="22.6" cy="-7.8" r="0.9" fill="#2E2A3A" />
-                  <circle cx="26.6" cy="-7.8" r="0.9" fill="#2E2A3A" />
-                  <path d="M23.4 -6.6 Q24.6 -5.2 25.9 -6.6" stroke="#3B2A1E" strokeWidth="0.8" fill="none" strokeLinecap="round" />
-                  <ellipse cx="21.1" cy="-6.6" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="28.2" cy="-6.6" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
-                  <path d="M47 -20.8 L56.9 -2 L37.2 -2 Z" fill="#A6D84A" stroke="#7ba037" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <circle cx="45" cy="-7.8" r="0.9" fill="#2E2A3A" />
-                  <circle cx="49" cy="-7.8" r="0.9" fill="#2E2A3A" />
-                  <path d="M45.8 -6.6 Q47 -5.2 48.3 -6.6" stroke="#3B2A1E" strokeWidth="0.8" fill="none" strokeLinecap="round" />
-                  <ellipse cx="43.5" cy="-6.6" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="50.6" cy="-6.6" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
-                </g>
-                <path d="M5.6 -1.1 H66.1 L59.4 21.3 H12.3 Z" fill="#E7C089" stroke="#ab8e65" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                <path d="M9 6.7 H62.7 M11.2 14 H60.5" stroke="#C99A5E" strokeWidth="1.6" />
-              </g>
-              <rect className="btag" x="291" y="690" width="150" height="40" rx="20" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <text className="h btt" x="373.2" y="718" textAnchor="middle" fontSize="23" fill="#2B3560">
-                {"비교와 분류"}
-              </text>
-              <circle cx="293" cy="710" r="20" fill="#8E7CF0" stroke="#695cb2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="293" y="718.4" textAnchor="middle" fontSize="24" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3" paintOrder="stroke" className="h">
-                {"2"}
-              </text>
-              <g className="sel">
-                <path className="spk" style={{"animationDelay":"0s"}} d="M281 683 Q281 692 290 692 Q281 692 281 701 Q281 692 272 692 Q281 692 281 683 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
-                <path className="spk" style={{"animationDelay":"0.5s"}} d="M449 721 Q449 728 456 728 Q449 728 449 735 Q449 728 442 728 Q449 728 449 721 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
-                <path className="spk" style={{"animationDelay":"1s"}} d="M432 605 Q432 612 439 612 Q432 612 432 619 Q432 612 425 612 Q432 612 432 605 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+            <g className="fly" style={{"animationDuration":"2.60s","animationDelay":"-0.0s"}}>
+              <g transform="translate(108 214) rotate(-18) scale(0.42)">
+                <path d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" transform="translate(-50 -50)" fill="#B79CF0" stroke="#8773b2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
               </g>
             </g>
-          </g>
-          <g className={v.cls_t2} role="button" tabIndex="0" aria-label="공간 감각" onClick={v.pick_t2}>
-            <g className="pl">
-              <rect x="466" y="584" width="200" height="160" rx="6" fill="#5BC0EB" stroke="#438eae" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M474 591 H658" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".45" />
-              <rect x="468" y="734" width="196" height="8" fill="#3797C2" opacity=".5" />
-              <rect x="488" y="600" width="156" height="80" rx="12" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M490 602 L497 609 V671 L490 678 Z" fill="#E9E1FF" />
-              <path d="M642 602 L635 609 V671 L642 678 Z" fill="#E2D8FB" />
-              <path d="M490 678 L497 671 H635 L642 678 Z" fill="#D8CCF6" />
-              <rect className="sel" x="490" y="602" width="152" height="76" rx="10" fill="url(#wlitpad)" />
-              <g transform="translate(566 642)">
-                <g className="ph" style={{"animationDelay":"0s"}}>
-                  <g transform="translate(-23.9 11) scale(0.9184)">
-                    <path d="M0 -14 L13 -7 L0 0 L-13 -7 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <path d="M-13 -7 L0 0 V15 L-13 8 Z" fill="#8EC5FF" stroke="#6992bd" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <path d="M13 -7 L0 0 V15 L13 8 Z" fill="#5B8DEF" stroke="#4368b1" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <circle cx="-8.3" cy="3.5" r="0.8" fill="#2E2A3A" />
-                    <circle cx="-4.7" cy="3.5" r="0.8" fill="#2E2A3A" />
-                    <path d="M-7.6 4.6 Q-6.5 5.8 -5.4 4.6" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
-                    <ellipse cx="-9.6" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                    <ellipse cx="-3.4" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+            <g className="fly" style={{"animationDuration":"3.05s","animationDelay":"-0.7s"}}>
+              <g transform="translate(204 330) rotate(14) scale(0.32)">
+                <path d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" transform="translate(-50 -50)" fill="#FFC845" stroke="#bd9433" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+              </g>
+            </g>
+            <g className="fly" style={{"animationDuration":"3.50s","animationDelay":"-1.4s"}}>
+              <g transform="translate(548 206) rotate(22) scale(0.38)">
+                <path d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" transform="translate(-50 -50)" fill="#5BC0EB" stroke="#438eae" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+              </g>
+            </g>
+            <g className="fly" style={{"animationDuration":"3.95s","animationDelay":"-2.1s"}}>
+              <g transform="translate(644 326) rotate(-12) scale(0.3)">
+                <path d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" transform="translate(-50 -50)" fill="#FF9EC4" stroke="#bd7591" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+              </g>
+            </g>
+            <g className="fly" style={{"animationDuration":"4.40s","animationDelay":"-2.8s"}}>
+              <g transform="translate(470 150) rotate(8) scale(0.28)">
+                <path d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" transform="translate(-50 -50)" fill="#A6D84A" stroke="#7ba037" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+              </g>
+            </g>
+            <g className={v.cls_t0} role="button" tabIndex="0" aria-label="패턴" onClick={v.pick_t0}>
+              <g className="pl">
+                <rect x="66" y="584" width="200" height="160" rx="6" fill="#FFC845" stroke="#bd9433" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M74 591 H258" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".45" />
+                <rect x="68" y="734" width="196" height="8" fill="#D9A21F" opacity=".5" />
+                <rect x="88" y="600" width="156" height="80" rx="12" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M90 602 L97 609 V671 L90 678 Z" fill="#E9E1FF" />
+                <path d="M242 602 L235 609 V671 L242 678 Z" fill="#E2D8FB" />
+                <path d="M90 678 L97 671 H235 L242 678 Z" fill="#D8CCF6" />
+                <rect className="sel" x="90" y="602" width="152" height="76" rx="10" fill="url(#wlitpad)" />
+                <g transform="translate(166 642)">
+                  <g className="ph" style={{"animationDelay":"0s"}}>
+                    <circle cx="-56" cy="0" r="11.2" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <circle cx="-59" cy="-1.1" r="1.4" fill="#2E2A3A" />
+                    <circle cx="-53" cy="-1.1" r="1.4" fill="#2E2A3A" />
+                    <path d="M-57.9 0.8 Q-56 2.9 -54.1 0.8" stroke="#3B2A1E" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+                    <ellipse cx="-61.3" cy="0.8" rx="1.4" ry="0.9" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="-50.7" cy="0.8" rx="1.4" ry="0.9" fill="#FF8FA3" opacity=".8" />
+                  </g>
+                  <g className="ph" style={{"animationDelay":"0.15s"}}>
+                    <path d="M-28 -13.4 L-15.7 10.1 L-40.3 10.1 Z" fill="#5BC0EB" stroke="#438eae" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <circle cx="-30.5" cy="2.8" r="1.2" fill="#2E2A3A" />
+                    <circle cx="-25.5" cy="2.8" r="1.2" fill="#2E2A3A" />
+                    <path d="M-29.6 4.4 Q-28 6.1 -26.4 4.4" stroke="#3B2A1E" strokeWidth="0.9" fill="none" strokeLinecap="round" />
+                    <ellipse cx="-32.4" cy="4.4" rx="1.2" ry="0.7" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="-23.6" cy="4.4" rx="1.2" ry="0.7" fill="#FF8FA3" opacity=".8" />
+                  </g>
+                  <g className="ph" style={{"animationDelay":"0.3s"}}>
+                    <circle cx="0" cy="0" r="11.2" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <circle cx="-3" cy="-1.1" r="1.4" fill="#2E2A3A" />
+                    <circle cx="3" cy="-1.1" r="1.4" fill="#2E2A3A" />
+                    <path d="M-1.9 0.8 Q0 2.9 1.9 0.8" stroke="#3B2A1E" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+                    <ellipse cx="-5.3" cy="0.8" rx="1.4" ry="0.9" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="5.3" cy="0.8" rx="1.4" ry="0.9" fill="#FF8FA3" opacity=".8" />
+                  </g>
+                  <g className="ph" style={{"animationDelay":"0.45s"}}>
+                    <path d="M28 -13.4 L40.3 10.1 L15.7 10.1 Z" fill="#5BC0EB" stroke="#438eae" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <circle cx="25.5" cy="2.8" r="1.2" fill="#2E2A3A" />
+                    <circle cx="30.5" cy="2.8" r="1.2" fill="#2E2A3A" />
+                    <path d="M26.4 4.4 Q28 6.1 29.6 4.4" stroke="#3B2A1E" strokeWidth="0.9" fill="none" strokeLinecap="round" />
+                    <ellipse cx="23.6" cy="4.4" rx="1.2" ry="0.7" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="32.4" cy="4.4" rx="1.2" ry="0.7" fill="#FF8FA3" opacity=".8" />
+                  </g>
+                  <g className="ph" style={{"animationDelay":"0.6s"}}>
+                    <rect x="43.7" y="-14.6" width="26.9" height="29.1" rx="5.6" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeDasharray="4 3" />
+                    <text x="57.1" y="8.4" textAnchor="middle" fontSize="21.3" className="h" fill="#2B3560">
+                      {"?"}
+                    </text>
                   </g>
                 </g>
-                <g className="ph" style={{"animationDelay":"0.1s"}}>
-                  <g transform="translate(0 11) scale(0.9184)">
-                    <path d="M0 -14 L13 -7 L0 0 L-13 -7 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <path d="M-13 -7 L0 0 V15 L-13 8 Z" fill="#8EC5FF" stroke="#6992bd" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <path d="M13 -7 L0 0 V15 L13 8 Z" fill="#5B8DEF" stroke="#4368b1" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <circle cx="-8.3" cy="3.5" r="0.8" fill="#2E2A3A" />
-                    <circle cx="-4.7" cy="3.5" r="0.8" fill="#2E2A3A" />
-                    <path d="M-7.6 4.6 Q-6.5 5.8 -5.4 4.6" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
-                    <ellipse cx="-9.6" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                    <ellipse cx="-3.4" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                <g className="sel">
+                  <path className="spk" style={{"animationDelay":"0s"}} d="M81 683 Q81 692 90 692 Q81 692 81 701 Q81 692 72 692 Q81 692 81 683 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                  <path className="spk" style={{"animationDelay":"0.5s"}} d="M249 721 Q249 728 256 728 Q249 728 249 735 Q249 728 242 728 Q249 728 249 721 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                  <path className="spk" style={{"animationDelay":"1s"}} d="M232 605 Q232 612 239 612 Q232 612 232 619 Q232 612 225 612 Q232 612 232 605 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                </g>
+              </g>
+            </g>
+            <g className={v.cls_t1} role="button" tabIndex="0" aria-label="비교와 분류" onClick={v.pick_t1}>
+              <g className="pl">
+                <rect x="266" y="584" width="200" height="160" rx="6" fill="#FF8A6B" stroke="#bd664f" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M274 591 H458" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".45" />
+                <rect x="268" y="734" width="196" height="8" fill="#D9654A" opacity=".5" />
+                <rect x="288" y="600" width="156" height="80" rx="12" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M290 602 L297 609 V671 L290 678 Z" fill="#E9E1FF" />
+                <path d="M442 602 L435 609 V671 L442 678 Z" fill="#E2D8FB" />
+                <path d="M290 678 L297 671 H435 L442 678 Z" fill="#D8CCF6" />
+                <rect className="sel" x="290" y="602" width="152" height="76" rx="10" fill="url(#wlitpad)" />
+                <g transform="translate(366 642)">
+                  <g className="ph" style={{"animationDelay":"0s"}}>
+                    <circle cx="-47" cy="-10.1" r="9" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <circle cx="-49.5" cy="-11" r="1.1" fill="#2E2A3A" />
+                    <circle cx="-44.6" cy="-11" r="1.1" fill="#2E2A3A" />
+                    <path d="M-48.6 -9.5 Q-47 -7.8 -45.5 -9.5" stroke="#3B2A1E" strokeWidth="0.9" fill="none" strokeLinecap="round" />
+                    <ellipse cx="-51.3" cy="-9.5" rx="1.1" ry="0.7" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="-42.8" cy="-9.5" rx="1.1" ry="0.7" fill="#FF8FA3" opacity=".8" />
+                    <circle cx="-24.6" cy="-10.1" r="9" fill="#FFC845" stroke="#bd9433" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <circle cx="-27.1" cy="-11" r="1.1" fill="#2E2A3A" />
+                    <circle cx="-22.2" cy="-11" r="1.1" fill="#2E2A3A" />
+                    <path d="M-26.2 -9.5 Q-24.6 -7.8 -23.1 -9.5" stroke="#3B2A1E" strokeWidth="0.9" fill="none" strokeLinecap="round" />
+                    <ellipse cx="-28.9" cy="-9.5" rx="1.1" ry="0.7" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="-20.4" cy="-9.5" rx="1.1" ry="0.7" fill="#FF8FA3" opacity=".8" />
+                  </g>
+                  <path d="M-66.1 -1.1 H-5.6 L-12.3 21.3 H-59.4 Z" fill="#E7C089" stroke="#ab8e65" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                  <path d="M-62.7 6.7 H-9 M-60.5 14 H-11.2" stroke="#C99A5E" strokeWidth="1.6" />
+                  <g className="ph" style={{"animationDelay":"0.3s"}}>
+                    <path d="M24.6 -20.8 L34.5 -2 L14.8 -2 Z" fill="#5BC0EB" stroke="#438eae" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <circle cx="22.6" cy="-7.8" r="0.9" fill="#2E2A3A" />
+                    <circle cx="26.6" cy="-7.8" r="0.9" fill="#2E2A3A" />
+                    <path d="M23.4 -6.6 Q24.6 -5.2 25.9 -6.6" stroke="#3B2A1E" strokeWidth="0.8" fill="none" strokeLinecap="round" />
+                    <ellipse cx="21.1" cy="-6.6" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="28.2" cy="-6.6" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
+                    <path d="M47 -20.8 L56.9 -2 L37.2 -2 Z" fill="#A6D84A" stroke="#7ba037" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <circle cx="45" cy="-7.8" r="0.9" fill="#2E2A3A" />
+                    <circle cx="49" cy="-7.8" r="0.9" fill="#2E2A3A" />
+                    <path d="M45.8 -6.6 Q47 -5.2 48.3 -6.6" stroke="#3B2A1E" strokeWidth="0.8" fill="none" strokeLinecap="round" />
+                    <ellipse cx="43.5" cy="-6.6" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="50.6" cy="-6.6" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
+                  </g>
+                  <path d="M5.6 -1.1 H66.1 L59.4 21.3 H12.3 Z" fill="#E7C089" stroke="#ab8e65" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                  <path d="M9 6.7 H62.7 M11.2 14 H60.5" stroke="#C99A5E" strokeWidth="1.6" />
+                </g>
+                <g className="sel">
+                  <path className="spk" style={{"animationDelay":"0s"}} d="M281 683 Q281 692 290 692 Q281 692 281 701 Q281 692 272 692 Q281 692 281 683 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                  <path className="spk" style={{"animationDelay":"0.5s"}} d="M449 721 Q449 728 456 728 Q449 728 449 735 Q449 728 442 728 Q449 728 449 721 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                  <path className="spk" style={{"animationDelay":"1s"}} d="M432 605 Q432 612 439 612 Q432 612 432 619 Q432 612 425 612 Q432 612 432 605 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                </g>
+              </g>
+            </g>
+            <g className={v.cls_t2} role="button" tabIndex="0" aria-label="공간 감각" onClick={v.pick_t2}>
+              <g className="pl">
+                <rect x="466" y="584" width="200" height="160" rx="6" fill="#5BC0EB" stroke="#438eae" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M474 591 H658" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".45" />
+                <rect x="468" y="734" width="196" height="8" fill="#3797C2" opacity=".5" />
+                <rect x="488" y="600" width="156" height="80" rx="12" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M490 602 L497 609 V671 L490 678 Z" fill="#E9E1FF" />
+                <path d="M642 602 L635 609 V671 L642 678 Z" fill="#E2D8FB" />
+                <path d="M490 678 L497 671 H635 L642 678 Z" fill="#D8CCF6" />
+                <rect className="sel" x="490" y="602" width="152" height="76" rx="10" fill="url(#wlitpad)" />
+                <g transform="translate(566 642)">
+                  <g className="ph" style={{"animationDelay":"0s"}}>
+                    <g transform="translate(-23.9 11) scale(0.9184)">
+                      <path d="M0 -14 L13 -7 L0 0 L-13 -7 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <path d="M-13 -7 L0 0 V15 L-13 8 Z" fill="#8EC5FF" stroke="#6992bd" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <path d="M13 -7 L0 0 V15 L13 8 Z" fill="#5B8DEF" stroke="#4368b1" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <circle cx="-8.3" cy="3.5" r="0.8" fill="#2E2A3A" />
+                      <circle cx="-4.7" cy="3.5" r="0.8" fill="#2E2A3A" />
+                      <path d="M-7.6 4.6 Q-6.5 5.8 -5.4 4.6" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
+                      <ellipse cx="-9.6" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                      <ellipse cx="-3.4" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    </g>
+                  </g>
+                  <g className="ph" style={{"animationDelay":"0.1s"}}>
+                    <g transform="translate(0 11) scale(0.9184)">
+                      <path d="M0 -14 L13 -7 L0 0 L-13 -7 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <path d="M-13 -7 L0 0 V15 L-13 8 Z" fill="#8EC5FF" stroke="#6992bd" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <path d="M13 -7 L0 0 V15 L13 8 Z" fill="#5B8DEF" stroke="#4368b1" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <circle cx="-8.3" cy="3.5" r="0.8" fill="#2E2A3A" />
+                      <circle cx="-4.7" cy="3.5" r="0.8" fill="#2E2A3A" />
+                      <path d="M-7.6 4.6 Q-6.5 5.8 -5.4 4.6" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
+                      <ellipse cx="-9.6" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                      <ellipse cx="-3.4" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    </g>
+                  </g>
+                  <g className="ph" style={{"animationDelay":"0.2s"}}>
+                    <g transform="translate(23.9 11) scale(0.9184)">
+                      <path d="M0 -14 L13 -7 L0 0 L-13 -7 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <path d="M-13 -7 L0 0 V15 L-13 8 Z" fill="#8EC5FF" stroke="#6992bd" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <path d="M13 -7 L0 0 V15 L13 8 Z" fill="#5B8DEF" stroke="#4368b1" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <circle cx="-8.3" cy="3.5" r="0.8" fill="#2E2A3A" />
+                      <circle cx="-4.7" cy="3.5" r="0.8" fill="#2E2A3A" />
+                      <path d="M-7.6 4.6 Q-6.5 5.8 -5.4 4.6" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
+                      <ellipse cx="-9.6" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                      <ellipse cx="-3.4" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    </g>
+                  </g>
+                  <g className="ph" style={{"animationDelay":"0.3s"}}>
+                    <g transform="translate(-11.9 -5.5) scale(0.9184)">
+                      <path d="M0 -14 L13 -7 L0 0 L-13 -7 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <path d="M-13 -7 L0 0 V15 L-13 8 Z" fill="#8EC5FF" stroke="#6992bd" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <path d="M13 -7 L0 0 V15 L13 8 Z" fill="#5B8DEF" stroke="#4368b1" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <circle cx="-8.3" cy="3.5" r="0.8" fill="#2E2A3A" />
+                      <circle cx="-4.7" cy="3.5" r="0.8" fill="#2E2A3A" />
+                      <path d="M-7.6 4.6 Q-6.5 5.8 -5.4 4.6" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
+                      <ellipse cx="-9.6" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                      <ellipse cx="-3.4" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    </g>
+                  </g>
+                  <g className="ph" style={{"animationDelay":"0.4s"}}>
+                    <g transform="translate(11.9 -5.5) scale(0.9184)">
+                      <path d="M0 -14 L13 -7 L0 0 L-13 -7 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <path d="M-13 -7 L0 0 V15 L-13 8 Z" fill="#8EC5FF" stroke="#6992bd" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <path d="M13 -7 L0 0 V15 L13 8 Z" fill="#5B8DEF" stroke="#4368b1" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <circle cx="-8.3" cy="3.5" r="0.8" fill="#2E2A3A" />
+                      <circle cx="-4.7" cy="3.5" r="0.8" fill="#2E2A3A" />
+                      <path d="M-7.6 4.6 Q-6.5 5.8 -5.4 4.6" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
+                      <ellipse cx="-9.6" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                      <ellipse cx="-3.4" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    </g>
+                  </g>
+                  <g className="ph" style={{"animationDelay":"0.5s"}}>
+                    <g transform="translate(0 -22) scale(0.9184)">
+                      <path d="M0 -14 L13 -7 L0 0 L-13 -7 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <path d="M-13 -7 L0 0 V15 L-13 8 Z" fill="#8EC5FF" stroke="#6992bd" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <path d="M13 -7 L0 0 V15 L13 8 Z" fill="#5B8DEF" stroke="#4368b1" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
+                      <circle cx="-8.3" cy="3.5" r="0.8" fill="#2E2A3A" />
+                      <circle cx="-4.7" cy="3.5" r="0.8" fill="#2E2A3A" />
+                      <path d="M-7.6 4.6 Q-6.5 5.8 -5.4 4.6" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
+                      <ellipse cx="-9.6" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                      <ellipse cx="-3.4" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    </g>
                   </g>
                 </g>
-                <g className="ph" style={{"animationDelay":"0.2s"}}>
-                  <g transform="translate(23.9 11) scale(0.9184)">
-                    <path d="M0 -14 L13 -7 L0 0 L-13 -7 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <path d="M-13 -7 L0 0 V15 L-13 8 Z" fill="#8EC5FF" stroke="#6992bd" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <path d="M13 -7 L0 0 V15 L13 8 Z" fill="#5B8DEF" stroke="#4368b1" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <circle cx="-8.3" cy="3.5" r="0.8" fill="#2E2A3A" />
-                    <circle cx="-4.7" cy="3.5" r="0.8" fill="#2E2A3A" />
-                    <path d="M-7.6 4.6 Q-6.5 5.8 -5.4 4.6" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
-                    <ellipse cx="-9.6" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                    <ellipse cx="-3.4" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                <g className="sel">
+                  <path className="spk" style={{"animationDelay":"0s"}} d="M481 683 Q481 692 490 692 Q481 692 481 701 Q481 692 472 692 Q481 692 481 683 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                  <path className="spk" style={{"animationDelay":"0.5s"}} d="M649 721 Q649 728 656 728 Q649 728 649 735 Q649 728 642 728 Q649 728 649 721 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                  <path className="spk" style={{"animationDelay":"1s"}} d="M632 605 Q632 612 639 612 Q632 612 632 619 Q632 612 625 612 Q632 612 632 605 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                </g>
+              </g>
+            </g>
+            <g className={v.cls_t3} role="button" tabIndex="0" aria-label="논리 퍼즐" onClick={v.pick_t3}>
+              <g className="pl">
+                <rect x="166" y="424" width="200" height="160" rx="6" fill="#A6D84A" stroke="#7ba037" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M174 431 H358" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".45" />
+                <rect x="168" y="574" width="196" height="8" fill="#7FB42A" opacity=".5" />
+                <rect x="188" y="440" width="156" height="80" rx="12" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M190 442 L197 449 V511 L190 518 Z" fill="#E9E1FF" />
+                <path d="M342 442 L335 449 V511 L342 518 Z" fill="#E2D8FB" />
+                <path d="M190 518 L197 511 H335 L342 518 Z" fill="#D8CCF6" />
+                <rect className="sel" x="190" y="442" width="152" height="76" rx="10" fill="url(#wlitpad)" />
+                <g transform="translate(266 482)">
+                  <path d="M-39.5 -28.9 V15.4 A10.6 10.6 0 0 0 -18.3 15.4 V-28.9" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                  <g className="ph" style={{"animationDelay":"0s"}}>
+                    <circle cx="-28.9" cy="16.4" r="6.7" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2" />
+                    <circle cx="-30.6" cy="15.9" r="0.8" fill="#2E2A3A" />
+                    <circle cx="-27.2" cy="15.9" r="0.8" fill="#2E2A3A" />
+                    <path d="M-30 17 Q-28.9 18.1 -27.8 17" stroke="#3B2A1E" strokeWidth="0.6" fill="none" strokeLinecap="round" />
+                    <ellipse cx="-31.9" cy="17" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="-25.9" cy="17" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    <circle cx="-28.9" cy="1.4" r="6.7" fill="#5BC0EB" stroke="#438eae" strokeWidth="2" />
+                    <circle cx="-30.6" cy="1" r="0.8" fill="#2E2A3A" />
+                    <circle cx="-27.2" cy="1" r="0.8" fill="#2E2A3A" />
+                    <path d="M-30 2 Q-28.9 3.2 -27.8 2" stroke="#3B2A1E" strokeWidth="0.6" fill="none" strokeLinecap="round" />
+                    <ellipse cx="-31.9" cy="2" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="-25.9" cy="2" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    <circle cx="-28.9" cy="-13.5" r="6.7" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2" />
+                    <circle cx="-30.6" cy="-14" r="0.8" fill="#2E2A3A" />
+                    <circle cx="-27.2" cy="-14" r="0.8" fill="#2E2A3A" />
+                    <path d="M-30 -12.9 Q-28.9 -11.7 -27.8 -12.9" stroke="#3B2A1E" strokeWidth="0.6" fill="none" strokeLinecap="round" />
+                    <ellipse cx="-31.9" cy="-12.9" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="-25.9" cy="-12.9" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                  </g>
+                  <path d="M-10.6 -28.9 V15.4 A10.6 10.6 0 0 0 10.6 15.4 V-28.9" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                  <g className="ph" style={{"animationDelay":"0.25s"}}>
+                    <circle cx="0" cy="16.4" r="6.7" fill="#5BC0EB" stroke="#438eae" strokeWidth="2" />
+                    <circle cx="-1.7" cy="15.9" r="0.8" fill="#2E2A3A" />
+                    <circle cx="1.7" cy="15.9" r="0.8" fill="#2E2A3A" />
+                    <path d="M-1.1 17 Q0 18.1 1.1 17" stroke="#3B2A1E" strokeWidth="0.6" fill="none" strokeLinecap="round" />
+                    <ellipse cx="-3" cy="17" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="3" cy="17" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    <circle cx="0" cy="1.4" r="6.7" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2" />
+                    <circle cx="-1.7" cy="1" r="0.8" fill="#2E2A3A" />
+                    <circle cx="1.7" cy="1" r="0.8" fill="#2E2A3A" />
+                    <path d="M-1.1 2 Q0 3.2 1.1 2" stroke="#3B2A1E" strokeWidth="0.6" fill="none" strokeLinecap="round" />
+                    <ellipse cx="-3" cy="2" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="3" cy="2" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                  </g>
+                  <path d="M18.3 -28.9 V15.4 A10.6 10.6 0 0 0 39.5 15.4 V-28.9" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                  <g className="ph" style={{"animationDelay":"0.5s"}}>
+                    <circle cx="28.9" cy="16.4" r="6.7" fill="#5BC0EB" stroke="#438eae" strokeWidth="2" />
+                    <circle cx="27.2" cy="15.9" r="0.8" fill="#2E2A3A" />
+                    <circle cx="30.6" cy="15.9" r="0.8" fill="#2E2A3A" />
+                    <path d="M27.8 17 Q28.9 18.1 30 17" stroke="#3B2A1E" strokeWidth="0.6" fill="none" strokeLinecap="round" />
+                    <ellipse cx="25.9" cy="17" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="31.9" cy="17" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
                   </g>
                 </g>
-                <g className="ph" style={{"animationDelay":"0.3s"}}>
-                  <g transform="translate(-11.9 -5.5) scale(0.9184)">
-                    <path d="M0 -14 L13 -7 L0 0 L-13 -7 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <path d="M-13 -7 L0 0 V15 L-13 8 Z" fill="#8EC5FF" stroke="#6992bd" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <path d="M13 -7 L0 0 V15 L13 8 Z" fill="#5B8DEF" stroke="#4368b1" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <circle cx="-8.3" cy="3.5" r="0.8" fill="#2E2A3A" />
-                    <circle cx="-4.7" cy="3.5" r="0.8" fill="#2E2A3A" />
-                    <path d="M-7.6 4.6 Q-6.5 5.8 -5.4 4.6" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
-                    <ellipse cx="-9.6" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                    <ellipse cx="-3.4" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                <g className="sel">
+                  <path className="spk" style={{"animationDelay":"0s"}} d="M181 523 Q181 532 190 532 Q181 532 181 541 Q181 532 172 532 Q181 532 181 523 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                  <path className="spk" style={{"animationDelay":"0.5s"}} d="M349 561 Q349 568 356 568 Q349 568 349 575 Q349 568 342 568 Q349 568 349 561 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                  <path className="spk" style={{"animationDelay":"1s"}} d="M332 445 Q332 452 339 452 Q332 452 332 459 Q332 452 325 452 Q332 452 332 445 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                </g>
+              </g>
+            </g>
+            <g className={v.cls_t4} role="button" tabIndex="0" aria-label="시계 읽기" onClick={v.pick_t4}>
+              <g className="pl">
+                <rect x="366" y="424" width="200" height="160" rx="6" fill="#FF9EC4" stroke="#bd7591" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M374 431 H558" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".45" />
+                <rect x="368" y="574" width="196" height="8" fill="#E0779F" opacity=".5" />
+                <rect x="388" y="440" width="156" height="80" rx="12" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M390 442 L397 449 V511 L390 518 Z" fill="#E9E1FF" />
+                <path d="M542 442 L535 449 V511 L542 518 Z" fill="#E2D8FB" />
+                <path d="M390 518 L397 511 H535 L542 518 Z" fill="#D8CCF6" />
+                <rect className="sel" x="390" y="442" width="152" height="76" rx="10" fill="url(#wlitpad)" />
+                <g transform="translate(466 482)">
+                  <g className="ph" style={{"animationDelay":"0s"}}>
+                    <path d="M-20.2 -24.6 L-28 -32.5" stroke="#3B2A1E" strokeWidth="3" strokeLinecap="round" />
+                    <path d="M20.2 -24.6 L28 -32.5" stroke="#3B2A1E" strokeWidth="3" strokeLinecap="round" />
+                    <circle cx="-26.9" cy="-29.1" r="9" fill="#FFC845" stroke="#bd9433" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <circle cx="26.9" cy="-29.1" r="9" fill="#FFC845" stroke="#bd9433" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <circle cx="0" cy="0" r="30.2" fill="#FF9EC4" stroke="#bd7591" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                    <circle cx="0" cy="0" r="23.5" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2" />
+                    <path d="M0 -21.3 V-17.4" stroke="#3B2A1E" strokeWidth="2.2" strokeLinecap="round" transform="rotate(0)" />
+                    <path d="M0 -21.3 V-17.4" stroke="#3B2A1E" strokeWidth="2.2" strokeLinecap="round" transform="rotate(90)" />
+                    <path d="M0 -21.3 V-17.4" stroke="#3B2A1E" strokeWidth="2.2" strokeLinecap="round" transform="rotate(180)" />
+                    <path d="M0 -21.3 V-17.4" stroke="#3B2A1E" strokeWidth="2.2" strokeLinecap="round" transform="rotate(270)" />
+                    <path d="M0 0 V-14.6 M0 0 H11.2" stroke="#E8573A" strokeWidth="3" strokeLinecap="round" />
+                    <circle r="2.7" fill="#2E2A3A" />
+                    <circle cx="-8.7" cy="7.8" r="0.9" fill="#2E2A3A" />
+                    <circle cx="-4.7" cy="7.8" r="0.9" fill="#2E2A3A" />
+                    <path d="M-8 9.1 Q-6.7 10.4 -5.5 9.1" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
+                    <ellipse cx="-10.2" cy="9.1" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="-3.3" cy="9.1" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
+                    <path d="M-15.7 28 l-4.5 6.7 M15.7 28 l4.5 6.7" stroke="#3B2A1E" strokeWidth="3" strokeLinecap="round" />
                   </g>
                 </g>
-                <g className="ph" style={{"animationDelay":"0.4s"}}>
-                  <g transform="translate(11.9 -5.5) scale(0.9184)">
-                    <path d="M0 -14 L13 -7 L0 0 L-13 -7 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <path d="M-13 -7 L0 0 V15 L-13 8 Z" fill="#8EC5FF" stroke="#6992bd" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <path d="M13 -7 L0 0 V15 L13 8 Z" fill="#5B8DEF" stroke="#4368b1" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <circle cx="-8.3" cy="3.5" r="0.8" fill="#2E2A3A" />
-                    <circle cx="-4.7" cy="3.5" r="0.8" fill="#2E2A3A" />
-                    <path d="M-7.6 4.6 Q-6.5 5.8 -5.4 4.6" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
-                    <ellipse cx="-9.6" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                    <ellipse cx="-3.4" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
+                <g className="sel">
+                  <path className="spk" style={{"animationDelay":"0s"}} d="M381 523 Q381 532 390 532 Q381 532 381 541 Q381 532 372 532 Q381 532 381 523 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                  <path className="spk" style={{"animationDelay":"0.5s"}} d="M549 561 Q549 568 556 568 Q549 568 549 575 Q549 568 542 568 Q549 568 549 561 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                  <path className="spk" style={{"animationDelay":"1s"}} d="M532 445 Q532 452 539 452 Q532 452 532 459 Q532 452 525 452 Q532 452 532 445 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                </g>
+              </g>
+            </g>
+            <g className={v.cls_t5} role="button" tabIndex="0" aria-label="시간 알기" onClick={v.pick_t5}>
+              <g className="pl">
+                <rect x="266" y="264" width="200" height="160" rx="6" fill="#B79CF0" stroke="#8773b2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M274 271 H458" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".45" />
+                <rect x="268" y="414" width="196" height="8" fill="#9278D6" opacity=".5" />
+                <rect x="288" y="280" width="156" height="80" rx="12" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M290 282 L297 289 V351 L290 358 Z" fill="#E9E1FF" />
+                <path d="M442 282 L435 289 V351 L442 358 Z" fill="#E2D8FB" />
+                <path d="M290 358 L297 351 H435 L442 358 Z" fill="#D8CCF6" />
+                <rect className="sel" x="290" y="282" width="152" height="76" rx="10" fill="url(#wlitpad)" />
+                <g transform="translate(366 322)">
+                  <g transform="translate(-49.3 -13.4)">
+                    <circle r="10.1" fill="#FFC845" stroke="#bd9433" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(0)" />
+                    <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(45)" />
+                    <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(90)" />
+                    <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(135)" />
+                    <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(180)" />
+                    <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(225)" />
+                    <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(270)" />
+                    <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(315)" />
+                  </g>
+                  <path transform="translate(49.3 -13.4)" d="M3.4 -11.2 A11.2 11.2 0 1 0 10.1 5.6 A9 9 0 0 1 3.4 -11.2 Z" fill="#FFE58A" stroke="#bda966" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                  <g className="ph" style={{"animationDelay":"0.2s"}}>
+                    <rect x="-28" y="-24.6" width="56" height="53.8" rx="6.7" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                    <path d="M-28 -11.2 V-17.9 a6.7 6.7 0 0 1 6.7 -6.7 H21.3 a6.7 6.7 0 0 1 6.7 6.7 V-11.2 Z" fill="#FF6B5B" stroke="#bd4f43" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                    <path d="M-14.6 -30.2 V-19 M14.6 -30.2 V-19" stroke="#3B2A1E" strokeWidth="3.2" strokeLinecap="round" />
+                    <text x="0" y="11.2" textAnchor="middle" fontSize="24.6" className="h" fill="#2B3560">
+                      {"12"}
+                    </text>
+                    <circle cx="-2" cy="19" r="0.9" fill="#2E2A3A" />
+                    <circle cx="2" cy="19" r="0.9" fill="#2E2A3A" />
+                    <path d="M-1.2 20.3 Q0 21.6 1.2 20.3" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
+                    <ellipse cx="-3.4" cy="20.3" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
+                    <ellipse cx="3.4" cy="20.3" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
                   </g>
                 </g>
-                <g className="ph" style={{"animationDelay":"0.5s"}}>
-                  <g transform="translate(0 -22) scale(0.9184)">
-                    <path d="M0 -14 L13 -7 L0 0 L-13 -7 Z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <path d="M-13 -7 L0 0 V15 L-13 8 Z" fill="#8EC5FF" stroke="#6992bd" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <path d="M13 -7 L0 0 V15 L13 8 Z" fill="#5B8DEF" stroke="#4368b1" strokeWidth="2.3954703832752617" strokeLinejoin="round" strokeLinecap="round" />
-                    <circle cx="-8.3" cy="3.5" r="0.8" fill="#2E2A3A" />
-                    <circle cx="-4.7" cy="3.5" r="0.8" fill="#2E2A3A" />
-                    <path d="M-7.6 4.6 Q-6.5 5.8 -5.4 4.6" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
-                    <ellipse cx="-9.6" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                    <ellipse cx="-3.4" cy="4.6" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                  </g>
+                <g className="sel">
+                  <path className="spk" style={{"animationDelay":"0s"}} d="M281 363 Q281 372 290 372 Q281 372 281 381 Q281 372 272 372 Q281 372 281 363 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                  <path className="spk" style={{"animationDelay":"0.5s"}} d="M449 401 Q449 408 456 408 Q449 408 449 415 Q449 408 442 408 Q449 408 449 401 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+                  <path className="spk" style={{"animationDelay":"1s"}} d="M432 285 Q432 292 439 292 Q432 292 432 299 Q432 292 425 292 Q432 292 432 285 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
                 </g>
               </g>
-              <rect className="btag" x="491" y="690" width="150" height="40" rx="20" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <text className="h btt" x="573.2" y="718" textAnchor="middle" fontSize="23" fill="#2B3560">
-                {"공간 감각"}
-              </text>
-              <circle cx="493" cy="710" r="20" fill="#8E7CF0" stroke="#695cb2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="493" y="718.4" textAnchor="middle" fontSize="24" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3" paintOrder="stroke" className="h">
-                {"3"}
-              </text>
-              <g className="sel">
-                <path className="spk" style={{"animationDelay":"0s"}} d="M481 683 Q481 692 490 692 Q481 692 481 701 Q481 692 472 692 Q481 692 481 683 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
-                <path className="spk" style={{"animationDelay":"0.5s"}} d="M649 721 Q649 728 656 728 Q649 728 649 735 Q649 728 642 728 Q649 728 649 721 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
-                <path className="spk" style={{"animationDelay":"1s"}} d="M632 605 Q632 612 639 612 Q632 612 632 619 Q632 612 625 612 Q632 612 632 605 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+            </g>
+            <g className={v.cls_t0} onClick={v.pick_t0}>
+              <g className="pl">
+                <circle cx="275.4" cy="656" r="17" fill="#FFC845" stroke="#bd9433" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <rect x="254.6" y="645.6" width="11.4" height="20.7" fill="#FFC845" />
               </g>
             </g>
-          </g>
-          <g className={v.cls_t3} role="button" tabIndex="0" aria-label="논리 퍼즐" onClick={v.pick_t3}>
-            <g className="pl">
-              <rect x="166" y="424" width="200" height="160" rx="6" fill="#A6D84A" stroke="#7ba037" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M174 431 H358" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".45" />
-              <rect x="168" y="574" width="196" height="8" fill="#7FB42A" opacity=".5" />
-              <rect x="188" y="440" width="156" height="80" rx="12" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M190 442 L197 449 V511 L190 518 Z" fill="#E9E1FF" />
-              <path d="M342 442 L335 449 V511 L342 518 Z" fill="#E2D8FB" />
-              <path d="M190 518 L197 511 H335 L342 518 Z" fill="#D8CCF6" />
-              <rect className="sel" x="190" y="442" width="152" height="76" rx="10" fill="url(#wlitpad)" />
-              <g transform="translate(266 482)">
-                <path d="M-39.5 -28.9 V15.4 A10.6 10.6 0 0 0 -18.3 15.4 V-28.9" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                <g className="ph" style={{"animationDelay":"0s"}}>
-                  <circle cx="-28.9" cy="16.4" r="6.7" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2" />
-                  <circle cx="-30.6" cy="15.9" r="0.8" fill="#2E2A3A" />
-                  <circle cx="-27.2" cy="15.9" r="0.8" fill="#2E2A3A" />
-                  <path d="M-30 17 Q-28.9 18.1 -27.8 17" stroke="#3B2A1E" strokeWidth="0.6" fill="none" strokeLinecap="round" />
-                  <ellipse cx="-31.9" cy="17" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="-25.9" cy="17" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                  <circle cx="-28.9" cy="1.4" r="6.7" fill="#5BC0EB" stroke="#438eae" strokeWidth="2" />
-                  <circle cx="-30.6" cy="1" r="0.8" fill="#2E2A3A" />
-                  <circle cx="-27.2" cy="1" r="0.8" fill="#2E2A3A" />
-                  <path d="M-30 2 Q-28.9 3.2 -27.8 2" stroke="#3B2A1E" strokeWidth="0.6" fill="none" strokeLinecap="round" />
-                  <ellipse cx="-31.9" cy="2" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="-25.9" cy="2" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                  <circle cx="-28.9" cy="-13.5" r="6.7" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2" />
-                  <circle cx="-30.6" cy="-14" r="0.8" fill="#2E2A3A" />
-                  <circle cx="-27.2" cy="-14" r="0.8" fill="#2E2A3A" />
-                  <path d="M-30 -12.9 Q-28.9 -11.7 -27.8 -12.9" stroke="#3B2A1E" strokeWidth="0.6" fill="none" strokeLinecap="round" />
-                  <ellipse cx="-31.9" cy="-12.9" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="-25.9" cy="-12.9" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                </g>
-                <path d="M-10.6 -28.9 V15.4 A10.6 10.6 0 0 0 10.6 15.4 V-28.9" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                <g className="ph" style={{"animationDelay":"0.25s"}}>
-                  <circle cx="0" cy="16.4" r="6.7" fill="#5BC0EB" stroke="#438eae" strokeWidth="2" />
-                  <circle cx="-1.7" cy="15.9" r="0.8" fill="#2E2A3A" />
-                  <circle cx="1.7" cy="15.9" r="0.8" fill="#2E2A3A" />
-                  <path d="M-1.1 17 Q0 18.1 1.1 17" stroke="#3B2A1E" strokeWidth="0.6" fill="none" strokeLinecap="round" />
-                  <ellipse cx="-3" cy="17" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="3" cy="17" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                  <circle cx="0" cy="1.4" r="6.7" fill="#FF8FA3" stroke="#bd6a79" strokeWidth="2" />
-                  <circle cx="-1.7" cy="1" r="0.8" fill="#2E2A3A" />
-                  <circle cx="1.7" cy="1" r="0.8" fill="#2E2A3A" />
-                  <path d="M-1.1 2 Q0 3.2 1.1 2" stroke="#3B2A1E" strokeWidth="0.6" fill="none" strokeLinecap="round" />
-                  <ellipse cx="-3" cy="2" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="3" cy="2" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                </g>
-                <path d="M18.3 -28.9 V15.4 A10.6 10.6 0 0 0 39.5 15.4 V-28.9" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                <g className="ph" style={{"animationDelay":"0.5s"}}>
-                  <circle cx="28.9" cy="16.4" r="6.7" fill="#5BC0EB" stroke="#438eae" strokeWidth="2" />
-                  <circle cx="27.2" cy="15.9" r="0.8" fill="#2E2A3A" />
-                  <circle cx="30.6" cy="15.9" r="0.8" fill="#2E2A3A" />
-                  <path d="M27.8 17 Q28.9 18.1 30 17" stroke="#3B2A1E" strokeWidth="0.6" fill="none" strokeLinecap="round" />
-                  <ellipse cx="25.9" cy="17" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="31.9" cy="17" rx="0.8" ry="0.5" fill="#FF8FA3" opacity=".8" />
-                </g>
-              </g>
-              <rect className="btag" x="191" y="530" width="150" height="40" rx="20" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <text className="h btt" x="273.2" y="558" textAnchor="middle" fontSize="23" fill="#2B3560">
-                {"논리 퍼즐"}
-              </text>
-              <circle cx="193" cy="550" r="20" fill="#8E7CF0" stroke="#695cb2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="193" y="558.4" textAnchor="middle" fontSize="24" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3" paintOrder="stroke" className="h">
-                {"4"}
-              </text>
-              <g className="sel">
-                <path className="spk" style={{"animationDelay":"0s"}} d="M181 523 Q181 532 190 532 Q181 532 181 541 Q181 532 172 532 Q181 532 181 523 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
-                <path className="spk" style={{"animationDelay":"0.5s"}} d="M349 561 Q349 568 356 568 Q349 568 349 575 Q349 568 342 568 Q349 568 349 561 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
-                <path className="spk" style={{"animationDelay":"1s"}} d="M332 445 Q332 452 339 452 Q332 452 332 459 Q332 452 325 452 Q332 452 332 445 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+            <g className={v.cls_t2} onClick={v.pick_t2}>
+              <g className="pl">
+                <circle cx="456.7" cy="672" r="17" fill="#5BC0EB" stroke="#438eae" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <rect x="466" y="661.6" width="11.4" height="20.7" fill="#5BC0EB" />
               </g>
             </g>
-          </g>
-          <g className={v.cls_t4} role="button" tabIndex="0" aria-label="시계 읽기" onClick={v.pick_t4}>
-            <g className="pl">
-              <rect x="366" y="424" width="200" height="160" rx="6" fill="#FF9EC4" stroke="#bd7591" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M374 431 H558" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".45" />
-              <rect x="368" y="574" width="196" height="8" fill="#E0779F" opacity=".5" />
-              <rect x="388" y="440" width="156" height="80" rx="12" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M390 442 L397 449 V511 L390 518 Z" fill="#E9E1FF" />
-              <path d="M542 442 L535 449 V511 L542 518 Z" fill="#E2D8FB" />
-              <path d="M390 518 L397 511 H535 L542 518 Z" fill="#D8CCF6" />
-              <rect className="sel" x="390" y="442" width="152" height="76" rx="10" fill="url(#wlitpad)" />
-              <g transform="translate(466 482)">
-                <g className="ph" style={{"animationDelay":"0s"}}>
-                  <path d="M-20.2 -24.6 L-28 -32.5" stroke="#3B2A1E" strokeWidth="3" strokeLinecap="round" />
-                  <path d="M20.2 -24.6 L28 -32.5" stroke="#3B2A1E" strokeWidth="3" strokeLinecap="round" />
-                  <circle cx="-26.9" cy="-29.1" r="9" fill="#FFC845" stroke="#bd9433" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <circle cx="26.9" cy="-29.1" r="9" fill="#FFC845" stroke="#bd9433" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <circle cx="0" cy="0" r="30.2" fill="#FF9EC4" stroke="#bd7591" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-                  <circle cx="0" cy="0" r="23.5" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2" />
-                  <path d="M0 -21.3 V-17.4" stroke="#3B2A1E" strokeWidth="2.2" strokeLinecap="round" transform="rotate(0)" />
-                  <path d="M0 -21.3 V-17.4" stroke="#3B2A1E" strokeWidth="2.2" strokeLinecap="round" transform="rotate(90)" />
-                  <path d="M0 -21.3 V-17.4" stroke="#3B2A1E" strokeWidth="2.2" strokeLinecap="round" transform="rotate(180)" />
-                  <path d="M0 -21.3 V-17.4" stroke="#3B2A1E" strokeWidth="2.2" strokeLinecap="round" transform="rotate(270)" />
-                  <path d="M0 0 V-14.6 M0 0 H11.2" stroke="#E8573A" strokeWidth="3" strokeLinecap="round" />
-                  <circle r="2.7" fill="#2E2A3A" />
-                  <circle cx="-8.7" cy="7.8" r="0.9" fill="#2E2A3A" />
-                  <circle cx="-4.7" cy="7.8" r="0.9" fill="#2E2A3A" />
-                  <path d="M-8 9.1 Q-6.7 10.4 -5.5 9.1" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
-                  <ellipse cx="-10.2" cy="9.1" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="-3.3" cy="9.1" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
-                  <path d="M-15.7 28 l-4.5 6.7 M15.7 28 l4.5 6.7" stroke="#3B2A1E" strokeWidth="3" strokeLinecap="round" />
-                </g>
-              </g>
-              <rect className="btag" x="391" y="530" width="150" height="40" rx="20" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <text className="h btt" x="473.2" y="558" textAnchor="middle" fontSize="23" fill="#2B3560">
-                {"시계 읽기"}
-              </text>
-              <circle cx="393" cy="550" r="20" fill="#8E7CF0" stroke="#695cb2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="393" y="558.4" textAnchor="middle" fontSize="24" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3" paintOrder="stroke" className="h">
-                {"5"}
-              </text>
-              <g className="sel">
-                <path className="spk" style={{"animationDelay":"0s"}} d="M381 523 Q381 532 390 532 Q381 532 381 541 Q381 532 372 532 Q381 532 381 523 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
-                <path className="spk" style={{"animationDelay":"0.5s"}} d="M549 561 Q549 568 556 568 Q549 568 549 575 Q549 568 542 568 Q549 568 549 561 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
-                <path className="spk" style={{"animationDelay":"1s"}} d="M532 445 Q532 452 539 452 Q532 452 532 459 Q532 452 525 452 Q532 452 532 445 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
+            <g className={v.cls_t3} onClick={v.pick_t3}>
+              <g className="pl">
+                <circle cx="375.4" cy="504" r="17" fill="#A6D84A" stroke="#7ba037" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <rect x="354.6" y="493.6" width="11.4" height="20.7" fill="#A6D84A" />
               </g>
             </g>
-          </g>
-          <g className={v.cls_t5} role="button" tabIndex="0" aria-label="시간 알기" onClick={v.pick_t5}>
-            <g className="pl">
-              <rect x="266" y="264" width="200" height="160" rx="6" fill="#B79CF0" stroke="#8773b2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M274 271 H458" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".45" />
-              <rect x="268" y="414" width="196" height="8" fill="#9278D6" opacity=".5" />
-              <rect x="288" y="280" width="156" height="80" rx="12" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M290 282 L297 289 V351 L290 358 Z" fill="#E9E1FF" />
-              <path d="M442 282 L435 289 V351 L442 358 Z" fill="#E2D8FB" />
-              <path d="M290 358 L297 351 H435 L442 358 Z" fill="#D8CCF6" />
-              <rect className="sel" x="290" y="282" width="152" height="76" rx="10" fill="url(#wlitpad)" />
-              <g transform="translate(366 322)">
-                <g transform="translate(-49.3 -13.4)">
-                  <circle r="10.1" fill="#FFC845" stroke="#bd9433" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(0)" />
-                  <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(45)" />
-                  <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(90)" />
-                  <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(135)" />
-                  <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(180)" />
-                  <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(225)" />
-                  <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(270)" />
-                  <path d="M0 -13.4 V-17.9" stroke="#FFB020" strokeWidth="2.5" strokeLinecap="round" transform="rotate(315)" />
-                </g>
-                <path transform="translate(49.3 -13.4)" d="M3.4 -11.2 A11.2 11.2 0 1 0 10.1 5.6 A9 9 0 0 1 3.4 -11.2 Z" fill="#FFE58A" stroke="#bda966" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                <g className="ph" style={{"animationDelay":"0.2s"}}>
-                  <rect x="-28" y="-24.6" width="56" height="53.8" rx="6.7" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-                  <path d="M-28 -11.2 V-17.9 a6.7 6.7 0 0 1 6.7 -6.7 H21.3 a6.7 6.7 0 0 1 6.7 6.7 V-11.2 Z" fill="#FF6B5B" stroke="#bd4f43" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-                  <path d="M-14.6 -30.2 V-19 M14.6 -30.2 V-19" stroke="#3B2A1E" strokeWidth="3.2" strokeLinecap="round" />
-                  <text x="0" y="11.2" textAnchor="middle" fontSize="24.6" className="h" fill="#2B3560">
-                    {"12"}
-                  </text>
-                  <circle cx="-2" cy="19" r="0.9" fill="#2E2A3A" />
-                  <circle cx="2" cy="19" r="0.9" fill="#2E2A3A" />
-                  <path d="M-1.2 20.3 Q0 21.6 1.2 20.3" stroke="#3B2A1E" strokeWidth="0.7" fill="none" strokeLinecap="round" />
-                  <ellipse cx="-3.4" cy="20.3" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
-                  <ellipse cx="3.4" cy="20.3" rx="0.9" ry="0.6" fill="#FF8FA3" opacity=".8" />
+            <g className={v.cls_t3} onClick={v.pick_t3}>
+              <g className="pl">
+                <circle cx="226" cy="593.4" r="17" fill="#A6D84A" stroke="#7ba037" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <rect x="215.6" y="572.6" width="20.7" height="11.4" fill="#A6D84A" />
+              </g>
+            </g>
+            <g className={v.cls_t1} onClick={v.pick_t1}>
+              <g className="pl">
+                <circle cx="416" cy="574.7" r="17" fill="#FF8A6B" stroke="#bd664f" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <rect x="405.6" y="584" width="20.7" height="11.4" fill="#FF8A6B" />
+              </g>
+            </g>
+            <g className={v.cls_t4} onClick={v.pick_t4}>
+              <g className="pl">
+                <circle cx="526" cy="593.4" r="17" fill="#FF9EC4" stroke="#bd7591" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <rect x="515.6" y="572.6" width="20.7" height="11.4" fill="#FF9EC4" />
+              </g>
+            </g>
+            <g className={v.cls_t5} onClick={v.pick_t5}>
+              <g className="pl">
+                <circle cx="316" cy="433.4" r="17" fill="#B79CF0" stroke="#8773b2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <rect x="305.6" y="412.6" width="20.7" height="11.4" fill="#B79CF0" />
+              </g>
+            </g>
+            <g className={v.cls_t4} onClick={v.pick_t4}>
+              <g className="pl">
+                <circle cx="416" cy="414.7" r="17" fill="#FF9EC4" stroke="#bd7591" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <rect x="405.6" y="424" width="20.7" height="11.4" fill="#FF9EC4" />
+              </g>
+            </g>
+            <g className={v.cls_t0} onClick={v.pick_t0}>
+              <g className="pl">
+                <rect className="btag" x="91" y="690" width="150" height="40" rx="20" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <text className="h btt" x="173.2" y="718" textAnchor="middle" fontSize="23" fill="#2B3560">
+                  {"패턴"}
+                </text>
+                <circle cx="93" cy="710" r="20" fill="#8E7CF0" stroke="#695cb2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <text x="93" y="718.4" textAnchor="middle" fontSize="24" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3" paintOrder="stroke" className="h">
+                  {"1"}
+                </text>
+              </g>
+            </g>
+            <g className={v.cls_t1} onClick={v.pick_t1}>
+              <g className="pl">
+                <rect className="btag" x="291" y="690" width="150" height="40" rx="20" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <text className="h btt" x="373.2" y="718" textAnchor="middle" fontSize="23" fill="#2B3560">
+                  {"비교와 분류"}
+                </text>
+                <circle cx="293" cy="710" r="20" fill="#8E7CF0" stroke="#695cb2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <text x="293" y="718.4" textAnchor="middle" fontSize="24" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3" paintOrder="stroke" className="h">
+                  {"2"}
+                </text>
+              </g>
+            </g>
+            <g className={v.cls_t2} onClick={v.pick_t2}>
+              <g className="pl">
+                <rect className="btag" x="491" y="690" width="150" height="40" rx="20" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <text className="h btt" x="573.2" y="718" textAnchor="middle" fontSize="23" fill="#2B3560">
+                  {"공간 감각"}
+                </text>
+                <circle cx="493" cy="710" r="20" fill="#8E7CF0" stroke="#695cb2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <text x="493" y="718.4" textAnchor="middle" fontSize="24" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3" paintOrder="stroke" className="h">
+                  {"3"}
+                </text>
+              </g>
+            </g>
+            <g className={v.cls_t3} onClick={v.pick_t3}>
+              <g className="pl">
+                <rect className="btag" x="191" y="530" width="150" height="40" rx="20" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <text className="h btt" x="273.2" y="558" textAnchor="middle" fontSize="23" fill="#2B3560">
+                  {"논리 퍼즐"}
+                </text>
+                <circle cx="193" cy="550" r="20" fill="#8E7CF0" stroke="#695cb2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <text x="193" y="558.4" textAnchor="middle" fontSize="24" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3" paintOrder="stroke" className="h">
+                  {"4"}
+                </text>
+              </g>
+            </g>
+            <g className={v.cls_t4} onClick={v.pick_t4}>
+              <g className="pl">
+                <rect className="btag" x="391" y="530" width="150" height="40" rx="20" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <text className="h btt" x="473.2" y="558" textAnchor="middle" fontSize="23" fill="#2B3560">
+                  {"시계 읽기"}
+                </text>
+                <circle cx="393" cy="550" r="20" fill="#8E7CF0" stroke="#695cb2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <text x="393" y="558.4" textAnchor="middle" fontSize="24" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3" paintOrder="stroke" className="h">
+                  {"5"}
+                </text>
+              </g>
+            </g>
+            <g className={v.cls_t5} onClick={v.pick_t5}>
+              <g className="pl">
+                <rect className="btag" x="291" y="370" width="150" height="40" rx="20" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <text className="h btt" x="373.2" y="398" textAnchor="middle" fontSize="23" fill="#2B3560">
+                  {"시간 알기"}
+                </text>
+                <circle cx="293" cy="390" r="20" fill="#8E7CF0" stroke="#695cb2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                <text x="293" y="398.4" textAnchor="middle" fontSize="24" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3" paintOrder="stroke" className="h">
+                  {"6"}
+                </text>
+              </g>
+            </g>
+            <g className={v.cls_t0} onClick={v.pick_t0}>
+              <g className="pl">
+                <g transform="translate(239 692) scale(0.85)" className="ucheck">
+                  <circle r="12" fill="#3DBE6B" stroke="#2d8d4f" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                  <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
                 </g>
               </g>
-              <rect className="btag" x="291" y="370" width="150" height="40" rx="20" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <text className="h btt" x="373.2" y="398" textAnchor="middle" fontSize="23" fill="#2B3560">
-                {"시간 알기"}
-              </text>
-              <circle cx="293" cy="390" r="20" fill="#8E7CF0" stroke="#695cb2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="293" y="398.4" textAnchor="middle" fontSize="24" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="3" paintOrder="stroke" className="h">
-                {"6"}
-              </text>
-              <g className="sel">
-                <path className="spk" style={{"animationDelay":"0s"}} d="M281 363 Q281 372 290 372 Q281 372 281 381 Q281 372 272 372 Q281 372 281 363 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
-                <path className="spk" style={{"animationDelay":"0.5s"}} d="M449 401 Q449 408 456 408 Q449 408 449 415 Q449 408 442 408 Q449 408 449 401 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
-                <path className="spk" style={{"animationDelay":"1s"}} d="M432 285 Q432 292 439 292 Q432 292 432 299 Q432 292 425 292 Q432 292 432 285 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="2" />
-              </g>
-            </g>
-          </g>
-          <g className={v.cls_t0} onClick={v.pick_t0}>
-            <g className="pl">
-              <circle cx="275.4" cy="656" r="17" fill="#FFC845" stroke="#bd9433" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <rect x="254.6" y="645.6" width="11.4" height="20.7" fill="#FFC845" />
-            </g>
-          </g>
-          <g className={v.cls_t2} onClick={v.pick_t2}>
-            <g className="pl">
-              <circle cx="456.7" cy="672" r="17" fill="#5BC0EB" stroke="#438eae" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <rect x="466" y="661.6" width="11.4" height="20.7" fill="#5BC0EB" />
-            </g>
-          </g>
-          <g className={v.cls_t3} onClick={v.pick_t3}>
-            <g className="pl">
-              <circle cx="375.4" cy="504" r="17" fill="#A6D84A" stroke="#7ba037" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <rect x="354.6" y="493.6" width="11.4" height="20.7" fill="#A6D84A" />
-            </g>
-          </g>
-          <g className={v.cls_t3} onClick={v.pick_t3}>
-            <g className="pl">
-              <circle cx="226" cy="593.4" r="17" fill="#A6D84A" stroke="#7ba037" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <rect x="215.6" y="572.6" width="20.7" height="11.4" fill="#A6D84A" />
-            </g>
-          </g>
-          <g className={v.cls_t1} onClick={v.pick_t1}>
-            <g className="pl">
-              <circle cx="416" cy="574.7" r="17" fill="#FF8A6B" stroke="#bd664f" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <rect x="405.6" y="584" width="20.7" height="11.4" fill="#FF8A6B" />
-            </g>
-          </g>
-          <g className={v.cls_t4} onClick={v.pick_t4}>
-            <g className="pl">
-              <circle cx="526" cy="593.4" r="17" fill="#FF9EC4" stroke="#bd7591" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <rect x="515.6" y="572.6" width="20.7" height="11.4" fill="#FF9EC4" />
-            </g>
-          </g>
-          <g className={v.cls_t5} onClick={v.pick_t5}>
-            <g className="pl">
-              <circle cx="316" cy="433.4" r="17" fill="#B79CF0" stroke="#8773b2" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <rect x="305.6" y="412.6" width="20.7" height="11.4" fill="#B79CF0" />
-            </g>
-          </g>
-          <g className={v.cls_t4} onClick={v.pick_t4}>
-            <g className="pl">
-              <circle cx="416" cy="414.7" r="17" fill="#FF9EC4" stroke="#bd7591" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-              <rect x="405.6" y="424" width="20.7" height="11.4" fill="#FF9EC4" />
             </g>
           </g>
           <path d="M160 54 V72 M272 54 V72" stroke="#3B2A1E" strokeWidth="3" />
@@ -922,79 +952,88 @@ export default function SubjectThinkScreen(props: ScreenProps) {
           <path className="pop" style={{"animationDelay":"0.3s"}} d="M779.6 460.2 Q779.6 469.2 788.6 469.2 Q779.6 469.2 779.6 478.2 Q779.6 469.2 770.6 469.2 Q779.6 469.2 779.6 460.2 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="1.5" />
           <path className="pop" style={{"animationDelay":"0.45s"}} d="M893.5 450.6 Q893.5 459.6 902.5 459.6 Q893.5 459.6 893.5 468.6 Q893.5 459.6 884.5 459.6 Q893.5 459.6 893.5 450.6 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="1.5" />
           <path className="pop" style={{"animationDelay":"0.6s"}} d="M833 426.6 Q833 435.6 842 435.6 Q833 435.6 833 444.6 Q833 435.6 824 435.6 Q833 435.6 833 426.6 Z" fill="#FFF3A0" stroke="#FFB020" strokeWidth="1.5" />
-          <g className={v.cls_l0} role="button" tabIndex="0" aria-label="레벨 1" onClick={v.pick_l0} style={{"--pc":"#FF9EC4"}}>
-            <rect className="ring" x="929" y="364.3" width="85.4" height="85.4" rx="16" fill="#FFE14D" style={{"filter":"blur(7px)"}} />
-            <g className="pzb" style={{"animationDelay":"0s"}}>
-              <path className="pb" transform="translate(937 379.7) scale(0.62)" d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" stroke="#3B2A1E" strokeWidth="4.838709677419355" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="968" y="421.9" textAnchor="middle" fontSize="32.2" className="h pnt">
-                {"1"}
+          <g transform="translate(0 36)">
+            <g aria-hidden="true">
+              <rect x="994" y="295" width="80" height="30" rx="15" fill="#8E7CF0" />
+              <rect x="994" y="292" width="80" height="30" rx="15" fill="#FFFFFF" fillOpacity=".85" />
+              <text x="1034" y="313" textAnchor="middle" fontFamily="Jua, sans-serif" fontSize="20" fill="#6B4FD8">
+                {"레벨"}
               </text>
-              {v.done_l0 ? (<>
-                <g transform="translate(990.3 388.4) scale(0.7)">
-                  <circle r="12" fill="#FF6F91" stroke="#bd526b" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                </g>
-              </>) : null}
             </g>
-          </g>
-          <g className={v.cls_l1} role="button" tabIndex="0" aria-label="레벨 2" onClick={v.pick_l1} style={{"--pc":"#FFB070"}}>
-            <rect className="ring" x="995" y="364.3" width="85.4" height="85.4" rx="16" fill="#FFE14D" style={{"filter":"blur(7px)"}} />
-            <g className="pzb" style={{"animationDelay":"0.08s"}}>
-              <path className="pb" transform="translate(1003 379.7) scale(0.62)" d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" stroke="#3B2A1E" strokeWidth="4.838709677419355" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="1034" y="421.9" textAnchor="middle" fontSize="32.2" className="h pnt">
-                {"2"}
-              </text>
-              {v.done_l1 ? (<>
-                <g transform="translate(1056.3 388.4) scale(0.7)">
-                  <circle r="12" fill="#FF6F91" stroke="#bd526b" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                </g>
-              </>) : null}
+            <g className={v.cls_l0} role="button" tabIndex="0" aria-label="레벨 1" onClick={v.pick_l0} style={{"--pc":"#FF9EC4"}}>
+              <rect className="ring" x="929" y="364.3" width="85.4" height="85.4" rx="16" fill="#FFE14D" style={{"filter":"blur(7px)"}} />
+              <g className="pzb" style={{"animationDelay":"0s"}}>
+                <path className="pb" transform="translate(937 379.7) scale(0.62)" d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" stroke="#3B2A1E" strokeWidth="4.838709677419355" strokeLinejoin="round" strokeLinecap="round" />
+                <text x="968" y="421.9" textAnchor="middle" fontSize="32.2" className="h pnt">
+                  {"1"}
+                </text>
+                {v.done_l0 ? (<>
+                  <g transform="translate(990.3 388.4) scale(0.7)">
+                    <circle r="12" fill="#FF6F91" stroke="#bd526b" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </g>
+                </>) : null}
+              </g>
             </g>
-          </g>
-          <g className={v.cls_l2} role="button" tabIndex="0" aria-label="레벨 3" onClick={v.pick_l2} style={{"--pc":"#FFD84D"}}>
-            <rect className="ring" x="1061" y="364.3" width="85.4" height="85.4" rx="16" fill="#FFE14D" style={{"filter":"blur(7px)"}} />
-            <g className="pzb" style={{"animationDelay":"0.16s"}}>
-              <path className="pb" transform="translate(1069 379.7) scale(0.62)" d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" stroke="#3B2A1E" strokeWidth="4.838709677419355" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="1100" y="421.9" textAnchor="middle" fontSize="32.2" className="h pnt">
-                {"3"}
-              </text>
-              {v.done_l2 ? (<>
-                <g transform="translate(1122.3 388.4) scale(0.7)">
-                  <circle r="12" fill="#FF6F91" stroke="#bd526b" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                </g>
-              </>) : null}
+            <g className={v.cls_l1} role="button" tabIndex="0" aria-label="레벨 2" onClick={v.pick_l1} style={{"--pc":"#FFB070"}}>
+              <rect className="ring" x="995" y="364.3" width="85.4" height="85.4" rx="16" fill="#FFE14D" style={{"filter":"blur(7px)"}} />
+              <g className="pzb" style={{"animationDelay":"0.08s"}}>
+                <path className="pb" transform="translate(1003 379.7) scale(0.62)" d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" stroke="#3B2A1E" strokeWidth="4.838709677419355" strokeLinejoin="round" strokeLinecap="round" />
+                <text x="1034" y="421.9" textAnchor="middle" fontSize="32.2" className="h pnt">
+                  {"2"}
+                </text>
+                {v.done_l1 ? (<>
+                  <g transform="translate(1056.3 388.4) scale(0.7)">
+                    <circle r="12" fill="#FF6F91" stroke="#bd526b" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </g>
+                </>) : null}
+              </g>
             </g>
-          </g>
-          <g className={v.cls_l3} role="button" tabIndex="0" aria-label="레벨 4" onClick={v.pick_l3} style={{"--pc":"#7FD3A0"}}>
-            <rect className="ring" x="962" y="430.3" width="85.4" height="85.4" rx="16" fill="#FFE14D" style={{"filter":"blur(7px)"}} />
-            <g className="pzb" style={{"animationDelay":"0.24s"}}>
-              <path className="pb" transform="translate(970 445.7) scale(0.62)" d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" stroke="#3B2A1E" strokeWidth="4.838709677419355" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="1001" y="487.9" textAnchor="middle" fontSize="32.2" className="h pnt">
-                {"4"}
-              </text>
-              {v.done_l3 ? (<>
-                <g transform="translate(1023.3 454.4) scale(0.7)">
-                  <circle r="12" fill="#FF6F91" stroke="#bd526b" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                </g>
-              </>) : null}
+            <g className={v.cls_l2} role="button" tabIndex="0" aria-label="레벨 3" onClick={v.pick_l2} style={{"--pc":"#FFD84D"}}>
+              <rect className="ring" x="1061" y="364.3" width="85.4" height="85.4" rx="16" fill="#FFE14D" style={{"filter":"blur(7px)"}} />
+              <g className="pzb" style={{"animationDelay":"0.16s"}}>
+                <path className="pb" transform="translate(1069 379.7) scale(0.62)" d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" stroke="#3B2A1E" strokeWidth="4.838709677419355" strokeLinejoin="round" strokeLinecap="round" />
+                <text x="1100" y="421.9" textAnchor="middle" fontSize="32.2" className="h pnt">
+                  {"3"}
+                </text>
+                {v.done_l2 ? (<>
+                  <g transform="translate(1122.3 388.4) scale(0.7)">
+                    <circle r="12" fill="#FF6F91" stroke="#bd526b" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </g>
+                </>) : null}
+              </g>
             </g>
-          </g>
-          <g className={v.cls_l4} role="button" tabIndex="0" aria-label="레벨 5" onClick={v.pick_l4} style={{"--pc":"#7FB8FF"}}>
-            <rect className="ring" x="1028" y="430.3" width="85.4" height="85.4" rx="16" fill="#FFE14D" style={{"filter":"blur(7px)"}} />
-            <g className="pzb" style={{"animationDelay":"0.32s"}}>
-              <path className="pb" transform="translate(1036 445.7) scale(0.62)" d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" stroke="#3B2A1E" strokeWidth="4.838709677419355" strokeLinejoin="round" strokeLinecap="round" />
-              <text x="1067" y="487.9" textAnchor="middle" fontSize="32.2" className="h pnt">
-                {"5"}
-              </text>
-              {v.done_l4 ? (<>
-                <g transform="translate(1089.3 454.4) scale(0.7)">
-                  <circle r="12" fill="#FF6F91" stroke="#bd526b" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                  <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                </g>
-              </>) : null}
+            <g className={v.cls_l3} role="button" tabIndex="0" aria-label="레벨 4" onClick={v.pick_l3} style={{"--pc":"#7FD3A0"}}>
+              <rect className="ring" x="962" y="430.3" width="85.4" height="85.4" rx="16" fill="#FFE14D" style={{"filter":"blur(7px)"}} />
+              <g className="pzb" style={{"animationDelay":"0.24s"}}>
+                <path className="pb" transform="translate(970 445.7) scale(0.62)" d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" stroke="#3B2A1E" strokeWidth="4.838709677419355" strokeLinejoin="round" strokeLinecap="round" />
+                <text x="1001" y="487.9" textAnchor="middle" fontSize="32.2" className="h pnt">
+                  {"4"}
+                </text>
+                {v.done_l3 ? (<>
+                  <g transform="translate(1023.3 454.4) scale(0.7)">
+                    <circle r="12" fill="#FF6F91" stroke="#bd526b" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </g>
+                </>) : null}
+              </g>
+            </g>
+            <g className={v.cls_l4} role="button" tabIndex="0" aria-label="레벨 5" onClick={v.pick_l4} style={{"--pc":"#7FB8FF"}}>
+              <rect className="ring" x="1028" y="430.3" width="85.4" height="85.4" rx="16" fill="#FFE14D" style={{"filter":"blur(7px)"}} />
+              <g className="pzb" style={{"animationDelay":"0.32s"}}>
+                <path className="pb" transform="translate(1036 445.7) scale(0.62)" d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" stroke="#3B2A1E" strokeWidth="4.838709677419355" strokeLinejoin="round" strokeLinecap="round" />
+                <text x="1067" y="487.9" textAnchor="middle" fontSize="32.2" className="h pnt">
+                  {"5"}
+                </text>
+                {v.done_l4 ? (<>
+                  <g transform="translate(1089.3 454.4) scale(0.7)">
+                    <circle r="12" fill="#FF6F91" stroke="#bd526b" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </g>
+                </>) : null}
+              </g>
             </g>
           </g>
         </svg>
@@ -1003,7 +1042,7 @@ export default function SubjectThinkScreen(props: ScreenProps) {
             <path d="M15 5l-7 7 7 7" />
           </svg>
         </a>
-        <div role="button" tabIndex="0" onClick={v.bake} className="h press go" style={sx(`${v.goStyle} position: absolute; left: 752px; top: 612px; width: 370px; height: 96px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 14px; background: #34B67A; color: #FFFFFF; border: 3px solid transparent; border-radius: 32.64px; box-shadow: 0 7.68px 0 rgba(43, 53, 96, .16); font-size: 40px; text-decoration: none; -webkit-text-stroke: 0`, KF)}>
+        <div role="button" tabIndex="0" onClick={v.bake} className="h press go" style={sx(`${v.goStyle} position: absolute; left: 752px; top: 620px; width: 370px; height: 96px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 14px; background: #34B67A; color: #FFFFFF; border: 3px solid transparent; border-radius: 32.64px; box-shadow: 0 7.68px 0 rgba(43, 53, 96, .16); font-size: 40px; text-decoration: none; -webkit-text-stroke: 0`, KF)}>
           <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M7 4l13 8-13 8z" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.2" strokeLinejoin="round" />
           </svg>

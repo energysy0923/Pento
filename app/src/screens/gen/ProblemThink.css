@@ -101,3 +101,12 @@
 @keyframes ProblemThink__cheer{0%,100%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-24%) scale(.95,1.07) rotate(-4deg)}60%{transform:translateY(-26%) rotate(4deg)}}
 @media (prefers-reduced-motion: reduce){.dc-ProblemThink .bubw,.dc-ProblemThink .chefw,.dc-ProblemThink .chef,.dc-ProblemThink .go,.dc-ProblemThink .cur,.dc-ProblemThink .halo,.dc-ProblemThink .ph,.dc-ProblemThink .qm,.dc-ProblemThink .fly,.dc-ProblemThink .ink,.dc-ProblemThink .spk,.dc-ProblemThink .tb{animation:none}
 }
+.dc-ProblemThink .gprob .h{ font-family: 'Jua', sans-serif; }
+.dc-ProblemThink .gprob .ch .ring{ opacity: 0; transition: opacity .2s; }
+.dc-ProblemThink .gprob .ch.on .ring,.dc-ProblemThink .gprob .ch.right .ring{ opacity: 1; }
+.dc-ProblemThink .gprob .ch .cg{ transition: transform .2s, opacity .3s, filter .3s; }
+.dc-ProblemThink .gprob .ch.no .cg{ filter: saturate(.25); opacity: .6; }
+.dc-ProblemThink .gprob .ch.dim .cg{ opacity: .45; }
+.dc-ProblemThink .gprob .gbtn{ border: none; color: #FFFFFF; position: relative; overflow: hidden; }
+.dc-ProblemThink .gprob .gbtn .gl{ position: absolute; left: 6%; top: 8%; width: 88%; height: 38%; border-radius: 999px; background: rgba(255, 255, 255, .3); pointer-events: none; }
+.dc-ProblemThink .gprob .gback{ background: #FFFFFF; border-radius: 50%; }

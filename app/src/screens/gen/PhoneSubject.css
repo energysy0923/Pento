@@ -61,6 +61,8 @@
 .dc-PhoneSubject .lv.on{background:linear-gradient(180deg,#FFE066,#FFB81F);color:#FFFFFF;text-shadow:0 2px 0 #D98E00;box-shadow:0 3px 0 #D98E00,0 0 0 4px rgba(255,255,255,.9),0 0 12px 4px rgba(255,214,80,.8)}
 .dc-PhoneSubject .off .lv{opacity:.45;pointer-events:none}
 .dc-PhoneSubject .heatw{transition:opacity .4s}
+.dc-PhoneSubject .cone{animation:PhoneSubject__glowp 2s ease-in-out infinite}
+@keyframes PhoneSubject__glowp{0%,100%{opacity:.75}50%{opacity:1}}
 .dc-PhoneSubject .yay{opacity:0;pointer-events:none}
 .dc-PhoneSubject .baking .yay{animation:PhoneSubject__yay .5s cubic-bezier(.3,1.7,.5,1) .1s forwards}
 @keyframes PhoneSubject__yay{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
@@ -74,5 +76,5 @@
 .dc-PhoneSubject .go:active{transform:translateY(4px)}
 .dc-PhoneSubject .wglow{animation:PhoneSubject__wglow 1.6s ease-in-out infinite}
 @keyframes PhoneSubject__wglow{0%,100%{opacity:.55}50%{opacity:1}}
-@media (prefers-reduced-motion: reduce){.dc-PhoneSubject .wglow{animation:none}
+@media (prefers-reduced-motion: reduce){.dc-PhoneSubject .wglow,.dc-PhoneSubject .cone{animation:none}
 }

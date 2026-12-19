@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ScreenProps } from '../dc/runtime';
 import { answerGeo, drawAnswer, type AnswerSpec, type AnsState, type Dev, type Result } from '../problems/kit';
-import { say } from '../speech';
+import { say, SOUND } from '../speech';
 import { recordSet, type Kind } from '../store';
 import { session } from '../session';
 import '../problems/gloss.css';
@@ -28,7 +28,7 @@ export type ProblemKit<P> = {
 
 // opening timeline (ms): blurred screen -> 준비 -> 시작! -> clears into the problem
 const INTRO = { ready: 450, go: 1500, clear: 2700, done: 3800 };
-const AUTO_NEXT_MS = 2200, RETRY_SHOW_MS = 1700, RETRY_FADE_MS = 500;
+const AUTO_NEXT_MS = 2200, REVEAL_NEXT_MS = 3000, RETRY_SHOW_MS = 1700, RETRY_FADE_MS = 500;
 
 export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { kit: ProblemKit<P> }) {
   const dev: Dev = phone ? 'phone' : 'pad';
@@ -70,7 +70,8 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
   const finished = st.res === 'ok' || st.res === 'reveal';
   const last = idx === set.length - 1;
 
-  const choose = (i: number) => { if (!finished) setSt({ sel: i, res: null }); };
+  const instant = spec.helper != null; // 고르자마자 채점 (셈 빵집)
+  const choose = (i: number) => { if (finished) return; if (instant) { if (st.res !== 'no') grade(i); } else setSt({ sel: i, res: null }); };
   // to the next problem (or, after the last one, the reward screen)
   const advance = () => {
     if (last) {
@@ -89,7 +90,7 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
   // right: move on by itself after a moment (the button still works sooner)
   // wrong: the "다시 골라 볼까?" banner goes away and the wrong pick is cleared
   useEffect(() => {
-    if (st.res === 'ok') { const t = setTimeout(() => advanceRef.current(), AUTO_NEXT_MS); return () => clearTimeout(t); }
+    if (st.res === 'ok' || (st.res === 'reveal' && instant)) { const t = setTimeout(() => advanceRef.current(), st.res === 'ok' ? AUTO_NEXT_MS : REVEAL_NEXT_MS); return () => clearTimeout(t); }
     if (st.res === 'no') {
       const t1 = setTimeout(() => setLeaving(true), RETRY_SHOW_MS);
       const t2 = setTimeout(() => { setLeaving(false); setSt((s) => (s.res === 'no' ? { sel: null, res: null } : s)); }, RETRY_SHOW_MS + RETRY_FADE_MS);
@@ -100,11 +101,14 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
   const check = () => {
     if (finished) { advance(); return; }
     if (st.sel == null || st.res === 'no') return;
+    grade(st.sel);
+  };
+  const grade = (sel: number) => {
     const mark = (r: Result) => setResults((rs) => rs.map((x, i) => (i === idx ? r : x)));
-    if (st.sel === spec.answer) { mark(tries.current === 0 ? 'first' : 'second'); setSt({ ...st, res: 'ok' }); say('딩동댕! 맞았어!'); return; }
+    if (sel === spec.answer) { mark(tries.current === 0 ? 'first' : 'second'); setSt({ sel, res: 'ok' }); say('딩동댕! 맞았어!'); return; }
     tries.current += 1;
-    if (tries.current >= 2) { mark('miss'); setSt({ ...st, res: 'reveal' }); say(kit.revealSay(p)); }
-    else { setSt({ ...st, res: 'no' }); say('아깝다! 다시 골라 볼까?'); }
+    if (tries.current >= 2) { mark('miss'); setSt({ sel, res: 'reveal' }); say(kit.revealSay(p)); }
+    else { setSt({ sel, res: 'no' }); say('아깝다! 다시 골라 볼까?'); }
   };
 
   const canCheck = finished || (st.sel != null && st.res !== 'no');
@@ -124,13 +128,13 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
           style={{ position: 'absolute', left: bx, top: by, width: bs, height: bs, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 ${phone ? 3 : 5}px 0 #F0D7B4` }}>
           <svg width={bs * 0.4} height={bs * 0.4} viewBox="0 0 24 24" fill="none" stroke="#C7A27A" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </a>
-        <div role="button" tabIndex={0} aria-label="문제 다시 듣기" className="press" onClick={() => say(kit.say(p))}
-          style={{ position: 'absolute', left: qx + (qh - sp) / 2 - 6, top: qy + (qh - sp) / 2 - 6, width: sp + 12, height: sp + 12 }} />
+        {SOUND && <div role="button" tabIndex={0} aria-label="문제 다시 듣기" className="press" onClick={() => say(kit.say(p))}
+          style={{ position: 'absolute', left: qx + (qh - sp) / 2 - 6, top: qy + (qh - sp) / 2 - 6, width: sp + 12, height: sp + 12 }} />}
         {A.tiles.map((t, i) => (
           <div key={i} role="button" tabIndex={0} aria-label={names[i]} data-choice={i} className="press" onClick={() => choose(i)}
             style={{ position: 'absolute', left: t.x, top: t.y, width: t.s, height: t.s }} />
         ))}
-        <div role="button" tabIndex={0} onClick={check} className="h press go gbtn"
+        {!instant && <div role="button" tabIndex={0} onClick={check} className="h press go gbtn"
           style={{ position: 'absolute', left: d.x, top: d.y, width: d.w, height: d.h, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: d.fs * 0.3,
             background: finished ? 'linear-gradient(180deg, #7ADB72, #3DBE4A)' : spec.color === '#E8573A' ? 'linear-gradient(180deg, #FF9A7A, #F2663F)' : 'linear-gradient(180deg, #B9A6FF, #8E7CF0)', borderRadius: d.h / 2, boxShadow: `0 ${d.h * 0.1}px 0 ${finished ? '#2E9E3A' : spec.color === '#E8573A' ? '#C94A27' : '#6A57D6'}`, textShadow: '0 2px 0 rgba(0, 0, 0, .15)', fontSize: d.fs,
             ...(canCheck ? {} : { opacity: 0.5, pointerEvents: 'none', filter: 'saturate(.6)' }) }}>
@@ -140,7 +144,7 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
               : <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />}
           </svg>
           <span style={{ position: 'relative' }}>{label}</span>
-        </div>
+        </div>}
       </div>
       {intro && (
         <div className={'pstart ' + intro} aria-hidden="true">

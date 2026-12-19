@@ -6,7 +6,7 @@ import { DCLogic, useDc, sx, type ScreenProps } from '../../dc/runtime';
 import css from './Subject.css?inline';
 
 
-const KF: Record<string, string> = {"bob":"Subject__bob","blink":"Subject__blink","sway":"Subject__sway","jump":"Subject__jump","grow":"Subject__grow","tilt":"Subject__tilt","look":"Subject__look","q1":"Subject__q1","q2":"Subject__q2","q3":"Subject__q3","q4":"Subject__q4","wobble":"Subject__wobble","mA":"Subject__mA","mB":"Subject__mB","tbbob":"Subject__tbbob","tbblink":"Subject__tbblink","bubw":"Subject__bubw","yay":"Subject__yay","cheer":"Subject__cheer","bfade":"Subject__bfade","wglow":"Subject__wglow"};
+const KF: Record<string, string> = {"bob":"Subject__bob","blink":"Subject__blink","sway":"Subject__sway","jump":"Subject__jump","grow":"Subject__grow","tilt":"Subject__tilt","look":"Subject__look","q1":"Subject__q1","q2":"Subject__q2","q3":"Subject__q3","q4":"Subject__q4","wobble":"Subject__wobble","mA":"Subject__mA","mB":"Subject__mB","tbbob":"Subject__tbbob","tbblink":"Subject__tbblink","bubw":"Subject__bubw","glowp":"Subject__glowp","yay":"Subject__yay","cheer":"Subject__cheer","bfade":"Subject__bfade","wglow":"Subject__wglow"};
 
 
 class Logic extends DCLogic {
@@ -21,7 +21,7 @@ class Logic extends DCLogic {
     const first = D.indexOf(0);
     const l = none ? null : st.l == null ? (first < 0 ? 0 : first) : st.l;
     const v = none
-      ? { none: true, picked: false, lvTitle: '', desc: '', say: '어떤 식빵을 구워 볼까?', goLabel: '식빵을 골라 줘!', goStyle: 'opacity: .55; pointer-events: none; filter: saturate(.6);', knob: 0, heat: '0', therm: 0, dialCls: 'off' }
+      ? { none: true, picked: false, lvTitle: '', desc: '', say: '어떤 식빵을 구워 볼까?', goLabel: '식빵을 골라 줘!', goStyle: 'opacity: .78; pointer-events: none; filter: saturate(.8);', knob: 0, heat: '0', therm: 0, dialCls: 'off' }
       : { none: false, picked: true, lvTitle: SH[t] + ' · 레벨 ' + (l + 1), desc: DESC[t][l], say: '', goLabel: '레벨 ' + (l + 1) + (D[l] ? ' 다시 굽기' : ' 굽기'), goStyle: '', knob: -144 + l * 72, heat: (0.35 + l * 0.15).toFixed(2), therm: D.filter(Boolean).length * 20, dialCls: '' };
     SH.forEach((_, i) => { v['cls_t' + i] = 'it' + (i === t ? ' on' : ''); v['pick_t' + i] = () => this.setState({ t: i, l: null }); v['in_t' + i] = i === t; v['uc_' + i] = DONE[i].every(Boolean); });
     for (let i = 0; i < 5; i++) {
@@ -29,7 +29,7 @@ class Logic extends DCLogic {
       v['pick_l' + i] = () => this.setState({ l: i });
       v['done_l' + i] = !!D[i];
     }
-    v.pentoCls = st.baking ? 'x-happy' : none ? 'talk' : 'x-smile';
+    v.pentoCls = st.baking ? 'x-happy' : 'talk';   // 골라도 처음처럼 계속 말하며 흔들림 (2026-12-19)
     v.bakeCls = st.baking ? 'baking' : '';
     v.bake = () => {
       if (none || st.baking) return;
@@ -49,7 +49,7 @@ export default function SubjectScreen(props: ScreenProps) {
   return (
     <div className="dc-root dc-Subject" style={{ width: 1180, height: 820 }}>
       <style>{css}</style>
-      <div className={v.bakeCls} style={{"position":"relative","width":"1180px","height":"820px","overflow":"hidden","fontFamily":"'Gowun Dodum', sans-serif","color":"#2B3560","backgroundColor":"#FFF5E2","backgroundImage":"linear-gradient(rgba(214, 170, 110, .16) 2px, transparent 2px), linear-gradient(90deg, rgba(214, 170, 110, .16) 2px, transparent 2px)","backgroundSize":"44px 44px"}}>
+      <div className={v.bakeCls} style={{"position":"relative","width":"1180px","height":"820px","overflow":"hidden","fontFamily":"'Gowun Dodum', sans-serif","color":"#2B3560","background":"#F5F3F0"}}>
         <svg width="0" height="0" style={{"position":"absolute"}} aria-hidden="true">
           <defs>
             <linearGradient id="gCrust" x1="0" y1="0" x2="0" y2="1">
@@ -87,26 +87,125 @@ export default function SubjectScreen(props: ScreenProps) {
             </linearGradient>
           </defs>
         </svg>
-        <div aria-hidden="true" style={{"position":"absolute","left":"0","top":"748px","width":"1180px","height":"72px","background":"linear-gradient(180deg, #E8A868, #D48C4E)","boxShadow":"inset 0 6px 0 #F2BF85"}} />
-        <div aria-hidden="true" style={{"position":"absolute","left":"0","top":"0","width":"1180px","height":"56px","filter":"drop-shadow(0 6px 0 rgba(214, 150, 120, .25))"}}>
-          <span style={{"position":"absolute","left":"0px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFB4C4, #FF8AA3)"}} />
-          <span style={{"position":"absolute","left":"66px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFFFFF, #F4EEF2)"}} />
-          <span style={{"position":"absolute","left":"132px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFB4C4, #FF8AA3)"}} />
-          <span style={{"position":"absolute","left":"198px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFFFFF, #F4EEF2)"}} />
-          <span style={{"position":"absolute","left":"264px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFB4C4, #FF8AA3)"}} />
-          <span style={{"position":"absolute","left":"330px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFFFFF, #F4EEF2)"}} />
-          <span style={{"position":"absolute","left":"396px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFB4C4, #FF8AA3)"}} />
-          <span style={{"position":"absolute","left":"462px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFFFFF, #F4EEF2)"}} />
-          <span style={{"position":"absolute","left":"528px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFB4C4, #FF8AA3)"}} />
-          <span style={{"position":"absolute","left":"594px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFFFFF, #F4EEF2)"}} />
-          <span style={{"position":"absolute","left":"660px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFB4C4, #FF8AA3)"}} />
-          <span style={{"position":"absolute","left":"726px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFFFFF, #F4EEF2)"}} />
-          <span style={{"position":"absolute","left":"792px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFB4C4, #FF8AA3)"}} />
-          <span style={{"position":"absolute","left":"858px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFFFFF, #F4EEF2)"}} />
-          <span style={{"position":"absolute","left":"924px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFB4C4, #FF8AA3)"}} />
-          <span style={{"position":"absolute","left":"990px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFFFFF, #F4EEF2)"}} />
-          <span style={{"position":"absolute","left":"1056px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFB4C4, #FF8AA3)"}} />
-          <span style={{"position":"absolute","left":"1122px","top":"0","width":"66px","height":"56px","borderRadius":"0 0 33px 33px","background":"linear-gradient(180deg, #FFFFFF, #F4EEF2)"}} />
+        <svg aria-hidden="true" width="1180" height="748" style={{"position":"absolute","left":"0","top":"0"}}>
+          <defs>
+            <pattern id="bgBrk" width="96" height="88" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+              <rect x="3" y="3" width="90" height="38" rx="9" fill="#E6E3DF" />
+              <rect x="11" y="8" width="36" height="5" rx="2.5" fill="#FFFFFF" opacity=".4" />
+              <rect x="-45" y="47" width="90" height="38" rx="9" fill="#DCD8D3" />
+              <rect x="51" y="47" width="90" height="38" rx="9" fill="#E6E3DF" />
+              <rect x="59" y="52" width="36" height="5" rx="2.5" fill="#FFFFFF" opacity=".4" />
+            </pattern>
+            <linearGradient id="bgWallFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#F7F6F3" stopOpacity="0" />
+              <stop offset="1" stopColor="#F7F6F3" stopOpacity=".55" />
+            </linearGradient>
+          </defs>
+          <rect width="1180" height="748" fill="#F5F3F0" />
+          <rect width="1180" height="748" fill="url(#bgBrk)" />
+          <rect width="1180" height="748" fill="url(#bgWallFade)" />
+        </svg>
+        <div aria-hidden="true" style={{"position":"absolute","left":"0","top":"560px","width":"1180px","height":"188px","background":"repeating-linear-gradient(90deg, #E9B27A 0 58px, #E2A66C 58px 60px), linear-gradient(180deg, #EDB980, #DCA066)","boxShadow":"inset 0 10px 0 #F6CC98, inset 0 14px 0 #D4955A"}} />
+        <div aria-hidden="true" style={{"position":"absolute","left":"428.5px","top":"0","width":"3px","height":"92px","background":"#C9A27C"}} />
+        <span aria-hidden="true" style={{"position":"absolute","left":"350px","top":"102px","width":"160px","height":"90px","borderRadius":"50%","background":"radial-gradient(ellipse at 50% 20%, rgba(255, 224, 140, .55), rgba(255, 224, 140, 0) 70%)"}} />
+        <svg aria-hidden="true" width="64" height="40" viewBox="-32 0 64 40" style={{"position":"absolute","left":"398px","top":"90px","overflow":"visible"}}>
+          <circle cx="0" cy="30" r="8" fill="#FFF2B8" />
+          <path d="M-30 30 C-30 10 -16 2 0 2 C16 2 30 10 30 30 Z" fill="#FF8AA3" />
+          <path d="M-30 30 C-30 12 -16 4 0 4 C10 4 18 7 23 12 C14 10 -18 12 -24 30 Z" fill="#FFB4C4" />
+          <path d="M-18 16 C-14 10 -8 8 -2 7" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" fill="none" opacity=".7" />
+        </svg>
+        <div aria-hidden="true" style={{"position":"absolute","left":"568.5px","top":"0","width":"3px","height":"74px","background":"#C9A27C"}} />
+        <span aria-hidden="true" style={{"position":"absolute","left":"490px","top":"84px","width":"160px","height":"90px","borderRadius":"50%","background":"radial-gradient(ellipse at 50% 20%, rgba(255, 224, 140, .55), rgba(255, 224, 140, 0) 70%)"}} />
+        <svg aria-hidden="true" width="64" height="40" viewBox="-32 0 64 40" style={{"position":"absolute","left":"538px","top":"72px","overflow":"visible"}}>
+          <circle cx="0" cy="30" r="8" fill="#FFF2B8" />
+          <path d="M-30 30 C-30 10 -16 2 0 2 C16 2 30 10 30 30 Z" fill="#6CCFB1" />
+          <path d="M-30 30 C-30 12 -16 4 0 4 C10 4 18 7 23 12 C14 10 -18 12 -24 30 Z" fill="#A9EDD8" />
+          <path d="M-18 16 C-14 10 -8 8 -2 7" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" fill="none" opacity=".7" />
+        </svg>
+        <div aria-hidden="true" style={{"position":"absolute","left":"698.5px","top":"0","width":"3px","height":"92px","background":"#C9A27C"}} />
+        <span aria-hidden="true" style={{"position":"absolute","left":"620px","top":"102px","width":"160px","height":"90px","borderRadius":"50%","background":"radial-gradient(ellipse at 50% 20%, rgba(255, 224, 140, .55), rgba(255, 224, 140, 0) 70%)"}} />
+        <svg aria-hidden="true" width="64" height="40" viewBox="-32 0 64 40" style={{"position":"absolute","left":"668px","top":"90px","overflow":"visible"}}>
+          <circle cx="0" cy="30" r="8" fill="#FFF2B8" />
+          <path d="M-30 30 C-30 10 -16 2 0 2 C16 2 30 10 30 30 Z" fill="#FFC23C" />
+          <path d="M-30 30 C-30 12 -16 4 0 4 C10 4 18 7 23 12 C14 10 -18 12 -24 30 Z" fill="#FFE07A" />
+          <path d="M-18 16 C-14 10 -8 8 -2 7" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" fill="none" opacity=".7" />
+        </svg>
+        <div aria-hidden="true" style={{"position":"absolute","left":"0","top":"748px","width":"1180px","height":"72px","background":"repeating-conic-gradient(#FFF3E2 0 25%, #F2C9A0 0 50%) 0 0 / 44px 44px","boxShadow":"inset 0 6px 0 #E8B488, inset 0 16px 14px rgba(160, 98, 42, .18)"}} />
+        <div aria-hidden="true" style={{"position":"absolute","left":"0","top":"0","width":"1180px","height":"51.5px","filter":"drop-shadow(0 6px 0 rgba(120, 70, 20, .25))"}}>
+          <span style={{"position":"absolute","left":"0px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"0px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"33px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"33px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"66px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"66px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"99px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"99px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"132px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"132px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"165px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"165px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"198px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"198px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"231px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"231px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"264px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"264px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"297px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"297px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"330px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"330px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"363px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"363px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"396px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"396px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"429px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"429px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"462px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"462px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"495px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"495px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"528px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"528px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"561px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"561px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"594px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"594px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"627px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"627px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"660px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"660px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"693px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"693px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"726px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"726px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"759px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"759px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"792px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"792px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"825px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"825px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"858px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"858px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"891px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"891px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"924px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"924px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"957px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"957px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"990px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"990px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"1023px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"1023px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"1056px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"1056px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"1089px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"1089px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"1122px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #E9B27A, #C9874B)"}} />
+          <span style={{"position":"absolute","left":"1122px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#C9874B"}} />
+          <span style={{"position":"absolute","left":"1155px","top":"0","width":"33px","height":"35px","background":"linear-gradient(180deg, #FFFFFF, #EEF4F2)"}} />
+          <span style={{"position":"absolute","left":"1155px","top":"34px","width":"33px","height":"17.5px","borderRadius":"0 0 16.5px 16.5px","background":"#EEF4F2"}} />
+          <span style={{"position":"absolute","left":"0","top":"0","width":"1180px","height":"35px","background":"linear-gradient(180deg, rgba(40, 110, 90, .16), rgba(40, 110, 90, 0) 45%, rgba(255, 255, 255, .25) 80%, rgba(255, 255, 255, 0))"}} />
+          <span style={{"position":"absolute","left":"0","top":"28px","width":"1180px","height":"3px","background":"rgba(255, 255, 255, .55)"}} />
         </div>
         <a href="#" onClick={(e) => { e.preventDefault(); go("Home"); }} aria-label="숫자 마을로" className="press" style={{"position":"absolute","left":"28px","top":"72px","width":"60px","height":"60px","boxSizing":"border-box","borderRadius":"50%","background":"#FFFFFF","boxShadow":"0 5px 0 #F0D7B4","display":"flex","alignItems":"center","justifyContent":"center","cursor":"pointer"}}>
           <svg width="25.2" height="25.2" viewBox="0 0 24 24" fill="none" stroke="#C7A27A" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -132,17 +231,17 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <h1 style={{"position":"relative","margin":"0","font":"32px/1 'Jua', sans-serif","color":"#FFFFFF"}}>
+          <h1 style={{"position":"relative","margin":"0","font":"32px/1 'Jua', sans-serif","color":"#FFFFFF","transform":"translateY(.07em)"}}>
             {"셈 빵집"}
           </h1>
         </div>
-        <div aria-hidden="true" style={{"position":"absolute","left":"36px","top":"150px","width":"660px","height":"632px","borderRadius":"36px","background":"linear-gradient(180deg, #EEB574, #D08A4C)","boxShadow":"0 10px 0 #B06E36, 0 18px 28px rgba(120, 70, 20, .25), inset 0 6px 0 #F6CB92"}} />
-        <div aria-hidden="true" style={{"position":"absolute","left":"58px","top":"172px","width":"616px","height":"588px","borderRadius":"24px","background":"linear-gradient(180deg, #FFEBD0, #FFF6E6 40%)","boxShadow":"inset 0 10px 14px rgba(176, 110, 54, .25)"}} />
-        <div aria-hidden="true" style={{"position":"absolute","left":"58px","top":"368px","width":"616px","height":"20px","background":"linear-gradient(180deg, #F2BC80, #DA9658)","boxShadow":"0 6px 0 #C27D41"}} />
+        <div aria-hidden="true" style={{"position":"absolute","left":"36px","top":"150px","width":"660px","height":"552px","borderRadius":"36px","background":"linear-gradient(180deg, #E09A55, #B46F33)","boxShadow":"0 10px 0 #8E5624, 0 18px 28px rgba(120, 70, 20, .25), inset 0 6px 0 #EDB574"}} />
+        <div aria-hidden="true" style={{"position":"absolute","left":"58px","top":"172px","width":"616px","height":"508px","borderRadius":"24px","background":"linear-gradient(180deg, #FFEBD0, #FFF6E6 40%)","boxShadow":"inset 0 10px 14px rgba(176, 110, 54, .25)"}} />
+        <div aria-hidden="true" style={{"position":"absolute","left":"58px","top":"342px","width":"616px","height":"20px","background":"linear-gradient(180deg, #E3A462, #C27E3C)","boxShadow":"0 6px 0 #A2652C"}} />
         <div className={v.cls_t0}>
-          <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"66.54666666666665px","top":"176px","width":"188.9066666666667px","height":"192px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
-          <span aria-hidden="true" style={{"position":"absolute","left":"82.97333333333333px","top":"354px","width":"156.05333333333334px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="70" height="67" aria-hidden="true" style={{"position":"absolute","left":"54px","top":"295px","overflow":"visible","--d":"0s"}}>
+          <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"66.54666666666665px","top":"176px","width":"188.9066666666667px","height":"166px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
+          <span aria-hidden="true" style={{"position":"absolute","left":"74.76px","top":"328px","width":"172.48px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="62" height="59" aria-hidden="true" style={{"position":"absolute","left":"72px","top":"276px","overflow":"visible","--d":"0s"}}>
             <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
             <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
             <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -159,7 +258,7 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="70" height="67" aria-hidden="true" style={{"position":"absolute","left":"126px","top":"295px","overflow":"visible","--d":"0.2s"}}>
+          <svg className="tb" viewBox="-62 -110 124 118" width="62" height="59" aria-hidden="true" style={{"position":"absolute","left":"130px","top":"276px","overflow":"visible","--d":"0.2s"}}>
             <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
             <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
             <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -176,7 +275,7 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="70" height="67" aria-hidden="true" style={{"position":"absolute","left":"198px","top":"295px","overflow":"visible","--d":"0.4s"}}>
+          <svg className="tb" viewBox="-62 -110 124 118" width="62" height="59" aria-hidden="true" style={{"position":"absolute","left":"187px","top":"276px","overflow":"visible","--d":"0.4s"}}>
             <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
             <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
             <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -193,9 +292,9 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <button type="button" className="press" aria-label="수 세기" onClick={v.pick_t0} style={{"position":"absolute","left":"62px","top":"176px","width":"197px","height":"286px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
-          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"72px","top":"401px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
-            <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #FFB4C4, #FF7F9B)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
+          <button type="button" className="press" aria-label="수 세기" onClick={v.pick_t0} style={{"position":"absolute","left":"62px","top":"176px","width":"197px","height":"246px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
+          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"72px","top":"371px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
+            <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #8CC8FF, #4F8EF7)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
               {"1"}
             </span>
             {"수 세기"}
@@ -209,9 +308,9 @@ export default function SubjectScreen(props: ScreenProps) {
           </span>
         </div>
         <div className={v.cls_t1}>
-          <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"271.5466666666666px","top":"176px","width":"188.9066666666667px","height":"192px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
-          <span aria-hidden="true" style={{"position":"absolute","left":"287.97333333333336px","top":"354px","width":"156.05333333333334px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="50" height="48" aria-hidden="true" style={{"position":"absolute","left":"271px","top":"313px","overflow":"visible","--d":"0s"}}>
+          <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"271.5466666666666px","top":"176px","width":"188.9066666666667px","height":"166px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
+          <span aria-hidden="true" style={{"position":"absolute","left":"279.76px","top":"328px","width":"172.48px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="48" height="46" aria-hidden="true" style={{"position":"absolute","left":"277px","top":"289px","overflow":"visible","--d":"0s"}}>
             <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
             <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
             <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -228,7 +327,7 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="70" height="67" aria-hidden="true" style={{"position":"absolute","left":"324px","top":"295px","overflow":"visible","--d":"0.2s"}}>
+          <svg className="tb" viewBox="-62 -110 124 118" width="62" height="59" aria-hidden="true" style={{"position":"absolute","left":"322px","top":"276px","overflow":"visible","--d":"0.2s"}}>
             <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
             <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
             <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -245,7 +344,7 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="94" height="89" aria-hidden="true" style={{"position":"absolute","left":"389px","top":"272px","overflow":"visible","--d":"0.4s"}}>
+          <svg className="tb" viewBox="-62 -110 124 118" width="77" height="73" aria-hidden="true" style={{"position":"absolute","left":"379px","top":"262px","overflow":"visible","--d":"0.4s"}}>
             <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
             <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
             <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -262,9 +361,9 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <button type="button" className="press" aria-label="순서" onClick={v.pick_t1} style={{"position":"absolute","left":"267px","top":"176px","width":"197px","height":"286px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
-          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"277px","top":"401px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
-            <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #FFB4C4, #FF7F9B)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
+          <button type="button" className="press" aria-label="순서" onClick={v.pick_t1} style={{"position":"absolute","left":"267px","top":"176px","width":"197px","height":"246px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
+          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"277px","top":"371px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
+            <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #8CC8FF, #4F8EF7)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
               {"2"}
             </span>
             {"순서"}
@@ -278,43 +377,60 @@ export default function SubjectScreen(props: ScreenProps) {
           </span>
         </div>
         <div className={v.cls_t2}>
-          <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"476.5466666666666px","top":"176px","width":"188.9066666666667px","height":"192px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
-          <span aria-hidden="true" style={{"position":"absolute","left":"492.97333333333336px","top":"354px","width":"156.05333333333334px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
-          <svg className="tb" viewBox="-76 -100 152 108" width="144" height="102" aria-hidden="true" style={{"position":"absolute","left":"473px","top":"259px","overflow":"visible"}}>
-            <ellipse cx="0" cy="3" rx="70" ry="7" fill="#A0622A" opacity=".18" />
-            <path d="M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-14 -98 14 -98 22 -84 C40 -92 66 -82 66 -52 V0 Z" fill="url(#gCrust)" />
-            <path d="M-58 -58 C-58 -76 -42 -82 -30 -78" stroke="#FFFFFF" strokeOpacity=".6" strokeWidth="6" fill="none" strokeLinecap="round" />
-            <path d="M-30 -60 L-22 -50 M0 -64 L8 -54 M30 -60 L38 -50" stroke="#B86A24" strokeWidth="4" strokeLinecap="round" opacity=".5" />
-            <g className="eye">
-              <circle cx="-13" cy="-30" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-30" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-32" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-32" r="2" fill="#FFFFFF" />
+          <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"476.5466666666666px","top":"176px","width":"188.9066666666667px","height":"166px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
+          <span aria-hidden="true" style={{"position":"absolute","left":"484.76px","top":"328px","width":"172.48px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
+          <svg className="tb" viewBox="-76 -160 152 168" width="125" height="138" aria-hidden="true" style={{"position":"absolute","left":"509px","top":"204px","overflow":"visible"}}>
+            <defs>
+              <linearGradient id="gKnife" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#F4F6FB" />
+                <stop offset="1" stopColor="#B9C0D3" />
+              </linearGradient>
+              <linearGradient id="gKnifeH" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#FFA3B8" />
+                <stop offset="1" stopColor="#F2668A" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="0" cy="3" rx="76" ry="7" fill="#A0622A" opacity=".18" />
+            <g transform="translate(-9 0)">
+              <path d="M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-18 -91 -9 -96 0 -96 V0 Z" fill="url(#gCrust)" />
+              <path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4" />
+              <path d="M-56 -58 C-56 -74 -44 -80 -32 -77" stroke="#FFFFFF" strokeOpacity=".6" strokeWidth="5" fill="none" strokeLinecap="round" />
+              <g className="eye">
+                <circle cx="-42" cy="-34" r="4.6" fill="#3B2A1E" />
+                <circle cx="-24" cy="-34" r="4.6" fill="#3B2A1E" />
+                <circle cx="-40.6" cy="-35.6" r="1.7" fill="#FFFFFF" />
+                <circle cx="-22.6" cy="-35.6" r="1.7" fill="#FFFFFF" />
+              </g>
+              <path d="M-38 -25 Q-33 -20 -28 -25" stroke="#3B2A1E" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+              <ellipse cx="-50" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
+              <ellipse cx="-16" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
             </g>
-            <path d="M-6 -20 Q0 -14 6 -20" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-24" cy="-20" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="24" cy="-20" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="53" height="50" aria-hidden="true" style={{"position":"absolute","left":"614px","top":"311px","overflow":"visible","--d":"0.3s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+            <g transform="translate(9 0) scale(-1 1)">
+              <path d="M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-18 -91 -9 -96 0 -96 V0 Z" fill="url(#gCrust)" />
+              <path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4" />
             </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+            <g transform="translate(9 0)">
+              <g className="eye">
+                <circle cx="24" cy="-34" r="4.6" fill="#3B2A1E" />
+                <circle cx="42" cy="-34" r="4.6" fill="#3B2A1E" />
+                <circle cx="25.4" cy="-35.6" r="1.7" fill="#FFFFFF" />
+                <circle cx="43.4" cy="-35.6" r="1.7" fill="#FFFFFF" />
+              </g>
+              <path d="M28 -25 Q33 -20 38 -25" stroke="#3B2A1E" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+              <ellipse cx="16" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
+              <ellipse cx="50" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
+            </g>
+            <g transform="translate(0 -82) rotate(28)">
+              <path d="M0 0 C-3 -12 -7 -30 -8 -48 H7 V-16 C7 -8 4 -3 0 0 Z" fill="url(#gKnife)" />
+              <path d="M-3 -10 L-5 -42" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity=".9" />
+              <rect x="-10" y="-54" width="20" height="7" rx="3.5" fill="#C9CEDD" />
+              <rect x="-8" y="-84" width="16" height="32" rx="8" fill="url(#gKnifeH)" />
+              <path d="M-3 -78 V-62" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity=".6" />
+            </g>
           </svg>
-          <button type="button" className="press" aria-label="가르기" onClick={v.pick_t2} style={{"position":"absolute","left":"473px","top":"176px","width":"197px","height":"286px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
-          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"482px","top":"401px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
-            <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #FFB4C4, #FF7F9B)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
+          <button type="button" className="press" aria-label="가르기" onClick={v.pick_t2} style={{"position":"absolute","left":"473px","top":"176px","width":"197px","height":"246px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
+          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"482px","top":"371px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
+            <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #8CC8FF, #4F8EF7)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
               {"3"}
             </span>
             {"가르기"}
@@ -327,11 +443,11 @@ export default function SubjectScreen(props: ScreenProps) {
             </>) : null}
           </span>
         </div>
-        <div aria-hidden="true" style={{"position":"absolute","left":"58px","top":"662px","width":"616px","height":"20px","background":"linear-gradient(180deg, #F2BC80, #DA9658)","boxShadow":"0 6px 0 #C27D41"}} />
+        <div aria-hidden="true" style={{"position":"absolute","left":"58px","top":"596px","width":"616px","height":"20px","background":"linear-gradient(180deg, #E3A462, #C27E3C)","boxShadow":"0 6px 0 #A2652C"}} />
         <div className={v.cls_t3}>
-          <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"66.54666666666665px","top":"470px","width":"188.9066666666667px","height":"192px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
-          <span aria-hidden="true" style={{"position":"absolute","left":"82.97333333333333px","top":"648px","width":"156.05333333333334px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="72" height="69" aria-hidden="true" style={{"position":"absolute","left":"65px","top":"586px","overflow":"visible","--d":"0s"}}>
+          <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"66.54666666666665px","top":"430px","width":"188.9066666666667px","height":"166px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
+          <span aria-hidden="true" style={{"position":"absolute","left":"74.76px","top":"582px","width":"172.48px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="47" height="45" aria-hidden="true" style={{"position":"absolute","left":"93px","top":"493px","overflow":"visible","--d":"0s"}}>
             <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
             <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
             <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -348,10 +464,10 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <span aria-hidden="true" style={{"position":"absolute","left":"143px","top":"600px","width":"36px","height":"36px","borderRadius":"50%","background":"linear-gradient(180deg, #FF9A7A, #F2663F)","boxShadow":"0 2.88px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"29px/1 'Jua', sans-serif"}}>
+          <span aria-hidden="true" style={{"position":"absolute","left":"146px","top":"500px","width":"30px","height":"30px","borderRadius":"50%","background":"linear-gradient(180deg, #FF9A7A, #F2663F)","boxShadow":"0 2.4px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"24px/1 'Jua', sans-serif"}}>
             {"+"}
           </span>
-          <svg className="tb" viewBox="-62 -110 124 118" width="72" height="69" aria-hidden="true" style={{"position":"absolute","left":"185px","top":"586px","overflow":"visible","--d":"0.3s"}}>
+          <svg className="tb" viewBox="-62 -110 124 118" width="47" height="45" aria-hidden="true" style={{"position":"absolute","left":"182px","top":"493px","overflow":"visible","--d":"0.1s"}}>
             <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
             <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
             <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -368,9 +484,46 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <button type="button" className="press" aria-label="덧셈" onClick={v.pick_t3} style={{"position":"absolute","left":"62px","top":"470px","width":"197px","height":"286px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
-          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"72px","top":"695px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
-            <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #FFB4C4, #FF7F9B)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
+          <span aria-hidden="true" style={{"position":"absolute","left":"100px","top":"551px","width":"30px","height":"30px","borderRadius":"50%","background":"linear-gradient(180deg, #FFC845, #F2A30F)","boxShadow":"0 2.4px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"24px/1 'Jua', sans-serif"}}>
+            {"="}
+          </span>
+          <svg className="tb" viewBox="-62 -110 124 118" width="47" height="45" aria-hidden="true" style={{"position":"absolute","left":"136px","top":"544px","overflow":"visible","--d":"0.2s"}}>
+            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+            <g className="eye">
+              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+            </g>
+            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="47" height="45" aria-hidden="true" style={{"position":"absolute","left":"175px","top":"544px","overflow":"visible","--d":"0.30000000000000004s"}}>
+            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+            <g className="eye">
+              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+            </g>
+            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+          </svg>
+          <button type="button" className="press" aria-label="덧셈" onClick={v.pick_t3} style={{"position":"absolute","left":"62px","top":"430px","width":"197px","height":"246px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
+          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"72px","top":"625px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
+            <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #8CC8FF, #4F8EF7)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
               {"4"}
             </span>
             {"덧셈"}
@@ -384,9 +537,9 @@ export default function SubjectScreen(props: ScreenProps) {
           </span>
         </div>
         <div className={v.cls_t4}>
-          <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"271.5466666666666px","top":"470px","width":"188.9066666666667px","height":"192px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
-          <span aria-hidden="true" style={{"position":"absolute","left":"287.97333333333336px","top":"648px","width":"156.05333333333334px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="72" height="69" aria-hidden="true" style={{"position":"absolute","left":"270px","top":"586px","overflow":"visible","--d":"0s"}}>
+          <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"271.5466666666666px","top":"430px","width":"188.9066666666667px","height":"166px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
+          <span aria-hidden="true" style={{"position":"absolute","left":"279.76px","top":"582px","width":"172.48px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"281px","top":"502px","overflow":"visible","--d":"0s"}}>
             <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
             <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
             <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -403,10 +556,44 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <span aria-hidden="true" style={{"position":"absolute","left":"348px","top":"600px","width":"36px","height":"36px","borderRadius":"50%","background":"linear-gradient(180deg, #5C9BFF, #2F6BF0)","boxShadow":"0 2.88px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"29px/1 'Jua', sans-serif"}}>
+          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"305px","top":"502px","overflow":"visible","--d":"0.1s"}}>
+            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+            <g className="eye">
+              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+            </g>
+            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"328px","top":"502px","overflow":"visible","--d":"0.2s"}}>
+            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+            <g className="eye">
+              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+            </g>
+            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+          </svg>
+          <span aria-hidden="true" style={{"position":"absolute","left":"374px","top":"507px","width":"30px","height":"30px","borderRadius":"50%","background":"linear-gradient(180deg, #5C9BFF, #2F6BF0)","boxShadow":"0 2.4px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"24px/1 'Jua', sans-serif"}}>
             {"−"}
           </span>
-          <svg className="tb" viewBox="-62 -110 124 118" width="72" height="69" aria-hidden="true" style={{"position":"absolute","left":"390px","top":"586px","overflow":"visible","opacity":".35","--d":"0.3s"}}>
+          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"409px","top":"502px","overflow":"visible","--d":"0.30000000000000004s"}}>
             <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
             <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
             <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -423,9 +610,46 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <button type="button" className="press" aria-label="뺄셈" onClick={v.pick_t4} style={{"position":"absolute","left":"267px","top":"470px","width":"197px","height":"286px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
-          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"277px","top":"695px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
-            <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #FFB4C4, #FF7F9B)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
+          <span aria-hidden="true" style={{"position":"absolute","left":"311px","top":"554px","width":"30px","height":"30px","borderRadius":"50%","background":"linear-gradient(180deg, #FFC845, #F2A30F)","boxShadow":"0 2.4px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"24px/1 'Jua', sans-serif"}}>
+            {"="}
+          </span>
+          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"345px","top":"549px","overflow":"visible","--d":"0.4s"}}>
+            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+            <g className="eye">
+              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+            </g>
+            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"379px","top":"549px","overflow":"visible","--d":"0.5s"}}>
+            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+            <g className="eye">
+              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+            </g>
+            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+          </svg>
+          <button type="button" className="press" aria-label="뺄셈" onClick={v.pick_t4} style={{"position":"absolute","left":"267px","top":"430px","width":"197px","height":"246px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
+          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"277px","top":"625px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
+            <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #8CC8FF, #4F8EF7)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
               {"5"}
             </span>
             {"뺄셈"}
@@ -439,9 +663,9 @@ export default function SubjectScreen(props: ScreenProps) {
           </span>
         </div>
         <div className={v.cls_t5}>
-          <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"476.5466666666666px","top":"470px","width":"188.9066666666667px","height":"192px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
-          <span aria-hidden="true" style={{"position":"absolute","left":"492.97333333333336px","top":"648px","width":"156.05333333333334px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="53" height="50" aria-hidden="true" style={{"position":"absolute","left":"465px","top":"605px","overflow":"visible","--d":"0s"}}>
+          <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"476.5466666666666px","top":"430px","width":"188.9066666666667px","height":"166px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
+          <span aria-hidden="true" style={{"position":"absolute","left":"484.76px","top":"582px","width":"172.48px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="41" height="39" aria-hidden="true" style={{"position":"absolute","left":"486px","top":"504px","overflow":"visible","--d":"0s"}}>
             <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
             <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
             <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -458,7 +682,7 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="53" height="50" aria-hidden="true" style={{"position":"absolute","left":"504px","top":"605px","overflow":"visible","--d":"0.15s"}}>
+          <svg className="tb" viewBox="-62 -110 124 118" width="41" height="39" aria-hidden="true" style={{"position":"absolute","left":"511px","top":"504px","overflow":"visible","--d":"0.1s"}}>
             <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
             <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
             <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -475,10 +699,10 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <span aria-hidden="true" style={{"position":"absolute","left":"553px","top":"607px","width":"36px","height":"36px","borderRadius":"50%","background":"linear-gradient(180deg, #C49BFF, #9A63F2)","boxShadow":"0 2.88px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"29px/1 'Jua', sans-serif"}}>
+          <span aria-hidden="true" style={{"position":"absolute","left":"556px","top":"509px","width":"29px","height":"29px","borderRadius":"50%","background":"linear-gradient(180deg, #C49BFF, #9A63F2)","boxShadow":"0 2.32px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"23px/1 'Jua', sans-serif"}}>
             {"×"}
           </span>
-          <svg className="tb" viewBox="-62 -110 124 118" width="53" height="50" aria-hidden="true" style={{"position":"absolute","left":"585px","top":"605px","overflow":"visible","--d":"0.3s"}}>
+          <svg className="tb" viewBox="-62 -110 124 118" width="41" height="39" aria-hidden="true" style={{"position":"absolute","left":"590px","top":"504px","overflow":"visible","--d":"0.2s"}}>
             <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
             <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
             <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -495,7 +719,7 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="53" height="50" aria-hidden="true" style={{"position":"absolute","left":"624px","top":"605px","overflow":"visible","--d":"0.45s"}}>
+          <svg className="tb" viewBox="-62 -110 124 118" width="41" height="39" aria-hidden="true" style={{"position":"absolute","left":"615px","top":"504px","overflow":"visible","--d":"0.30000000000000004s"}}>
             <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
             <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
             <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -512,9 +736,80 @@ export default function SubjectScreen(props: ScreenProps) {
             <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
             <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
           </svg>
-          <button type="button" className="press" aria-label="곱셈" onClick={v.pick_t5} style={{"position":"absolute","left":"473px","top":"470px","width":"197px","height":"286px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
-          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"482px","top":"695px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
-            <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #FFB4C4, #FF7F9B)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
+          <span aria-hidden="true" style={{"position":"absolute","left":"496px","top":"555px","width":"29px","height":"29px","borderRadius":"50%","background":"linear-gradient(180deg, #FFC845, #F2A30F)","boxShadow":"0 2.32px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"23px/1 'Jua', sans-serif"}}>
+            {"="}
+          </span>
+          <svg className="tb" viewBox="-62 -110 124 118" width="41" height="39" aria-hidden="true" style={{"position":"absolute","left":"529px","top":"550px","overflow":"visible","--d":"0.4s"}}>
+            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+            <g className="eye">
+              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+            </g>
+            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="41" height="39" aria-hidden="true" style={{"position":"absolute","left":"555px","top":"550px","overflow":"visible","--d":"0.5s"}}>
+            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+            <g className="eye">
+              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+            </g>
+            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="41" height="39" aria-hidden="true" style={{"position":"absolute","left":"580px","top":"550px","overflow":"visible","--d":"0.6s"}}>
+            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+            <g className="eye">
+              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+            </g>
+            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="41" height="39" aria-hidden="true" style={{"position":"absolute","left":"605px","top":"550px","overflow":"visible","--d":"0.7s"}}>
+            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+            <g className="eye">
+              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+            </g>
+            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+          </svg>
+          <button type="button" className="press" aria-label="곱셈" onClick={v.pick_t5} style={{"position":"absolute","left":"473px","top":"430px","width":"197px","height":"246px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
+          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"482px","top":"625px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
+            <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #8CC8FF, #4F8EF7)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
               {"6"}
             </span>
             {"곱셈"}
@@ -557,13 +852,18 @@ export default function SubjectScreen(props: ScreenProps) {
           </>) : null}
         </div>
         <div aria-hidden="true" style={{"position":"absolute","left":"728px","top":"262px","width":"414px","height":"322px","borderRadius":"44px","background":"linear-gradient(180deg, #A9EDD8, #6CCFB1)","boxShadow":"0 10px 0 #4DB394, 0 18px 26px rgba(40, 110, 90, .25), inset 0 8px 0 #CFF7EA"}} />
-        <span aria-hidden="true" style={{"position":"absolute","left":"767.68px","top":"292px","width":"164.64px","height":"12px","borderRadius":"999px","background":"linear-gradient(180deg, #FFFFFF, #DDE6EE)","boxShadow":"0 3px 0 #9DC9BA"}} />
-        <div aria-hidden="true" style={{"position":"absolute","left":"752px","top":"318px","width":"196px","height":"222px","borderRadius":"26px","overflow":"hidden","background":"linear-gradient(180deg, #54405E, #2F2438)","boxShadow":"inset 0 0 0 6px #E9FBF5"}}>
+        <span aria-hidden="true" style={{"position":"absolute","left":"766.4px","top":"292px","width":"151.2px","height":"12px","borderRadius":"999px","background":"linear-gradient(180deg, #FFFFFF, #DDE6EE)","boxShadow":"0 3px 0 #9DC9BA"}} />
+        <div aria-hidden="true" style={{"position":"absolute","left":"752px","top":"318px","width":"180px","height":"222px","borderRadius":"26px","overflow":"hidden","background":"linear-gradient(180deg, #54405E, #2F2438)","boxShadow":"inset 0 0 0 6px #E9FBF5"}}>
           <span style={{"position":"absolute","left":"10%","bottom":"8%","width":"80%","height":"45%","borderRadius":"50%","background":"radial-gradient(ellipse, rgba(255, 170, 80, .75), rgba(255, 170, 80, 0) 70%)"}} className="heatw" />
+          {v.picked ? (<>
+            <span className="cone" style={{"position":"absolute","left":"0","top":"0","width":"100%","height":"86%","clipPath":"polygon(36% 0, 64% 0, 96% 100%, 4% 100%)","background":"linear-gradient(180deg, rgba(255, 243, 160, .9), rgba(255, 225, 77, .14))"}} />
+            <span className="cone" style={{"position":"absolute","left":"4%","bottom":"10%","width":"92%","height":"22px","borderRadius":"50%","background":"radial-gradient(ellipse, rgba(255, 236, 140, .75), rgba(255, 236, 140, 0) 70%)"}} />
+            <span style={{"position":"absolute","left":"36%","top":"6px","width":"28%","height":"12px","borderRadius":"0 0 999px 999px","background":"linear-gradient(180deg, #FFFBE0, #FFE066)","boxShadow":"0 0 14px 4px rgba(255, 230, 120, .8)"}} />
+          </>) : null}
           <span style={{"position":"absolute","left":"8%","right":"8%","bottom":"14%","height":"5px","borderRadius":"3px","background":"#CFC6D6","opacity":".75"}} />
           {v.in_t0 ? (<>
             <div className="ovart">
-              <svg className="tb" viewBox="-62 -110 124 118" width="55" height="52" aria-hidden="true" style={{"position":"absolute","left":"13px","top":"133px","overflow":"visible","--d":"0s"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="46" height="44" aria-hidden="true" style={{"position":"absolute","left":"25px","top":"143px","overflow":"visible","--d":"0s"}}>
                 <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
                 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
                 <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -580,7 +880,7 @@ export default function SubjectScreen(props: ScreenProps) {
                 <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
                 <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
               </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="55" height="52" aria-hidden="true" style={{"position":"absolute","left":"70px","top":"133px","overflow":"visible","--d":"0.2s"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="46" height="44" aria-hidden="true" style={{"position":"absolute","left":"67px","top":"143px","overflow":"visible","--d":"0.2s"}}>
                 <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
                 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
                 <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -597,7 +897,7 @@ export default function SubjectScreen(props: ScreenProps) {
                 <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
                 <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
               </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="55" height="52" aria-hidden="true" style={{"position":"absolute","left":"128px","top":"133px","overflow":"visible","--d":"0.4s"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="46" height="44" aria-hidden="true" style={{"position":"absolute","left":"109px","top":"143px","overflow":"visible","--d":"0.4s"}}>
                 <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
                 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
                 <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -618,7 +918,7 @@ export default function SubjectScreen(props: ScreenProps) {
           </>) : null}
           {v.in_t1 ? (<>
             <div className="ovart">
-              <svg className="tb" viewBox="-62 -110 124 118" width="40" height="38" aria-hidden="true" style={{"position":"absolute","left":"22px","top":"148px","overflow":"visible","--d":"0s"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="35" height="33" aria-hidden="true" style={{"position":"absolute","left":"25px","top":"153px","overflow":"visible","--d":"0s"}}>
                 <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
                 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
                 <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -635,7 +935,7 @@ export default function SubjectScreen(props: ScreenProps) {
                 <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
                 <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
               </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="55" height="52" aria-hidden="true" style={{"position":"absolute","left":"65px","top":"133px","overflow":"visible","--d":"0.2s"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="46" height="44" aria-hidden="true" style={{"position":"absolute","left":"58px","top":"143px","overflow":"visible","--d":"0.2s"}}>
                 <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
                 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
                 <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -652,7 +952,7 @@ export default function SubjectScreen(props: ScreenProps) {
                 <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
                 <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
               </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="75" height="71" aria-hidden="true" style={{"position":"absolute","left":"116px","top":"115px","overflow":"visible","--d":"0.4s"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="56" height="53" aria-hidden="true" style={{"position":"absolute","left":"100px","top":"133px","overflow":"visible","--d":"0.4s"}}>
                 <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
                 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
                 <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -673,43 +973,60 @@ export default function SubjectScreen(props: ScreenProps) {
           </>) : null}
           {v.in_t2 ? (<>
             <div className="ovart">
-              <svg className="tb" viewBox="-76 -100 152 108" width="115" height="82" aria-hidden="true" style={{"position":"absolute","left":"19px","top":"104px","overflow":"visible"}}>
-                <ellipse cx="0" cy="3" rx="70" ry="7" fill="#A0622A" opacity=".18" />
-                <path d="M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-14 -98 14 -98 22 -84 C40 -92 66 -82 66 -52 V0 Z" fill="url(#gCrust)" />
-                <path d="M-58 -58 C-58 -76 -42 -82 -30 -78" stroke="#FFFFFF" strokeOpacity=".6" strokeWidth="6" fill="none" strokeLinecap="round" />
-                <path d="M-30 -60 L-22 -50 M0 -64 L8 -54 M30 -60 L38 -50" stroke="#B86A24" strokeWidth="4" strokeLinecap="round" opacity=".5" />
-                <g className="eye">
-                  <circle cx="-13" cy="-30" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-30" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-32" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-32" r="2" fill="#FFFFFF" />
+              <svg className="tb" viewBox="-76 -160 152 168" width="91" height="101" aria-hidden="true" style={{"position":"absolute","left":"45px","top":"90px","overflow":"visible"}}>
+                <defs>
+                  <linearGradient id="gKnife" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stopColor="#F4F6FB" />
+                    <stop offset="1" stopColor="#B9C0D3" />
+                  </linearGradient>
+                  <linearGradient id="gKnifeH" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#FFA3B8" />
+                    <stop offset="1" stopColor="#F2668A" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="0" cy="3" rx="76" ry="7" fill="#A0622A" opacity=".18" />
+                <g transform="translate(-9 0)">
+                  <path d="M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-18 -91 -9 -96 0 -96 V0 Z" fill="url(#gCrust)" />
+                  <path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4" />
+                  <path d="M-56 -58 C-56 -74 -44 -80 -32 -77" stroke="#FFFFFF" strokeOpacity=".6" strokeWidth="5" fill="none" strokeLinecap="round" />
+                  <g className="eye">
+                    <circle cx="-42" cy="-34" r="4.6" fill="#3B2A1E" />
+                    <circle cx="-24" cy="-34" r="4.6" fill="#3B2A1E" />
+                    <circle cx="-40.6" cy="-35.6" r="1.7" fill="#FFFFFF" />
+                    <circle cx="-22.6" cy="-35.6" r="1.7" fill="#FFFFFF" />
+                  </g>
+                  <path d="M-38 -25 Q-33 -20 -28 -25" stroke="#3B2A1E" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+                  <ellipse cx="-50" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
+                  <ellipse cx="-16" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
                 </g>
-                <path d="M-6 -20 Q0 -14 6 -20" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-24" cy="-20" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="24" cy="-20" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"132px","top":"146px","overflow":"visible","--d":"0.3s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+                <g transform="translate(9 0) scale(-1 1)">
+                  <path d="M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-18 -91 -9 -96 0 -96 V0 Z" fill="url(#gCrust)" />
+                  <path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4" />
                 </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+                <g transform="translate(9 0)">
+                  <g className="eye">
+                    <circle cx="24" cy="-34" r="4.6" fill="#3B2A1E" />
+                    <circle cx="42" cy="-34" r="4.6" fill="#3B2A1E" />
+                    <circle cx="25.4" cy="-35.6" r="1.7" fill="#FFFFFF" />
+                    <circle cx="43.4" cy="-35.6" r="1.7" fill="#FFFFFF" />
+                  </g>
+                  <path d="M28 -25 Q33 -20 38 -25" stroke="#3B2A1E" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+                  <ellipse cx="16" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
+                  <ellipse cx="50" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
+                </g>
+                <g transform="translate(0 -82) rotate(28)">
+                  <path d="M0 0 C-3 -12 -7 -30 -8 -48 H7 V-16 C7 -8 4 -3 0 0 Z" fill="url(#gKnife)" />
+                  <path d="M-3 -10 L-5 -42" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity=".9" />
+                  <rect x="-10" y="-54" width="20" height="7" rx="3.5" fill="#C9CEDD" />
+                  <rect x="-8" y="-84" width="16" height="32" rx="8" fill="url(#gKnifeH)" />
+                  <path d="M-3 -78 V-62" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity=".6" />
+                </g>
               </svg>
             </div>
           </>) : null}
           {v.in_t3 ? (<>
             <div className="ovart">
-              <svg className="tb" viewBox="-62 -110 124 118" width="57" height="54" aria-hidden="true" style={{"position":"absolute","left":"22px","top":"131px","overflow":"visible","--d":"0s"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"34px","top":"107px","overflow":"visible","--d":"0s"}}>
                 <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
                 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
                 <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -726,10 +1043,47 @@ export default function SubjectScreen(props: ScreenProps) {
                 <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
                 <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
               </svg>
-              <span aria-hidden="true" style={{"position":"absolute","left":"84px","top":"142px","width":"29px","height":"29px","borderRadius":"50%","background":"linear-gradient(180deg, #FF9A7A, #F2663F)","boxShadow":"0 2.32px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"23px/1 'Jua', sans-serif"}}>
+              <span aria-hidden="true" style={{"position":"absolute","left":"77px","top":"113px","width":"25px","height":"25px","borderRadius":"50%","background":"linear-gradient(180deg, #FF9A7A, #F2663F)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"20px/1 'Jua', sans-serif"}}>
                 {"+"}
               </span>
-              <svg className="tb" viewBox="-62 -110 124 118" width="57" height="54" aria-hidden="true" style={{"position":"absolute","left":"117px","top":"131px","overflow":"visible","--d":"0.3s"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"107px","top":"107px","overflow":"visible","--d":"0.1s"}}>
+                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+                <g className="eye">
+                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+                </g>
+                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+              </svg>
+              <span aria-hidden="true" style={{"position":"absolute","left":"40px","top":"155px","width":"25px","height":"25px","borderRadius":"50%","background":"linear-gradient(180deg, #FFC845, #F2A30F)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"20px/1 'Jua', sans-serif"}}>
+                {"="}
+              </span>
+              <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"70px","top":"149px","overflow":"visible","--d":"0.2s"}}>
+                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+                <g className="eye">
+                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+                </g>
+                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"101px","top":"149px","overflow":"visible","--d":"0.30000000000000004s"}}>
                 <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
                 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
                 <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -750,7 +1104,7 @@ export default function SubjectScreen(props: ScreenProps) {
           </>) : null}
           {v.in_t4 ? (<>
             <div className="ovart">
-              <svg className="tb" viewBox="-62 -110 124 118" width="57" height="54" aria-hidden="true" style={{"position":"absolute","left":"22px","top":"131px","overflow":"visible","--d":"0s"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"26px","top":"120px","overflow":"visible","--d":"0s"}}>
                 <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
                 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
                 <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -767,10 +1121,81 @@ export default function SubjectScreen(props: ScreenProps) {
                 <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
                 <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
               </svg>
-              <span aria-hidden="true" style={{"position":"absolute","left":"84px","top":"142px","width":"29px","height":"29px","borderRadius":"50%","background":"linear-gradient(180deg, #5C9BFF, #2F6BF0)","boxShadow":"0 2.32px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"23px/1 'Jua', sans-serif"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"43px","top":"120px","overflow":"visible","--d":"0.1s"}}>
+                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+                <g className="eye">
+                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+                </g>
+                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"61px","top":"120px","overflow":"visible","--d":"0.2s"}}>
+                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+                <g className="eye">
+                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+                </g>
+                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+              </svg>
+              <span aria-hidden="true" style={{"position":"absolute","left":"96px","top":"124px","width":"23px","height":"23px","borderRadius":"50%","background":"linear-gradient(180deg, #5C9BFF, #2F6BF0)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"18px/1 'Jua', sans-serif"}}>
                 {"−"}
               </span>
-              <svg className="tb" viewBox="-62 -110 124 118" width="57" height="54" aria-hidden="true" style={{"position":"absolute","left":"117px","top":"131px","overflow":"visible","opacity":".35","--d":"0.3s"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"122px","top":"120px","overflow":"visible","--d":"0.30000000000000004s"}}>
+                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+                <g className="eye">
+                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+                </g>
+                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+              </svg>
+              <span aria-hidden="true" style={{"position":"absolute","left":"48px","top":"159px","width":"23px","height":"23px","borderRadius":"50%","background":"linear-gradient(180deg, #FFC845, #F2A30F)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"18px/1 'Jua', sans-serif"}}>
+                {"="}
+              </span>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"74px","top":"156px","overflow":"visible","--d":"0.4s"}}>
+                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+                <g className="eye">
+                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+                </g>
+                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"100px","top":"156px","overflow":"visible","--d":"0.5s"}}>
                 <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
                 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
                 <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -791,7 +1216,7 @@ export default function SubjectScreen(props: ScreenProps) {
           </>) : null}
           {v.in_t5 ? (<>
             <div className="ovart">
-              <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"14px","top":"146px","overflow":"visible","--d":"0s"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"24px","top":"120px","overflow":"visible","--d":"0s"}}>
                 <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
                 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
                 <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -808,7 +1233,7 @@ export default function SubjectScreen(props: ScreenProps) {
                 <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
                 <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
               </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"44px","top":"146px","overflow":"visible","--d":"0.15s"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"43px","top":"120px","overflow":"visible","--d":"0.1s"}}>
                 <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
                 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
                 <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -825,10 +1250,10 @@ export default function SubjectScreen(props: ScreenProps) {
                 <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
                 <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
               </svg>
-              <span aria-hidden="true" style={{"position":"absolute","left":"84px","top":"148px","width":"29px","height":"29px","borderRadius":"50%","background":"linear-gradient(180deg, #C49BFF, #9A63F2)","boxShadow":"0 2.32px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"23px/1 'Jua', sans-serif"}}>
+              <span aria-hidden="true" style={{"position":"absolute","left":"79px","top":"124px","width":"23px","height":"23px","borderRadius":"50%","background":"linear-gradient(180deg, #C49BFF, #9A63F2)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"18px/1 'Jua', sans-serif"}}>
                 {"×"}
               </span>
-              <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"109px","top":"146px","overflow":"visible","--d":"0.3s"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"105px","top":"120px","overflow":"visible","--d":"0.2s"}}>
                 <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
                 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
                 <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -845,7 +1270,78 @@ export default function SubjectScreen(props: ScreenProps) {
                 <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
                 <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
               </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"140px","top":"146px","overflow":"visible","--d":"0.45s"}}>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"124px","top":"120px","overflow":"visible","--d":"0.30000000000000004s"}}>
+                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+                <g className="eye">
+                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+                </g>
+                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+              </svg>
+              <span aria-hidden="true" style={{"position":"absolute","left":"31px","top":"159px","width":"23px","height":"23px","borderRadius":"50%","background":"linear-gradient(180deg, #FFC845, #F2A30F)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"18px/1 'Jua', sans-serif"}}>
+                {"="}
+              </span>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"57px","top":"156px","overflow":"visible","--d":"0.4s"}}>
+                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+                <g className="eye">
+                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+                </g>
+                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"77px","top":"156px","overflow":"visible","--d":"0.5s"}}>
+                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+                <g className="eye">
+                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+                </g>
+                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"97px","top":"156px","overflow":"visible","--d":"0.6s"}}>
+                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
+                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
+                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
+                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
+                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
+                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
+                <g className="eye">
+                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
+                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
+                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
+                </g>
+                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
+              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"117px","top":"156px","overflow":"visible","--d":"0.7s"}}>
                 <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
                 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
                 <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
@@ -871,71 +1367,74 @@ export default function SubjectScreen(props: ScreenProps) {
           </>) : null}
           <span style={{"position":"absolute","left":"-30%","top":"-10%","width":"50%","height":"140%","transform":"rotate(18deg)","background":"linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .14), rgba(255, 255, 255, 0))"}} />
         </div>
-        <span aria-hidden="true" style={{"position":"absolute","left":"937px","top":"327px","width":"198px","height":"198px","borderRadius":"50%","background":"rgba(255, 255, 255, .35)"}} />
+        <span aria-hidden="true" style={{"position":"absolute","left":"999px","top":"285px","width":"80px","height":"30px","borderRadius":"999px","background":"rgba(255, 255, 255, .75)","boxShadow":"0 3px 0 #4DB394","display":"flex","alignItems":"center","justifyContent":"center","font":"20px/1 'Jua', sans-serif","color":"#2E8A6E"}}>
+          {"레벨"}
+        </span>
+        <span aria-hidden="true" style={{"position":"absolute","left":"959.2px","top":"346.2px","width":"159.6px","height":"159.6px","borderRadius":"50%","background":"rgba(255, 255, 255, .35)"}} />
         <div className={v.dialCls}>
-          <button type="button" className={v.cls_l0} aria-label="레벨 1" onClick={v.pick_l0} style={{"position":"absolute","left":"962px","top":"469px","width":"50px","height":"50px","border":"none","borderRadius":"50%","font":"25px/1 'Jua', sans-serif","cursor":"pointer","--pad":"1"}}>
+          <button type="button" className={v.cls_l0} aria-label="레벨 1" onClick={v.pick_l0} style={{"position":"absolute","left":"977px","top":"456px","width":"46px","height":"46px","border":"none","borderRadius":"50%","font":"23px/1 'Jua', sans-serif","cursor":"pointer","--pad":"1"}}>
             <span className="gl" />
             <span style={{"position":"relative"}}>
               {"1"}
             </span>
-            <span className="ck" aria-hidden="true" style={{"position":"absolute","right":"-6px","top":"-6px","width":"21px","height":"21px","borderRadius":"50%","background":"linear-gradient(180deg, #8BE05F, #4DBA36)","alignItems":"center","justifyContent":"center"}}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
+            <span className="ck" aria-hidden="true" style={{"position":"absolute","right":"-5.52px","top":"-5.52px","width":"19.32px","height":"19.32px","borderRadius":"50%","background":"linear-gradient(180deg, #8BE05F, #4DBA36)","alignItems":"center","justifyContent":"center"}}>
+              <svg width="11.96" height="11.96" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
             </span>
           </button>
-          <button type="button" className={v.cls_l1} aria-label="레벨 2" onClick={v.pick_l1} style={{"position":"absolute","left":"931px","top":"375px","width":"50px","height":"50px","border":"none","borderRadius":"50%","font":"25px/1 'Jua', sans-serif","cursor":"pointer","--pad":"1"}}>
+          <button type="button" className={v.cls_l1} aria-label="레벨 2" onClick={v.pick_l1} style={{"position":"absolute","left":"953px","top":"383px","width":"46px","height":"46px","border":"none","borderRadius":"50%","font":"23px/1 'Jua', sans-serif","cursor":"pointer","--pad":"1"}}>
             <span className="gl" />
             <span style={{"position":"relative"}}>
               {"2"}
             </span>
-            <span className="ck" aria-hidden="true" style={{"position":"absolute","right":"-6px","top":"-6px","width":"21px","height":"21px","borderRadius":"50%","background":"linear-gradient(180deg, #8BE05F, #4DBA36)","alignItems":"center","justifyContent":"center"}}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
+            <span className="ck" aria-hidden="true" style={{"position":"absolute","right":"-5.52px","top":"-5.52px","width":"19.32px","height":"19.32px","borderRadius":"50%","background":"linear-gradient(180deg, #8BE05F, #4DBA36)","alignItems":"center","justifyContent":"center"}}>
+              <svg width="11.96" height="11.96" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
             </span>
           </button>
-          <button type="button" className={v.cls_l2} aria-label="레벨 3" onClick={v.pick_l2} style={{"position":"absolute","left":"1011px","top":"317px","width":"50px","height":"50px","border":"none","borderRadius":"50%","font":"25px/1 'Jua', sans-serif","cursor":"pointer","--pad":"1"}}>
+          <button type="button" className={v.cls_l2} aria-label="레벨 3" onClick={v.pick_l2} style={{"position":"absolute","left":"1016px","top":"337px","width":"46px","height":"46px","border":"none","borderRadius":"50%","font":"23px/1 'Jua', sans-serif","cursor":"pointer","--pad":"1"}}>
             <span className="gl" />
             <span style={{"position":"relative"}}>
               {"3"}
             </span>
-            <span className="ck" aria-hidden="true" style={{"position":"absolute","right":"-6px","top":"-6px","width":"21px","height":"21px","borderRadius":"50%","background":"linear-gradient(180deg, #8BE05F, #4DBA36)","alignItems":"center","justifyContent":"center"}}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
+            <span className="ck" aria-hidden="true" style={{"position":"absolute","right":"-5.52px","top":"-5.52px","width":"19.32px","height":"19.32px","borderRadius":"50%","background":"linear-gradient(180deg, #8BE05F, #4DBA36)","alignItems":"center","justifyContent":"center"}}>
+              <svg width="11.96" height="11.96" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
             </span>
           </button>
-          <button type="button" className={v.cls_l3} aria-label="레벨 4" onClick={v.pick_l3} style={{"position":"absolute","left":"1091px","top":"375px","width":"50px","height":"50px","border":"none","borderRadius":"50%","font":"25px/1 'Jua', sans-serif","cursor":"pointer","--pad":"1"}}>
+          <button type="button" className={v.cls_l3} aria-label="레벨 4" onClick={v.pick_l3} style={{"position":"absolute","left":"1079px","top":"383px","width":"46px","height":"46px","border":"none","borderRadius":"50%","font":"23px/1 'Jua', sans-serif","cursor":"pointer","--pad":"1"}}>
             <span className="gl" />
             <span style={{"position":"relative"}}>
               {"4"}
             </span>
-            <span className="ck" aria-hidden="true" style={{"position":"absolute","right":"-6px","top":"-6px","width":"21px","height":"21px","borderRadius":"50%","background":"linear-gradient(180deg, #8BE05F, #4DBA36)","alignItems":"center","justifyContent":"center"}}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
+            <span className="ck" aria-hidden="true" style={{"position":"absolute","right":"-5.52px","top":"-5.52px","width":"19.32px","height":"19.32px","borderRadius":"50%","background":"linear-gradient(180deg, #8BE05F, #4DBA36)","alignItems":"center","justifyContent":"center"}}>
+              <svg width="11.96" height="11.96" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
             </span>
           </button>
-          <button type="button" className={v.cls_l4} aria-label="레벨 5" onClick={v.pick_l4} style={{"position":"absolute","left":"1060px","top":"469px","width":"50px","height":"50px","border":"none","borderRadius":"50%","font":"25px/1 'Jua', sans-serif","cursor":"pointer","--pad":"1"}}>
+          <button type="button" className={v.cls_l4} aria-label="레벨 5" onClick={v.pick_l4} style={{"position":"absolute","left":"1055px","top":"456px","width":"46px","height":"46px","border":"none","borderRadius":"50%","font":"23px/1 'Jua', sans-serif","cursor":"pointer","--pad":"1"}}>
             <span className="gl" />
             <span style={{"position":"relative"}}>
               {"5"}
             </span>
-            <span className="ck" aria-hidden="true" style={{"position":"absolute","right":"-6px","top":"-6px","width":"21px","height":"21px","borderRadius":"50%","background":"linear-gradient(180deg, #8BE05F, #4DBA36)","alignItems":"center","justifyContent":"center"}}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
+            <span className="ck" aria-hidden="true" style={{"position":"absolute","right":"-5.52px","top":"-5.52px","width":"19.32px","height":"19.32px","borderRadius":"50%","background":"linear-gradient(180deg, #8BE05F, #4DBA36)","alignItems":"center","justifyContent":"center"}}>
+              <svg width="11.96" height="11.96" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
             </span>
           </button>
         </div>
-        <span aria-hidden="true" style={{"position":"absolute","left":"1001px","top":"391px","width":"70px","height":"70px","borderRadius":"50%","background":"radial-gradient(circle at 35% 30%, #FFFFFF, #FFD3DC 45%, #F7A7B8)","boxShadow":"0 5px 0 #E58AA0"}}>
-          <span style={sx(`position: absolute; left: 31px; top: 6.3px; width: 8px; height: 29.75px; border-radius: 4px; background: #F2663F; transform-origin: 50% 100%; transform: rotate(${v.knob}deg); transition: transform .4s cubic-bezier(.3,1.6,.5,1)`, KF)} />
+        <span aria-hidden="true" style={{"position":"absolute","left":"1011px","top":"398px","width":"56px","height":"56px","borderRadius":"50%","background":"radial-gradient(circle at 35% 30%, #FFFFFF, #FFD3DC 45%, #F7A7B8)","boxShadow":"0 5px 0 #E58AA0"}}>
+          <span style={sx(`position: absolute; left: 24px; top: 5.04px; width: 8px; height: 23.8px; border-radius: 4px; background: #F2663F; transform-origin: 50% 100%; transform: rotate(${v.knob}deg); transition: transform .4s cubic-bezier(.3,1.6,.5,1)`, KF)} />
         </span>
         <span aria-hidden="true" style={{"position":"absolute","left":"972px","top":"548px","width":"150px","height":"12px","borderRadius":"999px","background":"rgba(255, 255, 255, .6)","overflow":"hidden"}}>
           <span style={sx(`display: block; height: 100%; width: ${v.therm}%; border-radius: 999px; background: linear-gradient(180deg, #FFB08A, #F2663F)`, KF)} />
         </span>
-        <button type="button" className="go" onClick={v.bake} style={sx(`position: absolute; left: 744px; top: 606px; width: 382px; height: 92px; border: none; border-radius: 28px; background: linear-gradient(180deg, #FF9A7A, #F2663F); box-shadow: 0 8px 0 #C94A27, 0 14px 22px rgba(120, 70, 20, .22); color: #FFFFFF; text-shadow: 0 3px 0 #C94A27; font: 34px/1 'Jua', sans-serif; display: flex; align-items: center; justify-content: center; gap: 14px; cursor: pointer; ${v.goStyle}`, KF)}>
+        <button type="button" className="go" onClick={v.bake} style={sx(`position: absolute; left: 744px; top: 612px; width: 382px; height: 92px; border: none; border-radius: 28px; background: linear-gradient(180deg, #FF7E57, #E5492A); box-shadow: 0 8px 0 #B2361A, 0 14px 22px rgba(120, 70, 20, .22); color: #FFFFFF; text-shadow: 0 3px 0 #B2361A; font: 34px/1 'Jua', sans-serif; display: flex; align-items: center; justify-content: center; gap: 14px; cursor: pointer; ${v.goStyle}`, KF)}>
           <span className="gl" />
           <svg width="23.799999999999997" height="23.799999999999997" viewBox="0 0 24 24" aria-hidden="true" style={{"position":"relative"}}>
             <path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth="2" strokeLinejoin="round" />
@@ -944,7 +1443,7 @@ export default function SubjectScreen(props: ScreenProps) {
             {v.goLabel}
           </span>
         </button>
-        <span className="yay" aria-hidden="true" style={{"position":"absolute","left":"744px","top":"536px","width":"382px","textAlign":"center","font":"40px/1 'Jua', sans-serif","color":"#F2663F","textShadow":"0 3px 0 #FFFFFF, 0 -3px 0 #FFFFFF, 3px 0 0 #FFFFFF, -3px 0 0 #FFFFFF"}}>
+        <span className="yay" aria-hidden="true" style={{"position":"absolute","left":"744px","top":"542px","width":"382px","textAlign":"center","font":"40px/1 'Jua', sans-serif","color":"#F2663F","textShadow":"0 3px 0 #FFFFFF, 0 -3px 0 #FFFFFF, 3px 0 0 #FFFFFF, -3px 0 0 #FFFFFF"}}>
           {"맛있게 구워져라!"}
         </span>
         <div className="bfade" aria-hidden="true" style={{"position":"absolute","inset":"0","background":"#FFF5E2","opacity":"0","pointerEvents":"none"}} />

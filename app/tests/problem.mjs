@@ -21,29 +21,27 @@ const lead = async () => (await page.locator('svg text').allTextContents()).find
 const solve = async () => { const l = (await lead()).trim(); const m = l.match(/^(\d+) ([+−×]) (\d+) =$/); if (!m) return null; const a = +m[1], c = +m[3]; return m[2] === '+' ? a + c : m[2] === '−' ? a - c : a * c; };
 const tiles = page.locator('[role=button][aria-label]').filter({ hasText: '' });
 const choiceVals = async () => (await page.locator('div[role=button][aria-label]').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')))).filter((x) => /^\d+$/.test(x));
-const btn = page.locator('.go');
-// problem 1: wrong twice → answer revealed
+// 고르자마자 채점 (정답 확인 버튼 없음)
 let ans = await solve(); ok(ans != null, 'lead is an equation: ' + (await lead()));
 let vals = await choiceVals(); ok(vals.length === 4 && vals.includes(String(ans)), 'four choices with the answer: ' + vals);
-ok(await btn.evaluate((e) => getComputedStyle(e).pointerEvents === 'none'), 'check is disabled before choosing');
+ok(await page.locator('.go').count() === 0, 'no check button');
 const wrong = vals.filter((x) => x !== String(ans));
-await page.getByRole('button', { name: wrong[0], exact: true }).click(); await btn.click(); await page.waitForTimeout(300);
-ok(await page.locator('.okw.show').filter({ hasText: '아깝다' }).count() === 1, 'first wrong: try again');
-await page.getByRole('button', { name: wrong[1], exact: true }).click(); await btn.click(); await page.waitForTimeout(300);
+await page.getByRole('button', { name: wrong[0], exact: true }).click(); await page.waitForTimeout(300);
+ok(await page.locator('.okw.show').filter({ hasText: '아깝다' }).count() === 1, 'first wrong: try again at once');
+await page.waitForTimeout(2400);
+ok(await page.locator('.okw.show').count() === 0, 'try-again banner goes away');
+await page.getByRole('button', { name: wrong[1], exact: true }).click(); await page.waitForTimeout(300);
 ok(await page.locator('.okw.show').filter({ hasText: '정답은 ' + ans }).count() === 1, 'second wrong: answer shown');
-ok((await btn.textContent()).includes('다음 문제'), 'next button after reveal');
-await btn.click(); await page.waitForTimeout(300);
-ok(await page.locator('svg text').filter({ hasText: '2 / 10' }).count() === 1, 'moved to 2 / 10');
-// problems 2..10: right first time
+await page.waitForTimeout(3300);
+ok(await page.locator('svg text').filter({ hasText: '2 / 10' }).count() === 1, 'moves to 2 / 10 by itself');
 for (let i = 2; i <= 10; i++) {
   ans = await solve();
-  await page.getByRole('button', { name: String(ans), exact: true }).click(); await btn.click(); await page.waitForTimeout(150);
-  if (i === 2) ok(await page.locator('.okw.show').filter({ hasText: '딩동댕' }).count() === 1, 'right answer: 딩동댕');
-  if (i === 10) ok((await btn.textContent()).includes('다 했어요'), 'last problem: 다 했어요');
-  await btn.click(); await page.waitForTimeout(250);
+  await page.getByRole('button', { name: String(ans), exact: true }).click(); await page.waitForTimeout(250);
+  if (i === 2) ok(await page.locator('.okw.show').filter({ hasText: '딩동댕' }).count() === 1, 'right answer: 딩동댕 at once');
+  await page.waitForTimeout(2300);
 }
-await page.waitForTimeout(600);
-ok(page.url().includes('#/Subject'), 'after 10 problems back to the subject screen');
+await page.waitForTimeout(800);
+ok(page.url().includes('#/BakeClear'), 'after 10 problems the reward screen opens: ' + page.url());
 ok(errors.length === 0, 'no page errors ' + errors.join(' | '));
 await b.close();
 console.log(fails ? `${fails} failed` : 'all passed'); process.exit(fails ? 1 : 0);

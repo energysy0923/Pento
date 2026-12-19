@@ -120,3 +120,12 @@
 .dc-PhoneBakeClear .cheer2 .chef{animation:none}
 @media (prefers-reduced-motion: reduce){.dc-PhoneBakeClear .rays,.dc-PhoneBakeClear .newh,.dc-PhoneBakeClear .conf,.dc-PhoneBakeClear .badge,.dc-PhoneBakeClear .spk{animation:none}
 }
+.dc-PhoneBakeClear .gprob .h{ font-family: 'Jua', sans-serif; }
+.dc-PhoneBakeClear .gprob .ch .ring{ opacity: 0; transition: opacity .2s; }
+.dc-PhoneBakeClear .gprob .ch.on .ring,.dc-PhoneBakeClear .gprob .ch.right .ring{ opacity: 1; }
+.dc-PhoneBakeClear .gprob .ch .cg{ transition: transform .2s, opacity .3s, filter .3s; }
+.dc-PhoneBakeClear .gprob .ch.no .cg{ filter: saturate(.25); opacity: .6; }
+.dc-PhoneBakeClear .gprob .ch.dim .cg{ opacity: .45; }
+.dc-PhoneBakeClear .gprob .gbtn{ border: none; color: #FFFFFF; position: relative; overflow: hidden; }
+.dc-PhoneBakeClear .gprob .gbtn .gl{ position: absolute; left: 6%; top: 8%; width: 88%; height: 38%; border-radius: 999px; background: rgba(255, 255, 255, .3); pointer-events: none; }
+.dc-PhoneBakeClear .gprob .gback{ background: #FFFFFF; border-radius: 50%; }

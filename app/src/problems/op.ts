@@ -61,7 +61,7 @@ function count(level: number): Omit<OpProblem, 'unit' | 'level'> {
   if (level >= 2 && n % 10 === 0) n += n % 100 === 90 || n === 20 ? -ri(1, 9) : ri(1, 9);
   if (level === 0) {
     return { q: ['식빵은 모두 몇 개일까요?'], lead: '식빵 =', answer: n, choices: makeChoices(n),
-      pic: n <= 5 ? { t: 'plates', groups: [n] } : { t: 'plates', groups: [Math.ceil(n / 2), Math.floor(n / 2)] }, hint: '하나씩 손가락으로 세어 봐!' };
+      pic: n <= 5 ? { t: 'plates', groups: [n] } : { t: 'plates', groups: [Math.ceil(n / 2), Math.floor(n / 2)] }, hint: '식빵을 하나씩 세어 봐!' };
   }
   const h = Math.floor(n / 100), t = Math.floor((n % 100) / 10), o = n % 10;
   const parts: Seg[] = [];
@@ -150,7 +150,7 @@ function add(level: number): Omit<OpProblem, 'unit' | 'level'> {
   const q: Seg[] = level <= 1 ? ['식빵 ', { n: a }, '개와 식빵 ', { n: b }, '개가 있어요. 모두 몇 개일까요?'] : [{ n: a }, ' 더하기 ', { n: b }, jo(b, '은', '는') + ' 얼마일까요?'];
   const extra = level === 4 ? [ans - 10] : [];
   return { q, lead: `${a} + ${b} =`, answer: ans, choices: makeChoices(ans, extra), pic,
-    hint: level <= 1 ? '하나씩 손가락으로 세어 봐!' : level === 4 ? '10이 넘으면 받아올려!' : '일의 자리부터 더해 봐!' };
+    hint: level <= 1 ? '두 접시를 합치면 몇 개일까?' : level === 4 ? '10이 넘으면 받아올려!' : '일의 자리부터 더해 봐!' };
 }
 
 function sub(level: number): Omit<OpProblem, 'unit' | 'level'> {

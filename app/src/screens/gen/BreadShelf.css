@@ -120,3 +120,12 @@
 .dc-BreadShelf .cheer2 .chef{animation:none}
 @media (prefers-reduced-motion: reduce){.dc-BreadShelf .rays,.dc-BreadShelf .newh,.dc-BreadShelf .conf,.dc-BreadShelf .badge,.dc-BreadShelf .spk{animation:none}
 }
+.dc-BreadShelf .gprob .h{ font-family: 'Jua', sans-serif; }
+.dc-BreadShelf .gprob .ch .ring{ opacity: 0; transition: opacity .2s; }
+.dc-BreadShelf .gprob .ch.on .ring,.dc-BreadShelf .gprob .ch.right .ring{ opacity: 1; }
+.dc-BreadShelf .gprob .ch .cg{ transition: transform .2s, opacity .3s, filter .3s; }
+.dc-BreadShelf .gprob .ch.no .cg{ filter: saturate(.25); opacity: .6; }
+.dc-BreadShelf .gprob .ch.dim .cg{ opacity: .45; }
+.dc-BreadShelf .gprob .gbtn{ border: none; color: #FFFFFF; position: relative; overflow: hidden; }
+.dc-BreadShelf .gprob .gbtn .gl{ position: absolute; left: 6%; top: 8%; width: 88%; height: 38%; border-radius: 999px; background: rgba(255, 255, 255, .3); pointer-events: none; }
+.dc-BreadShelf .gprob .gback{ background: #FFFFFF; border-radius: 50%; }

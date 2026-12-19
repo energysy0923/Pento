@@ -38,7 +38,7 @@ const DEFS = `<linearGradient id="gvSky" x1="0" y1="0" x2="0" y2="1"><stop offse
 <radialGradient id="gvSun" cx=".38" cy=".32"><stop offset="0" stop-color="#FFF3A6"/><stop offset=".6" stop-color="#FFD94A"/><stop offset="1" stop-color="#FFB82E"/></radialGradient>
 <linearGradient id="gvWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF0"/><stop offset="1" stop-color="#FBE6C2"/></linearGradient>
 <linearGradient id="gvRoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A86A"/><stop offset="1" stop-color="#D47A3A"/></linearGradient>
-<linearGradient id="gvAwn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB4C4"/><stop offset="1" stop-color="#FF7F9B"/></linearGradient>
+<linearGradient id="gvAwn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B27A"/><stop offset="1" stop-color="#C9874B"/></linearGradient><linearGradient id="gvAwnW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF4F2"/></linearGradient>
 <linearGradient id="gvGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9F2FF"/><stop offset="1" stop-color="#B2E0F7"/></linearGradient>
 <linearGradient id="gvDoor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98A58"/><stop offset="1" stop-color="#9C6238"/></linearGradient>
 <linearGradient id="gvWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C98A58"/><stop offset="1" stop-color="#9C6238"/></linearGradient>
@@ -105,6 +105,8 @@ function glossvill(src) {
         .replace(/(<rect x="0" y="-150" width="236" height="150") fill="#FFF1C9"\/>/, '$1 rx="10" fill="url(#gvWall)"/><rect x="6" y="-146" width="10" height="140" rx="5" fill="#FFFFFF" opacity=".55"/>')
         .replace(/(<path d="M-10 -146 L18 -184 H218 L246 -146 Z") fill="#C98A5A"\/>/, '$1 fill="url(#gvRoof)"/><path d="M4 -156 L22 -177 H90" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="5" fill="none" stroke-linecap="round"/>')
         .replace(/(<path d="M[\d.-]+ -144 h41\.3[^"]*") fill="#FF8FA3"/g, '$1 fill="url(#gvAwn)"')
+        // 차양: 셈 빵집 과목 화면과 같은 캐러멜·하양 줄무늬 (2026-12-19)
+        .replace(/(<path d="M[\d.-]+ -144 h41\.3[^"]*") fill="#FFFFFF"/g, '$1 fill="url(#gvAwnW)"')
         .replace(/(<rect x="16" y="-104" width="120" height="70" rx=")8(") fill="#DFF3FF"\/>/, '$112$2 fill="url(#gvGlass)"/>')
         .replace('<path d="M22 -52 H130" stroke="#B07A4F" stroke-width="5"/>', '<rect x="22" y="-55" width="108" height="7" rx="3.5" fill="#E8B57A"/>')
         .replace(/(class="vdoor" d="[^"]*") fill="#8B5A3C"/, '$1 fill="url(#gvDoor)"')

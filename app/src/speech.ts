@@ -1,5 +1,8 @@
 // Reads text aloud with the device's Korean voice (works offline on iPad/iPhone and most Android).
 // Pre-recorded voice files can replace this later without changing callers.
+// 소리는 지금 꺼 둠(2026-12-18 사용자 요청, 나중에 다시 넣기로). true로 바꾸면 읽어 주기와 스피커 버튼이 돌아온다.
+export const SOUND = false;
+
 let on = true;
 export const setSpeech = (v: boolean) => { on = v; if (!v) speechSynthesis?.cancel(); };
 
@@ -9,7 +12,7 @@ function koVoice() {
 }
 
 export function say(text: string) {
-  if (!on || typeof speechSynthesis === 'undefined' || !text) return;
+  if (!SOUND || !on || typeof speechSynthesis === 'undefined' || !text) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text.replace(/−/g, ' 빼기 ').replace(/×/g, ' 곱하기 ').replace(/\+/g, ' 더하기 '));
   u.lang = 'ko-KR';

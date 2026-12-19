@@ -185,8 +185,12 @@ export default function HomeScreen(props: ScreenProps) {
                   <stop offset="1" stopColor="#D47A3A" />
                 </linearGradient>
                 <linearGradient id="gvAwn" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#FFB4C4" />
-                  <stop offset="1" stopColor="#FF7F9B" />
+                  <stop offset="0" stopColor="#E9B27A" />
+                  <stop offset="1" stopColor="#C9874B" />
+                </linearGradient>
+                <linearGradient id="gvAwnW" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#FFFFFF" />
+                  <stop offset="1" stopColor="#EEF4F2" />
                 </linearGradient>
                 <linearGradient id="gvGlass" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stopColor="#D9F2FF" />
@@ -321,11 +325,11 @@ export default function HomeScreen(props: ScreenProps) {
                     <path d="M-10 -146 L18 -184 H218 L246 -146 Z" fill="url(#gvRoof)" />
                     <path d="M4 -156 L22 -177 H90" stroke="#FFFFFF" strokeOpacity=".45" strokeWidth="5" fill="none" strokeLinecap="round" />
                     <path d="M-6 -144 h41.3 v22 a20.6 12 0 0 1 -41.3 0 Z" fill="url(#gvAwn)" />
-                    <path d="M35.3 -144 h41.3 v22 a20.6 12 0 0 1 -41.3 0 Z" fill="#FFFFFF" />
+                    <path d="M35.3 -144 h41.3 v22 a20.6 12 0 0 1 -41.3 0 Z" fill="url(#gvAwnW)" />
                     <path d="M76.6 -144 h41.3 v22 a20.6 12 0 0 1 -41.3 0 Z" fill="url(#gvAwn)" />
-                    <path d="M117.89999999999999 -144 h41.3 v22 a20.6 12 0 0 1 -41.3 0 Z" fill="#FFFFFF" />
+                    <path d="M117.89999999999999 -144 h41.3 v22 a20.6 12 0 0 1 -41.3 0 Z" fill="url(#gvAwnW)" />
                     <path d="M159.2 -144 h41.3 v22 a20.6 12 0 0 1 -41.3 0 Z" fill="url(#gvAwn)" />
-                    <path d="M200.5 -144 h41.3 v22 a20.6 12 0 0 1 -41.3 0 Z" fill="#FFFFFF" />
+                    <path d="M200.5 -144 h41.3 v22 a20.6 12 0 0 1 -41.3 0 Z" fill="url(#gvAwnW)" />
                     <rect x="16" y="-104" width="120" height="70" rx="12" fill="url(#gvGlass)" />
                     <rect x="22" y="-55" width="108" height="7" rx="3.5" fill="#E8B57A" />
                     <g className="vdrop vd1">

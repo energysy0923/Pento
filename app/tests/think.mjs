@@ -35,7 +35,7 @@ for (const [unit, lvl] of [['시계 읽기', 3], ['비교와 분류', 2], ['패�
     await btn.click(); await page.waitForTimeout(200);
   }
   await page.waitForTimeout(500);
-  ok(page.url().includes('#/SubjectThink'), 'after 10 problems back to the tower');
+  ok(page.url().includes('#/PuzzleClear'), 'after 10 problems the reward screen opens');
 }
 ok(errors.length === 0, 'no page errors ' + errors.join(' | '));
 await b.close();

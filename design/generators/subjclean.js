@@ -23,48 +23,174 @@ const HAT = '<path d="M34 40 V24 C20 24 18 4 36 6 C40 -10 80 -10 84 6 C102 4 100
 function scene(u, cx, sb, k) {
   const t = (dx, w, o) => { const h = Math.round(w * k * 118 / 124); return K.toast(Math.round(cx + dx * k - (w * k) / 2), Math.round(sb - h), Math.round(w * k), o); };
   const op = (dx, dy, sym, a, b) => K.opBadge(Math.round(cx + dx * k - 15 * k), Math.round(sb + dy * k), Math.round(30 * k), sym, a, b);
-  if (u === 0) return t(-60, 58, { d: 0 }) + t(0, 58, { d: 0.2 }) + t(60, 58, { d: 0.4 });
-  if (u === 1) return t(-58, 42, { d: 0 }) + t(-6, 58, { d: 0.2 }) + t(58, 78, { d: 0.4 });
-  if (u === 2) { const w = Math.round(120 * k), h = Math.round(w * 108 / 152); return K.loaf(Math.round(cx - 22 * k - w / 2), sb - h, w) + t(58, 44, { d: 0.3 }); }
-  if (u === 3) return t(-50, 60, { d: 0 }) + op(0, -46, '+', '#FF9A7A', '#F2663F') + t(50, 60, { d: 0.3 });
-  if (u === 4) return t(-50, 60, { d: 0 }) + op(0, -46, '−', '#5C9BFF', '#2F6BF0') + t(50, 60, { d: 0.3, style: ' opacity: .35;' });
-  return t(-66, 44, { d: 0 }) + t(-34, 44, { d: 0.15 }) + op(0, -40, '×', '#C49BFF', '#9A63F2') + t(34, 44, { d: 0.3 }) + t(66, 44, { d: 0.45 });
+  // 빵 사이를 띄워 놓음: 한 칸 그림은 가운데에서 좌우 68 이내(× k)
+  if (u === 0) return t(-48, 52, { d: 0 }) + t(0, 52, { d: 0.2 }) + t(48, 52, { d: 0.4 });
+  if (u === 1) return t(-54, 40, { d: 0 }) + t(-11, 52, { d: 0.2 }) + t(43, 64, { d: 0.4 });
+  if (u === 2) return cutLoaf(cx, sb, k);
+  // 식을 줄 단위로: 줄마다 가운데 정렬, 아래 줄이 접시 위.
+  // 항목: 1 = 빵, 2 = 흐린 빵(빼는 빵), {n, step} = 겹쳐 놓은 빵 n개(빵 폭 × step 간격), ['+', 색1, 색2] = 기호
+  // 휴대폰(k < 1)은 1.3배, 패드는 접시(가운데에서 ±72) 안에 드는 만큼 padF배
+  const eq = (rows, tw0, bs0, gap0, padF = 1) => { const f = k < 1 ? 1.3 : padF, tw = tw0 * f, bs = bs0 * f, gap = gap0 * f; const th = tw * 118 / 124, rh = th + 6; let r = '', d = 0;
+    const wOf = (it) => (Array.isArray(it) ? bs : typeof it === 'object' ? tw + (it.n - 1) * tw * it.step : tw);
+    const bread = (x, y, faded) => { r += K.toast(Math.round(cx + x * k), Math.round(sb - (y + th) * k), Math.round(tw * k), { d, ...(faded ? { style: ' opacity: .35;' } : {}) }); d += 0.1; };
+    // 기호만 있는 줄(=)은 낮게
+    const hOf = (items) => (items.every(Array.isArray) ? bs + 4 : rh), ys = []; let acc = 0; for (let i = rows.length - 1; i >= 0; i--) { ys[i] = acc; acc += hOf(rows[i]); }
+    // 빵 몸통이 보이는 범위: 칸 아래에서 0.068th ~ 0.9th. = 은 위아래 빵 사이 한가운데에
+    const mid = (ri) => (ys[ri + 1] + th * 0.9 + ys[ri - 1] + th * 0.068) / 2;
+    rows.forEach((items, ri) => { const sym = items.every(Array.isArray) && ri > 0 && ri < rows.length - 1, y = ys[ri], lh = items.every(Array.isArray) ? bs : th;
+      let x = -(items.reduce((t, it) => t + wOf(it), 0) + gap * (items.length - 1)) / 2;
+      for (const it of items) {
+        if (Array.isArray(it)) r += K.opBadge(Math.round(cx + x * k), Math.round(sb - ((sym ? mid(ri) : y + lh / 2) + bs / 2) * k), Math.round(bs * k), it[0], it[1], it[2]);
+        else if (typeof it === 'object') for (let i = 0; i < it.n; i++) bread(x + i * tw * it.step, y, false);
+        else bread(x, y, it === 2);
+        x += wOf(it) + gap; } });
+    return r; };
+  const PLUS = ['+', '#FF9A7A', '#F2663F'], MINUS = ['−', '#5C9BFF', '#2F6BF0'], TIMES = ['×', '#C49BFF', '#9A63F2'], EQ = ['=', '#FFC845', '#F2A30F'];
+  // 덧셈 1 + 1 / = 2
+  if (u === 3) return eq([[1, PLUS, 1], [EQ, { n: 2, step: 0.82 }]], 34, 22, 4, 1.15);
+  // 뺄셈 3 − 1 / = 2 (처음 세 개는 겹쳐 놓음)
+  if (u === 4) return eq([[{ n: 3, step: 0.55 }, MINUS, 1], [EQ, { n: 2, step: 0.82 }]], 28, 20, 3, 1.25);
+  // 곱셈 2 × 2 / = 4 (빵은 겹쳐 놓음)
+  return eq([[{ n: 2, step: 0.6 }, TIMES, { n: 2, step: 0.6 }], [EQ, { n: 4, step: 0.62 }]], 28, 20, 3, 1.22);
 }
 
-function board(pad) {
+/** 가르기: 칼로 반으로 자른 큰 식빵 (바닥 가운데 cx, sb) */
+function cutLoaf(cx, sb, k) {
+  const w = Math.round(104 * k), h = Math.round(w * 168 / 152);
+  const face = (x) => `<g class="eye"><circle cx="${x - 9}" cy="-34" r="4.6" fill="#3B2A1E"/><circle cx="${x + 9}" cy="-34" r="4.6" fill="#3B2A1E"/><circle cx="${x - 7.6}" cy="-35.6" r="1.7" fill="#FFFFFF"/><circle cx="${x + 10.4}" cy="-35.6" r="1.7" fill="#FFFFFF"/></g><path d="M${x - 5} -25 Q${x} -20 ${x + 5} -25" stroke="#3B2A1E" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="${x - 17}" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7"/><ellipse cx="${x + 17}" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7"/>`;
+  const half = 'M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-18 -91 -9 -96 0 -96 V0 Z';
+  const left = `<g transform="translate(-9 0)"><path d="${half}" fill="url(#gCrust)"/><path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4"/><path d="M-56 -58 C-56 -74 -44 -80 -32 -77" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/>${face(-33)}</g>`;
+  const right = `<g transform="translate(9 0) scale(-1 1)"><path d="${half}" fill="url(#gCrust)"/><path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4"/></g><g transform="translate(9 0)">${face(33)}</g>`;
+  // 귀여운 칼: 분홍 손잡이, 은빛 날, 끝이 두 조각 사이를 가리킴
+  const knife = `<g transform="translate(0 -82) rotate(28)"><path d="M0 0 C-3 -12 -7 -30 -8 -48 H7 V-16 C7 -8 4 -3 0 0 Z" fill="url(#gKnife)"/><path d="M-3 -10 L-5 -42" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><rect x="-10" y="-54" width="20" height="7" rx="3.5" fill="#C9CEDD"/><rect x="-8" y="-84" width="16" height="32" rx="8" fill="url(#gKnifeH)"/><path d="M-3 -78 V-62" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".6"/></g>`;
+  return `<svg class="tb" viewBox="-76 -160 152 168" width="${w}" height="${h}" aria-hidden="true" style="position: absolute; left: ${Math.round(cx - w / 2)}px; top: ${Math.round(sb - h + 8 * w / 152)}px; overflow: visible"><defs><linearGradient id="gKnife" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4F6FB"/><stop offset="1" stop-color="#B9C0D3"/></linearGradient><linearGradient id="gKnifeH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA3B8"/><stop offset="1" stop-color="#F2668A"/></linearGradient></defs><ellipse cx="0" cy="3" rx="76" ry="7" fill="#A0622A" opacity=".18"/>${left}${right}${knife}</svg>`;
+}
+
+/** 빵집 배경 시안 (2026-12-19). bg: 'brick' = 벽돌 벽 + 나무 징두리 + 매단 전등 + 체크 타일 바닥,
+ *  'shelf' = 줄무늬 벽지(밀 이삭 무늬) + 벽 선반(바게트 바구니·쿠키 병·밀가루 자루) + 나무 마루.
+ *  화면 요소에 거의 가려지므로 드러나는 곳(제목 오른쪽 윗줄, 틈, 바닥)에 소품을 둔다. 반환: [배경 html, 바탕 style] */
+function bakeryBg(bg, pad, W, H, floor) {
+  const u = pad ? 1 : 0.58, wain = pad ? 560 : 262;
+  let h = '';
+  if (bg === 'brick') {
+    h += `<svg aria-hidden="true" width="${W}" height="${floor}" style="position: absolute; left: 0; top: 0"><defs><pattern id="bgBrk" width="96" height="88" patternUnits="userSpaceOnUse" patternTransform="scale(${u})">
+      <rect x="3" y="3" width="90" height="38" rx="9" fill="#E6E3DF"/><rect x="11" y="8" width="36" height="5" rx="2.5" fill="#FFFFFF" opacity=".4"/>
+      <rect x="-45" y="47" width="90" height="38" rx="9" fill="#DCD8D3"/><rect x="51" y="47" width="90" height="38" rx="9" fill="#E6E3DF"/><rect x="59" y="52" width="36" height="5" rx="2.5" fill="#FFFFFF" opacity=".4"/>
+    </pattern><linearGradient id="bgWallFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F6F3" stop-opacity="0"/><stop offset="1" stop-color="#F7F6F3" stop-opacity=".55"/></linearGradient></defs>
+      <rect width="${W}" height="${floor}" fill="#F5F3F0"/><rect width="${W}" height="${floor}" fill="url(#bgBrk)"/><rect width="${W}" height="${floor}" fill="url(#bgWallFade)"/></svg>`;
+    // 나무 징두리 판
+    h += `<div aria-hidden="true" style="position: absolute; left: 0; top: ${wain}px; width: ${W}px; height: ${floor - wain}px; background: repeating-linear-gradient(90deg, #E9B27A 0 ${58 * u}px, #E2A66C ${58 * u}px ${60 * u}px), linear-gradient(180deg, #EDB980, #DCA066); box-shadow: inset 0 ${10 * u}px 0 #F6CC98, inset 0 ${14 * u}px 0 #D4955A"></div>`;
+    // 매단 전등
+    const lamp = (x, len, c1, c2) => `<div aria-hidden="true" style="position: absolute; left: ${x - 1.5 * u}px; top: 0; width: ${3 * u}px; height: ${len}px; background: #C9A27C"></div>
+      <span aria-hidden="true" style="position: absolute; left: ${x - 80 * u}px; top: ${len + 10 * u}px; width: ${160 * u}px; height: ${90 * u}px; border-radius: 50%; background: radial-gradient(ellipse at 50% 20%, rgba(255, 224, 140, .55), rgba(255, 224, 140, 0) 70%)"></span>
+      <svg aria-hidden="true" width="${64 * u}" height="${40 * u}" viewBox="-32 0 64 40" style="position: absolute; left: ${x - 32 * u}px; top: ${len - 2 * u}px; overflow: visible"><circle cx="0" cy="30" r="8" fill="#FFF2B8"/><path d="M-30 30 C-30 10 -16 2 0 2 C16 2 30 10 30 30 Z" fill="${c2}"/><path d="M-30 30 C-30 12 -16 4 0 4 C10 4 18 7 23 12 C14 10 -18 12 -24 30 Z" fill="${c1}"/><path d="M-18 16 C-14 10 -8 8 -2 7" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".7"/></svg>`;
+    h += pad ? lamp(430, 92, '#FFB4C4', '#FF8AA3') + lamp(570, 74, '#A9EDD8', '#6CCFB1') + lamp(700, 92, '#FFE07A', '#FFC23C')
+             : lamp(262, 50, '#FFB4C4', '#FF8AA3') + lamp(352, 40, '#A9EDD8', '#6CCFB1') + lamp(440, 50, '#FFE07A', '#FFC23C');
+    // 체크 타일 바닥
+    const t = Math.round(44 * u);
+    return [h, `background: #F5F3F0;`, `background: repeating-conic-gradient(#FFF3E2 0 25%, #F2C9A0 0 50%) 0 0 / ${t}px ${t}px; box-shadow: inset 0 ${6 * u}px 0 #E8B488, inset 0 ${16 * u}px ${14 * u}px rgba(160, 98, 42, .18)`];
+  }
+  // shelf: 줄무늬 벽지 + 밀 이삭 무늬
+  h += `<svg aria-hidden="true" width="${W}" height="${floor}" style="position: absolute; left: 0; top: 0"><defs><pattern id="bgPap" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="scale(${u})">
+      <rect width="60" height="120" fill="#FFF4E4"/><rect x="60" width="60" height="120" fill="#FFEBD3"/>
+      <g transform="translate(30 34) scale(.32)" fill="#F4CF9C"><path d="M0 60 V-60" stroke="#F4CF9C" stroke-width="6"/>${[-40, -12, 16].map((y) => `<path d="M0 ${y} C-22 ${y - 10} -26 ${y - 30} -20 ${y - 38} C-6 ${y - 30} -2 ${y - 14} 0 ${y} Z"/><path d="M0 ${y} C22 ${y - 10} 26 ${y - 30} 20 ${y - 38} C6 ${y - 30} 2 ${y - 14} 0 ${y} Z"/>`).join('')}</g>
+      <g transform="translate(90 94)"><circle r="7" fill="#FFC8D2"/><circle r="3" fill="#FFFFFF" opacity=".7"/></g>
+    </pattern></defs><rect width="${W}" height="${floor}" fill="url(#bgPap)"/></svg>`;
+  // 벽 선반 + 소품
+  const [sx, sy, sw] = pad ? [356, 134, 380] : [222, 72, 252], ph = 12 * u;
+  const item = (x, w, hgt, svg) => `<svg aria-hidden="true" width="${w * u}" height="${hgt * u}" viewBox="0 0 ${w} ${hgt}" style="position: absolute; left: ${sx + x * u}px; top: ${sy - hgt * u}px; overflow: visible">${svg}</svg>`;
+  const basket = `<path d="M10 20 L22 -8 M22 22 L40 -12 M36 22 L54 -6" stroke="#F0B46A" stroke-width="13" stroke-linecap="round"/><path d="M10 20 L22 -8 M22 22 L40 -12 M36 22 L54 -6" stroke="#FFD69C" stroke-width="5" stroke-linecap="round" opacity=".8"/><path d="M0 18 H70 L62 58 H8 Z" fill="#D9945A"/><path d="M4 26 H66 M6 38 H64 M8 50 H62" stroke="#C27D41" stroke-width="3"/><path d="M0 18 H70" stroke="#EDB57E" stroke-width="7" stroke-linecap="round"/>`;
+  const jar = `<rect x="6" y="0" width="40" height="10" rx="4" fill="#FF9AAE"/><rect x="2" y="9" width="48" height="49" rx="12" fill="#DDF3FA" opacity=".9"/><circle cx="16" cy="40" r="8" fill="#E0A464"/><circle cx="34" cy="44" r="8" fill="#D8955A"/><circle cx="26" cy="26" r="8" fill="#E8B072"/><circle cx="14" cy="40" r="1.6" fill="#7A4A26"/><circle cx="36" cy="42" r="1.6" fill="#7A4A26"/><circle cx="25" cy="24" r="1.6" fill="#7A4A26"/><rect x="8" y="14" width="6" height="30" rx="3" fill="#FFFFFF" opacity=".75"/>`;
+  const sack = `<path d="M6 58 C0 40 4 16 14 8 L10 0 H44 L40 8 C50 16 54 40 48 58 Z" fill="#FBF3E6"/><path d="M40 8 C50 16 54 40 48 58 H36 C42 40 40 18 34 8 Z" fill="#EADBC4"/><path d="M12 8 H42" stroke="#D9945A" stroke-width="4" stroke-linecap="round"/><g transform="translate(26 36) scale(.2)" fill="#F0B46A"><path d="M0 60 V-60" stroke="#F0B46A" stroke-width="10"/>${[-40, -12, 16].map((y) => `<path d="M0 ${y} C-22 ${y - 10} -26 ${y - 30} -20 ${y - 38} C-6 ${y - 30} -2 ${y - 14} 0 ${y} Z"/><path d="M0 ${y} C22 ${y - 10} 26 ${y - 30} 20 ${y - 38} C6 ${y - 30} 2 ${y - 14} 0 ${y} Z"/>`).join('')}</g>`;
+  const pot = `<path d="M8 30 H40 L36 58 H12 Z" fill="#FF9A7A"/><rect x="5" y="26" width="38" height="9" rx="4" fill="#FFB49A"/><path d="M24 26 C24 14 14 6 6 6 C8 16 14 22 24 26 Z M24 26 C24 10 32 2 42 2 C40 14 34 22 24 26 Z" fill="#7FD16A"/><path d="M24 26 V8" stroke="#5DB64B" stroke-width="3" stroke-linecap="round"/>`;
+  h += item(14, 70, 58, basket) + item(110, 52, 58, jar) + item(186, 54, 58, sack) + item(272, 48, 58, pot);
+  h += `<div aria-hidden="true" style="position: absolute; left: ${sx}px; top: ${sy}px; width: ${sw}px; height: ${ph}px; border-radius: ${4 * u}px; background: linear-gradient(180deg, #F2BC80, #DA9658); box-shadow: 0 ${4 * u}px 0 #C27D41, 0 ${8 * u}px ${10 * u}px rgba(120, 70, 20, .18)"></div>`;
+  for (const bx of [sx + 30 * u, sx + sw - 44 * u]) h += `<span aria-hidden="true" style="position: absolute; left: ${bx}px; top: ${sy + ph}px; width: ${14 * u}px; height: ${16 * u}px; border-radius: 0 0 ${14 * u}px 0; background: #C9874B"></span>`;
+  // 나무 마루
+  const pl = Math.round(150 * u), pr = Math.round(18 * u);
+  return [h, `background: #FFF4E4;`, `background: repeating-linear-gradient(180deg, transparent 0 ${pr - 2}px, rgba(160, 98, 42, .22) ${pr - 2}px ${pr}px), repeating-linear-gradient(90deg, #E9AE70 0 ${pl}px, #E2A466 ${pl}px ${pl * 2}px); box-shadow: inset 0 ${6 * u}px 0 #F2BF85`];
+}
+
+/** 위 차양 (2026-12-19). 'scallop' = 둥근 물결 한 줄(색 번갈아), 'stripe' = 줄무늬 천막 + 물결 끝,
+ *  'bunting' = 나무 보 + 삼각 깃발 가랜드 두 줄, 'pompom' = 민트 천막 + 흰 테두리 + 방울 술. 색은 민트·하양(배경 A에 맞춤). */
+const MINT = ['#A9EDD8', '#6CCFB1'], WHITE = ['#FFFFFF', '#EEF4F2'];
+/** 줄무늬 천막 색 (2026-12-19 비교용). [밝은, 진한, 그림자] */
+const AWNC = { mint: ['#A9EDD8', '#6CCFB1', 'rgba(77, 179, 148, .25)'], coral: ['#FFB49A', '#F57C5B', 'rgba(201, 74, 39, .22)'], butter: ['#FFE38A', '#FFC23C', 'rgba(217, 160, 40, .25)'], sky: ['#B5DCFF', '#6FAEF5', 'rgba(47, 107, 240, .2)'], caramel: ['#E9B27A', '#C9874B', 'rgba(120, 70, 20, .25)'] };
+function awning(style, pad, W, G, color = 'mint') {
+  const MINT = AWNC[color].slice(0, 2);
+  const d = G.awn, sc = G.scal, sh = `filter: drop-shadow(0 ${pad ? 6 : 3}px 0 ${AWNC[color][2]})`;
+  const grad = (c) => `linear-gradient(180deg, ${c[0]}, ${c[1]})`;
+  let a = '';
+  if (style === 'stripe') {
+    const sw = sc / 2, band = Math.round(d * 0.62), n = Math.ceil(W / sw);
+    for (let i = 0; i < n; i++) { const c = i % 2 ? WHITE : MINT;
+      a += `<span style="position: absolute; left: ${i * sw}px; top: 0; width: ${sw}px; height: ${band}px; background: ${grad(c)}"></span>`;
+      a += `<span style="position: absolute; left: ${i * sw}px; top: ${band - 1}px; width: ${sw}px; height: ${sw / 2 + 1}px; border-radius: 0 0 ${sw / 2}px ${sw / 2}px; background: ${c[1]}"></span>`; }
+    a += `<span style="position: absolute; left: 0; top: 0; width: ${W}px; height: ${band}px; background: linear-gradient(180deg, rgba(40, 110, 90, .16), rgba(40, 110, 90, 0) 45%, rgba(255, 255, 255, .25) 80%, rgba(255, 255, 255, 0))"></span>`;
+    a += `<span style="position: absolute; left: 0; top: ${band - (pad ? 7 : 4)}px; width: ${W}px; height: ${pad ? 3 : 2}px; background: rgba(255, 255, 255, .55)"></span>`;
+    return `<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: ${W}px; height: ${band + sw / 2}px; ${sh}">${a}</div>`;
+  }
+  if (style === 'bunting') {
+    const u = pad ? 1 : 0.58, beam = Math.round(14 * u), seg = pad ? 236 : 168, sag = 26 * u, fw = 30 * u, fh = 36 * u;
+    const cols = [MINT, ['#FFE38A', '#FFC23C'], ['#FFB4C4', '#FF8AA3'], WHITE, ['#FFC4A8', '#FF9A7A']];
+    let svg = '', k = 0;
+    for (let x0 = -seg / 2; x0 < W; x0 += seg) {
+      const y0 = beam - 2, x1 = x0 + seg, cy = y0 + sag * 2;
+      svg += `<path d="M${x0} ${y0} Q${x0 + seg / 2} ${cy} ${x1} ${y0}" stroke="#C9A27C" stroke-width="${2.5 * u}" fill="none"/>`;
+      for (let t = 0.12; t < 0.95; t += 0.19) { const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * (x0 + seg / 2) + t * t * x1, y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y0, c = cols[k++ % cols.length];
+        svg += `<path d="M${x - fw / 2} ${y} L${x + fw / 2} ${y} L${x} ${y + fh} Z" fill="${c[1]}"/><path d="M${x - fw / 2} ${y} L${x + fw / 6} ${y} L${x - fw / 10} ${y + fh * 0.7} Z" fill="${c[0]}"/>`; }
+    }
+    return `<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: ${W}px; height: ${beam}px; background: linear-gradient(180deg, #F2BC80, #DA9658); box-shadow: 0 ${4 * u}px 0 #C27D41"></div><svg aria-hidden="true" width="${W}" height="${beam + sag * 2 + fh}" style="position: absolute; left: 0; top: 0; overflow: visible; filter: drop-shadow(0 ${3 * u}px 0 rgba(160, 98, 42, .18))">${svg}</svg>`;
+  }
+  if (style === 'pompom') {
+    const band = Math.round(d * 0.6), w = sc, n = Math.ceil(W / w) + 1, r = pad ? 6 : 3.6;
+    a += `<span style="position: absolute; left: 0; top: 0; width: ${W}px; height: ${band}px; background: ${grad(MINT)}"></span>`;
+    for (let i = 0; i < n; i++) a += `<span style="position: absolute; left: ${i * w - w / 2}px; top: ${band - 1}px; width: ${w}px; height: ${w / 3}px; border-radius: 0 0 ${w / 2}px ${w / 2}px / 0 0 ${w / 3}px ${w / 3}px; background: ${MINT[1]}; box-shadow: inset 0 -${pad ? 5 : 3}px 0 #FFFFFF"></span>`;
+    for (let i = 0; i < n; i++) { const x = i * w; a += `<span style="position: absolute; left: ${x - 0.75}px; top: ${band}px; width: 1.5px; height: ${w / 3 + r}px; background: #FFFFFF"></span><span style="position: absolute; left: ${x - r}px; top: ${band + w / 3 + r - 1}px; width: ${r * 2}px; height: ${r * 2}px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFFFFF, #FFE38A 55%, #FFC23C)"></span>`; }
+    a += `<span style="position: absolute; left: 0; top: ${band * 0.18}px; width: ${W}px; height: ${pad ? 4 : 2.5}px; background: rgba(255, 255, 255, .6)"></span>`;
+    return `<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: ${W}px; height: ${band + w / 3}px; ${sh}">${a}</div>`;
+  }
+  // scallop: 둥근 물결 한 줄
+  const n = Math.ceil(W / sc);
+  for (let i = 0; i < n; i++) a += `<span style="position: absolute; left: ${i * sc}px; top: 0; width: ${sc}px; height: ${d}px; border-radius: 0 0 ${sc / 2}px ${sc / 2}px; background: ${grad(i % 2 ? ['#FFFFFF', '#F4EEF2'] : MINT)}"></span>`;
+  return `<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: ${W}px; height: ${d}px; ${sh}">${a}</div>`;
+}
+
+function board(pad, bg, awn = 'scallop', tag = '', awnColor = 'mint') {
   const W = pad ? 1180 : 844, H = pad ? 820 : 390;
   const G = pad
-    ? { awn: 56, scal: 66, back: [28, 72, 60], title: [104, 70, 236, 64, 32], cab: [36, 150, 660, 632], fr: 22, plank: 196, plankH: 20, pill: [34, 42, 178, 22], k: 1.2,
-      pento: [752, 92, 96], desc: [864, 104, 280, 116, 26, 19], oven: [728, 262, 414, 322], win: [752, 318, 196, 222], dial: [1036, 426, 84, 50], prog: [972, 548, 150, 12], go: [744, 606, 382, 92, 34], floor: 748 }
-    : { awn: 30, scal: 38, back: [14, 40, 40], title: [62, 38, 150, 42, 20], cab: [14, 82, 452, 298], fr: 12, plank: 92, plankH: 10, pill: [15, 26, 122, 13], k: 0.64,
-      pento: [486, 34, 50], desc: [552, 40, 278, 70, 16, 12], oven: [482, 120, 348, 184], win: [496, 140, 124, 150], dial: [734, 212, 54, 32], prog: [694, 284, 88, 8], go: [492, 318, 338, 54, 21], floor: 372 };
+    ? { awn: 56, scal: 66, back: [28, 72, 60], title: [104, 70, 236, 64, 32], cab: [36, 150, 660, 552], fr: 22, plank: 170, plankH: 20, pill: [30, 42, 178, 22], k: 1.2,
+      pento: [752, 92, 96], desc: [864, 104, 280, 116, 26, 19], oven: [728, 262, 414, 322], win: [752, 318, 180, 222], dial: [1039, 426, 66, 46], prog: [972, 548, 150, 12], go: [744, 612, 382, 92, 34], floor: 748 }
+    : { awn: 30, scal: 38, back: [14, 40, 40], title: [62, 41, 132, 38, 18], cab: [14, 82, 452, 278], fr: 12, plank: 80, plankH: 10, pill: [14, 26, 122, 13], k: 0.64,
+      pento: [486, 40, 50], desc: [552, 40, 214, 70, 16, 12], oven: [514, 120, 286, 184], win: [527, 140, 112, 150], dial: [720, 214, 42, 26], prog: [682, 284, 80, 8], go: [528, 321, 258, 40, 18], floor: 372 };
   const [cbx, cby, cbw, cbh] = G.cab, fr = G.fr, ix = cbx + fr, iy = cby + fr, iw = cbw - fr * 2, ih = cbh - fr * 2, rowH = ih / 2, colW = iw / 3;
   let g = '';
   // floor + awning
-  g += `<div aria-hidden="true" style="position: absolute; left: 0; top: ${G.floor}px; width: ${W}px; height: ${H - G.floor}px; background: linear-gradient(180deg, #E8A868, #D48C4E); box-shadow: inset 0 ${pad ? 6 : 3}px 0 #F2BF85"></div>`;
-  { let a = ''; const n = Math.ceil(W / G.scal); for (let i = 0; i < n; i++) a += `<span style="position: absolute; left: ${i * G.scal}px; top: 0; width: ${G.scal}px; height: ${G.awn}px; border-radius: 0 0 ${G.scal / 2}px ${G.scal / 2}px; background: ${i % 2 ? 'linear-gradient(180deg, #FFFFFF, #F4EEF2)' : 'linear-gradient(180deg, #FFB4C4, #FF8AA3)'}"></span>`;
-    g += `<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: ${W}px; height: ${G.awn}px; filter: drop-shadow(0 ${pad ? 6 : 3}px 0 rgba(214, 150, 120, .25))">${a}</div>`; }
+  const [bgHtml, bgStyle, floorStyle] = bg ? bakeryBg(bg, pad, W, H, G.floor) : ['', K.paperBg(pad), `background: linear-gradient(180deg, #E8A868, #D48C4E); box-shadow: inset 0 ${pad ? 6 : 3}px 0 #F2BF85`];
+  g += bgHtml;
+  g += `<div aria-hidden="true" style="position: absolute; left: 0; top: ${G.floor}px; width: ${W}px; height: ${H - G.floor}px; ${floorStyle}"></div>`;
+  g += awning(awn, pad, W, G, awnColor);
   // back + title
   { const [x, y, s] = G.back; g += `<a href="Home.dc.html" aria-label="숫자 마을로" class="press" style="position: absolute; left: ${x}px; top: ${y}px; width: ${s}px; height: ${s}px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; box-shadow: 0 ${pad ? 5 : 3}px 0 #F0D7B4; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="${s * 0.42}" height="${s * 0.42}" viewBox="0 0 24 24" fill="none" stroke="#C7A27A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>`; }
-  { const [x, y, w, h, fs] = G.title; g += `<div style="position: absolute; left: ${x}px; top: ${y}px; width: ${w}px; height: ${h}px; box-sizing: border-box; padding-left: ${h * 1.1}px; display: flex; align-items: center; ${K.candy('#FF9A7A', '#F2663F', '#C94A27', pad, 0.5, h)}"><span class="gl" style="left: 8%; width: 84%"></span>${K.toast(Math.round(h * 0.18), Math.round(h * 0.12), Math.round(h * 0.78), { cls: '' })}<h1 style="position: relative; margin: 0; font: ${fs}px/1 'Jua', sans-serif; color: #FFFFFF">셈 빵집</h1></div>`; }
+  { const [x, y, w, h, fs] = G.title; g += `<div style="position: absolute; left: ${x}px; top: ${y}px; width: ${w}px; height: ${h}px; box-sizing: border-box; padding-left: ${h * 1.1}px; display: flex; align-items: center; ${K.candy('#FF9A7A', '#F2663F', '#C94A27', pad, 0.5, h)}"><span class="gl" style="left: 8%; width: 84%"></span>${K.toast(Math.round(h * 0.18), Math.round(h * 0.12), Math.round(h * 0.78), { cls: '' })}<h1 style="position: relative; margin: 0; font: ${fs}px/1 'Jua', sans-serif; color: #FFFFFF; transform: translateY(.07em)">셈 빵집</h1></div>`; }
   // cabinet
-  g += `<div aria-hidden="true" style="position: absolute; left: ${cbx}px; top: ${cby}px; width: ${cbw}px; height: ${cbh}px; border-radius: ${pad ? 36 : 22}px; background: linear-gradient(180deg, #EEB574, #D08A4C); box-shadow: 0 ${pad ? 10 : 6}px 0 #B06E36, 0 ${pad ? 18 : 10}px ${pad ? 28 : 14}px rgba(120, 70, 20, .25), inset 0 ${pad ? 6 : 3}px 0 #F6CB92"></div>`;
+  g += `<div aria-hidden="true" style="position: absolute; left: ${cbx}px; top: ${cby}px; width: ${cbw}px; height: ${cbh}px; border-radius: ${pad ? 36 : 22}px; background: linear-gradient(180deg, #E09A55, #B46F33); box-shadow: 0 ${pad ? 10 : 6}px 0 #8E5624, 0 ${pad ? 18 : 10}px ${pad ? 28 : 14}px rgba(120, 70, 20, .25), inset 0 ${pad ? 6 : 3}px 0 #EDB574"></div>`;
   g += `<div aria-hidden="true" style="position: absolute; left: ${ix}px; top: ${iy}px; width: ${iw}px; height: ${ih}px; border-radius: ${pad ? 24 : 14}px; background: linear-gradient(180deg, #FFEBD0, #FFF6E6 40%); box-shadow: inset 0 ${pad ? 10 : 5}px ${pad ? 14 : 7}px rgba(176, 110, 54, .25)"></div>`;
   const [pd, ph, pw, pfs] = G.pill;
   for (let r = 0; r < 2; r++) {
     const top = iy + r * rowH, py = top + G.plank;
-    g += `<div aria-hidden="true" style="position: absolute; left: ${ix}px; top: ${py}px; width: ${iw}px; height: ${G.plankH}px; background: linear-gradient(180deg, #F2BC80, #DA9658); box-shadow: 0 ${pad ? 6 : 3}px 0 #C27D41"></div>`;
+    g += `<div aria-hidden="true" style="position: absolute; left: ${ix}px; top: ${py}px; width: ${iw}px; height: ${G.plankH}px; background: linear-gradient(180deg, #E3A462, #C27E3C); box-shadow: 0 ${pad ? 6 : 3}px 0 #A2652C"></div>`;
     for (let c = 0; c < 3; c++) {
       const u = r * 3 + c, cx = Math.round(ix + colW * (c + 0.5)), sb = py - Math.round(6 * G.k);
       g += `<div class="{{cls_t${u}}}">`;
       // spotlight when picked
       g += `<span class="glw" aria-hidden="true" style="position: absolute; left: ${cx - colW * 0.46}px; top: ${top + 4}px; width: ${colW * 0.92}px; height: ${G.plank - 4}px; border-radius: ${colW * 0.4}px ${colW * 0.4}px ${pad ? 20 : 10}px ${pad ? 20 : 10}px; background: radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"></span>`;
-      g += `<span aria-hidden="true" style="position: absolute; left: ${cx - colW * 0.38}px; top: ${py - Math.round(12 * G.k)}px; width: ${colW * 0.76}px; height: ${Math.round(18 * G.k)}px; border-radius: 50%; background: linear-gradient(180deg, #FFFFFF, #E9E4F2); box-shadow: 0 ${pad ? 4 : 2}px 0 #D6CFE4"></span>`;
+      g += `<span aria-hidden="true" style="position: absolute; left: ${cx - colW * 0.42}px; top: ${py - Math.round(12 * G.k)}px; width: ${colW * 0.84}px; height: ${Math.round(18 * G.k)}px; border-radius: 50%; background: linear-gradient(180deg, #FFFFFF, #E9E4F2); box-shadow: 0 ${pad ? 4 : 2}px 0 #D6CFE4"></span>`;
       g += scene(u, cx, sb, G.k);
       // the unit button covers the whole column
       g += `<button type="button" class="press" aria-label="${UNITS[u]}" onClick="{{pick_t${u}}}" style="position: absolute; left: ${Math.round(ix + colW * c + 4)}px; top: ${Math.round(top + 4)}px; width: ${Math.round(colW - 8)}px; height: ${Math.round(rowH - 8)}px; border: none; background: none; cursor: pointer; padding: 0"></button>`;
       const lx = cx - pw / 2, ly = py + G.plankH + pd - ph / 2;
-      g += `<span class="lbl" aria-hidden="true" style="position: absolute; left: ${lx}px; top: ${ly}px; width: ${pw}px; height: ${ph}px; box-sizing: border-box; border-radius: ${ph / 2}px; display: flex; align-items: center; justify-content: center; padding-left: ${ph * 0.7}px; font: ${pfs}px/1 'Jua', sans-serif"><span style="position: absolute; left: ${-ph * 0.12}px; top: ${-ph * 0.12}px; width: ${ph * 1.24}px; height: ${ph * 1.24}px; border-radius: 50%; background: linear-gradient(180deg, #FFB4C4, #FF7F9B); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font: ${pfs}px/1 'Jua', sans-serif">${u + 1}</span>${UNITS[u]}<sc-if value="{{uc_${u}}}" hint-placeholder-val="{{ ${DONE[u].every(Boolean)} }}"><span style="position: absolute; right: ${-ph * 0.18}px; top: ${-ph * 0.28}px; width: ${ph * 0.66}px; height: ${ph * 0.66}px; border-radius: 50%; background: linear-gradient(180deg, #8BE05F, #4DBA36); display: flex; align-items: center; justify-content: center"><svg width="${ph * 0.4}" height="${ph * 0.4}" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></sc-if></span></div>`;
+      g += `<span class="lbl" aria-hidden="true" style="position: absolute; left: ${lx}px; top: ${ly}px; width: ${pw}px; height: ${ph}px; box-sizing: border-box; border-radius: ${ph / 2}px; display: flex; align-items: center; justify-content: center; padding-left: ${ph * 0.7}px; font: ${pfs}px/1 'Jua', sans-serif"><span style="position: absolute; left: ${-ph * 0.12}px; top: ${-ph * 0.12}px; width: ${ph * 1.24}px; height: ${ph * 1.24}px; border-radius: 50%; background: linear-gradient(180deg, #8CC8FF, #4F8EF7); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font: ${pfs}px/1 'Jua', sans-serif">${u + 1}</span>${UNITS[u]}<sc-if value="{{uc_${u}}}" hint-placeholder-val="{{ ${DONE[u].every(Boolean)} }}"><span style="position: absolute; right: ${-ph * 0.18}px; top: ${-ph * 0.28}px; width: ${ph * 0.66}px; height: ${ph * 0.66}px; border-radius: 50%; background: linear-gradient(180deg, #8BE05F, #4DBA36); display: flex; align-items: center; justify-content: center"><svg width="${ph * 0.4}" height="${ph * 0.4}" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></sc-if></span></div>`;
     }
   }
   // Pento chef + description card
@@ -82,6 +208,8 @@ function board(pad) {
     g += `<span aria-hidden="true" style="position: absolute; left: ${wx + ww * 0.08}px; top: ${wy - (pad ? 26 : 14)}px; width: ${ww * 0.84}px; height: ${pad ? 12 : 7}px; border-radius: 999px; background: linear-gradient(180deg, #FFFFFF, #DDE6EE); box-shadow: 0 ${pad ? 3 : 2}px 0 #9DC9BA"></span>`;
     g += `<div aria-hidden="true" style="position: absolute; left: ${wx}px; top: ${wy}px; width: ${ww}px; height: ${wh}px; border-radius: ${pad ? 26 : 16}px; overflow: hidden; background: linear-gradient(180deg, #54405E, #2F2438); box-shadow: inset 0 0 0 ${pad ? 6 : 4}px #E9FBF5">
       <span style="position: absolute; left: 10%; bottom: 8%; width: 80%; height: 45%; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 170, 80, .75), rgba(255, 170, 80, 0) 70%)" class="heatw" style="opacity: {{heat}}"></span>
+      <!-- 고르면 오븐 천장 등에서 불빛이 내려와 빵을 비춤 (퍼즐 탑 진열장과 같은 느낌) -->
+      <sc-if value="{{picked}}" hint-placeholder-val="{{ true }}"><span class="cone" style="position: absolute; left: 0; top: 0; width: 100%; height: 86%; clip-path: polygon(36% 0, 64% 0, 96% 100%, 4% 100%); background: linear-gradient(180deg, rgba(255, 243, 160, .9), rgba(255, 225, 77, .14))"></span><span class="cone" style="position: absolute; left: 4%; bottom: 10%; width: 92%; height: ${pad ? 22 : 13}px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 236, 140, .75), rgba(255, 236, 140, 0) 70%)"></span><span style="position: absolute; left: 36%; top: ${pad ? 6 : 4}px; width: 28%; height: ${pad ? 12 : 7}px; border-radius: 0 0 999px 999px; background: linear-gradient(180deg, #FFFBE0, #FFE066); box-shadow: 0 0 ${pad ? 14 : 8}px ${pad ? 4 : 2}px rgba(255, 230, 120, .8)"></span></sc-if>
       <span style="position: absolute; left: 8%; right: 8%; bottom: 14%; height: ${pad ? 5 : 3}px; border-radius: 3px; background: #CFC6D6; opacity: .75"></span>
       ${UNITS.map((_, u) => `<sc-if value="{{in_t${u}}}" hint-placeholder-val="{{ false }}"><div class="ovart">${scene(u, ww / 2, Math.round(wh * 0.84), ww / 205)}</div></sc-if>`).join('')}
       <sc-if value="{{none}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: 0; right: 0; top: 34%; text-align: center; font: ${pad ? 64 : 40}px/1 'Jua', sans-serif; color: rgba(255, 255, 255, .35)">?</span></sc-if>
@@ -89,6 +217,7 @@ function board(pad) {
     </div>`;
     // dial: five level buttons around a knob
     const [dx, dy, dr, bs] = G.dial;
+    g += `<span aria-hidden="true" style="position: absolute; left: ${dx - (pad ? 40 : 24)}px; top: ${dy - dr - bs / 2 - (pad ? 52 : 27)}px; width: ${pad ? 80 : 48}px; height: ${pad ? 30 : 17}px; border-radius: 999px; background: rgba(255, 255, 255, .75); box-shadow: 0 ${pad ? 3 : 2}px 0 #4DB394; display: flex; align-items: center; justify-content: center; font: ${pad ? 20 : 12}px/1 'Jua', sans-serif; color: #2E8A6E">레벨</span>`;
     g += `<span aria-hidden="true" style="position: absolute; left: ${dx - dr - bs * 0.3}px; top: ${dy - dr - bs * 0.3}px; width: ${(dr + bs * 0.3) * 2}px; height: ${(dr + bs * 0.3) * 2}px; border-radius: 50%; background: rgba(255, 255, 255, .35)"></span>`;
     g += `<div class="{{dialCls}}">`;
     [0, 1, 2, 3, 4].forEach((i) => { const a = (-144 + 72 * i) * Math.PI / 180, bx = Math.round(dx + dr * Math.sin(a) - bs / 2), by = Math.round(dy - dr * Math.cos(a) - bs / 2);
@@ -99,7 +228,7 @@ function board(pad) {
     const [qx, qy, qw, qh] = G.prog;
     g += `<span aria-hidden="true" style="position: absolute; left: ${qx}px; top: ${qy}px; width: ${qw}px; height: ${qh}px; border-radius: 999px; background: rgba(255, 255, 255, .6); overflow: hidden"><span style="display: block; height: 100%; width: {{therm}}%; border-radius: 999px; background: linear-gradient(180deg, #FFB08A, #F2663F)"></span></span>`; }
   // start
-  { const [x, y, w, h, fs] = G.go; g += `<button type="button" class="go" onClick="{{bake}}" style="position: absolute; left: ${x}px; top: ${y}px; width: ${w}px; height: ${h}px; ${K.candy('#FF9A7A', '#F2663F', '#C94A27', pad, 0.3, h)}; font: ${fs}px/1 'Jua', sans-serif; display: flex; align-items: center; justify-content: center; gap: ${pad ? 14 : 8}px; cursor: pointer; {{goStyle}}"><span class="gl"></span><svg width="${fs * 0.7}" height="${fs * 0.7}" viewBox="0 0 24 24" aria-hidden="true" style="position: relative"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg><span style="position: relative">{{goLabel}}</span></button>`; }
+  { const [x, y, w, h, fs] = G.go; g += `<button type="button" class="go" onClick="{{bake}}" style="position: absolute; left: ${x}px; top: ${y}px; width: ${w}px; height: ${h}px; ${K.candy('#FF7E57', '#E5492A', '#B2361A', pad, 0.3, h)}; font: ${fs}px/1 'Jua', sans-serif; display: flex; align-items: center; justify-content: center; gap: ${pad ? 14 : 8}px; cursor: pointer; {{goStyle}}"><span class="gl"></span><svg width="${fs * 0.7}" height="${fs * 0.7}" viewBox="0 0 24 24" aria-hidden="true" style="position: relative"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg><span style="position: relative">{{goLabel}}</span></button>`; }
   g += `<span class="yay" aria-hidden="true" style="position: absolute; left: ${G.go[0]}px; top: ${G.go[1] - (pad ? 70 : 40)}px; width: ${G.go[2]}px; text-align: center; font: ${pad ? 40 : 24}px/1 'Jua', sans-serif; color: #F2663F; text-shadow: 0 3px 0 #FFFFFF, 0 -3px 0 #FFFFFF, 3px 0 0 #FFFFFF, -3px 0 0 #FFFFFF">맛있게 구워져라!</span>`;
   g += `<div class="bfade" aria-hidden="true" style="position: absolute; inset: 0; background: #FFF5E2; opacity: 0; pointer-events: none"></div>`;
   g += `<a id="go-prob" href="ProblemOp.dc.html" aria-hidden="true" tabindex="-1" style="display: none"></a>`;
@@ -108,7 +237,7 @@ function board(pad) {
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>${pad ? '' : '휴대폰 가로 · '}과목 화면 · 셈 빵집 (연산)</title>
+<title>${pad ? '' : '휴대폰 가로 · '}과목 화면 · 셈 빵집 (연산)${tag}</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -133,6 +262,8 @@ a.press:active,button.press:active{transform:translateY(3px)}
 .lv.on{background:linear-gradient(180deg,#FFE066,#FFB81F);color:#FFFFFF;text-shadow:0 2px 0 #D98E00;box-shadow:0 ${pad ? 5 : 3}px 0 #D98E00,0 0 0 ${pad ? 6 : 4}px rgba(255,255,255,.9),0 0 ${pad ? 22 : 12}px ${pad ? 8 : 4}px rgba(255,214,80,.8)}
 .off .lv{opacity:.45;pointer-events:none}
 .heatw{transition:opacity .4s}
+.cone{animation:glowp 2s ease-in-out infinite}
+@keyframes glowp{0%,100%{opacity:.75}50%{opacity:1}}
 .yay{opacity:0;pointer-events:none}
 .baking .yay{animation:yay .5s cubic-bezier(.3,1.7,.5,1) .1s forwards}
 @keyframes yay{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
@@ -146,10 +277,10 @@ a.press:active,button.press:active{transform:translateY(3px)}
 .go:active{transform:translateY(4px)}
 .wglow{animation:wglow 1.6s ease-in-out infinite}
 @keyframes wglow{0%,100%{opacity:.55}50%{opacity:1}}
-@media (prefers-reduced-motion: reduce){.wglow{animation:none}}
+@media (prefers-reduced-motion: reduce){.wglow,.cone{animation:none}}
 </style>
 </helmet>
-<div class="{{bakeCls}}" style="position: relative; width: ${W}px; height: ${H}px; overflow: hidden; font-family: 'Gowun Dodum', sans-serif; color: ${INKB}; ${K.paperBg(pad)}">
+<div class="{{bakeCls}}" style="position: relative; width: ${W}px; height: ${H}px; overflow: hidden; font-family: 'Gowun Dodum', sans-serif; color: ${INKB}; ${bgStyle}">
 ${K.DEFS}
 ${g}
 </div>
@@ -167,7 +298,7 @@ class Component extends DCLogic {
     const first = D.indexOf(0);
     const l = none ? null : st.l == null ? (first < 0 ? 0 : first) : st.l;
     const v = none
-      ? { none: true, picked: false, lvTitle: '', desc: '', say: '어떤 식빵을 구워 볼까?', goLabel: '식빵을 골라 줘!', goStyle: 'opacity: .55; pointer-events: none; filter: saturate(.6);', knob: 0, heat: '0', therm: 0, dialCls: 'off' }
+      ? { none: true, picked: false, lvTitle: '', desc: '', say: '어떤 식빵을 구워 볼까?', goLabel: '식빵을 골라 줘!', goStyle: 'opacity: .78; pointer-events: none; filter: saturate(.8);', knob: 0, heat: '0', therm: 0, dialCls: 'off' }
       : { none: false, picked: true, lvTitle: SH[t] + ' · 레벨 ' + (l + 1), desc: DESC[t][l], say: '', goLabel: '레벨 ' + (l + 1) + (D[l] ? ' 다시 굽기' : ' 굽기'), goStyle: '', knob: -144 + l * 72, heat: (0.35 + l * 0.15).toFixed(2), therm: D.filter(Boolean).length * 20, dialCls: '' };
     SH.forEach((_, i) => { v['cls_t' + i] = 'it' + (i === t ? ' on' : ''); v['pick_t' + i] = () => this.setState({ t: i, l: null }); v['in_t' + i] = i === t; v['uc_' + i] = DONE[i].every(Boolean); });
     for (let i = 0; i < 5; i++) {
@@ -175,7 +306,7 @@ class Component extends DCLogic {
       v['pick_l' + i] = () => this.setState({ l: i });
       v['done_l' + i] = !!D[i];
     }
-    v.pentoCls = st.baking ? 'x-happy' : none ? 'talk' : 'x-smile';
+    v.pentoCls = st.baking ? 'x-happy' : 'talk';   // 골라도 처음처럼 계속 말하며 흔들림 (2026-12-19)
     v.bakeCls = st.baking ? 'baking' : '';
     v.bake = () => {
       if (none || st.baking) return;
@@ -193,6 +324,7 @@ class Component extends DCLogic {
 }
 
 const OUT = path.resolve(__dirname, '../screens');
-fs.writeFileSync(path.join(OUT, 'Subject.dc.html'), board(true));
-fs.writeFileSync(path.join(OUT, 'PhoneSubject.dc.html'), board(false));
+// 배경 A(벽돌 벽) + 캐러멜·하양 줄무늬 천막 (2026-12-19 사용자 선택)
+fs.writeFileSync(path.join(OUT, 'Subject.dc.html'), board(true, 'brick', 'stripe', '', 'caramel'));
+fs.writeFileSync(path.join(OUT, 'PhoneSubject.dc.html'), board(false, 'brick', 'stripe', '', 'caramel'));
 console.log('ok');

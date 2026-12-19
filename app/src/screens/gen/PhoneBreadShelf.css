@@ -120,3 +120,12 @@
 .dc-PhoneBreadShelf .cheer2 .chef{animation:none}
 @media (prefers-reduced-motion: reduce){.dc-PhoneBreadShelf .rays,.dc-PhoneBreadShelf .newh,.dc-PhoneBreadShelf .conf,.dc-PhoneBreadShelf .badge,.dc-PhoneBreadShelf .spk{animation:none}
 }
+.dc-PhoneBreadShelf .gprob .h{ font-family: 'Jua', sans-serif; }
+.dc-PhoneBreadShelf .gprob .ch .ring{ opacity: 0; transition: opacity .2s; }
+.dc-PhoneBreadShelf .gprob .ch.on .ring,.dc-PhoneBreadShelf .gprob .ch.right .ring{ opacity: 1; }
+.dc-PhoneBreadShelf .gprob .ch .cg{ transition: transform .2s, opacity .3s, filter .3s; }
+.dc-PhoneBreadShelf .gprob .ch.no .cg{ filter: saturate(.25); opacity: .6; }
+.dc-PhoneBreadShelf .gprob .ch.dim .cg{ opacity: .45; }
+.dc-PhoneBreadShelf .gprob .gbtn{ border: none; color: #FFFFFF; position: relative; overflow: hidden; }
+.dc-PhoneBreadShelf .gprob .gbtn .gl{ position: absolute; left: 6%; top: 8%; width: 88%; height: 38%; border-radius: 999px; background: rgba(255, 255, 255, .3); pointer-events: none; }
+.dc-PhoneBreadShelf .gprob .gback{ background: #FFFFFF; border-radius: 50%; }

@@ -101,3 +101,12 @@
 @keyframes PhoneProblemThink__cheer{0%,100%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-24%) scale(.95,1.07) rotate(-4deg)}60%{transform:translateY(-26%) rotate(4deg)}}
 @media (prefers-reduced-motion: reduce){.dc-PhoneProblemThink .bubw,.dc-PhoneProblemThink .chefw,.dc-PhoneProblemThink .chef,.dc-PhoneProblemThink .go,.dc-PhoneProblemThink .cur,.dc-PhoneProblemThink .halo,.dc-PhoneProblemThink .ph,.dc-PhoneProblemThink .qm,.dc-PhoneProblemThink .fly,.dc-PhoneProblemThink .ink,.dc-PhoneProblemThink .spk,.dc-PhoneProblemThink .tb{animation:none}
 }
+.dc-PhoneProblemThink .gprob .h{ font-family: 'Jua', sans-serif; }
+.dc-PhoneProblemThink .gprob .ch .ring{ opacity: 0; transition: opacity .2s; }
+.dc-PhoneProblemThink .gprob .ch.on .ring,.dc-PhoneProblemThink .gprob .ch.right .ring{ opacity: 1; }
+.dc-PhoneProblemThink .gprob .ch .cg{ transition: transform .2s, opacity .3s, filter .3s; }
+.dc-PhoneProblemThink .gprob .ch.no .cg{ filter: saturate(.25); opacity: .6; }
+.dc-PhoneProblemThink .gprob .ch.dim .cg{ opacity: .45; }
+.dc-PhoneProblemThink .gprob .gbtn{ border: none; color: #FFFFFF; position: relative; overflow: hidden; }
+.dc-PhoneProblemThink .gprob .gbtn .gl{ position: absolute; left: 6%; top: 8%; width: 88%; height: 38%; border-radius: 999px; background: rgba(255, 255, 255, .3); pointer-events: none; }
+.dc-PhoneProblemThink .gprob .gback{ background: #FFFFFF; border-radius: 50%; }
