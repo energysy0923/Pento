@@ -254,9 +254,9 @@ export default function SplashDeskScreen(props: ScreenProps) {
                 <path d="M34 16 L42 13 L50 40 Z" fill="#FFFFFF" opacity=".7" />
                 <path d="M70 74 L90 14 L76 10 L60 64 Z" fill="#C3CAD6" />
                 <path d="M86 16 L78 13 L76 22 Z" fill="#FFFFFF" opacity=".6" />
-                <path d="M50 106 L42 128 M70 106 L78 128" stroke="#D2472C" strokeWidth="7" strokeLinecap="round" />
-                <circle cx="40" cy="144" r="16" fill="none" stroke="#E8573A" strokeWidth="10" />
-                <circle cx="80" cy="144" r="16" fill="none" stroke="#E8573A" strokeWidth="10" />
+                <path d="M50 106 L42 128 M70 106 L78 128" stroke="#E04F8E" strokeWidth="7" strokeLinecap="round" />
+                <circle cx="40" cy="144" r="16" fill="none" stroke="#FF6FAE" strokeWidth="10" />
+                <circle cx="80" cy="144" r="16" fill="none" stroke="#FF6FAE" strokeWidth="10" />
                 <path d="M28 136 A14 14 0 0 1 40 129" stroke="#FFFFFF" strokeOpacity=".6" strokeWidth="3" fill="none" strokeLinecap="round" />
                 <path d="M68 136 A14 14 0 0 1 80 129" stroke="#FFFFFF" strokeOpacity=".6" strokeWidth="3" fill="none" strokeLinecap="round" />
                 <circle cx="60" cy="88" r="30" fill="#FFC845" />

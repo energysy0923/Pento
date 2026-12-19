@@ -1685,7 +1685,7 @@ export default function HomeScreen(props: ScreenProps) {
                   <span className="jamos" aria-hidden="true" style={{"display":"flex","alignItems":"flex-end","gap":"18px"}}>
                     <svg className="jamo jm0" style={{"--jd":"0.00s"}} width="33" height="40" viewBox="0 0 40 48" overflow="visible">
                       <path d="M13 13 L21 6 V42" stroke="rgba(160, 110, 60, .28)" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                      <path d="M13 13 L21 6 V42" stroke="#E8573A" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M13 13 L21 6 V42" stroke="#3DBE6B" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                       <g className="jeye">
                         <circle cx="18.6" cy="20" r="2.3" fill="#2E2A3A" />
                         <circle cx="19.405" cy="19.195" r="0.8049999999999999" fill="#FFFFFF" />
@@ -1977,7 +1977,7 @@ export default function HomeScreen(props: ScreenProps) {
                 <div className="trd" style={{"left":"199px","top":"36px","animation":"Home__tj_ma3 2s linear 5.20s both"}}>
                   <svg className="jamo jm0" style={{"--jd":"0.00s"}} width="33" height="40" viewBox="0 0 40 48" overflow="visible">
                     <path d="M13 13 L21 6 V42" stroke="rgba(160, 110, 60, .28)" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M13 13 L21 6 V42" stroke="#E8573A" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M13 13 L21 6 V42" stroke="#3DBE6B" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                     <g className="jeye">
                       <circle cx="18.6" cy="20" r="2.3" fill="#2E2A3A" />
                       <circle cx="19.405" cy="19.195" r="0.8049999999999999" fill="#FFFFFF" />

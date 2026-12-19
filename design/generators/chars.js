@@ -32,8 +32,8 @@ const CH = {
   scissors: { name: '싹둑이', item: '가위', color: '#FFC845', line: '어려운 문제를 작게 잘라 하나씩 같이 풀어요.',
     art: () => `<g transform="translate(86 73) rotate(55) scale(.85) translate(-60 0)">${sprout(0)}</g>`
       + `<path d="M50 74 L30 14 L44 10 L60 64 Z" fill="#DCE1EA"/><path d="M34 16 L42 13 L50 40 Z" fill="#FFFFFF" opacity=".7"/><path d="M70 74 L90 14 L76 10 L60 64 Z" fill="#C3CAD6"/><path d="M86 16 L78 13 L76 22 Z" fill="#FFFFFF" opacity=".6"/>`
-      + `<path d="M50 106 L42 128 M70 106 L78 128" stroke="#D2472C" stroke-width="7" stroke-linecap="round"/>`
-      + `<circle cx="40" cy="144" r="16" fill="none" stroke="#E8573A" stroke-width="10"/><circle cx="80" cy="144" r="16" fill="none" stroke="#E8573A" stroke-width="10"/><path d="M28 136 A14 14 0 0 1 40 129" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M68 136 A14 14 0 0 1 80 129" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>`
+      + `<path d="M50 106 L42 128 M70 106 L78 128" stroke="#E04F8E" stroke-width="7" stroke-linecap="round"/>`
+      + `<circle cx="40" cy="144" r="16" fill="none" stroke="#FF6FAE" stroke-width="10"/><circle cx="80" cy="144" r="16" fill="none" stroke="#FF6FAE" stroke-width="10"/><path d="M28 136 A14 14 0 0 1 40 129" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M68 136 A14 14 0 0 1 80 129" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>`
       + `<circle cx="60" cy="88" r="30" fill="#FFC845"/><path d="M60 58 A30 30 0 0 1 60 118 A26 30 0 0 0 60 58 Z" fill="#F0A92A" opacity=".8"/><path d="M38 76 Q42 66 52 62" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="4" fill="none" stroke-linecap="round"/>`
       + face(60, 84, 20) },
   glue: { name: '쫀쫀이', item: '풀', color: '#1E9E7A', line: '끈기 대장. 끝까지 딱 붙어서 응원해요.',
