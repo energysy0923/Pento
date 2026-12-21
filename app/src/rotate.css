@@ -1,0 +1,43 @@
+/* "가로로 돌려 줘!" — phone held upright */
+.rot { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: radial-gradient(120% 80% at 50% 38%, #FFF8E4 0%, #FFE9B0 70%, #FFDC8A 100%); color: #2B3560; text-align: center; padding: 24px 16px;
+  animation: rot-in .35s ease-out both; touch-action: none; user-select: none; -webkit-user-select: none; }
+.rot-dots { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(#FFFFFF 2.2px, transparent 2.6px); background-size: 34px 34px; }
+.rot-scene { position: relative; width: 320px; height: 250px; }
+.rot-pento { position: absolute; left: 12px; top: 26px; overflow: visible; transform-origin: 50% 100%; animation: rot-bob 2.8s ease-in-out infinite; }
+.rot-phone { position: absolute; left: 150px; top: 58px; overflow: visible; transform-origin: 50% 50%; animation: rot-turn 2.8s cubic-bezier(.5, 0, .3, 1.25) infinite;
+  filter: drop-shadow(0 6px 0 rgba(43, 53, 96, .14)); }
+.rot-arc { position: absolute; left: 130px; top: 30px; overflow: visible; animation: rot-arc 2.8s ease-in-out infinite; }
+.rot-spark { position: absolute; width: 14px; height: 14px; background: #FFFFFF; border-radius: 3px; transform: rotate(45deg) scale(0); animation: rot-spark 2.8s ease-out infinite; }
+.rot-spark.s1 { left: 292px; top: 64px; background: #FFE14D; }
+.rot-spark.s2 { left: 300px; top: 178px; }
+.rot-spark.s3 { left: 146px; top: 212px; background: #9BD94A; animation-delay: .08s; }
+.rot-t { margin: 4px 0 0; font: 40px/1.15 'Jua', sans-serif; letter-spacing: -.5px; text-shadow: 0 3px 0 rgba(255, 255, 255, .8); }
+.rot-p { margin: 0; font: 17px/1.4 'Gowun Dodum', sans-serif; color: #6A5A44; }
+
+/* Pento's face: blink, look toward the phone, open mouth while it turns */
+.rot .leaf { transform-box: fill-box; transform-origin: 50% 100%; animation: rot-sway 1.4s ease-in-out infinite; }
+.rot .e-open { transform-box: fill-box; transform-origin: center; animation: rot-blink 3.6s infinite; }
+.rot .pupil { animation: rot-look 2.8s ease-in-out infinite; }
+.rot .e-smile, .rot .m-o, .rot .m-tng, .rot .m-oops { display: none; }
+.rot .m-idle { animation: rot-m1 2.8s infinite; }
+.rot .m-open { animation: rot-m2 2.8s infinite; }
+
+@keyframes rot-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rot-turn { 0%, 22% { transform: rotate(0deg) scale(1); } 30% { transform: rotate(8deg) scale(1.02); } 52%, 80% { transform: rotate(-90deg) scale(1.08); } 92%, 100% { transform: rotate(0deg) scale(1); } }
+@keyframes rot-arc { 0%, 20% { opacity: 0; transform: rotate(10deg); } 32%, 50% { opacity: 1; transform: rotate(-12deg); } 60%, 100% { opacity: 0; transform: rotate(-30deg); } }
+@keyframes rot-spark { 0%, 50% { transform: rotate(45deg) scale(0); opacity: 1; } 58% { transform: rotate(45deg) scale(1.1); opacity: 1; } 74%, 100% { transform: rotate(45deg) scale(0); opacity: 0; } }
+@keyframes rot-bob { 0%, 22%, 100% { transform: translateY(0) rotate(0); } 36% { transform: translateY(-8px) rotate(4deg); } 52%, 80% { transform: translateY(0) rotate(2deg); } }
+@keyframes rot-sway { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+@keyframes rot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes rot-look { 0%, 20% { transform: translate(0, 0); } 30%, 85% { transform: translate(3px, 1px); } 95%, 100% { transform: translate(0, 0); } }
+@keyframes rot-m1 { 0%, 28% { opacity: 1; } 30%, 78% { opacity: 0; } 80%, 100% { opacity: 1; } }
+@keyframes rot-m2 { 0%, 28% { opacity: 0; } 30%, 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
+
+@media (max-height: 560px) { .rot-scene { transform: scale(.8); margin: -24px 0; } .rot-t { font-size: 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  .rot-pento, .rot-arc, .rot-spark, .rot .leaf, .rot .e-open, .rot .pupil, .rot .m-idle, .rot .m-open { animation: none; }
+  .rot-phone { animation: none; transform: rotate(-90deg); }
+  .rot-arc { opacity: 1; }
+}

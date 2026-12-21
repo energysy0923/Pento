@@ -25,8 +25,8 @@ export function screenFor(name: string, phone: boolean): L | null {
 }
 
 /** start loading a screen's code early (so a fade-in has something to show) */
-export function preloadScreen(name: string, phone: boolean) {
-  if (CUSTOM[name]) { void CUSTOM[name](); return; }
+export function preloadScreen(name: string, phone: boolean): Promise<unknown> {
+  if (CUSTOM[name]) return CUSTOM[name]();
   const f = g[`./gen/${phone ? 'Phone' : ''}${name}.tsx`];
-  if (f) void f();
+  return f ? f() : Promise.resolve();
 }

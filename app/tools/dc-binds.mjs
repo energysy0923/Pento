@@ -23,9 +23,12 @@ const friend = [/(<svg class="body" width="[\d.]+" height="[\d.]+" viewBox="0 0 
 const hat = [/(<path d="M36 38 V22[\s\S]*?)(<\/g>)/, `<g style="transform: translateY({{hatDy}}px)">$1</g>$2`];
 // 패턴 레벨 5: a made-up rule cannot be checked by choosing, so it is "find the rule around a blank"
 const ownRule = ['나만의 규칙 만들기', '빈 곳 규칙 찾기'];
+// 셈 빵집: every 식빵 drawing becomes the bread picked in the 빵 도감 (2026-12-21), and the book button names it
+const pickedBread = [/(<svg class="(?:tb)?" viewBox="-62 -110 124 118"[^>]*)>[\s\S]*?<\/svg>/g, '$1 dc-html="{{breadInner}}"></svg>'];
+const breadName = ['오늘의 빵 · 식빵', '오늘의 빵 · {{breadName}}'];
 const friendName = [/aria-label="펜토"/g, 'aria-label="{{charName}}"'];
 export default {
-  Subject: [friend], PhoneSubject: [friend], SubjectThink: [...unitCheck, friend, ownRule], PhoneSubjectThink: [...unitCheck, friend, ownRule],
+  Subject: [friend, pickedBread, breadName], PhoneSubject: [friend, pickedBread, breadName], SubjectThink: [...unitCheck, friend, ownRule], PhoneSubjectThink: [...unitCheck, friend, ownRule],
   Home: [...home, friend, friendName], PhoneHome: [...home, friend, friendName],
   OnboardingBg: onboarding,
 };

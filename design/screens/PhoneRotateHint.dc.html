@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>휴대폰 세로 안내</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>@import url('https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap');body{margin:0}/* "가로로 돌려 줘!" — phone held upright */
+.rot { position: absolute; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: radial-gradient(120% 80% at 50% 38%, #FFF8E4 0%, #FFE9B0 70%, #FFDC8A 100%); color: #2B3560; text-align: center; padding: 24px 16px;
+  animation: rot-in .35s ease-out both; touch-action: none; user-select: none; -webkit-user-select: none; }
+.rot-dots { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(#FFFFFF 2.2px, transparent 2.6px); background-size: 34px 34px; }
+.rot-scene { position: relative; width: 320px; height: 250px; }
+.rot-pento { position: absolute; left: 12px; top: 26px; overflow: visible; transform-origin: 50% 100%; animation: rot-bob 2.8s ease-in-out infinite; }
+.rot-phone { position: absolute; left: 150px; top: 58px; overflow: visible; transform-origin: 50% 50%; animation: rot-turn 2.8s cubic-bezier(.5, 0, .3, 1.25) infinite;
+  filter: drop-shadow(0 6px 0 rgba(43, 53, 96, .14)); }
+.rot-arc { position: absolute; left: 130px; top: 30px; overflow: visible; animation: rot-arc 2.8s ease-in-out infinite; }
+.rot-spark { position: absolute; width: 14px; height: 14px; background: #FFFFFF; border-radius: 3px; transform: rotate(45deg) scale(0); animation: rot-spark 2.8s ease-out infinite; }
+.rot-spark.s1 { left: 292px; top: 64px; background: #FFE14D; }
+.rot-spark.s2 { left: 300px; top: 178px; }
+.rot-spark.s3 { left: 146px; top: 212px; background: #9BD94A; animation-delay: .08s; }
+.rot-t { margin: 4px 0 0; font: 40px/1.15 'Jua', sans-serif; letter-spacing: -.5px; text-shadow: 0 3px 0 rgba(255, 255, 255, .8); }
+.rot-p { margin: 0; font: 17px/1.4 'Gowun Dodum', sans-serif; color: #6A5A44; }
+
+/* Pento's face: blink, look toward the phone, open mouth while it turns */
+.rot .leaf { transform-box: fill-box; transform-origin: 50% 100%; animation: rot-sway 1.4s ease-in-out infinite; }
+.rot .e-open { transform-box: fill-box; transform-origin: center; animation: rot-blink 3.6s infinite; }
+.rot .pupil { animation: rot-look 2.8s ease-in-out infinite; }
+.rot .e-smile, .rot .m-o, .rot .m-tng, .rot .m-oops { display: none; }
+.rot .m-idle { animation: rot-m1 2.8s infinite; }
+.rot .m-open { animation: rot-m2 2.8s infinite; }
+
+@keyframes rot-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rot-turn { 0%, 22% { transform: rotate(0deg) scale(1); } 30% { transform: rotate(8deg) scale(1.02); } 52%, 80% { transform: rotate(-90deg) scale(1.08); } 92%, 100% { transform: rotate(0deg) scale(1); } }
+@keyframes rot-arc { 0%, 20% { opacity: 0; transform: rotate(10deg); } 32%, 50% { opacity: 1; transform: rotate(-12deg); } 60%, 100% { opacity: 0; transform: rotate(-30deg); } }
+@keyframes rot-spark { 0%, 50% { transform: rotate(45deg) scale(0); opacity: 1; } 58% { transform: rotate(45deg) scale(1.1); opacity: 1; } 74%, 100% { transform: rotate(45deg) scale(0); opacity: 0; } }
+@keyframes rot-bob { 0%, 22%, 100% { transform: translateY(0) rotate(0); } 36% { transform: translateY(-8px) rotate(4deg); } 52%, 80% { transform: translateY(0) rotate(2deg); } }
+@keyframes rot-sway { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+@keyframes rot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes rot-look { 0%, 20% { transform: translate(0, 0); } 30%, 85% { transform: translate(3px, 1px); } 95%, 100% { transform: translate(0, 0); } }
+@keyframes rot-m1 { 0%, 28% { opacity: 1; } 30%, 78% { opacity: 0; } 80%, 100% { opacity: 1; } }
+@keyframes rot-m2 { 0%, 28% { opacity: 0; } 30%, 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
+
+@media (max-height: 560px) { .rot-scene { transform: scale(.8); margin: -24px 0; } .rot-t { font-size: 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  .rot-pento, .rot-arc, .rot-spark, .rot .leaf, .rot .e-open, .rot .pupil, .rot .m-idle, .rot .m-open { animation: none; }
+  .rot-phone { animation: none; transform: rotate(-90deg); }
+  .rot-arc { opacity: 1; }
+}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden">
+<div class="rot">
+<div class="rot-dots"></div>
+<div class="rot-scene">
+<svg class="rot-pento" width="150" height="212" viewBox="0 0 120 170" aria-hidden="true"><path d="M60 34 C60 26 60 20 60 12" stroke="#5DA632" stroke-width="4" fill="none" stroke-linecap="round"/><g class="leaf"><path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#9BD94A"/><path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#8ACF3C"/><path d="M43 15 C47 11 52 11 55 15" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><path d="M30 50 V40 Q30 32 38 32 H82 Q90 32 90 40 V50 Z" fill="#F7A9A2"/><path d="M80 32 H82 Q90 32 90 40 V50 H80 Z" fill="#E88A82"/><path d="M34 38 Q36 35 42 35" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="30" y="48" width="60" height="11" fill="#DCE1EA"/><rect x="80" y="48" width="10" height="11" fill="#BFC7D4"/><path d="M30 52 H90 M30 55.5 H90" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.4"/><rect x="30" y="58" width="60" height="70" fill="#5CC08A"/><rect x="78" y="58" width="12" height="70" fill="#45A874"/><rect x="36" y="63" width="7" height="58" rx="3.5" fill="#FFFFFF" opacity=".42"/><g class="e-open"><ellipse cx="47" cy="85" rx="9.6" ry="10" fill="#2E2A3A" opacity=".1"/><ellipse cx="73" cy="85" rx="9.6" ry="10" fill="#2E2A3A" opacity=".1"/><ellipse cx="47" cy="84" rx="9" ry="9.5" fill="#FFFFFF"/><ellipse cx="73" cy="84" rx="9" ry="9.5" fill="#FFFFFF"/><g class="pupil"><circle cx="48" cy="85" r="5.6" fill="#2E2A3A"/><circle cx="74" cy="85" r="5.6" fill="#2E2A3A"/><circle cx="50" cy="82.6" r="2.1" fill="#FFFFFF"/><circle cx="76" cy="82.6" r="2.1" fill="#FFFFFF"/></g></g><g class="e-smile" fill="none" stroke="#2E2A3A" stroke-width="3.4" stroke-linecap="round"><path d="M40 87 Q47 77 54 87"/><path d="M66 87 Q73 77 80 87"/></g><ellipse cx="39" cy="98" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85"/><ellipse cx="81" cy="98" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85"/><path class="m-idle" d="M53 98 Q60 105 67 98" stroke="#2E2A3A" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-open" d="M51 96 Q60 111 69 96 Z" fill="#8A2F3A"/><ellipse class="m-o" cx="60" cy="102" rx="4.3" ry="5.2" fill="#2E2A3A"/><g class="m-tng"><path d="M49 96 Q60 113 71 96 Z" fill="#8A2F3A"/><ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#FF9DB0"/></g><path class="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#2E2A3A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B"/><path d="M60 128 L90 128 L60 166 Z" fill="#E4B97E"/><path d="M51 155 L69 155 L60 166 Z" fill="#2E2A3A"/></svg>
+<svg class="rot-arc" viewBox="-80 -80 160 160" width="190" height="190"><path d="M-58 -30 A66 66 0 0 1 30 -60" fill="none" stroke="#FF9A2E" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14"/><path d="M22 -72 L36 -58 L16 -50" fill="none" stroke="#FF9A2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg class="rot-phone" viewBox="-70 -70 140 140" width="150" height="150">
+<rect x="-34" y="-62" width="68" height="124" rx="14" fill="#5B6BD6"/>
+<rect x="-34" y="-62" width="68" height="124" rx="14" fill="none" stroke="#7F8CF0" stroke-width="3" opacity=".7"/>
+<rect x="-27" y="-50" width="54" height="98" rx="7" fill="#DDF1FF"/>
+<circle cx="-11" cy="-30" r="8" fill="#FFD45E"/>
+<path d="M-27 34 Q-10 14 4 26 Q16 16 27 28 V48 H-27 Z" fill="#A6D84A"/>
+<path d="M-20 -44 Q-12 -48 -4 -46" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
+<rect x="-8" y="52" width="16" height="4" rx="2" fill="#3E4BAE"/></svg>
+<span class="rot-spark s1"></span><span class="rot-spark s2"></span><span class="rot-spark s3"></span>
+</div>
+<p class="rot-t">가로로 돌려 줘!</p>
+<p class="rot-p">휴대폰을 옆으로 눕히면 바로 이어서 할 수 있어</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

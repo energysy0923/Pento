@@ -613,6 +613,15 @@
       "w": 844,
       "x": 5964,
       "y": 18100
+    },
+    "PhoneRotateHint.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "gloss",
+      "title": "휴대폰 세로 · \"가로로 돌려 줘!\" 안내",
+      "w": 390,
+      "x": 2304,
+      "y": 2120
     }
   },
   "createdOnFiles": {
@@ -657,6 +666,7 @@
     "Characters.dc.html",
     "SplashDesk.dc.html",
     "PhoneSplashDesk.dc.html",
+    "PhoneRotateHint.dc.html",
     "OnboardingBg.dc.html",
     "PhoneOnboardingBg.dc.html",
     "OnboardingPick-pento.dc.html",

@@ -12,3 +12,5 @@ app/*.png
 # 테스트 스크린샷
 app/shots/
 app/undefined/
+app/phone/
+app/tablet/

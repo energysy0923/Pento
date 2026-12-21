@@ -55,7 +55,20 @@ body{margin:0}
 .gl::before{content:'';position:absolute;left:4%;top:14%;width:14%;height:22%;border-radius:50%;background:#FFFFFF;opacity:.9}
 .bub{animation:bubw 2.4s ease-in-out infinite}
 @keyframes bubw{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media (prefers-reduced-motion: reduce){.tb,.eye,.bub{animation:none}}
+.bfe{transform-box:fill-box;transform-origin:center;animation:bfblink 4.2s infinite;animation-delay:var(--bd,0s)}
+@keyframes bfblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bfp{animation:bflook 5s ease-in-out infinite;animation-delay:var(--bd,0s)}
+@keyframes bflook{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-2.5px,0)}46%,62%{transform:translate(2.5px,-1px)}68%,84%{transform:translate(0,1.5px)}90%,100%{transform:translate(0,0)}}
+.bfm1{animation:bfq1 4.6s infinite;animation-delay:var(--bd,0s)}
+.bfm2{opacity:0;animation:bfq2 4.6s infinite;animation-delay:var(--bd,0s)}
+.bfm3{opacity:0;animation:bfq3 4.6s infinite;animation-delay:var(--bd,0s)}
+@keyframes bfq1{0%,55%{opacity:1}57%,86%{opacity:0}88%,100%{opacity:1}}
+@keyframes bfq2{0%,55%{opacity:0}57%,70%{opacity:1}72%,100%{opacity:0}}
+@keyframes bfq3{0%,70%{opacity:0}72%,86%{opacity:1}88%,100%{opacity:0}}
+.bwow .bfm1{animation:none!important;opacity:0}
+.bwow .bfm2{animation:none!important;opacity:1}
+.bwow .bfm3{animation:none!important;opacity:0}
+@media (prefers-reduced-motion: reduce){.tb,.eye,.bub,.bfe,.bfp,.bfm1,.bfm2,.bfm3{animation:none!important}.bfm2,.bfm3{opacity:0}.bfm1{opacity:1}.bwow .bfm1{opacity:0}.bwow .bfm2{opacity:1}}
 .vspin{animation:vspin 30s linear infinite}
 @keyframes vspin{to{transform:rotate(360deg)}}
 .vcloud{animation:vcl 14s ease-in-out infinite alternate}
@@ -124,15 +137,11 @@ body{margin:0}
 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)"/><path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)"/>
 <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="5" fill="none" stroke-linecap="round"/>
 <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A"/><ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A"/>
-<g class="eye"><circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E"/><circle cx="13" cy="-50" r="5.5" fill="#3B2A1E"/><circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF"/><circle cx="14.7" cy="-52" r="2" fill="#FFFFFF"/></g>
-<path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" stroke-width="3" fill="none" stroke-linecap="round"/>
-<ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7"/><ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7"/></g><g transform="translate(-24 -56) scale(.32)"><ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18"/>
+<g transform="translate(0 -54) scale(0.85)" style="--bd: 0s"><g class="bfe"><ellipse cx="-13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1"/><ellipse cx="13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1"/><ellipse cx="-13" cy="0" rx="9" ry="9.5" fill="#FFFFFF"/><ellipse cx="13" cy="0" rx="9" ry="9.5" fill="#FFFFFF"/><g class="bfp"><circle cx="-12" cy="1" r="5.6" fill="#3B2A1E"/><circle cx="14" cy="1" r="5.6" fill="#3B2A1E"/><circle cx="-10" cy="-1.4" r="2.1" fill="#FFFFFF"/><circle cx="16" cy="-1.4" r="2.1" fill="#FFFFFF"/></g></g><ellipse cx="-22" cy="14" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85"/><ellipse cx="22" cy="14" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85"/><path class="bfm1" d="M-7 14 Q0 21 7 14" stroke="#3B2A1E" stroke-width="3" fill="none" stroke-linecap="round"/><path class="bfm2" d="M-8 12.5 Q0 26 8 12.5 Z" fill="#8A2F3A"/><ellipse class="bfm3" cx="0" cy="17.5" rx="4" ry="4.8" fill="#3B2A1E"/></g></g><g transform="translate(-24 -56) scale(.32)"><ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18"/>
 <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)"/><path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)"/>
 <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="5" fill="none" stroke-linecap="round"/>
 <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A"/><ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A"/>
-<g class="eye"><circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E"/><circle cx="13" cy="-50" r="5.5" fill="#3B2A1E"/><circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF"/><circle cx="14.7" cy="-52" r="2" fill="#FFFFFF"/></g>
-<path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" stroke-width="3" fill="none" stroke-linecap="round"/>
-<ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7"/><ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7"/></g>
+<g transform="translate(0 -54) scale(0.85)" style="--bd: -1.62s"><g class="bfe"><ellipse cx="-13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1"/><ellipse cx="13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1"/><ellipse cx="-13" cy="0" rx="9" ry="9.5" fill="#FFFFFF"/><ellipse cx="13" cy="0" rx="9" ry="9.5" fill="#FFFFFF"/><g class="bfp"><circle cx="-12" cy="1" r="5.6" fill="#3B2A1E"/><circle cx="14" cy="1" r="5.6" fill="#3B2A1E"/><circle cx="-10" cy="-1.4" r="2.1" fill="#FFFFFF"/><circle cx="16" cy="-1.4" r="2.1" fill="#FFFFFF"/></g></g><ellipse cx="-22" cy="14" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85"/><ellipse cx="22" cy="14" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85"/><path class="bfm1" d="M-7 14 Q0 21 7 14" stroke="#3B2A1E" stroke-width="3" fill="none" stroke-linecap="round"/><path class="bfm2" d="M-8 12.5 Q0 26 8 12.5 Z" fill="#8A2F3A"/><ellipse class="bfm3" cx="0" cy="17.5" rx="4" ry="4.8" fill="#3B2A1E"/></g></g>
 <path d="M-88 -104 L-70 -104 L-88 -84 Z" fill="#FFFFFF" opacity=".55"/>
 <path d="M30 0 V-92 Q30 -116 56 -116 Q82 -116 82 -92 V0 Z" fill="url(#vDoor)"/><circle cx="72" cy="-46" r="5" fill="#FFD44D"/><path d="M40 -92 Q42 -106 54 -108" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="4" fill="none" stroke-linecap="round"/>
 <rect x="-80" y="-262" width="160" height="50" rx="25" fill="url(#vCoral)"/><rect x="-66" y="-258" width="132" height="16" rx="8" fill="#FFFFFF" opacity=".35"/>

@@ -60,7 +60,7 @@ function scene(u, cx, sb, k) {
 /** 가르기: 칼로 반으로 자른 큰 식빵 (바닥 가운데 cx, sb) */
 function cutLoaf(cx, sb, k) {
   const w = Math.round(104 * k), h = Math.round(w * 168 / 152);
-  const face = (x) => `<g class="eye"><circle cx="${x - 9}" cy="-34" r="4.6" fill="#3B2A1E"/><circle cx="${x + 9}" cy="-34" r="4.6" fill="#3B2A1E"/><circle cx="${x - 7.6}" cy="-35.6" r="1.7" fill="#FFFFFF"/><circle cx="${x + 10.4}" cy="-35.6" r="1.7" fill="#FFFFFF"/></g><path d="M${x - 5} -25 Q${x} -20 ${x + 5} -25" stroke="#3B2A1E" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="${x - 17}" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7"/><ellipse cx="${x + 17}" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7"/>`;
+  const face = (x) => K.BG.face(x, -30, 0.78); // 2026-12-21 보상 빵 친구 얼굴
   const half = 'M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-18 -91 -9 -96 0 -96 V0 Z';
   const left = `<g transform="translate(-9 0)"><path d="${half}" fill="url(#gCrust)"/><path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4"/><path d="M-56 -58 C-56 -74 -44 -80 -32 -77" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/>${face(-33)}</g>`;
   const right = `<g transform="translate(9 0) scale(-1 1)"><path d="${half}" fill="url(#gCrust)"/><path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4"/></g><g transform="translate(9 0)">${face(33)}</g>`;
@@ -87,8 +87,9 @@ function bakeryBg(bg, pad, W, H, floor) {
     const lamp = (x, len, c1, c2) => `<div aria-hidden="true" style="position: absolute; left: ${x - 1.5 * u}px; top: 0; width: ${3 * u}px; height: ${len}px; background: #C9A27C"></div>
       <span aria-hidden="true" style="position: absolute; left: ${x - 80 * u}px; top: ${len + 10 * u}px; width: ${160 * u}px; height: ${90 * u}px; border-radius: 50%; background: radial-gradient(ellipse at 50% 20%, rgba(255, 224, 140, .55), rgba(255, 224, 140, 0) 70%)"></span>
       <svg aria-hidden="true" width="${64 * u}" height="${40 * u}" viewBox="-32 0 64 40" style="position: absolute; left: ${x - 32 * u}px; top: ${len - 2 * u}px; overflow: visible"><circle cx="0" cy="30" r="8" fill="#FFF2B8"/><path d="M-30 30 C-30 10 -16 2 0 2 C16 2 30 10 30 30 Z" fill="${c2}"/><path d="M-30 30 C-30 12 -16 4 0 4 C10 4 18 7 23 12 C14 10 -18 12 -24 30 Z" fill="${c1}"/><path d="M-18 16 C-14 10 -8 8 -2 7" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".7"/></svg>`;
-    h += pad ? lamp(430, 92, '#FFB4C4', '#FF8AA3') + lamp(570, 74, '#A9EDD8', '#6CCFB1') + lamp(700, 92, '#FFE07A', '#FFC23C')
-             : lamp(262, 50, '#FFB4C4', '#FF8AA3') + lamp(352, 40, '#A9EDD8', '#6CCFB1') + lamp(440, 50, '#FFE07A', '#FFC23C');
+    // (2026-12-21 빵 도감 버튼 자리를 비우려고 전등을 오른쪽으로 옮김)
+    h += pad ? lamp(632, 92, '#FFB4C4', '#FF8AA3') + lamp(706, 74, '#FFE07A', '#FFC23C')
+             : lamp(398, 50, '#FFB4C4', '#FF8AA3') + lamp(448, 40, '#FFE07A', '#FFC23C');
     // 체크 타일 바닥
     const t = Math.round(44 * u);
     return [h, `background: #F5F3F0;`, `background: repeating-conic-gradient(#FFF3E2 0 25%, #F2C9A0 0 50%) 0 0 / ${t}px ${t}px; box-shadow: inset 0 ${6 * u}px 0 #E8B488, inset 0 ${16 * u}px ${14 * u}px rgba(160, 98, 42, .18)`];
@@ -162,9 +163,9 @@ function awning(style, pad, W, G, color = 'mint') {
 function board(pad, bg, awn = 'scallop', tag = '', awnColor = 'mint') {
   const W = pad ? 1180 : 844, H = pad ? 820 : 390;
   const G = pad
-    ? { awn: 56, scal: 66, back: [28, 72, 60], title: [104, 70, 236, 64, 32], cab: [36, 150, 660, 552], fr: 22, plank: 170, plankH: 20, pill: [30, 42, 178, 22], k: 1.2,
+    ? { awn: 56, scal: 66, back: [28, 72, 60], title: [104, 70, 236, 64, 32], book: [356, 70, 236, 64, 28, 15], cab: [36, 150, 660, 552], fr: 22, plank: 170, plankH: 20, pill: [30, 42, 178, 22], k: 1.2,
       pento: [752, 92, 96], desc: [864, 104, 280, 116, 26, 19], oven: [728, 262, 414, 322], win: [752, 318, 180, 222], dial: [1039, 426, 66, 46], prog: [972, 548, 150, 12], go: [744, 612, 382, 92, 34], floor: 748 }
-    : { awn: 30, scal: 38, back: [14, 40, 40], title: [62, 41, 132, 38, 18], cab: [14, 82, 452, 278], fr: 12, plank: 80, plankH: 10, pill: [14, 26, 122, 13], k: 0.64,
+    : { awn: 30, scal: 38, back: [14, 40, 40], title: [62, 41, 132, 38, 18], book: [206, 41, 150, 38, 16, 10.5], cab: [14, 82, 452, 278], fr: 12, plank: 80, plankH: 10, pill: [14, 26, 122, 13], k: 0.64,
       pento: [486, 40, 50], desc: [552, 40, 214, 70, 16, 12], oven: [514, 120, 286, 184], win: [527, 140, 112, 150], dial: [720, 214, 42, 26], prog: [682, 284, 80, 8], go: [528, 321, 258, 40, 18], floor: 372 };
   const [cbx, cby, cbw, cbh] = G.cab, fr = G.fr, ix = cbx + fr, iy = cby + fr, iw = cbw - fr * 2, ih = cbh - fr * 2, rowH = ih / 2, colW = iw / 3;
   let g = '';
@@ -176,6 +177,8 @@ function board(pad, bg, awn = 'scallop', tag = '', awnColor = 'mint') {
   // back + title
   { const [x, y, s] = G.back; g += `<a href="Home.dc.html" aria-label="숫자 마을로" class="press" style="position: absolute; left: ${x}px; top: ${y}px; width: ${s}px; height: ${s}px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; box-shadow: 0 ${pad ? 5 : 3}px 0 #F0D7B4; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="${s * 0.42}" height="${s * 0.42}" viewBox="0 0 24 24" fill="none" stroke="#C7A27A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>`; }
   { const [x, y, w, h, fs] = G.title; g += `<div style="position: absolute; left: ${x}px; top: ${y}px; width: ${w}px; height: ${h}px; box-sizing: border-box; padding-left: ${h * 1.1}px; display: flex; align-items: center; ${K.candy('#FF9A7A', '#F2663F', '#C94A27', pad, 0.5, h)}"><span class="gl" style="left: 8%; width: 84%"></span>${K.toast(Math.round(h * 0.18), Math.round(h * 0.12), Math.round(h * 0.78), { cls: '' })}<h1 style="position: relative; margin: 0; font: ${fs}px/1 'Jua', sans-serif; color: #FFFFFF; transform: translateY(.07em)">셈 빵집</h1></div>`; }
+  // 빵 도감 (2026-12-21): 모은 빵 친구 진열장으로. 오늘의 빵(문제에 나오는 빵)도 여기서 보여 줌 — 앱이 고른 빵으로 바꿔 그림
+  { const [x, y, w, h, fs, fs2] = G.book; g += `<a href="BreadShelf.dc.html" aria-label="빵 도감" class="press bkb" style="position: absolute; left: ${x}px; top: ${y}px; width: ${w}px; height: ${h}px; box-sizing: border-box; padding-left: ${h * 1.08}px; display: flex; flex-direction: column; justify-content: center; text-decoration: none; cursor: pointer; ${K.candy('#8FE6CB', '#3FBF98', '#2E9C7A', pad, 0.5, h)}"><span class="gl" style="left: 30%; width: 64%; top: 6%; height: 22%; opacity: .7"></span>${K.toast(Math.round(h * 0.16), Math.round(h * 0.1), Math.round(h * 0.8), { cls: '' })}<span style="position: relative; font: ${fs}px/1 'Jua', sans-serif; color: #FFFFFF">빵 도감</span><span style="position: relative; margin-top: ${pad ? 5 : 3}px; font: ${fs2}px/1 'Jua', sans-serif; color: #E9FFF7; text-shadow: none">오늘의 빵 · 식빵</span></a>`; }
   // cabinet
   g += `<div aria-hidden="true" style="position: absolute; left: ${cbx}px; top: ${cby}px; width: ${cbw}px; height: ${cbh}px; border-radius: ${pad ? 36 : 22}px; background: linear-gradient(180deg, #E09A55, #B46F33); box-shadow: 0 ${pad ? 10 : 6}px 0 #8E5624, 0 ${pad ? 18 : 10}px ${pad ? 28 : 14}px rgba(120, 70, 20, .25), inset 0 ${pad ? 6 : 3}px 0 #EDB574"></div>`;
   g += `<div aria-hidden="true" style="position: absolute; left: ${ix}px; top: ${iy}px; width: ${iw}px; height: ${ih}px; border-radius: ${pad ? 24 : 14}px; background: linear-gradient(180deg, #FFEBD0, #FFF6E6 40%); box-shadow: inset 0 ${pad ? 10 : 5}px ${pad ? 14 : 7}px rgba(176, 110, 54, .25)"></div>`;
@@ -251,6 +254,8 @@ function board(pad, bg, awn = 'scallop', tag = '', awnColor = 'mint') {
 body{margin:0}
 ${charCss.replace(/^body\{margin:0\}\s*/, '')}
 ${K.CSS}
+.bkb{position:absolute}
+.bkb::after{content:'';position:absolute;inset:${pad ? 0 : '-4px -2px'}}
 a.press,button.press{cursor:pointer;transition:transform .12s}
 a.press:active,button.press:active{transform:translateY(3px)}
 .glw{opacity:0;transition:opacity .3s}

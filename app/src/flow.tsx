@@ -6,9 +6,10 @@ import { session } from './session';
 import { THINK_READY, THINK_UNITS } from './problems/think';
 import { SHORT as OP_SHORT } from './problems/op';
 import { playMusic } from './music';
+import { BREADS, problemBread, subjectBreadInner } from './rewards/breads';
 
 type V = Record<string, any>;
-type Ctx = { go: (s: string) => void; onProfile: () => void };
+type Ctx = { go: (s: string) => void; enter?: (s: string) => void; onProfile: () => void };
 export type RouteHooks = Pick<ScreenProps, 'patch' | 'extra' | 'init'>;
 
 const CHARS: CharKey[] = ['pento', 'eraser', 'scissors', 'glue', 'ruler'];
@@ -31,9 +32,11 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
           const sel = CHARS.find((k) => v['big_' + k] === '') || 'pento';
           await addProfile(name, sel);
           ctx.onProfile();
-          v.finish(); // the design's goodbye animation, which ends on the home screen
-          const ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 600 : 10200;
-          setTimeout(() => { finishing = false; ctx.go('Home'); }, ms);
+          v.finish(); // the design's goodbye animation: it fades to blank paper at about 8.3s
+          // switch to the real home screen while the paper is blank and fade it in. The design's own home
+          // picture after that differs from the real one, so showing both looked like a second refresh.
+          const ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 600 : 8500;
+          setTimeout(() => { finishing = false; (ctx.enter || ctx.go)('Home'); }, ms);
         },
       }),
     };
@@ -94,6 +97,8 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
           o['cls_l' + i] = String(v['cls_l' + i] || '').replace(' done', '') + (done ? ' done' : '');
         }
         // remember the pick for the problem screen
+        // 빵 도감에서 고른 빵이 셈 빵집 화면의 식빵 자리에 나옴 (2026-12-21)
+        if (route === 'Subject') { const k = problemBread(); o.breadInner = subjectBreadInner(); o.breadName = BREADS[k].name; }
         if (route === 'Subject' && typeof v.bake === 'function') o.bake = () => { if (state?.t != null) session.op = { unit: state.t, level: state.l ?? 0 }; v.bake(); };
         if (t != null) o.therm = [0, 1, 2, 3, 4].filter((i) => isCleared(kind, t, i)).length * 20;
         if (t != null) o.goLabel = `레벨 ${l + 1} ` + (isCleared(kind, t, l) ? '다시 ' : '') + (kind === 'op' ? '굽기' : '시작');

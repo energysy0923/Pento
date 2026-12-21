@@ -4,11 +4,21 @@ import { useEffect, useState, type ReactNode } from 'react';
 export const PAD = { w: 1180, h: 820 };
 export const PHONE = { w: 844, h: 390 };
 
+const touch = () => matchMedia('(pointer: coarse)').matches;
+/** a phone-sized touch screen (short side about 540px or less) */
+const smallTouch = () => Math.min(screen.width, screen.height) <= 540 && touch();
+
 function read() {
   const w = window.innerWidth, h = window.innerHeight;
-  const phone = w / h > 1.75; // wide, short screens use the phone-landscape design
+  const small = smallTouch();
+  // held upright: keep the phone layout mounted underneath and ask to turn it (RotateHint)
+  const portrait = small && h > w;
+  // Touch devices pick by the device itself (phone or tablet), so turning it, browser bars or going full screen never swap the layout.
+  // Other screens: wide, short windows use the phone-landscape design.
+  const phone = touch() ? small : w / h > 1.75;
   const d = phone ? PHONE : PAD;
-  return { phone, scale: Math.min(w / d.w, h / d.h), d };
+  const scale = portrait ? Math.min(h / d.w, w / d.h) : Math.min(w / d.w, h / d.h);
+  return { phone, portrait, scale, d };
 }
 
 export function useLayout() {

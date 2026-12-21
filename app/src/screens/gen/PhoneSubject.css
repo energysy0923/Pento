@@ -45,8 +45,27 @@
 .dc-PhoneSubject .gl::before{content:'';position:absolute;left:4%;top:14%;width:14%;height:22%;border-radius:50%;background:#FFFFFF;opacity:.9}
 .dc-PhoneSubject .bub{animation:PhoneSubject__bubw 2.4s ease-in-out infinite}
 @keyframes PhoneSubject__bubw{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media (prefers-reduced-motion: reduce){.dc-PhoneSubject .tb,.dc-PhoneSubject .eye,.dc-PhoneSubject .bub{animation:none}
+.dc-PhoneSubject .bfe{transform-box:fill-box;transform-origin:center;animation:PhoneSubject__bfblink 4.2s infinite;animation-delay:var(--bd,0s)}
+@keyframes PhoneSubject__bfblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.dc-PhoneSubject .bfp{animation:PhoneSubject__bflook 5s ease-in-out infinite;animation-delay:var(--bd,0s)}
+@keyframes PhoneSubject__bflook{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-2.5px,0)}46%,62%{transform:translate(2.5px,-1px)}68%,84%{transform:translate(0,1.5px)}90%,100%{transform:translate(0,0)}}
+.dc-PhoneSubject .bfm1{animation:PhoneSubject__bfq1 4.6s infinite;animation-delay:var(--bd,0s)}
+.dc-PhoneSubject .bfm2{opacity:0;animation:PhoneSubject__bfq2 4.6s infinite;animation-delay:var(--bd,0s)}
+.dc-PhoneSubject .bfm3{opacity:0;animation:PhoneSubject__bfq3 4.6s infinite;animation-delay:var(--bd,0s)}
+@keyframes PhoneSubject__bfq1{0%,55%{opacity:1}57%,86%{opacity:0}88%,100%{opacity:1}}
+@keyframes PhoneSubject__bfq2{0%,55%{opacity:0}57%,70%{opacity:1}72%,100%{opacity:0}}
+@keyframes PhoneSubject__bfq3{0%,70%{opacity:0}72%,86%{opacity:1}88%,100%{opacity:0}}
+.dc-PhoneSubject .bwow .bfm1{animation:none!important;opacity:0}
+.dc-PhoneSubject .bwow .bfm2{animation:none!important;opacity:1}
+.dc-PhoneSubject .bwow .bfm3{animation:none!important;opacity:0}
+@media (prefers-reduced-motion: reduce){.dc-PhoneSubject .tb,.dc-PhoneSubject .eye,.dc-PhoneSubject .bub,.dc-PhoneSubject .bfe,.dc-PhoneSubject .bfp,.dc-PhoneSubject .bfm1,.dc-PhoneSubject .bfm2,.dc-PhoneSubject .bfm3{animation:none!important}
+.dc-PhoneSubject .bfm2,.dc-PhoneSubject .bfm3{opacity:0}
+.dc-PhoneSubject .bfm1{opacity:1}
+.dc-PhoneSubject .bwow .bfm1{opacity:0}
+.dc-PhoneSubject .bwow .bfm2{opacity:1}
 }
+.dc-PhoneSubject .bkb{position:absolute}
+.dc-PhoneSubject .bkb::after{content:'';position:absolute;inset:-4px -2px}
 .dc-PhoneSubject a.press,.dc-PhoneSubject button.press{cursor:pointer;transition:transform .12s}
 .dc-PhoneSubject a.press:active,.dc-PhoneSubject button.press:active{transform:translateY(3px)}
 .dc-PhoneSubject .glw{opacity:0;transition:opacity .3s}

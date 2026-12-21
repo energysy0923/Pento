@@ -6,7 +6,7 @@ import { DCLogic, useDc, sx, type ScreenProps } from '../../dc/runtime';
 import css from './Subject.css?inline';
 
 
-const KF: Record<string, string> = {"bob":"Subject__bob","blink":"Subject__blink","sway":"Subject__sway","jump":"Subject__jump","grow":"Subject__grow","tilt":"Subject__tilt","look":"Subject__look","q1":"Subject__q1","q2":"Subject__q2","q3":"Subject__q3","q4":"Subject__q4","wobble":"Subject__wobble","mA":"Subject__mA","mB":"Subject__mB","tbbob":"Subject__tbbob","tbblink":"Subject__tbblink","bubw":"Subject__bubw","glowp":"Subject__glowp","yay":"Subject__yay","cheer":"Subject__cheer","bfade":"Subject__bfade","wglow":"Subject__wglow"};
+const KF: Record<string, string> = {"bob":"Subject__bob","blink":"Subject__blink","sway":"Subject__sway","jump":"Subject__jump","grow":"Subject__grow","tilt":"Subject__tilt","look":"Subject__look","q1":"Subject__q1","q2":"Subject__q2","q3":"Subject__q3","q4":"Subject__q4","wobble":"Subject__wobble","mA":"Subject__mA","mB":"Subject__mB","tbbob":"Subject__tbbob","tbblink":"Subject__tbblink","bubw":"Subject__bubw","bfblink":"Subject__bfblink","bflook":"Subject__bflook","bfq1":"Subject__bfq1","bfq2":"Subject__bfq2","bfq3":"Subject__bfq3","glowp":"Subject__glowp","yay":"Subject__yay","cheer":"Subject__cheer","bfade":"Subject__bfade","wglow":"Subject__wglow"};
 
 
 class Logic extends DCLogic {
@@ -106,25 +106,17 @@ export default function SubjectScreen(props: ScreenProps) {
           <rect width="1180" height="748" fill="url(#bgWallFade)" />
         </svg>
         <div aria-hidden="true" style={{"position":"absolute","left":"0","top":"560px","width":"1180px","height":"188px","background":"repeating-linear-gradient(90deg, #E9B27A 0 58px, #E2A66C 58px 60px), linear-gradient(180deg, #EDB980, #DCA066)","boxShadow":"inset 0 10px 0 #F6CC98, inset 0 14px 0 #D4955A"}} />
-        <div aria-hidden="true" style={{"position":"absolute","left":"428.5px","top":"0","width":"3px","height":"92px","background":"#C9A27C"}} />
-        <span aria-hidden="true" style={{"position":"absolute","left":"350px","top":"102px","width":"160px","height":"90px","borderRadius":"50%","background":"radial-gradient(ellipse at 50% 20%, rgba(255, 224, 140, .55), rgba(255, 224, 140, 0) 70%)"}} />
-        <svg aria-hidden="true" width="64" height="40" viewBox="-32 0 64 40" style={{"position":"absolute","left":"398px","top":"90px","overflow":"visible"}}>
+        <div aria-hidden="true" style={{"position":"absolute","left":"630.5px","top":"0","width":"3px","height":"92px","background":"#C9A27C"}} />
+        <span aria-hidden="true" style={{"position":"absolute","left":"552px","top":"102px","width":"160px","height":"90px","borderRadius":"50%","background":"radial-gradient(ellipse at 50% 20%, rgba(255, 224, 140, .55), rgba(255, 224, 140, 0) 70%)"}} />
+        <svg aria-hidden="true" width="64" height="40" viewBox="-32 0 64 40" style={{"position":"absolute","left":"600px","top":"90px","overflow":"visible"}}>
           <circle cx="0" cy="30" r="8" fill="#FFF2B8" />
           <path d="M-30 30 C-30 10 -16 2 0 2 C16 2 30 10 30 30 Z" fill="#FF8AA3" />
           <path d="M-30 30 C-30 12 -16 4 0 4 C10 4 18 7 23 12 C14 10 -18 12 -24 30 Z" fill="#FFB4C4" />
           <path d="M-18 16 C-14 10 -8 8 -2 7" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" fill="none" opacity=".7" />
         </svg>
-        <div aria-hidden="true" style={{"position":"absolute","left":"568.5px","top":"0","width":"3px","height":"74px","background":"#C9A27C"}} />
-        <span aria-hidden="true" style={{"position":"absolute","left":"490px","top":"84px","width":"160px","height":"90px","borderRadius":"50%","background":"radial-gradient(ellipse at 50% 20%, rgba(255, 224, 140, .55), rgba(255, 224, 140, 0) 70%)"}} />
-        <svg aria-hidden="true" width="64" height="40" viewBox="-32 0 64 40" style={{"position":"absolute","left":"538px","top":"72px","overflow":"visible"}}>
-          <circle cx="0" cy="30" r="8" fill="#FFF2B8" />
-          <path d="M-30 30 C-30 10 -16 2 0 2 C16 2 30 10 30 30 Z" fill="#6CCFB1" />
-          <path d="M-30 30 C-30 12 -16 4 0 4 C10 4 18 7 23 12 C14 10 -18 12 -24 30 Z" fill="#A9EDD8" />
-          <path d="M-18 16 C-14 10 -8 8 -2 7" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" fill="none" opacity=".7" />
-        </svg>
-        <div aria-hidden="true" style={{"position":"absolute","left":"698.5px","top":"0","width":"3px","height":"92px","background":"#C9A27C"}} />
-        <span aria-hidden="true" style={{"position":"absolute","left":"620px","top":"102px","width":"160px","height":"90px","borderRadius":"50%","background":"radial-gradient(ellipse at 50% 20%, rgba(255, 224, 140, .55), rgba(255, 224, 140, 0) 70%)"}} />
-        <svg aria-hidden="true" width="64" height="40" viewBox="-32 0 64 40" style={{"position":"absolute","left":"668px","top":"90px","overflow":"visible"}}>
+        <div aria-hidden="true" style={{"position":"absolute","left":"704.5px","top":"0","width":"3px","height":"74px","background":"#C9A27C"}} />
+        <span aria-hidden="true" style={{"position":"absolute","left":"626px","top":"84px","width":"160px","height":"90px","borderRadius":"50%","background":"radial-gradient(ellipse at 50% 20%, rgba(255, 224, 140, .55), rgba(255, 224, 140, 0) 70%)"}} />
+        <svg aria-hidden="true" width="64" height="40" viewBox="-32 0 64 40" style={{"position":"absolute","left":"674px","top":"72px","overflow":"visible"}}>
           <circle cx="0" cy="30" r="8" fill="#FFF2B8" />
           <path d="M-30 30 C-30 10 -16 2 0 2 C16 2 30 10 30 30 Z" fill="#FFC23C" />
           <path d="M-30 30 C-30 12 -16 4 0 4 C10 4 18 7 23 12 C14 10 -18 12 -24 30 Z" fill="#FFE07A" />
@@ -214,84 +206,30 @@ export default function SubjectScreen(props: ScreenProps) {
         </a>
         <div style={{"position":"absolute","left":"104px","top":"70px","width":"236px","height":"64px","boxSizing":"border-box","paddingLeft":"70.4px","display":"flex","alignItems":"center","border":"none","borderRadius":"32px","background":"linear-gradient(180deg, #FF9A7A, #F2663F)","boxShadow":"0 8px 0 #C94A27, 0 14px 22px rgba(120, 70, 20, .22)","color":"#FFFFFF","textShadow":"0 3px 0 #C94A27"}}>
           <span className="gl" style={{"left":"8%","width":"84%"}} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="50" height="48" aria-hidden="true" style={{"position":"absolute","left":"12px","top":"8px","overflow":"visible"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="50" height="48" aria-hidden="true" style={{"position":"absolute","left":"12px","top":"8px","overflow":"visible"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
           <h1 style={{"position":"relative","margin":"0","font":"32px/1 'Jua', sans-serif","color":"#FFFFFF","transform":"translateY(.07em)"}}>
             {"셈 빵집"}
           </h1>
         </div>
+        <a href="#" onClick={(e) => { e.preventDefault(); go("BreadShelf"); }} aria-label="빵 도감" className="press bkb" style={{"position":"absolute","left":"356px","top":"70px","width":"236px","height":"64px","boxSizing":"border-box","paddingLeft":"69.12px","display":"flex","flexDirection":"column","justifyContent":"center","textDecoration":"none","cursor":"pointer","border":"none","borderRadius":"32px","background":"linear-gradient(180deg, #8FE6CB, #3FBF98)","boxShadow":"0 8px 0 #2E9C7A, 0 14px 22px rgba(120, 70, 20, .22)","color":"#FFFFFF","textShadow":"0 3px 0 #2E9C7A"}}>
+          <span className="gl" style={{"left":"30%","width":"64%","top":"6%","height":"22%","opacity":".7"}} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="51" height="49" aria-hidden="true" style={{"position":"absolute","left":"10px","top":"6px","overflow":"visible"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <span style={{"position":"relative","font":"28px/1 'Jua', sans-serif","color":"#FFFFFF"}}>
+            {"빵 도감"}
+          </span>
+          <span style={{"position":"relative","marginTop":"5px","font":"15px/1 'Jua', sans-serif","color":"#E9FFF7","textShadow":"none"}}>
+            {`오늘의 빵 · ${v.breadName}`}
+          </span>
+        </a>
         <div aria-hidden="true" style={{"position":"absolute","left":"36px","top":"150px","width":"660px","height":"552px","borderRadius":"36px","background":"linear-gradient(180deg, #E09A55, #B46F33)","boxShadow":"0 10px 0 #8E5624, 0 18px 28px rgba(120, 70, 20, .25), inset 0 6px 0 #EDB574"}} />
         <div aria-hidden="true" style={{"position":"absolute","left":"58px","top":"172px","width":"616px","height":"508px","borderRadius":"24px","background":"linear-gradient(180deg, #FFEBD0, #FFF6E6 40%)","boxShadow":"inset 0 10px 14px rgba(176, 110, 54, .25)"}} />
         <div aria-hidden="true" style={{"position":"absolute","left":"58px","top":"342px","width":"616px","height":"20px","background":"linear-gradient(180deg, #E3A462, #C27E3C)","boxShadow":"0 6px 0 #A2652C"}} />
         <div className={v.cls_t0}>
           <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"66.54666666666665px","top":"176px","width":"188.9066666666667px","height":"166px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
           <span aria-hidden="true" style={{"position":"absolute","left":"74.76px","top":"328px","width":"172.48px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="62" height="59" aria-hidden="true" style={{"position":"absolute","left":"72px","top":"276px","overflow":"visible","--d":"0s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="62" height="59" aria-hidden="true" style={{"position":"absolute","left":"130px","top":"276px","overflow":"visible","--d":"0.2s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="62" height="59" aria-hidden="true" style={{"position":"absolute","left":"187px","top":"276px","overflow":"visible","--d":"0.4s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="62" height="59" aria-hidden="true" style={{"position":"absolute","left":"72px","top":"276px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="62" height="59" aria-hidden="true" style={{"position":"absolute","left":"130px","top":"276px","overflow":"visible","--d":"0.2s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="62" height="59" aria-hidden="true" style={{"position":"absolute","left":"187px","top":"276px","overflow":"visible","--d":"0.4s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
           <button type="button" className="press" aria-label="수 세기" onClick={v.pick_t0} style={{"position":"absolute","left":"62px","top":"176px","width":"197px","height":"246px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
           <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"72px","top":"371px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
             <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #8CC8FF, #4F8EF7)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
@@ -310,57 +248,9 @@ export default function SubjectScreen(props: ScreenProps) {
         <div className={v.cls_t1}>
           <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"271.5466666666666px","top":"176px","width":"188.9066666666667px","height":"166px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
           <span aria-hidden="true" style={{"position":"absolute","left":"279.76px","top":"328px","width":"172.48px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="48" height="46" aria-hidden="true" style={{"position":"absolute","left":"277px","top":"289px","overflow":"visible","--d":"0s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="62" height="59" aria-hidden="true" style={{"position":"absolute","left":"322px","top":"276px","overflow":"visible","--d":"0.2s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="77" height="73" aria-hidden="true" style={{"position":"absolute","left":"379px","top":"262px","overflow":"visible","--d":"0.4s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="48" height="46" aria-hidden="true" style={{"position":"absolute","left":"277px","top":"289px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="62" height="59" aria-hidden="true" style={{"position":"absolute","left":"322px","top":"276px","overflow":"visible","--d":"0.2s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="77" height="73" aria-hidden="true" style={{"position":"absolute","left":"379px","top":"262px","overflow":"visible","--d":"0.4s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
           <button type="button" className="press" aria-label="순서" onClick={v.pick_t1} style={{"position":"absolute","left":"267px","top":"176px","width":"197px","height":"246px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
           <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"277px","top":"371px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
             <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #8CC8FF, #4F8EF7)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
@@ -379,80 +269,16 @@ export default function SubjectScreen(props: ScreenProps) {
         <div className={v.cls_t2}>
           <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"476.5466666666666px","top":"176px","width":"188.9066666666667px","height":"166px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
           <span aria-hidden="true" style={{"position":"absolute","left":"484.76px","top":"328px","width":"172.48px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="47" height="45" aria-hidden="true" style={{"position":"absolute","left":"503px","top":"239px","overflow":"visible","--d":"0s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="47" height="45" aria-hidden="true" style={{"position":"absolute","left":"503px","top":"239px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
           <span aria-hidden="true" style={{"position":"absolute","left":"556px","top":"246px","width":"30px","height":"30px","borderRadius":"50%","background":"linear-gradient(180deg, #FF9A7A, #F2663F)","boxShadow":"0 2.4px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"24px/1 'Jua', sans-serif"}}>
             {"+"}
           </span>
-          <svg className="tb" viewBox="-62 -110 124 118" width="47" height="45" aria-hidden="true" style={{"position":"absolute","left":"592px","top":"239px","overflow":"visible","--d":"0.1s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="47" height="45" aria-hidden="true" style={{"position":"absolute","left":"592px","top":"239px","overflow":"visible","--d":"0.1s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
           <span aria-hidden="true" style={{"position":"absolute","left":"510px","top":"297px","width":"30px","height":"30px","borderRadius":"50%","background":"linear-gradient(180deg, #FFC845, #F2A30F)","boxShadow":"0 2.4px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"24px/1 'Jua', sans-serif"}}>
             {"="}
           </span>
-          <svg className="tb" viewBox="-62 -110 124 118" width="47" height="45" aria-hidden="true" style={{"position":"absolute","left":"546px","top":"290px","overflow":"visible","--d":"0.2s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="47" height="45" aria-hidden="true" style={{"position":"absolute","left":"585px","top":"290px","overflow":"visible","--d":"0.30000000000000004s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="47" height="45" aria-hidden="true" style={{"position":"absolute","left":"546px","top":"290px","overflow":"visible","--d":"0.2s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="47" height="45" aria-hidden="true" style={{"position":"absolute","left":"585px","top":"290px","overflow":"visible","--d":"0.30000000000000004s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
           <button type="button" className="press" aria-label="더하기 빼기" onClick={v.pick_t2} style={{"position":"absolute","left":"473px","top":"176px","width":"197px","height":"246px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
           <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"482px","top":"371px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
             <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #8CC8FF, #4F8EF7)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
@@ -488,30 +314,50 @@ export default function SubjectScreen(props: ScreenProps) {
               <path d="M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-18 -91 -9 -96 0 -96 V0 Z" fill="url(#gCrust)" />
               <path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4" />
               <path d="M-56 -58 C-56 -74 -44 -80 -32 -77" stroke="#FFFFFF" strokeOpacity=".6" strokeWidth="5" fill="none" strokeLinecap="round" />
-              <g className="eye">
-                <circle cx="-42" cy="-34" r="4.6" fill="#3B2A1E" />
-                <circle cx="-24" cy="-34" r="4.6" fill="#3B2A1E" />
-                <circle cx="-40.6" cy="-35.6" r="1.7" fill="#FFFFFF" />
-                <circle cx="-22.6" cy="-35.6" r="1.7" fill="#FFFFFF" />
+              <g transform="translate(-33 -33.12) scale(0.66)" style={{"--bd":"-1.02s"}}>
+                <g className="bfe">
+                  <ellipse cx="-13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
+                  <ellipse cx="13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
+                  <ellipse cx="-13" cy="0" rx="9" ry="9.5" fill="#FFFFFF" />
+                  <ellipse cx="13" cy="0" rx="9" ry="9.5" fill="#FFFFFF" />
+                  <g className="bfp">
+                    <circle cx="-12" cy="1" r="5.6" fill="#3B2A1E" />
+                    <circle cx="14" cy="1" r="5.6" fill="#3B2A1E" />
+                    <circle cx="-10" cy="-1.4" r="2.1" fill="#FFFFFF" />
+                    <circle cx="16" cy="-1.4" r="2.1" fill="#FFFFFF" />
+                  </g>
+                </g>
+                <ellipse cx="-22" cy="14" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                <ellipse cx="22" cy="14" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                <path className="bfm1" d="M-7 14 Q0 21 7 14" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <path className="bfm2" d="M-8 12.5 Q0 26 8 12.5 Z" fill="#8A2F3A" />
+                <ellipse className="bfm3" cx="0" cy="17.5" rx="4" ry="4.8" fill="#3B2A1E" />
               </g>
-              <path d="M-38 -25 Q-33 -20 -28 -25" stroke="#3B2A1E" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-              <ellipse cx="-50" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
-              <ellipse cx="-16" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
             </g>
             <g transform="translate(9 0) scale(-1 1)">
               <path d="M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-18 -91 -9 -96 0 -96 V0 Z" fill="url(#gCrust)" />
               <path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4" />
             </g>
             <g transform="translate(9 0)">
-              <g className="eye">
-                <circle cx="24" cy="-34" r="4.6" fill="#3B2A1E" />
-                <circle cx="42" cy="-34" r="4.6" fill="#3B2A1E" />
-                <circle cx="25.4" cy="-35.6" r="1.7" fill="#FFFFFF" />
-                <circle cx="43.4" cy="-35.6" r="1.7" fill="#FFFFFF" />
+              <g transform="translate(33 -33.12) scale(0.66)" style={{"--bd":"-2.63s"}}>
+                <g className="bfe">
+                  <ellipse cx="-13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
+                  <ellipse cx="13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
+                  <ellipse cx="-13" cy="0" rx="9" ry="9.5" fill="#FFFFFF" />
+                  <ellipse cx="13" cy="0" rx="9" ry="9.5" fill="#FFFFFF" />
+                  <g className="bfp">
+                    <circle cx="-12" cy="1" r="5.6" fill="#3B2A1E" />
+                    <circle cx="14" cy="1" r="5.6" fill="#3B2A1E" />
+                    <circle cx="-10" cy="-1.4" r="2.1" fill="#FFFFFF" />
+                    <circle cx="16" cy="-1.4" r="2.1" fill="#FFFFFF" />
+                  </g>
+                </g>
+                <ellipse cx="-22" cy="14" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                <ellipse cx="22" cy="14" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                <path className="bfm1" d="M-7 14 Q0 21 7 14" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <path className="bfm2" d="M-8 12.5 Q0 26 8 12.5 Z" fill="#8A2F3A" />
+                <ellipse className="bfm3" cx="0" cy="17.5" rx="4" ry="4.8" fill="#3B2A1E" />
               </g>
-              <path d="M28 -25 Q33 -20 38 -25" stroke="#3B2A1E" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-              <ellipse cx="16" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
-              <ellipse cx="50" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
             </g>
             <g transform="translate(0 -82) rotate(28)">
               <path d="M0 0 C-3 -12 -7 -30 -8 -48 H7 V-16 C7 -8 4 -3 0 0 Z" fill="url(#gKnife)" />
@@ -539,176 +385,16 @@ export default function SubjectScreen(props: ScreenProps) {
         <div className={v.cls_t4}>
           <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"271.5466666666666px","top":"430px","width":"188.9066666666667px","height":"166px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
           <span aria-hidden="true" style={{"position":"absolute","left":"279.76px","top":"582px","width":"172.48px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"299px","top":"508px","overflow":"visible","--d":"0s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"323px","top":"508px","overflow":"visible","--d":"0.1s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"347px","top":"508px","overflow":"visible","--d":"0.2s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"371px","top":"508px","overflow":"visible","--d":"0.30000000000000004s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"395px","top":"508px","overflow":"visible","--d":"0.4s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"299px","top":"552px","overflow":"visible","--d":"0.5s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"323px","top":"552px","overflow":"visible","--d":"0.6s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"347px","top":"552px","overflow":"visible","--d":"0.7s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"371px","top":"552px","overflow":"visible","--d":"0.7999999999999999s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"395px","top":"552px","overflow":"visible","--d":"0.8999999999999999s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"299px","top":"508px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"323px","top":"508px","overflow":"visible","--d":"0.1s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"347px","top":"508px","overflow":"visible","--d":"0.2s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"371px","top":"508px","overflow":"visible","--d":"0.30000000000000004s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"395px","top":"508px","overflow":"visible","--d":"0.4s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"299px","top":"552px","overflow":"visible","--d":"0.5s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"323px","top":"552px","overflow":"visible","--d":"0.6s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"347px","top":"552px","overflow":"visible","--d":"0.7s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"371px","top":"552px","overflow":"visible","--d":"0.7999999999999999s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"395px","top":"552px","overflow":"visible","--d":"0.8999999999999999s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
           <button type="button" className="press" aria-label="10 가르기" onClick={v.pick_t4} style={{"position":"absolute","left":"267px","top":"430px","width":"197px","height":"246px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
           <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"277px","top":"625px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
             <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #8CC8FF, #4F8EF7)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
@@ -727,114 +413,18 @@ export default function SubjectScreen(props: ScreenProps) {
         <div className={v.cls_t5}>
           <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"476.5466666666666px","top":"430px","width":"188.9066666666667px","height":"166px","borderRadius":"82.13333333333334px 82.13333333333334px 20px 20px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
           <span aria-hidden="true" style={{"position":"absolute","left":"484.76px","top":"582px","width":"172.48px","height":"22px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 4px 0 #D6CFE4"}} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"486px","top":"502px","overflow":"visible","--d":"0s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"510px","top":"502px","overflow":"visible","--d":"0.1s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"533px","top":"502px","overflow":"visible","--d":"0.2s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"486px","top":"502px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"510px","top":"502px","overflow":"visible","--d":"0.1s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"533px","top":"502px","overflow":"visible","--d":"0.2s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
           <span aria-hidden="true" style={{"position":"absolute","left":"579px","top":"507px","width":"30px","height":"30px","borderRadius":"50%","background":"linear-gradient(180deg, #5C9BFF, #2F6BF0)","boxShadow":"0 2.4px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"24px/1 'Jua', sans-serif"}}>
             {"−"}
           </span>
-          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"614px","top":"502px","overflow":"visible","--d":"0.30000000000000004s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"614px","top":"502px","overflow":"visible","--d":"0.30000000000000004s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
           <span aria-hidden="true" style={{"position":"absolute","left":"516px","top":"554px","width":"30px","height":"30px","borderRadius":"50%","background":"linear-gradient(180deg, #FFC845, #F2A30F)","boxShadow":"0 2.4px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"24px/1 'Jua', sans-serif"}}>
             {"="}
           </span>
-          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"550px","top":"549px","overflow":"visible","--d":"0.4s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
-          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"584px","top":"549px","overflow":"visible","--d":"0.5s"}}>
-            <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-            <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-            <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-            <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-            <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-            <g className="eye">
-              <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-              <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-              <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-            </g>
-            <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-            <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-          </svg>
+          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"550px","top":"549px","overflow":"visible","--d":"0.4s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="42" height="40" aria-hidden="true" style={{"position":"absolute","left":"584px","top":"549px","overflow":"visible","--d":"0.5s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
           <button type="button" className="press" aria-label="10으로 셈" onClick={v.pick_t5} style={{"position":"absolute","left":"473px","top":"430px","width":"197px","height":"246px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
           <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"482px","top":"625px","width":"178px","height":"42px","boxSizing":"border-box","borderRadius":"21px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"29.4px","font":"22px/1 'Jua', sans-serif"}}>
             <span style={{"position":"absolute","left":"-5.04px","top":"-5.04px","width":"52.08px","height":"52.08px","borderRadius":"50%","background":"linear-gradient(180deg, #8CC8FF, #4F8EF7)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"22px/1 'Jua', sans-serif"}}>
@@ -891,190 +481,30 @@ export default function SubjectScreen(props: ScreenProps) {
           <span style={{"position":"absolute","left":"8%","right":"8%","bottom":"14%","height":"5px","borderRadius":"3px","background":"#CFC6D6","opacity":".75"}} />
           {v.in_t0 ? (<>
             <div className="ovart">
-              <svg className="tb" viewBox="-62 -110 124 118" width="46" height="44" aria-hidden="true" style={{"position":"absolute","left":"25px","top":"143px","overflow":"visible","--d":"0s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="46" height="44" aria-hidden="true" style={{"position":"absolute","left":"67px","top":"143px","overflow":"visible","--d":"0.2s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="46" height="44" aria-hidden="true" style={{"position":"absolute","left":"109px","top":"143px","overflow":"visible","--d":"0.4s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="46" height="44" aria-hidden="true" style={{"position":"absolute","left":"25px","top":"143px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="46" height="44" aria-hidden="true" style={{"position":"absolute","left":"67px","top":"143px","overflow":"visible","--d":"0.2s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="46" height="44" aria-hidden="true" style={{"position":"absolute","left":"109px","top":"143px","overflow":"visible","--d":"0.4s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
             </div>
           </>) : null}
           {v.in_t1 ? (<>
             <div className="ovart">
-              <svg className="tb" viewBox="-62 -110 124 118" width="35" height="33" aria-hidden="true" style={{"position":"absolute","left":"25px","top":"153px","overflow":"visible","--d":"0s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="46" height="44" aria-hidden="true" style={{"position":"absolute","left":"58px","top":"143px","overflow":"visible","--d":"0.2s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="56" height="53" aria-hidden="true" style={{"position":"absolute","left":"100px","top":"133px","overflow":"visible","--d":"0.4s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="35" height="33" aria-hidden="true" style={{"position":"absolute","left":"25px","top":"153px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="46" height="44" aria-hidden="true" style={{"position":"absolute","left":"58px","top":"143px","overflow":"visible","--d":"0.2s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="56" height="53" aria-hidden="true" style={{"position":"absolute","left":"100px","top":"133px","overflow":"visible","--d":"0.4s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
             </div>
           </>) : null}
           {v.in_t2 ? (<>
             <div className="ovart">
-              <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"34px","top":"107px","overflow":"visible","--d":"0s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"34px","top":"107px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
               <span aria-hidden="true" style={{"position":"absolute","left":"77px","top":"113px","width":"25px","height":"25px","borderRadius":"50%","background":"linear-gradient(180deg, #FF9A7A, #F2663F)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"20px/1 'Jua', sans-serif"}}>
                 {"+"}
               </span>
-              <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"107px","top":"107px","overflow":"visible","--d":"0.1s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"107px","top":"107px","overflow":"visible","--d":"0.1s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
               <span aria-hidden="true" style={{"position":"absolute","left":"40px","top":"155px","width":"25px","height":"25px","borderRadius":"50%","background":"linear-gradient(180deg, #FFC845, #F2A30F)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"20px/1 'Jua', sans-serif"}}>
                 {"="}
               </span>
-              <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"70px","top":"149px","overflow":"visible","--d":"0.2s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"101px","top":"149px","overflow":"visible","--d":"0.30000000000000004s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"70px","top":"149px","overflow":"visible","--d":"0.2s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="39" height="37" aria-hidden="true" style={{"position":"absolute","left":"101px","top":"149px","overflow":"visible","--d":"0.30000000000000004s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
             </div>
           </>) : null}
           {v.in_t3 ? (<>
@@ -1095,30 +525,50 @@ export default function SubjectScreen(props: ScreenProps) {
                   <path d="M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-18 -91 -9 -96 0 -96 V0 Z" fill="url(#gCrust)" />
                   <path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4" />
                   <path d="M-56 -58 C-56 -74 -44 -80 -32 -77" stroke="#FFFFFF" strokeOpacity=".6" strokeWidth="5" fill="none" strokeLinecap="round" />
-                  <g className="eye">
-                    <circle cx="-42" cy="-34" r="4.6" fill="#3B2A1E" />
-                    <circle cx="-24" cy="-34" r="4.6" fill="#3B2A1E" />
-                    <circle cx="-40.6" cy="-35.6" r="1.7" fill="#FFFFFF" />
-                    <circle cx="-22.6" cy="-35.6" r="1.7" fill="#FFFFFF" />
+                  <g transform="translate(-33 -33.12) scale(0.66)" style={{"--bd":"-0.32s"}}>
+                    <g className="bfe">
+                      <ellipse cx="-13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
+                      <ellipse cx="13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
+                      <ellipse cx="-13" cy="0" rx="9" ry="9.5" fill="#FFFFFF" />
+                      <ellipse cx="13" cy="0" rx="9" ry="9.5" fill="#FFFFFF" />
+                      <g className="bfp">
+                        <circle cx="-12" cy="1" r="5.6" fill="#3B2A1E" />
+                        <circle cx="14" cy="1" r="5.6" fill="#3B2A1E" />
+                        <circle cx="-10" cy="-1.4" r="2.1" fill="#FFFFFF" />
+                        <circle cx="16" cy="-1.4" r="2.1" fill="#FFFFFF" />
+                      </g>
+                    </g>
+                    <ellipse cx="-22" cy="14" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                    <ellipse cx="22" cy="14" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                    <path className="bfm1" d="M-7 14 Q0 21 7 14" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+                    <path className="bfm2" d="M-8 12.5 Q0 26 8 12.5 Z" fill="#8A2F3A" />
+                    <ellipse className="bfm3" cx="0" cy="17.5" rx="4" ry="4.8" fill="#3B2A1E" />
                   </g>
-                  <path d="M-38 -25 Q-33 -20 -28 -25" stroke="#3B2A1E" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-                  <ellipse cx="-50" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
-                  <ellipse cx="-16" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
                 </g>
                 <g transform="translate(9 0) scale(-1 1)">
                   <path d="M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-18 -91 -9 -96 0 -96 V0 Z" fill="url(#gCrust)" />
                   <path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4" />
                 </g>
                 <g transform="translate(9 0)">
-                  <g className="eye">
-                    <circle cx="24" cy="-34" r="4.6" fill="#3B2A1E" />
-                    <circle cx="42" cy="-34" r="4.6" fill="#3B2A1E" />
-                    <circle cx="25.4" cy="-35.6" r="1.7" fill="#FFFFFF" />
-                    <circle cx="43.4" cy="-35.6" r="1.7" fill="#FFFFFF" />
+                  <g transform="translate(33 -33.12) scale(0.66)" style={{"--bd":"-1.94s"}}>
+                    <g className="bfe">
+                      <ellipse cx="-13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
+                      <ellipse cx="13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
+                      <ellipse cx="-13" cy="0" rx="9" ry="9.5" fill="#FFFFFF" />
+                      <ellipse cx="13" cy="0" rx="9" ry="9.5" fill="#FFFFFF" />
+                      <g className="bfp">
+                        <circle cx="-12" cy="1" r="5.6" fill="#3B2A1E" />
+                        <circle cx="14" cy="1" r="5.6" fill="#3B2A1E" />
+                        <circle cx="-10" cy="-1.4" r="2.1" fill="#FFFFFF" />
+                        <circle cx="16" cy="-1.4" r="2.1" fill="#FFFFFF" />
+                      </g>
+                    </g>
+                    <ellipse cx="-22" cy="14" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                    <ellipse cx="22" cy="14" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85" />
+                    <path className="bfm1" d="M-7 14 Q0 21 7 14" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
+                    <path className="bfm2" d="M-8 12.5 Q0 26 8 12.5 Z" fill="#8A2F3A" />
+                    <ellipse className="bfm3" cx="0" cy="17.5" rx="4" ry="4.8" fill="#3B2A1E" />
                   </g>
-                  <path d="M28 -25 Q33 -20 38 -25" stroke="#3B2A1E" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-                  <ellipse cx="16" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
-                  <ellipse cx="50" cy="-25" rx="5" ry="3" fill="#FF8FA3" opacity=".7" />
                 </g>
                 <g transform="translate(0 -82) rotate(28)">
                   <path d="M0 0 C-3 -12 -7 -30 -8 -48 H7 V-16 C7 -8 4 -3 0 0 Z" fill="url(#gKnife)" />
@@ -1132,288 +582,32 @@ export default function SubjectScreen(props: ScreenProps) {
           </>) : null}
           {v.in_t4 ? (<>
             <div className="ovart">
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"34px","top":"120px","overflow":"visible","--d":"0s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"54px","top":"120px","overflow":"visible","--d":"0.1s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"74px","top":"120px","overflow":"visible","--d":"0.2s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"94px","top":"120px","overflow":"visible","--d":"0.30000000000000004s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"114px","top":"120px","overflow":"visible","--d":"0.4s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"34px","top":"156px","overflow":"visible","--d":"0.5s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"54px","top":"156px","overflow":"visible","--d":"0.6s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"74px","top":"156px","overflow":"visible","--d":"0.7s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"94px","top":"156px","overflow":"visible","--d":"0.7999999999999999s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"114px","top":"156px","overflow":"visible","--d":"0.8999999999999999s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"34px","top":"120px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"54px","top":"120px","overflow":"visible","--d":"0.1s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"74px","top":"120px","overflow":"visible","--d":"0.2s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"94px","top":"120px","overflow":"visible","--d":"0.30000000000000004s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"114px","top":"120px","overflow":"visible","--d":"0.4s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"34px","top":"156px","overflow":"visible","--d":"0.5s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"54px","top":"156px","overflow":"visible","--d":"0.6s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"74px","top":"156px","overflow":"visible","--d":"0.7s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"94px","top":"156px","overflow":"visible","--d":"0.7999999999999999s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"114px","top":"156px","overflow":"visible","--d":"0.8999999999999999s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
             </div>
           </>) : null}
           {v.in_t5 ? (<>
             <div className="ovart">
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"26px","top":"120px","overflow":"visible","--d":"0s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"43px","top":"120px","overflow":"visible","--d":"0.1s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"61px","top":"120px","overflow":"visible","--d":"0.2s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"26px","top":"120px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"43px","top":"120px","overflow":"visible","--d":"0.1s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"61px","top":"120px","overflow":"visible","--d":"0.2s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
               <span aria-hidden="true" style={{"position":"absolute","left":"96px","top":"124px","width":"23px","height":"23px","borderRadius":"50%","background":"linear-gradient(180deg, #5C9BFF, #2F6BF0)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"18px/1 'Jua', sans-serif"}}>
                 {"−"}
               </span>
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"122px","top":"120px","overflow":"visible","--d":"0.30000000000000004s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"122px","top":"120px","overflow":"visible","--d":"0.30000000000000004s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
               <span aria-hidden="true" style={{"position":"absolute","left":"48px","top":"159px","width":"23px","height":"23px","borderRadius":"50%","background":"linear-gradient(180deg, #FFC845, #F2A30F)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"18px/1 'Jua', sans-serif"}}>
                 {"="}
               </span>
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"74px","top":"156px","overflow":"visible","--d":"0.4s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
-              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"100px","top":"156px","overflow":"visible","--d":"0.5s"}}>
-                <ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18" />
-                <path d="M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z" fill="url(#gCrust)" />
-                <path d="M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z" fill="url(#gCrumb)" />
-                <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="5" fill="none" strokeLinecap="round" />
-                <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A" />
-                <ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A" />
-                <g className="eye">
-                  <circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="13" cy="-50" r="5.5" fill="#3B2A1E" />
-                  <circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF" />
-                  <circle cx="14.7" cy="-52" r="2" fill="#FFFFFF" />
-                </g>
-                <path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" strokeWidth="3" fill="none" strokeLinecap="round" />
-                <ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-                <ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7" />
-              </svg>
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"74px","top":"156px","overflow":"visible","--d":"0.4s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="32" height="30" aria-hidden="true" style={{"position":"absolute","left":"100px","top":"156px","overflow":"visible","--d":"0.5s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
             </div>
           </>) : null}
           {v.none ? (<>

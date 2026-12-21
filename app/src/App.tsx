@@ -1,5 +1,6 @@
 import { startTransition, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Stage, useLayout } from './Stage';
+import { RotateHint, useLandscapeLock } from './RotateHint';
 import { preloadScreen, screenFor } from './screens/registry';
 import { AppVals } from './dc/runtime';
 import { currentProfile, loadProgress, loadStore, MAX_PROFILES, profiles, resetAll, selectProfile } from './store';
@@ -17,7 +18,8 @@ const W = ['일', '월', '화', '수', '목', '금', '토'];
 const MATH_ROUTES = /^(Village|Subject|SubjectThink|ProblemOp|ProblemThink|BakeClear|BreadShelf|PuzzleClear)$/;
 
 export default function App() {
-  const { phone, scale, d } = useLayout();
+  const { phone, portrait, scale, d } = useLayout();
+  useLandscapeLock();
   const phoneRef = useRef(phone);
   phoneRef.current = phone;
   const [ready, setReady] = useState(false);
@@ -28,6 +30,7 @@ export default function App() {
   const afterSplash = useRef('Home');
   const leaving = useRef(false);
   const [shown, setShown] = useState(true); // false while the screen is faded out
+  const [fadeMs, setFadeMs] = useState(FADE_MS);
 
   // start screen -> fade out, switch, fade in
   const leaveSplash = useCallback(() => {
@@ -43,10 +46,22 @@ export default function App() {
     }, FADE_MS);
   }, []);
 
+  // the current screen is already blank (the first run's goodbye fades to paper):
+  // hide the stage at once, switch to the real screen, then fade it in, so it shows up only once
+  const enterFromBlank = useCallback((s: string) => {
+    setFadeMs(0);
+    setShown(false);
+    preloadScreen(s, phoneRef.current).catch(() => {}).then(() => {
+      location.hash = '/' + s;
+      setTimeout(() => { setFadeMs(FADE_MS); setShown(true); }, 150);
+    });
+  }, []);
+
   useEffect(() => {
-    // TESTING: on the dev server every reload starts over from the first-run screen.
-    // Automated checks (navigator.webdriver) keep their data. Remove before release.
-    const fresh = import.meta.env.DEV && !navigator.webdriver;
+    // TESTING: every visit (reload, reopening the home-screen app) starts over from the first-run screen,
+    // on the dev server and the deployed site alike. Turning the phone or going full screen does not reload.
+    // Automated checks (navigator.webdriver) keep their data. 출시 전 되돌릴 것 (remove before release).
+    const fresh = !navigator.webdriver;
     if (fresh) history.replaceState(null, '', location.pathname);
     (fresh ? resetAll() : Promise.resolve()).then(loadStore).then(loadProgress).then(() => {
       let target = readHash();
@@ -100,7 +115,7 @@ export default function App() {
 
   // "Village" = the home screen already arrived in the number village (back from the bakery or the tower)
   const isVillage = route === 'Village';
-  const hooks = useMemo(() => hooksFor(isVillage ? 'Home' : route, { go, onProfile: () => setRev((r) => r + 1) }), [route, isVillage, go, ready]); // ready: saved progress is loaded
+  const hooks = useMemo(() => hooksFor(isVillage ? 'Home' : route, { go, enter: enterFromBlank, onProfile: () => setRev((r) => r + 1) }), [route, isVillage, go, enterFromBlank, ready]); // ready: saved progress is loaded
   const Screen = ready ? screenFor(isVillage ? 'Home' : route, phone) : null;
   const init = isVillage ? { sub: 'ma', trip: true, leave: true, arrive: true } : undefined;
   const routeGo = (s: string) => go(s === 'Home' && /^Subject/.test(route) ? 'Village' : s);
@@ -108,7 +123,7 @@ export default function App() {
   return (
     <AppVals.Provider value={vals}>
       <Stage scale={scale} d={d} phone={phone}>
-        <div style={{ opacity: shown ? 1 : 0, transition: `opacity ${FADE_MS}ms ease` }}>
+        <div style={{ opacity: shown ? 1 : 0, transition: `opacity ${fadeMs}ms ease` }}>
         <Suspense fallback={null}>
           {Screen ? <Screen key={route + String(phone) + nonce + (route === 'Home' ? p?.id : '')} go={routeGo} init={init} phone={phone} {...hooks} /> : null}
         </Suspense>
@@ -126,6 +141,7 @@ export default function App() {
           />
         )}
       </Stage>
+      {portrait && <RotateHint />}
     </AppVals.Provider>
   );
 }

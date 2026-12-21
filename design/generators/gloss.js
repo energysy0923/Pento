@@ -13,15 +13,15 @@ const DEFS = `<svg width="0" height="0" style="position: absolute" aria-hidden="
 </defs></svg>`;
 
 // ------------------------------------------------------------------ toast friend (bottom centre at 0,0, about 124 × 118)
+// 2026-12-21: 식빵 얼굴 = 보상 빵 친구 얼굴 (breadgloss.js face, 펜토 눈 C안 0.85배)
+const BG = require('./breadgloss.js');
 const SL = 'M-40 0 V-50 C-56 -54 -58 -84 -36 -90 C-22 -102 22 -102 36 -90 C58 -84 56 -54 40 -50 V0 Z';
 const SLI = 'M-32 -8 V-55 C-45 -58 -47 -79 -30 -83 C-18 -93 18 -93 30 -83 C47 -79 45 -58 32 -55 V-8 Z';
 const toastG = (o = {}) => `<ellipse cx="0" cy="3" rx="46" ry="6" fill="#A0622A" opacity=".18"/>
 <path d="${SL}" fill="url(#gCrust)"/><path d="${SLI}" fill="url(#gCrumb)"/>
 <path d="M-44 -70 C-46 -82 -36 -90 -26 -93" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="5" fill="none" stroke-linecap="round"/>
 <ellipse cx="18" cy="-74" rx="3" ry="2" fill="#F0CC8A"/><ellipse cx="-17" cy="-24" rx="3" ry="2" fill="#F0CC8A"/>
-<g class="eye"><circle cx="-13" cy="-50" r="5.5" fill="#3B2A1E"/><circle cx="13" cy="-50" r="5.5" fill="#3B2A1E"/><circle cx="-11.3" cy="-52" r="2" fill="#FFFFFF"/><circle cx="14.7" cy="-52" r="2" fill="#FFFFFF"/></g>
-${o.wow ? '<ellipse cx="0" cy="-36" rx="4.5" ry="5.5" fill="#8A2F3A"/>' : '<path d="M-6 -40 Q0 -34 6 -40" stroke="#3B2A1E" stroke-width="3" fill="none" stroke-linecap="round"/>'}
-<ellipse cx="-22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7"/><ellipse cx="22" cy="-40" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7"/>`;
+${o.wow ? `<g class="bwow">${BG.face(0, -50)}</g>` : BG.face(0, -50)}`;
 /** a toast as an <svg> box of width w (height follows), placed absolutely at x,y (top-left) */
 const toast = (x, y, w, o = {}) => `<svg class="${o.cls || 'tb'}" viewBox="-62 -110 124 118" width="${w}" height="${Math.round(w * 118 / 124)}" aria-hidden="true" style="position: absolute; left: ${x}px; top: ${y}px; overflow: visible;${o.style || ''}${o.d != null ? ` --d: ${o.d}s;` : ''}">${toastG(o)}</svg>`;
 
@@ -30,9 +30,7 @@ const loafG = () => `<ellipse cx="0" cy="3" rx="70" ry="7" fill="#A0622A" opacit
 <path d="M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-14 -98 14 -98 22 -84 C40 -92 66 -82 66 -52 V0 Z" fill="url(#gCrust)"/>
 <path d="M-58 -58 C-58 -76 -42 -82 -30 -78" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="6" fill="none" stroke-linecap="round"/>
 <path d="M-30 -60 L-22 -50 M0 -64 L8 -54 M30 -60 L38 -50" stroke="#B86A24" stroke-width="4" stroke-linecap="round" opacity=".5"/>
-<g class="eye"><circle cx="-13" cy="-30" r="5.5" fill="#3B2A1E"/><circle cx="13" cy="-30" r="5.5" fill="#3B2A1E"/><circle cx="-11.3" cy="-32" r="2" fill="#FFFFFF"/><circle cx="14.7" cy="-32" r="2" fill="#FFFFFF"/></g>
-<path d="M-6 -20 Q0 -14 6 -20" stroke="#3B2A1E" stroke-width="3" fill="none" stroke-linecap="round"/>
-<ellipse cx="-24" cy="-20" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7"/><ellipse cx="24" cy="-20" rx="6" ry="3.6" fill="#FF8FA3" opacity=".7"/>`;
+${BG.face(0, -30)}`;
 const loaf = (x, y, w) => `<svg class="tb" viewBox="-76 -100 152 108" width="${w}" height="${Math.round(w * 108 / 152)}" aria-hidden="true" style="position: absolute; left: ${x}px; top: ${y}px; overflow: visible">${loafG()}</svg>`;
 
 // ------------------------------------------------------------------ Pento, glossy (viewBox 0 0 120 170), optional chef hat
@@ -84,6 +82,19 @@ const CSS = `
 .gl::before{content:'';position:absolute;left:4%;top:14%;width:14%;height:22%;border-radius:50%;background:#FFFFFF;opacity:.9}
 .bub{animation:bubw 2.4s ease-in-out infinite}
 @keyframes bubw{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media (prefers-reduced-motion: reduce){.tb,.eye,.bub{animation:none}}`;
+.bfe{transform-box:fill-box;transform-origin:center;animation:bfblink 4.2s infinite;animation-delay:var(--bd,0s)}
+@keyframes bfblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bfp{animation:bflook 5s ease-in-out infinite;animation-delay:var(--bd,0s)}
+@keyframes bflook{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-2.5px,0)}46%,62%{transform:translate(2.5px,-1px)}68%,84%{transform:translate(0,1.5px)}90%,100%{transform:translate(0,0)}}
+.bfm1{animation:bfq1 4.6s infinite;animation-delay:var(--bd,0s)}
+.bfm2{opacity:0;animation:bfq2 4.6s infinite;animation-delay:var(--bd,0s)}
+.bfm3{opacity:0;animation:bfq3 4.6s infinite;animation-delay:var(--bd,0s)}
+@keyframes bfq1{0%,55%{opacity:1}57%,86%{opacity:0}88%,100%{opacity:1}}
+@keyframes bfq2{0%,55%{opacity:0}57%,70%{opacity:1}72%,100%{opacity:0}}
+@keyframes bfq3{0%,70%{opacity:0}72%,86%{opacity:1}88%,100%{opacity:0}}
+.bwow .bfm1{animation:none!important;opacity:0}
+.bwow .bfm2{animation:none!important;opacity:1}
+.bwow .bfm3{animation:none!important;opacity:0}
+@media (prefers-reduced-motion: reduce){.tb,.eye,.bub,.bfe,.bfp,.bfm1,.bfm2,.bfm3{animation:none!important}.bfm2,.bfm3{opacity:0}.bfm1{opacity:1}.bwow .bfm1{opacity:0}.bwow .bfm2{opacity:1}}`;
 
-module.exports = { DEFS, toastG, toast, loafG, loaf, pentoG, pento, paperBg, doodle, candy, opBadge, CSS };
+module.exports = { BG, DEFS, toastG, toast, loafG, loaf, pentoG, pento, paperBg, doodle, candy, opBadge, CSS };

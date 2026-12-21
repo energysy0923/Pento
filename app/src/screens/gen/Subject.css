@@ -45,8 +45,27 @@
 .dc-Subject .gl::before{content:'';position:absolute;left:4%;top:14%;width:14%;height:22%;border-radius:50%;background:#FFFFFF;opacity:.9}
 .dc-Subject .bub{animation:Subject__bubw 2.4s ease-in-out infinite}
 @keyframes Subject__bubw{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media (prefers-reduced-motion: reduce){.dc-Subject .tb,.dc-Subject .eye,.dc-Subject .bub{animation:none}
+.dc-Subject .bfe{transform-box:fill-box;transform-origin:center;animation:Subject__bfblink 4.2s infinite;animation-delay:var(--bd,0s)}
+@keyframes Subject__bfblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.dc-Subject .bfp{animation:Subject__bflook 5s ease-in-out infinite;animation-delay:var(--bd,0s)}
+@keyframes Subject__bflook{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-2.5px,0)}46%,62%{transform:translate(2.5px,-1px)}68%,84%{transform:translate(0,1.5px)}90%,100%{transform:translate(0,0)}}
+.dc-Subject .bfm1{animation:Subject__bfq1 4.6s infinite;animation-delay:var(--bd,0s)}
+.dc-Subject .bfm2{opacity:0;animation:Subject__bfq2 4.6s infinite;animation-delay:var(--bd,0s)}
+.dc-Subject .bfm3{opacity:0;animation:Subject__bfq3 4.6s infinite;animation-delay:var(--bd,0s)}
+@keyframes Subject__bfq1{0%,55%{opacity:1}57%,86%{opacity:0}88%,100%{opacity:1}}
+@keyframes Subject__bfq2{0%,55%{opacity:0}57%,70%{opacity:1}72%,100%{opacity:0}}
+@keyframes Subject__bfq3{0%,70%{opacity:0}72%,86%{opacity:1}88%,100%{opacity:0}}
+.dc-Subject .bwow .bfm1{animation:none!important;opacity:0}
+.dc-Subject .bwow .bfm2{animation:none!important;opacity:1}
+.dc-Subject .bwow .bfm3{animation:none!important;opacity:0}
+@media (prefers-reduced-motion: reduce){.dc-Subject .tb,.dc-Subject .eye,.dc-Subject .bub,.dc-Subject .bfe,.dc-Subject .bfp,.dc-Subject .bfm1,.dc-Subject .bfm2,.dc-Subject .bfm3{animation:none!important}
+.dc-Subject .bfm2,.dc-Subject .bfm3{opacity:0}
+.dc-Subject .bfm1{opacity:1}
+.dc-Subject .bwow .bfm1{opacity:0}
+.dc-Subject .bwow .bfm2{opacity:1}
 }
+.dc-Subject .bkb{position:absolute}
+.dc-Subject .bkb::after{content:'';position:absolute;inset:0}
 .dc-Subject a.press,.dc-Subject button.press{cursor:pointer;transition:transform .12s}
 .dc-Subject a.press:active,.dc-Subject button.press:active{transform:translateY(3px)}
 .dc-Subject .glw{opacity:0;transition:opacity .3s}

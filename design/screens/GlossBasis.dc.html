@@ -55,7 +55,20 @@ body{margin:0}
 .gl::before{content:'';position:absolute;left:4%;top:14%;width:14%;height:22%;border-radius:50%;background:#FFFFFF;opacity:.9}
 .bub{animation:bubw 2.4s ease-in-out infinite}
 @keyframes bubw{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media (prefers-reduced-motion: reduce){.tb,.eye,.bub{animation:none}}
+.bfe{transform-box:fill-box;transform-origin:center;animation:bfblink 4.2s infinite;animation-delay:var(--bd,0s)}
+@keyframes bfblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bfp{animation:bflook 5s ease-in-out infinite;animation-delay:var(--bd,0s)}
+@keyframes bflook{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-2.5px,0)}46%,62%{transform:translate(2.5px,-1px)}68%,84%{transform:translate(0,1.5px)}90%,100%{transform:translate(0,0)}}
+.bfm1{animation:bfq1 4.6s infinite;animation-delay:var(--bd,0s)}
+.bfm2{opacity:0;animation:bfq2 4.6s infinite;animation-delay:var(--bd,0s)}
+.bfm3{opacity:0;animation:bfq3 4.6s infinite;animation-delay:var(--bd,0s)}
+@keyframes bfq1{0%,55%{opacity:1}57%,86%{opacity:0}88%,100%{opacity:1}}
+@keyframes bfq2{0%,55%{opacity:0}57%,70%{opacity:1}72%,100%{opacity:0}}
+@keyframes bfq3{0%,70%{opacity:0}72%,86%{opacity:1}88%,100%{opacity:0}}
+.bwow .bfm1{animation:none!important;opacity:0}
+.bwow .bfm2{animation:none!important;opacity:1}
+.bwow .bfm3{animation:none!important;opacity:0}
+@media (prefers-reduced-motion: reduce){.tb,.eye,.bub,.bfe,.bfp,.bfm1,.bfm2,.bfm3{animation:none!important}.bfm2,.bfm3{opacity:0}.bfm1{opacity:1}.bwow .bfm1{opacity:0}.bwow .bfm2{opacity:1}}
 button:active{transform:translateY(5px);box-shadow:none !important}
 </style>
 </helmet>
