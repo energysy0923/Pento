@@ -26,8 +26,9 @@ export type ProblemKit<P> = {
   backRect: (dev: Dev) => number[];
 };
 
-// opening timeline (ms): blurred screen -> 준비 -> 시작! -> clears into the problem
-const INTRO = { ready: 450, go: 1500, clear: 2700, done: 3800 };
+// opening: the screen fades in (ENTER_MS). next problem: the old one dissolves away on top of the new one
+// while the new choices rise in one after another (SWAP_MS, taps wait until it is over)
+const ENTER_MS = 500, SWAP_MS = 450;
 const AUTO_NEXT_MS = 2200, REVEAL_NEXT_MS = 3000, RETRY_SHOW_MS = 1700, RETRY_FADE_MS = 500;
 
 export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { kit: ProblemKit<P> }) {
@@ -45,23 +46,17 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
   const spec = useMemo(() => kit.answer(p), [kit, p]);
   const names = useMemo(() => kit.names(p), [kit, p]);
 
-  // opening: the screen comes in blurred, a big "준비" then "시작!" pops up, then the problem clears into view
-  const [intro, setIntro] = useState<'dim' | 'ready' | 'go' | 'clear' | null>('dim');
-  useEffect(() => {
-    const ts = [
-      setTimeout(() => { setIntro('ready'); say('준비'); }, INTRO.ready),
-      setTimeout(() => { setIntro('go'); say('시작!'); }, INTRO.go),
-      setTimeout(() => setIntro('clear'), INTRO.clear),
-      setTimeout(() => setIntro(null), INTRO.done),
-    ];
-    return () => ts.forEach(clearTimeout);
-  }, []);
+  // opening fade-in, then each new problem swaps in softly; `swap` holds the outgoing picture while it fades
+  const [entering, setEntering] = useState(true);
+  const [swap, setSwap] = useState<{ frame: string; answer: string; n: number } | null>(null);
+  const busy = entering || swap != null;
+  useEffect(() => { const t = setTimeout(() => setEntering(false), ENTER_MS); return () => clearTimeout(t); }, []);
+  useEffect(() => { if (!swap) return; const t = setTimeout(() => setSwap(null), SWAP_MS); return () => clearTimeout(t); }, [swap]);
 
   useEffect(() => {
-    if (intro) return; // read the question once the opening is over
     const t = setTimeout(() => say(kit.say(p)), 450);
     return () => clearTimeout(t);
-  }, [kit, p, intro]);
+  }, [kit, p]);
   useEffect(() => () => speechSynthesis?.cancel(), []);
 
   const frame = useMemo(() => kit.frame(dev, p, idx, set.length, results), [kit, dev, p, idx, set.length, results]);
@@ -70,8 +65,8 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
   const finished = st.res === 'ok' || st.res === 'reveal';
   const last = idx === set.length - 1;
 
-  const instant = spec.helper != null; // 고르자마자 채점 (셈 빵집)
-  const choose = (i: number) => { if (finished) return; if (instant) { if (st.res !== 'no') grade(i); } else setSt({ sel: i, res: null }); };
+  const instant = spec.helper != null; // 고르자마자 채점 (셈 빵집·퍼즐 탑)
+  const choose = (i: number) => { if (finished || busy) return; if (instant) { if (st.res !== 'no') grade(i); } else setSt({ sel: i, res: null }); };
   // to the next problem (or, after the last one, the reward screen)
   const advance = () => {
     if (last) {
@@ -82,6 +77,7 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
       return;
     }
     tries.current = 0;
+    setSwap({ frame, answer, n: idx });
     setSt({ sel: null, res: null });
     setIdx(idx + 1);
   };
@@ -99,6 +95,7 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
   }, [st.res, idx]);
 
   const check = () => {
+    if (busy) return;
     if (finished) { advance(); return; }
     if (st.sel == null || st.res === 'no') return;
     grade(st.sel);
@@ -121,15 +118,19 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
   return (
     <div className={'dc-root gprob ' + scope} style={{ width: W, height: H }} data-answer={spec.answer}>
       <style>{phone ? kit.css.phone : kit.css.pad}</style>
-      <div className={'pintro' + (intro ? ' ' + intro : '')} style={{ position: 'relative', width: W, height: H, overflow: 'hidden', fontFamily: "'Gowun Dodum', sans-serif", color: '#2B3560' }}>
+      <div className={'pintro' + (entering ? ' enter' : '') + (swap ? ' swapin' : '')} style={{ position: 'relative', width: W, height: H, overflow: 'hidden', fontFamily: "'Gowun Dodum', sans-serif", color: '#2B3560' }}>
         <svg className={st.res === 'ok' ? 'cheer' : ''} width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', left: 0, top: 0 }} dangerouslySetInnerHTML={{ __html: frame }} />
         <svg className={st.res === 'ok' ? 'cheer' : leaving ? 'leaving' : ''} width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none' }} dangerouslySetInnerHTML={{ __html: answer }} />
         <a href="#" aria-label="그만하고 돌아가기" className="press gback" onClick={(e) => { e.preventDefault(); go(kit.back); }}
-          style={{ position: 'absolute', left: bx, top: by, width: bs, height: bs, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 ${phone ? 3 : 5}px 0 #F0D7B4` }}>
+          style={{ position: 'absolute', zIndex: 2, left: bx, top: by, width: bs, height: bs, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 ${phone ? 3 : 5}px 0 #F0D7B4` }}>
           <svg width={bs * 0.4} height={bs * 0.4} viewBox="0 0 24 24" fill="none" stroke="#C7A27A" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </a>
         {SOUND && <div role="button" tabIndex={0} aria-label="문제 다시 듣기" className="press" onClick={() => say(kit.say(p))}
           style={{ position: 'absolute', left: qx + (qh - sp) / 2 - 6, top: qy + (qh - sp) / 2 - 6, width: sp + 12, height: sp + 12 }} />}
+        {swap && <div key={'old' + swap.n} className="pswap" aria-hidden="true" style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, pointerEvents: 'none' }}>
+          <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', left: 0, top: 0 }} dangerouslySetInnerHTML={{ __html: swap.frame }} />
+          <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', left: 0, top: 0 }} dangerouslySetInnerHTML={{ __html: swap.answer }} />
+        </div>}
         {A.tiles.map((t, i) => (
           <div key={i} role="button" tabIndex={0} aria-label={names[i]} data-choice={i} className="press" onClick={() => choose(i)}
             style={{ position: 'absolute', left: t.x, top: t.y, width: t.s, height: t.s }} />
@@ -146,13 +147,6 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
           <span style={{ position: 'relative' }}>{label}</span>
         </div>}
       </div>
-      {intro && (
-        <div className={'pstart ' + intro} aria-hidden="true">
-          {intro === 'ready'
-            ? <span key="ready" className="h" style={{ fontSize: phone ? 80 : 150, color: '#FFC845' }}>준비</span>
-            : <span key="go" className="h" style={{ fontSize: phone ? 96 : 180, color: spec.color === '#E8573A' ? '#E8573A' : '#8E7CF0' }}>시작!</span>}
-        </div>
-      )}
     </div>
   );
 }

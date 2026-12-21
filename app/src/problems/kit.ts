@@ -64,8 +64,9 @@ export type AnswerSpec = {
   choices: Drawer[];
   answer: number;    // index of the right choice
   reveal: string;    // shown after the second miss, e.g. "정답은 7이야!"
-  candy?: boolean;
-  helper?: string;   // set: no check button; picking answers at once and the friend + tip sits at the bottom   // coloured candy tiles (numbers); otherwise white tiles (pictures)
+  candy?: boolean;   // coloured candy tiles (numbers); otherwise white tiles (pictures)
+  helper?: string;   // set: no check button; picking answers at once and the friend + tip sits at the bottom
+  hat?: boolean;     // the friend wears a chef hat (셈 빵집); default true
 };
 
 export function answerGeo(dev: Dev, n: number): AnsGeo {
@@ -104,7 +105,7 @@ export function drawAnswer(dev: Dev, o: AnswerSpec, st: AnsState) {
     const no = (st.res === 'no' || st.res === 'reveal') && st.sel === i && i !== o.answer;
     const cls = 'ch' + (st.sel === i && st.res !== 'reveal' ? ' on' : '') + (ok ? ' right' : '') + (no ? ' no' : '') + (st.res === 'ok' && !ok ? ' dim' : '');
     const [f, d] = o.candy ? CANDY[i % 4] : ['#FFFFFF', '#E6DAF2'], rr = ts * 0.26, dz = pad ? 7 : 4;
-    g += `<g class="${cls}"><g class="cg"><rect x="${tx}" y="${ty + dz}" width="${ts}" height="${ts}" rx="${rr}" fill="${d}"/><rect class="cgf" x="${tx}" y="${ty}" width="${ts}" height="${ts}" rx="${rr}" fill="${f}"/>`
+    g += `<g class="${cls}" style="--i: ${i}"><g class="cg"><rect x="${tx}" y="${ty + dz}" width="${ts}" height="${ts}" rx="${rr}" fill="${d}"/><rect class="cgf" x="${tx}" y="${ty}" width="${ts}" height="${ts}" rx="${rr}" fill="${f}"/>`
       + `<rect x="${r(tx + ts * 0.12)}" y="${r(ty + ts * 0.07)}" width="${r(ts * 0.76)}" height="${r(ts * 0.34)}" rx="${r(ts * 0.17)}" fill="#FFFFFF" opacity="${o.candy ? 0.3 : 0.9}"/><circle cx="${r(tx + ts * 0.22)}" cy="${r(ty + ts * 0.18)}" r="${r(ts * 0.05)}" fill="#FFFFFF" opacity=".9"/>`
       + `<rect class="ring" x="${tx - (pad ? 5 : 3)}" y="${ty - (pad ? 5 : 3)}" width="${ts + (pad ? 10 : 6)}" height="${ts + dz + (pad ? 10 : 6)}" rx="${rr + 5}" fill="none" stroke="${ok ? '#3DBE4A' : '#FFB81F'}" stroke-width="${pad ? 5 : 3.5}"/>`
       + `${o.candy ? `<g class="cshade" opacity=".25" transform="translate(0 ${pad ? 3 : 2})">${draw(tx + ts / 2, ty + ts / 2, ts).replace(/fill="[^"]*"/, `fill="${d}"`)}</g>` : ''}${draw(tx + ts / 2, ty + ts / 2, ts)}</g></g>`;
@@ -113,7 +114,7 @@ export function drawAnswer(dev: Dev, o: AnswerSpec, st: AnsState) {
   if (o.helper != null) {
     const pw = pad ? 84 : 40, ph = pw * 170 / 120;
     const tip = st.res === 'ok' ? '잘했어!' : st.res === 'no' ? '괜찮아, 다시 해 보자!' : st.res === 'reveal' ? '다음엔 맞힐 수 있어!' : o.helper;
-    g += helper(pad, x + (pad ? 28 : 14), y + h - ph - (pad ? 22 : 10), pw, tip, x + w - (pad ? 4 : 2), true, (ph - (pad ? 66 : 38)) / 2, true);
+    g += helper(pad, x + (pad ? 28 : 14), y + h - ph - (pad ? 22 : 10), pw, tip, x + w - (pad ? 4 : 2), o.hat !== false, (ph - (pad ? 66 : 38)) / 2, true);
   }
   // feedback banners
   const bcx = x + w / 2, bcy = y + h * (pad ? 0.36 : 0.32), bh = pad ? 86 : 50;

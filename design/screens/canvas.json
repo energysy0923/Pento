@@ -15,7 +15,7 @@
       "h": 820,
       "is_interactive": true,
       "page": "gloss",
-      "title": "보상 · 레벨 통과 (오븐에서 새 빵 친구)",
+      "title": "보상 · 레벨 통과 ③ 오븐을 누르면 새 빵 친구 짠!",
       "w": 1180,
       "x": 0,
       "y": 18100
@@ -182,7 +182,7 @@
       "h": 390,
       "is_interactive": true,
       "page": "gloss",
-      "title": "휴대폰 가로 · 보상 · 레벨 통과",
+      "title": "휴대폰 가로 · 보상 · 레벨 통과 ③ 새 빵 친구 짠!",
       "w": 844,
       "x": 1260,
       "y": 18100
@@ -489,6 +489,130 @@
       "w": 1180,
       "x": 0,
       "y": 14340
+    },
+    "BreadsGloss.dc.html": {
+      "h": 820,
+      "page": "gloss",
+      "title": "보상 · 빵 친구 30 광택 (앱에 반영됨)",
+      "w": 1180,
+      "x": 2184,
+      "y": 19040
+    },
+    "BreadsGlossZoom.dc.html": {
+      "h": 1280,
+      "page": "gloss",
+      "title": "보상 · 빵 친구 30 크게 보기 (펜토 눈·움직임)",
+      "w": 1500,
+      "x": 4704,
+      "y": 19040
+    },
+    "ProblemOpBreadDonut.dc.html": {
+      "h": 820,
+      "is_interactive": true,
+      "page": "gloss",
+      "title": "문제 화면 · 고른 빵으로 풀기 (수 세기 · 도넛)",
+      "w": 1180,
+      "x": 2184,
+      "y": 15280
+    },
+    "PhoneProblemOpBreadDonut.dc.html": {
+      "h": 390,
+      "is_interactive": true,
+      "page": "gloss",
+      "title": "휴대폰 가로 · 문제 화면 · 고른 빵으로 풀기 (수 세기 · 도넛)",
+      "w": 844,
+      "x": 3444,
+      "y": 15280
+    },
+    "ProblemOpBreadCupcake.dc.html": {
+      "h": 820,
+      "is_interactive": true,
+      "page": "gloss",
+      "title": "문제 화면 · 고른 빵으로 풀기 (가르기 모으기 접시 · 컵케이크)",
+      "w": 1180,
+      "x": 2184,
+      "y": 16220
+    },
+    "PhoneProblemOpBreadCupcake.dc.html": {
+      "h": 390,
+      "is_interactive": true,
+      "page": "gloss",
+      "title": "휴대폰 가로 · 문제 화면 · 고른 빵으로 풀기 (가르기 모으기 · 컵케이크)",
+      "w": 844,
+      "x": 3444,
+      "y": 16220
+    },
+    "ProblemOpBreadCroissant.dc.html": {
+      "h": 820,
+      "is_interactive": true,
+      "page": "gloss",
+      "title": "문제 화면 · 고른 빵으로 풀기 (10으로 셈 10 − 몇 · 크루아상)",
+      "w": 1180,
+      "x": 2184,
+      "y": 17160
+    },
+    "PhoneProblemOpBreadCroissant.dc.html": {
+      "h": 390,
+      "is_interactive": true,
+      "page": "gloss",
+      "title": "휴대폰 가로 · 문제 화면 · 고른 빵으로 풀기 (10 − 몇 · 크루아상)",
+      "w": 844,
+      "x": 3444,
+      "y": 17160
+    },
+    "BreadShelfPick.dc.html": {
+      "h": 820,
+      "is_interactive": true,
+      "page": "gloss",
+      "title": "보상 · 진열장에서 '이 빵으로 문제 풀기'를 누른 뒤",
+      "w": 1180,
+      "x": 2184,
+      "y": 18100
+    },
+    "PhoneBreadShelfPick.dc.html": {
+      "h": 390,
+      "is_interactive": true,
+      "page": "gloss",
+      "title": "휴대폰 가로 · 보상 · 진열장에서 빵 고른 뒤",
+      "w": 844,
+      "x": 3444,
+      "y": 18100
+    },
+    "BakeClearBake.dc.html": {
+      "h": 820,
+      "is_interactive": true,
+      "page": "gloss",
+      "title": "보상 · 레벨 통과 ① 굽는 중 (어떤 친구가 나올까?)",
+      "w": 1180,
+      "x": 4704,
+      "y": 17160
+    },
+    "PhoneBakeClearBake.dc.html": {
+      "h": 390,
+      "is_interactive": true,
+      "page": "gloss",
+      "title": "휴대폰 가로 · 보상 · 레벨 통과 ① 굽는 중",
+      "w": 844,
+      "x": 5964,
+      "y": 17160
+    },
+    "BakeClearTap.dc.html": {
+      "h": 820,
+      "is_interactive": true,
+      "page": "gloss",
+      "title": "보상 · 레벨 통과 ② 땡! 오븐을 눌러 봐",
+      "w": 1180,
+      "x": 4704,
+      "y": 18100
+    },
+    "PhoneBakeClearTap.dc.html": {
+      "h": 390,
+      "is_interactive": true,
+      "page": "gloss",
+      "title": "휴대폰 가로 · 보상 · 레벨 통과 ② 땡! 오븐을 눌러 봐",
+      "w": 844,
+      "x": 5964,
+      "y": 18100
     }
   },
   "createdOnFiles": {
@@ -561,12 +685,26 @@
     "PhoneSubjectThink.dc.html",
     "ProblemOp.dc.html",
     "PhoneProblemOp.dc.html",
+    "ProblemOpBreadDonut.dc.html",
+    "PhoneProblemOpBreadDonut.dc.html",
+    "ProblemOpBreadCupcake.dc.html",
+    "PhoneProblemOpBreadCupcake.dc.html",
+    "ProblemOpBreadCroissant.dc.html",
+    "PhoneProblemOpBreadCroissant.dc.html",
+    "BreadShelfPick.dc.html",
+    "PhoneBreadShelfPick.dc.html",
     "ProblemThink.dc.html",
     "PhoneProblemThink.dc.html",
+    "BakeClearBake.dc.html",
+    "PhoneBakeClearBake.dc.html",
+    "BakeClearTap.dc.html",
+    "PhoneBakeClearTap.dc.html",
     "BakeClear.dc.html",
     "PhoneBakeClear.dc.html",
     "BreadShelf.dc.html",
     "PhoneBreadShelf.dc.html",
+    "BreadsGloss.dc.html",
+    "BreadsGlossZoom.dc.html",
     "PuzzleClear.dc.html",
     "PhonePuzzleClear.dc.html",
     "NumberVillageClean.dc.html",

@@ -4,10 +4,19 @@ import { SOUND } from '../speech';
 import * as TO from './art/toast';
 import { ansRect, card, DARK, esc, numText, r, speaker, textW, type AnswerSpec, type Dev, type Result } from './kit';
 import { jo, SHORT, type OpProblem, type Pic, type Seg } from './op';
+import { breadAt, breadFit, breadOutline, BREADS } from '../rewards/breads';
 export { textW };
 
 const outline = (x: number, y: number, s: number) =>
   `<path transform="translate(${r(x)} ${r(y)}) scale(${r(s * 1000) / 1000})" d="${TO.SL}" fill="#FFFFFF" fill-opacity=".92" stroke="#C98A4E" stroke-width="${r(3.6 / s)}" stroke-dasharray="${r(8 / s)} ${r(6 / s)}"/>`;
+/** the thing being counted: 식빵, or the bread friend picked on the shelf (2026-12-21 고른 빵으로 문제 풀기).
+ *  Breads are ~100 wide like the slice, so the same scale keeps rows and plates the same size.
+ *  In problems they move less (.pbq: no looking around, the mouth stays a smile) and all smile wide when the answer is right. */
+let BK = 'sik', BN = 0, USED = false;
+// (each bread is fitted to the slice size: breadFit)
+const bread = (x: number, y: number, s: number) => BK === 'sik' ? TO.slice(x, y, s)
+  : (USED = true, `<g class="tb pbq" style="animation-delay: -${((BN++ * 0.53) % 2.4).toFixed(2)}s">${breadAt(x, y, s * breadFit(BK), BK)}</g>`);
+const unitOut = (x: number, y: number, s: number) => BK === 'sik' ? outline(x, y, s) : (USED = true, breadOutline(x, y, s * breadFit(BK), BK));
 /** a bread slice with text on its face instead of a face */
 const numSlice = (x: number, y: number, s: number, t: string, color = DARK) => {
   const fs = t.length <= 2 ? 46 : t.length === 3 ? 36 : 28;
@@ -70,18 +79,19 @@ export const pill = (x: number, y: number, w: number, h: number, a: string, d: s
 
 export function drawFrame(dev: Dev, p: OpProblem, idx: number, total: number, results: Result[]) {
   const P = geo(dev), pad = P.pad, W = P.W, H = P.H;
+  BK = p.bread && BREADS[p.bread] ? p.bread : 'sik';
   // the bakery room (brick wall, caramel striped awning), the same as the 셈 빵집 subject screen
   let g = bakeryBg(W, H, pad, dev) + stripeAwning(W, pad, dev);
   // title sign
   const [sx, sy, sw, sh, sfs] = P.sign;
   const title = `${SHORT[p.unit]} · 레벨 ${p.level + 1}`;
-  g += pill(sx, sy, sw, sh, '#FF8A68', '#D9502F') + `<g transform="translate(${sx + sh * 0.6} ${sy + sh * 0.86}) scale(${sh / 140})">${TO.slice(0, 0, 1)}</g><text x="${sx + sh * 1.1 + (sw - sh * 1.1) / 2}" y="${sy + sh * 0.68}" text-anchor="middle" font-size="${r(Math.min(sfs, (sfs * (sw - sh * 1.3)) / (textW(title, sfs) * 0.86)))}" fill="#FFFFFF" class="h">${title}</text>`;
+  g += pill(sx, sy, sw, sh, '#FF8A68', '#D9502F') + `<g transform="translate(${sx + sh * 0.6} ${sy + sh * 0.86}) scale(${sh / 140})">${BK === 'sik' ? TO.slice(0, 0, 1) : `<g class="pbq">${breadAt(0, 0, 1.12, BK)}</g>`}</g><text x="${sx + sh * 1.1 + (sw - sh * 1.1) / 2}" y="${sy + sh * 0.68}" text-anchor="middle" font-size="${r(Math.min(sfs, (sfs * (sw - sh * 1.3)) / (textW(title, sfs) * 0.86)))}" fill="#FFFFFF" class="h">${title}</text>`;
   // progress: a baked slice for each solved problem, the current one bounces, dashed for the rest
   { const [px, py, ps, pk] = P.prog;
     for (let i = 0; i < total; i++) { const x = px + i * ps;
-      if (results[i]) g += `<g class="still">${TO.slice(x, py, pk)}</g>`;
-      else if (i === idx) g += `<circle class="halo" cx="${x}" cy="${py - 40 * pk * 1.2}" r="${62 * pk}" fill="#FFE14D" style="filter: blur(${pad ? 6 : 4}px)"/><g class="cur"><g class="still">${TO.slice(x, py, pk * 1.18)}</g></g>`;
-      else g += outline(x, py, pk);
+      if (results[i]) g += `<g class="still">${bread(x, py, pk)}</g>`;
+      else if (i === idx) g += `<circle class="halo" cx="${x}" cy="${py - 40 * pk * 1.2}" r="${62 * pk}" fill="#FFE14D" style="filter: blur(${pad ? 6 : 4}px)"/><g class="cur"><g class="still">${bread(x, py, pk * 1.18)}</g></g>`;
+      else g += unitOut(x, py, pk);
     }
     g += `<text x="${px + 10 * ps - ps * 0.3}" y="${py - (pad ? 8 : 4)}" font-size="${pad ? 22 : 14}" class="h" fill="#9A5F2C">${idx + 1} / ${total}</text>`; }
   // question card
@@ -90,6 +100,7 @@ export function drawFrame(dev: Dev, p: OpProblem, idx: number, total: number, re
     const plain = p.q.map((x) => (typeof x === 'string' ? x : String(x.n))).join('');
     const lead = SOUND ? qh : qh * 0.35, maxW = qw - lead - 30, fs = Math.min(P.qfs, (P.qfs * maxW) / Math.max(1, textW(plain, P.qfs)));
     g += `<text x="${qx + lead + (pad ? 14 : 8)}" y="${qy + qh / 2 + fs * 0.36}" font-size="${r(fs)}" class="h" fill="${DARK}">${segs(p.q)}</text>`; }
+  USED = false; // the 오늘의 빵 tag only when the picture really counts the picked bread
   g += drawPicture(P, p);
   return g;
 }
@@ -109,11 +120,24 @@ function drawPicture(P: Geo, p: OpProblem) {
   const C = { x, y, w, h, k, pad, cy, ct, cf, base: cy + ct * 0.55, top: y + ah + (pad ? 16 : 6) };
   const pic = p.pic;
   if (pic.t === 'plates') g += backWall(C) + plates(C, pic);
-  else if (pic.t === 'blocks') g += blocks(C, pic.n);
-  else if (pic.t === 'line') g += line(C, pic.seq);
-  else g += cards(C, pic);
+  // 상자·쟁반은 선반 아래에서만 쌓음
+  else if (pic.t === 'blocks') g += backWall(C, 'store') + blocks({ ...C, top: shelfY(C) + 9 * C.k + (pad ? 22 : 12) }, pic.n);
+  else if (pic.t === 'line') g += backWall(C, 'bunting') + line(C, pic.seq);
+  else if (pic.t === 'jump') g += backWall(C, 'bunting') + jump(C, pic);
+  else if (pic.t === 'tenframe') g += backWall(C, 'store') + tenframe(C, pic);
+  else if (pic.t === 'bond') g += backWall(C, 'menu') + bond(C, pic);
+  else g += backWall(C, 'menu') + cards(C, pic);
   // (친구와 말풍선은 오른쪽 답 칸 아래로 옮김, 2026-12-19)
+  if (USED) g += todayTag(C, BREADS[BK].name);
   return g;
+}
+/** '오늘의 빵 · 도넛' 이름표: 진열대 아래, 그림판 맨 아래 가운데 (고른 빵일 때만) */
+function todayTag(C: { x: number; y: number; w: number; h: number; pad: boolean; cy: number; ct: number; cf: number }, name: string) {
+  const fs = C.pad ? 18 : 11, a = '오늘의 빵 · ', ic = fs * 1.7, tw = ic + textW(a + name, fs) + fs * 1.6, th = fs * 2;
+  const cy = (C.cy + C.ct + C.cf + C.y + C.h) / 2, x0 = C.x + C.w / 2 - tw / 2;
+  return `<rect x="${r(x0)}" y="${r(cy - th / 2)}" width="${r(tw)}" height="${r(th)}" rx="${r(th / 2)}" fill="#FFFFFF" stroke="#F2C9A0" stroke-width="${C.pad ? 2 : 1.4}"/>`
+    + `<g class="pbq">${breadAt(x0 + fs * 0.5 + ic / 2, cy + ic * 0.42, ic / 105, BK)}</g>`
+    + `<text x="${r(x0 + fs * 0.8 + ic)}" y="${r(cy + fs * 0.36)}" font-size="${fs}" class="h" fill="#9A5F2C">${esc(a)}<tspan fill="#E8573A">${esc(name)}</tspan></text>`;
 }
 type Ctx = { x: number; y: number; w: number; h: number; k: number; pad: boolean; cy: number; ct: number; cf: number; base: number; top: number };
 
@@ -130,25 +154,60 @@ const badge = (cx: number, cy: number, k: number, _pad: boolean, sym: string) =>
 const plateAt = (C: Ctx, pcx: number, rx: number) =>
   `<g transform="translate(${r(pcx)} ${r(C.base)})"><ellipse cx="0" cy="${r(5 * C.k)}" rx="${r(rx)}" ry="${r(14 * C.k)}" fill="#D6CFE4"/><ellipse cx="0" cy="0" rx="${r(rx)}" ry="${r(14 * C.k)}" fill="#FFFFFF"/><ellipse cx="0" cy="1" rx="${r(rx * 0.72)}" ry="${r(9 * C.k)}" fill="#F3EFF8"/></g>`;
 
-/** 그림판 위쪽: 빵집 뒷벽 선반(소품은 연하게) + 매달린 조명 두 개 (2026-12-19) */
-function backWall(C: Ctx) {
-  const { x, y, w, h, k } = C, sy = y + h * 0.27, pt = 9 * k;
+/** 그림판 위쪽 꾸밈(연하게): 매달린 조명 두 개 + 문제 종류마다 다른 뒷벽 (2026-12-19 접시, 2026-12-21 묶음·순서·카드)
+ *  - 'shelf'   접시 문제: 선반 위 밀가루·잼·밀대·바게트
+ *  - 'store'   묶음(상자·쟁반): 선반 위 밀가루 포대·달걀 바구니·우유병·설탕 통 (상자·쟁반은 세는 물건이라 벽에 두지 않음)
+ *  - 'bunting' 수의 순서: 선반 대신 가랜드(식빵·하트·동그라미, 숫자 없음) + 벽시계·화분
+ *  - 'menu'    큰 수 카드: 선반 양 끝에만 케이크 받침·거품기 컵·쿠키 병·잼 (가운데는 '모두 ○개' 글자 자리) */
+type Wall = 'shelf' | 'store' | 'bunting' | 'menu';
+const shelfY = (C: Ctx) => C.y + C.h * 0.27;
+function backWall(C: Ctx, kind: Wall = 'shelf') {
+  const { x, y, w, h, k } = C, sy = shelfY(C), pt = 9 * k;
   let g = '';
   // 조명 빛(가장 뒤)
   const lamps: [number, string, string][] = [[0.27, '#7CD3B4', '#4FB08F'], [0.73, '#FFC845', '#E3A21A']];
   const ly = y + h * (C.pad ? 0.11 : 0.12);
   g += `<defs><linearGradient id="lb${C.pad ? 'p' : 'm'}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/></linearGradient></defs>`;
   lamps.forEach(([fx]) => { const cx = x + w * fx; g += `<path d="M${r(cx - 20 * k)} ${r(ly + 4 * k)} L${r(cx + 20 * k)} ${r(ly + 4 * k)} L${r(cx + 110 * k)} ${r(C.base)} L${r(cx - 110 * k)} ${r(C.base)} Z" fill="url(#lb${C.pad ? 'p' : 'm'})"/>`; });
+  const item = (cx: number, body: string, yy = sy) => `<g transform="translate(${r(cx)} ${r(yy)}) scale(${k})">${body}</g>`;
+  if (kind === 'bunting') {
+    const x0 = x + 26 * k, x1 = x + w - 26 * k, top = y + h * 0.2, sag = 26 * k, n = 9, cols = ['#FFB3C2', '#FFD36B', '#9FE0C8', '#F6C48E'];
+    g += `<g opacity=".72"><path d="M${r(x0)} ${r(top)} Q${r((x0 + x1) / 2)} ${r(top + sag * 2)} ${r(x1)} ${r(top)}" stroke="#C4884E" stroke-width="${r(Math.max(1.5, 2.5 * k))}" fill="none"/>`;
+    for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, fx = x0 + (x1 - x0) * t, fy = top + sag * 4 * t * (1 - t);
+      g += `<g transform="translate(${r(fx)} ${r(fy)}) scale(${k})"><path d="M-15 0 H15 L0 30 Z" fill="${cols[i % 4]}"/>`
+        + (i % 3 === 0 ? '<path d="M-6 9 C-6 4 6 4 6 9 V16 H-6 Z" fill="#FFFFFF" opacity=".85"/>'
+          : i % 3 === 1 ? '<path d="M0 17 C-8 11 -6 5 -2.5 5 C-1 5 0 6.5 0 7.5 C0 6.5 1 5 2.5 5 C6 5 8 11 0 17 Z" fill="#FFFFFF" opacity=".85"/>'
+          : '<circle cy="10" r="4" fill="#FFFFFF" opacity=".85"/>') + '</g>'; }
+    // 양쪽 벽: 왼쪽 벽시계(바늘만, 숫자 없음), 오른쪽 작은 화분
+    g += item(x + w * 0.08, '<circle cy="-24" r="17" fill="#FFFFFF" stroke="#E0A86C" stroke-width="5"/><path d="M0 -24 V-34 M0 -24 L7 -20" stroke="#C4884E" stroke-width="3" stroke-linecap="round"/>', y + h * 0.46);
+    g += item(x + w * 0.92, '<path d="M-12 -18 H12 L9 0 H-9 Z" fill="#F2A27A"/><path d="M0 -18 C-2 -30 -12 -34 -14 -40 C-4 -40 2 -32 0 -18 C2 -30 10 -36 14 -38 C12 -28 6 -22 0 -18" fill="#7CD3B4"/>', y + h * 0.46);
+    g += '</g>';
+  } else {
   // 선반
   g += `<g opacity=".7"><rect x="${r(x + 26 * k)}" y="${r(sy)}" width="${r(w - 52 * k)}" height="${r(pt)}" rx="${r(3 * k)}" fill="#E0A86C"/><rect x="${r(x + 26 * k)}" y="${r(sy + pt)}" width="${r(w - 52 * k)}" height="${r(4 * k)}" fill="#C4884E"/>`;
   [0.12, 0.88].forEach((fx) => { const bx = x + w * fx; g += `<path d="M${r(bx - 3 * k)} ${r(sy + pt)} H${r(bx + 3 * k)} V${r(sy + pt + 18 * k)} L${r(bx - 3 * k)} ${r(sy + pt + 10 * k)} Z" fill="#C4884E"/>`; });
+  const flour = '<path d="M-20 0 C-24 -18 -20 -34 -14 -40 H14 C20 -34 24 -18 20 0 Z" fill="#F6EEDF"/><path d="M-14 -40 C-8 -46 8 -46 14 -40" stroke="#D9B98C" stroke-width="3" fill="none"/><path d="M-8 -22 C-4 -28 4 -28 8 -22 M0 -30 V-10" stroke="#E0B66A" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+  if (kind === 'store') {
+    // 창고 선반: 밀가루 포대 둘, 달걀 바구니, 우유병, 설탕 통
+    g += item(x + w * 0.08, flour) + item(x + w * 0.17, '<g transform="scale(.8)">' + flour + '</g>');
+    g += item(x + w * 0.42, '<ellipse cx="-9" cy="-14" rx="8" ry="10" fill="#FFF6E6"/><ellipse cx="7" cy="-15" rx="8" ry="10" fill="#FBEBD2"/><ellipse cx="-1" cy="-19" rx="7" ry="9" fill="#FFFDF7"/><path d="M-20 -12 H20 L16 0 H-16 Z" fill="#D9A066"/><path d="M-18 -6 H18" stroke="#B87D45" stroke-width="2"/>');
+    g += item(x + w * 0.6, '<rect x="-9" y="-30" width="18" height="30" rx="6" fill="#FFFFFF"/><rect x="-6" y="-38" width="12" height="9" rx="3" fill="#9FC8FF"/><rect x="-9" y="-18" width="18" height="8" fill="#BFDDFF"/>');
+    g += item(x + w * 0.88, '<rect x="-16" y="-28" width="32" height="28" rx="7" fill="#FFE3EA"/><rect x="-18" y="-33" width="36" height="8" rx="4" fill="#F7A9BC"/><rect x="-9" y="-19" width="18" height="9" rx="4" fill="#FFFFFF" opacity=".85"/>');
+  } else if (kind === 'menu') {
+    // 양 끝에만: 케이크 받침, 거품기 컵 | 쿠키 병, 잼
+    g += item(x + w * 0.09, '<path d="M-20 -2 H20 M0 -2 V-10 M-16 -10 H16" stroke="#E0A86C" stroke-width="3" stroke-linecap="round"/><path d="M-13 -10 V-24 C-13 -32 13 -32 13 -24 V-10 Z" fill="#FFD9E2"/><path d="M-13 -22 C-8 -18 -4 -24 0 -20 C4 -24 8 -18 13 -22" stroke="#FFFFFF" stroke-width="3" fill="none"/><circle cy="-33" r="4" fill="#FF7E8E"/>');
+    g += item(x + w * 0.2, '<rect x="-10" y="-20" width="20" height="20" rx="5" fill="#9FE0C8"/><path d="M-4 -20 L-8 -40 M3 -20 L6 -42" stroke="#C8CDD6" stroke-width="3" stroke-linecap="round"/><ellipse cx="-8" cy="-46" rx="5" ry="8" fill="none" stroke="#C8CDD6" stroke-width="2.5"/><rect x="4" y="-52" width="5" height="14" rx="2.5" fill="#E2A55C"/>');
+    g += item(x + w * 0.8, '<rect x="-15" y="-30" width="30" height="30" rx="9" fill="#FFFFFF" opacity=".9"/><rect x="-11" y="-36" width="22" height="8" rx="4" fill="#E39A55"/><circle cx="-5" cy="-12" r="5" fill="#E9B27A"/><circle cx="5" cy="-18" r="5" fill="#D9955A"/><circle cx="6" cy="-7" r="4" fill="#E9B27A"/>');
+    g += item(x + w * 0.91, '<rect x="-9" y="-26" width="18" height="26" rx="5" fill="#FFD36B"/><rect x="-10" y="-31" width="20" height="7" rx="2" fill="#E39A55"/>');
+  } else {
   // 소품: 밀가루 포대, 잼 병 둘, 밀대, 바게트 바구니
-  const item = (cx: number, body: string) => `<g transform="translate(${r(cx)} ${r(sy)}) scale(${k})">${body}</g>`;
-  g += item(x + w * 0.09, '<path d="M-20 0 C-24 -18 -20 -34 -14 -40 H14 C20 -34 24 -18 20 0 Z" fill="#F6EEDF"/><path d="M-14 -40 C-8 -46 8 -46 14 -40" stroke="#D9B98C" stroke-width="3" fill="none"/><path d="M-8 -22 C-4 -28 4 -28 8 -22 M0 -30 V-10" stroke="#E0B66A" stroke-width="2.5" fill="none" stroke-linecap="round"/>');
+  g += item(x + w * 0.09, flour);
   g += item(x + w * 0.4, '<rect x="-30" y="-26" width="18" height="26" rx="5" fill="#FFB3C2"/><rect x="-31" y="-31" width="20" height="7" rx="2" fill="#E39A55"/><rect x="-6" y="-20" width="16" height="20" rx="5" fill="#FFD36B"/><rect x="-7" y="-25" width="18" height="6" rx="2" fill="#E39A55"/>');
   g += item(x + w * 0.58, '<rect x="-26" y="-10" width="40" height="10" rx="5" fill="#EBC48F"/><rect x="-36" y="-7" width="12" height="4" rx="2" fill="#C98A4E"/><rect x="12" y="-7" width="12" height="4" rx="2" fill="#C98A4E"/>');
   g += item(x + w * 0.9, '<path d="M-10 -14 L4 -52" stroke="#E2A55C" stroke-width="10" stroke-linecap="round"/><path d="M6 -14 L16 -48" stroke="#EDB872" stroke-width="10" stroke-linecap="round"/><path d="M-22 -18 H22 L18 0 H-18 Z" fill="#C98A4E"/><path d="M-20 -11 H20" stroke="#A86F3A" stroke-width="2"/>');
+  }
   g += '</g>';
+  }
   // 조명(선반 앞)
   lamps.forEach(([fx, a, d]) => { const cx = x + w * fx; g += `<path d="M${r(cx)} ${y} V${r(ly - 16 * k)}" stroke="#8C6A4A" stroke-width="${r(Math.max(1.5, 2.5 * k))}"/><path d="M${r(cx - 24 * k)} ${r(ly + 2 * k)} C${r(cx - 24 * k)} ${r(ly - 20 * k)} ${r(cx + 24 * k)} ${r(ly - 20 * k)} ${r(cx + 24 * k)} ${r(ly + 2 * k)} Z" fill="${a}"/><path d="M${r(cx - 24 * k)} ${r(ly + 2 * k)} H${r(cx + 24 * k)}" stroke="${d}" stroke-width="${r(3 * k)}" stroke-linecap="round"/><ellipse cx="${r(cx)}" cy="${r(ly + 5 * k)}" rx="${r(8 * k)}" ry="${r(5 * k)}" fill="#FFF4C8"/>`; });
   return g;
@@ -171,7 +230,7 @@ function plates(C: Ctx, pic: Extract<Pic, { t: 'plates' }>) {
     g += plateAt(C, pcx, rx);
     if (unknown) {
       const qs = 0.62 * C.k * 1.3;
-      pics += outline(pcx, C.base + 2 * C.k, qs) + `<text x="${r(pcx)}" y="${r(C.base - 40 * qs)}" text-anchor="middle" font-size="${r(64 * qs)}" class="h qm" fill="#FF5FA0">?</text>`;
+      pics += unitOut(pcx, C.base + 2 * C.k, qs) + `<text x="${r(pcx)}" y="${r(C.base - (BK === 'sik' ? 40 : 28) * qs)}" text-anchor="middle" font-size="${r(64 * qs)}" class="h qm" fill="#FF5FA0">?</text>`;
     } else {
       const eatenFrom = pic.eaten != null ? n - pic.eaten : n;
       const rows = n <= 5 ? [n] : [Math.ceil(n / 2), Math.floor(n / 2)];
@@ -180,7 +239,7 @@ function plates(C: Ctx, pic: Extract<Pic, { t: 'plates' }>) {
         const back = rows.length === 2 && ri === 0, yy = C.base + 2 * C.k - (back ? 30 * C.k : 0), ss = back ? s * 0.9 : s;
         for (let i = 0; i < cnt; i++, idx++) {
           const bx = pcx + (i - (cnt - 1) / 2) * sp + (rows.length === 2 && rows[0] === rows[1] ? (back ? sp * 0.25 : -sp * 0.25) : 0);
-          pics += idx >= eatenFrom ? outline(bx, yy, ss) : TO.slice(bx, yy, ss);
+          pics += idx >= eatenFrom ? unitOut(bx, yy, ss) : bread(bx, yy, ss);
         }
       });
     }
@@ -190,6 +249,7 @@ function plates(C: Ctx, pic: Extract<Pic, { t: 'plates' }>) {
   g += `<g class="pic">${pics}</g>`;
   // + 표시는 진열대 앞 이름표 줄 가운데: '7개 + 9개' (2026-12-19)
   if (pic.sym && G === 2) g += badge((centers[0] + centers[1]) / 2, C.cy + C.ct + C.cf / 2 - 2 * C.k, C.k * 0.82, C.pad, pic.sym);
+  if (pic.total != null) g += topText(C, `모두 ${pic.total}개`);
   if (pic.eaten) {
     const t = `${pic.eaten}개 먹었어요`;
     g += `<text x="${r(centers[0])}" y="${r(C.y + C.h * 0.27 + (C.pad ? 44 : 24))}" text-anchor="middle" font-size="${C.pad ? 24 : 14}" class="h" fill="#2F6BF0">${t}</text>`;
@@ -211,7 +271,7 @@ function blocks(C: Ctx, n: number) {
     for (let i = 0; i < c; i++) {
       const col = i % cols, row = Math.floor(i / cols);
       const cx = gx + (col - (cols - 1) / 2) * W, by = C.base - (rows - 1 - row) * Hh;
-      if (kind === 'one') pics += TO.slice(cx, by, 0.34 * k * sc);
+      if (kind === 'one') pics += bread(cx, by, 0.34 * k * sc);
       else if (kind === 'tray') pics += tray(cx, by, W * 0.94, Hh * 0.9);
       else pics += crate(cx, by, W * 0.92, Hh * 0.92, k);
     }
@@ -257,6 +317,88 @@ function cards(C: Ctx, pic: Extract<Pic, { t: 'cards' }>) {
     const t = `모두 ${pic.total}개`;
     g += `<text x="${r(C.x + C.w / 2)}" y="${r(C.top + (C.pad ? 30 : 16))}" text-anchor="middle" font-size="${C.pad ? 30 : 17}" class="h" fill="${DARK}">${t}</text>`;
   }
+  return g + `<g class="pic">${pics}</g>`;
+}
+
+/** 그림판 위쪽 가운데 큰 글씨 ('모두 10개') — 흰 알약 위에 */
+function topText(C: Ctx, t: string) {
+  const fs = C.pad ? 30 : 17, tw = textW(t, fs) + (C.pad ? 36 : 20), th = fs * 1.5, cx = C.x + C.w / 2, ty = C.top + (C.pad ? 4 : 2);
+  return `<rect x="${r(cx - tw / 2)}" y="${r(ty)}" width="${r(tw)}" height="${r(th)}" rx="${r(th / 2)}" fill="#FFFFFF" opacity=".92"/><text x="${r(cx)}" y="${r(ty + th * 0.68)}" text-anchor="middle" font-size="${fs}" class="h" fill="${DARK}">${esc(t)}</text>`;
+}
+
+/** 수 줄 뛰기 (2026-12-21): 진열대 위 흰 자, 눈금 lo~hi, 출발 칸에 식빵, 칸마다 점선 무지개 뜀, 도착 칸 위에 ? */
+function jump(C: Ctx, pic: Extract<Pic, { t: 'jump' }>) {
+  const k = C.k, n = pic.hi - pic.lo, x0 = C.x + 46 * k, x1 = C.x + C.w - 46 * k, step = (x1 - x0) / n;
+  const ry = C.cy - 6 * k, rh = 48 * k, X = (v: number) => x0 + (v - pic.lo) * step;
+  const end = pic.from + pic.dir * pic.n, fs = C.pad ? 24 : 14;
+  // 자: 그림자 + 흰 판 + 눈금·숫자
+  let g = `<rect x="${r(x0 - 26 * k)}" y="${r(ry + 5 * k)}" width="${r(x1 - x0 + 52 * k)}" height="${r(rh)}" rx="${r(rh / 2)}" fill="#C27D41" opacity=".35"/><rect x="${r(x0 - 26 * k)}" y="${r(ry)}" width="${r(x1 - x0 + 52 * k)}" height="${r(rh)}" rx="${r(rh / 2)}" fill="#FFFFFF"/>`;
+  for (let v = pic.lo; v <= pic.hi; v++) {
+    const x = X(v), start = v === pic.from;
+    g += `<path d="M${r(x)} ${r(ry)} V${r(ry + 10 * k)}" stroke="#D9B98C" stroke-width="${r(Math.max(1.5, 3 * k))}" stroke-linecap="round"/>`;
+    if (start) g += `<circle cx="${r(x)}" cy="${r(ry + rh * 0.6)}" r="${r(17 * k)}" fill="#FF8A68"/>`;
+    g += `<text x="${r(x)}" y="${r(ry + rh * 0.6 + fs * 0.36)}" text-anchor="middle" font-size="${fs}" class="h" fill="${start ? '#FFFFFF' : DARK}">${v}</text>`;
+  }
+  // 뜀: 한 칸마다 점선 무지개, 끝에 화살촉
+  const hy = ry - 4 * k, hh = Math.min(64 * k, step * 0.9);
+  for (let i = 0; i < pic.n; i++) {
+    const a = X(pic.from + pic.dir * i), b = X(pic.from + pic.dir * (i + 1)), mx = (a + b) / 2;
+    g += `<path d="M${r(a)} ${r(hy)} Q${r(mx)} ${r(hy - hh * 1.6)} ${r(b)} ${r(hy)}" fill="none" stroke="#FF8A68" stroke-width="${r(Math.max(2, 4 * k))}" stroke-dasharray="${r(8 * k)} ${r(6 * k)}" stroke-linecap="round"/>`;
+    const d = pic.dir;
+    g += `<path d="M${r(b - d * 9 * k)} ${r(hy - 11 * k)} L${r(b)} ${r(hy)} L${r(b - d * 13 * k)} ${r(hy - 1 * k)}" fill="none" stroke="#FF8A68" stroke-width="${r(Math.max(2, 4 * k))}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    g += `<text x="${r(mx)}" y="${r(hy - hh * 0.95)}" text-anchor="middle" font-size="${C.pad ? 20 : 12}" class="h" fill="#E0663F">${i + 1}</text>`;
+  }
+  // 출발 식빵, 도착 ?
+  const s = Math.min(0.62 * k, (step * 1.1) / 90);
+  const pics = bread(X(pic.from), hy - 2 * k, s * (pic.n === 1 && step < 60 * k ? 0.8 : 1))
+    + `<circle cx="${r(X(end))}" cy="${r(hy - 30 * k)}" r="${r(22 * k)}" fill="#FFFFFF" stroke="#FF5FA0" stroke-width="${r(Math.max(2, 3.5 * k))}" stroke-dasharray="${r(6 * k)} ${r(4 * k)}"/><text x="${r(X(end))}" y="${r(hy - 30 * k + 13 * k)}" text-anchor="middle" font-size="${r(36 * k)}" class="h qm" fill="#FF5FA0">?</text>`;
+  return g + `<g class="pic">${pics}</g>`;
+}
+
+/** 10칸 쟁반 (2026-12-21): 5×2 칸. fill = 처음부터 있던 빵, add = 반짝이는 새 빵(빈칸을 채움),
+ *  loose = 쟁반 밖 낱개, eaten = 먹은 빵(낱개 끝부터, 그다음 쟁반 끝부터 점선) */
+function tenframe(C: Ctx, pic: Extract<Pic, { t: 'tenframe' }>) {
+  const k = C.k, loose = pic.loose || 0, add = pic.add || 0, eaten = pic.eaten || 0;
+  const lc = loose ? Math.min(loose, 5) : 0, lrows = loose > 5 ? 2 : 1;
+  const avail = C.w - 60 * k, top = shelfY(C) + 20 * k, availH = C.base - top - 8 * k;
+  const cs = Math.min(72 * k, avail / (5.6 + (lc ? lc * 0.95 + 0.9 : 0)), availH / 2.4);
+  const pw = cs * 0.24, tw = 5 * cs + pw * 2, th = 2 * cs + pw * 2, gap = lc ? cs * 0.7 : 0, lw = lc * cs * 0.95;
+  const left = C.x + (C.w - (tw + gap + lw)) / 2, ty = C.base - th;
+  let g = `<rect x="${r(left)}" y="${r(ty + 6 * k)}" width="${r(tw)}" height="${r(th)}" rx="${r(pw * 1.2)}" fill="#B9773C"/><rect x="${r(left)}" y="${r(ty)}" width="${r(tw)}" height="${r(th)}" rx="${r(pw * 1.2)}" fill="#DA9658"/><rect x="${r(left + pw * 0.5)}" y="${r(ty + pw * 0.25)}" width="${r(tw - pw)}" height="${r(pw * 0.35)}" rx="${r(pw * 0.17)}" fill="#FFFFFF" opacity=".3"/>`;
+  let pics = '';
+  const inTray = Math.min(10, pic.fill + add), eatTray = Math.max(0, eaten - loose), eatLoose = Math.min(eaten, loose);
+  const s = (cs * 0.86) / 100;
+  for (let i = 0; i < 10; i++) {
+    const c = i % 5, rr = Math.floor(i / 5), cx = left + pw + c * cs + cs / 2, cyy = ty + pw + rr * cs;
+    g += `<rect x="${r(cx - cs * 0.44)}" y="${r(cyy + cs * 0.06)}" width="${r(cs * 0.88)}" height="${r(cs * 0.88)}" rx="${r(cs * 0.22)}" fill="#F7D3A6"/>`;
+    if (i >= inTray) continue;
+    const isNew = i >= pic.fill, gone = i >= inTray - eatTray;
+    if (isNew) pics += `<circle cx="${r(cx)}" cy="${r(cyy + cs * 0.5)}" r="${r(cs * 0.5)}" fill="#FFE14D" opacity=".75" style="filter: blur(${C.pad ? 4 : 2}px)"/>`;
+    pics += gone ? unitOut(cx, cyy + cs * 0.92, s) : bread(cx, cyy + cs * 0.92, s);
+  }
+  // 낱개 (한 줄 5개까지, 6개부터 두 줄)
+  for (let i = 0; i < loose; i++) {
+    const c = i % 5, rr = Math.floor(i / 5), cx = left + tw + gap + c * cs * 0.95 + cs * 0.47, by = C.base - (lrows - 1 - rr) * cs * 1.02;
+    const gone = i >= loose - eatLoose;
+    if (add) pics += `<circle cx="${r(cx)}" cy="${r(by - cs * 0.45)}" r="${r(cs * 0.48)}" fill="#FFE14D" opacity=".75" style="filter: blur(${C.pad ? 4 : 2}px)"/>`;
+    pics += gone ? unitOut(cx, by, s) : bread(cx, by, s);
+  }
+  g += tag(C, left + tw / 2, '10칸 쟁반');
+  if (eaten) g += `<text x="${r(C.x + C.w / 2)}" y="${r(top - 2 * k)}" text-anchor="middle" font-size="${C.pad ? 24 : 14}" class="h" fill="#2F6BF0">${eaten}개 먹었어요</text>`;
+  return g + `<g class="pic">${pics}</g>`;
+}
+
+/** 가르기 나무 (2026-12-21): 위 수 하나가 아래 두 수로. null은 점선 빵 + ? */
+function bond(C: Ctx, pic: Extract<Pic, { t: 'bond' }>) {
+  const k = C.k, cx = C.x + C.w / 2, avail = C.base - C.top;
+  const s = Math.min(0.92 * k, (avail - 40 * k) / 210), sh = 100 * s;
+  const topY = C.top + sh + 6 * k, botY = C.base, dx = Math.min(C.w * 0.26, 150 * k);
+  const node = (x: number, y: number, v: number | null) => v == null
+    ? outline(x, y, s) + `<text x="${r(x)}" y="${r(y - 50 * s + 22 * s)}" text-anchor="middle" font-size="${r(60 * s)}" class="h qm" fill="#FF5FA0">?</text>`
+    : numSlice(x, y, s, String(v));
+  let g = '';
+  [-1, 1].forEach((d) => { g += `<path d="M${r(cx + d * 14 * k)} ${r(topY + 4 * k)} L${r(cx + d * dx)} ${r(botY - sh - 2 * k)}" stroke="#C98A4E" stroke-width="${r(Math.max(3, 7 * k))}" stroke-linecap="round"/>`; });
+  const pics = node(cx, topY, pic.top) + node(cx - dx, botY, pic.left) + node(cx + dx, botY, pic.right);
   return g + `<g class="pic">${pics}</g>`;
 }
 

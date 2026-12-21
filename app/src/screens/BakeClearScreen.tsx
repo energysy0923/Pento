@@ -1,10 +1,10 @@
-// 레벨 통과: 오븐에서 새 빵 친구가 나와요.
-import { useEffect, useMemo } from 'react';
+// 레벨 통과: 오븐에서 빵이 구워지고(땡!) 아이가 오븐을 누르면 새 빵 친구가 짠 하고 나와요.
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ScreenProps } from '../dc/runtime';
 import { type Dev } from '../problems/kit';
 import { gbtn } from './gbtn';
 import '../problems/gloss.css';
-import { jo } from '../problems/op';
+import { jo, SHORT } from '../problems/op';
 import { BREADS, BREAD_GRID } from '../rewards/breads';
 import { clearGeo, drawBakeClear, type ClearInfo } from '../rewards/rewardArt';
 import { session } from '../session';
@@ -13,8 +13,9 @@ import { isCleared } from '../store';
 import { hashPick } from './ProblemScreen';
 import pad from './gen/BakeClear.css?inline';
 import phone from './gen/PhoneBakeClear.css?inline';
+import oven from '../rewards/oven.css?inline';
 
-export const OP_SHORT = ['수 세기', '순서', '가르기', '덧셈', '뺄셈', '곱셈'];
+export const OP_SHORT = SHORT;
 
 /** the next bread to find: later in this unit first, then other units */
 function nextBread(u: number, l: number): { key: string; text: string } | null {
@@ -38,25 +39,59 @@ export function bakeInfo(): { u: number; l: number; info: ClearInfo } {
   } };
 }
 
+type Phase = 'bake' | 'ding' | 'tap' | 'open';
+const PHASES: Phase[] = ['bake', 'ding', 'tap', 'open'];
+
 export default function BakeClearScreen({ go = () => {}, phone: isPhone }: ScreenProps) {
   const dev: Dev = isPhone ? 'phone' : 'pad';
   const L = clearGeo(dev);
   const { u, l, info } = useMemo(bakeInfo, []);
   const svg = useMemo(() => drawBakeClear(dev, info), [dev, info]);
+  // 시안을 뜰 때(#/BakeClear?ph=tap 등)는 그 단계에 멈춰 둠
+  const frozen = useMemo(() => { const v = new URLSearchParams(location.hash.split('?')[1] || '').get('ph') as Phase | null; return v && PHASES.includes(v) ? v : null; }, []);
+  const [ph, setPh] = useState<Phase>(frozen || 'bake');
+  const [btnOn, setBtnOn] = useState(frozen === 'open');
+  const phRef = useRef(ph); phRef.current = ph;
+  const timers = useRef<number[]>([]);
+  const later = (ms: number, f: () => void) => { timers.current.push(window.setTimeout(f, ms)); };
+  const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ding = () => {
+    if (phRef.current !== 'bake') return;
+    timers.current.forEach(clearTimeout); timers.current = [];
+    setPh('ding'); say('땡!');
+    later(reduce ? 300 : 700, () => { setPh('tap'); say('오븐을 눌러 봐!'); });
+  };
+  const open = () => {
+    if (phRef.current !== 'ding' && phRef.current !== 'tap') return;
+    timers.current.forEach(clearTimeout); timers.current = [];
+    setPh('open');
+    later(reduce ? 300 : 700, () => say(`${info.title} ${BREADS[info.newKey].name} 친구가 나왔어!`));
+    later(reduce ? 450 : 1000, () => setBtnOn(true));
+  };
   useEffect(() => {
-    const t = setTimeout(() => say(`${info.title} ${BREADS[info.newKey].name} 친구가 나왔어!`), 600);
-    return () => { clearTimeout(t); speechSynthesis?.cancel(); };
-  }, [info]);
+    if (!frozen) { later(400, () => say('어떤 친구가 나올까?')); later(reduce ? 1200 : 2200, ding); }
+    return () => { timers.current.forEach(clearTimeout); timers.current = []; speechSynthesis?.cancel(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const last = l === 4;
   const button = (b: number[], bg: string, _fg: string, label: string, onClick: () => void, cls = '') => (
-    <a href="#" className={'h press ' + cls} onClick={(e) => { e.preventDefault(); onClick(); }}
+    <a href="#" className={'h press ovbtn ' + cls} aria-hidden={!btnOn} tabIndex={btnOn ? 0 : -1} onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (btnOn) onClick(); }}
       style={{ position: 'absolute', left: b[0], top: b[1], width: b[2], height: b[3], boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', ...gbtn(bg, b[3]), textDecoration: 'none', fontSize: b[4] }}>{label}</a>
   );
+  // 오븐 둘레를 넉넉하게 누를 수 있게
+  const [ox, oy, ow, oh] = L.ov, padX = isPhone ? 44 : 40;
+  const tap = { left: ox - padX, top: oy - (isPhone ? 60 : 110), width: ow + padX * 2, height: Math.min(L.H - (oy - (isPhone ? 60 : 110)), oh + (isPhone ? 60 : 110) + 20) };
   return (
-    <div className={'dc-root gprob ' + (isPhone ? 'dc-PhoneBakeClear' : 'dc-BakeClear')} style={{ width: L.W, height: L.H }}>
-      <style>{isPhone ? phone : pad}</style>
+    <div className={'dc-root gprob ovn ph-' + ph + (btnOn ? ' btn-on' : '') + ' ' + (isPhone ? 'dc-PhoneBakeClear' : 'dc-BakeClear')} style={{ width: L.W, height: L.H }}
+      onClick={() => { if (phRef.current === 'bake') ding(); }}>
+      <style>{(isPhone ? phone : pad) + oven}</style>
       <div style={{ position: 'relative', width: L.W, height: L.H, overflow: 'hidden', fontFamily: "'Gowun Dodum', sans-serif", color: '#2B3560' }}>
         <svg width={L.W} height={L.H} viewBox={`0 0 ${L.W} ${L.H}`} style={{ position: 'absolute', left: 0, top: 0 }} dangerouslySetInnerHTML={{ __html: svg }} />
+        {ph !== 'open' && (
+          <div role="button" aria-label="오븐 열기" className="ovtap"
+            onClick={(e) => { e.stopPropagation(); if (phRef.current === 'bake') ding(); else open(); }}
+            style={{ position: 'absolute', ...tap, cursor: 'pointer', WebkitTapHighlightColor: 'transparent' }} />
+        )}
         {button(L.b1, '#FFFFFF', '#2B3560', last ? '다른 빵 굽기' : '다음 레벨', () => {
           if (last) { go('Subject'); return; }
           session.op = { unit: u, level: l + 1 }; session.clear = null; go('ProblemOp');

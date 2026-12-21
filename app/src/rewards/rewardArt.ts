@@ -2,13 +2,14 @@
 // Ported from design/generators/reward.body.js with the real friend, level and collection filled in.
 import * as TO from '../problems/art/toast';
 import { card, DARK, esc, glossify, helper, INK, r, S, spark, textW, type Dev } from '../problems/kit';
-import { awning, paper, pill } from '../problems/opArt';
+import { bakeryBg, pill, stripeAwning } from '../problems/opArt';
 import { BREADS, BREAD_GRID, breadAt, breadShadow } from './breads';
 
 export const GOLD = `<defs><radialGradient id="gold"><stop offset="0" stop-color="#FFF2A8"/><stop offset=".6" stop-color="#FFE066" stop-opacity=".6"/><stop offset="1" stop-color="#FFE066" stop-opacity="0"/></radialGradient></defs>`;
 export const shinyHalo = (x: number, y: number, rr: number, pad: boolean) => `<circle cx="${r(x)}" cy="${r(y)}" r="${r(rr)}" fill="url(#gold)" class="halo"/>` + ([[-0.9, -0.7, 0], [0.85, -0.5, 0.4], [0.7, 0.55, 0.8], [-0.75, 0.4, 1.1]] as const).map(([a, b, dl]) => spark(x + rr * a, y + rr * b, rr * 0.22, dl, 'spk', pad ? 2 : 1.4)).join('');
-export const awningBg = (W: number, H: number, aw: number, pad: boolean) =>
-  paper(W, H, pad, 'r' + W) + `<g style="filter: drop-shadow(0 ${pad ? 5 : 3}px 0 rgba(214, 150, 120, .25))">${awning(0, W, 0, aw, Math.ceil(W / (aw * 1.1)))}</g>`;
+/** the 셈 빵집 room (grey brick wall, wooden wainscot, checker floor) under the caramel + white striped awning, same as the problem screen */
+export const awningBg = (W: number, H: number, _aw: number, pad: boolean) =>
+  bakeryBg(W, H, pad, 'r' + W) + stripeAwning(W, pad, 'r' + W);
 export const sign = (sx: number, sy: number, sw: number, sh: number, sfs: number, txt: string, fill = '#FF8A68') => pill(sx, sy, sw, sh, fill, fill === '#FF8A68' ? '#D9502F' : '#6A57D6') + `<g transform="translate(${sx + sh * 0.6} ${sy + sh * 0.86}) scale(${sh / 140})">${TO.slice(0, 0, 1)}</g><text x="${sx + sh * 1.1 + (sw - sh * 1.1) / 2}" y="${sy + sh * 0.68}" text-anchor="middle" font-size="${r(Math.min(sfs, (sfs * (sw - sh * 1.3)) / (textW(txt, sfs) * 0.86)))}" fill="#FFFFFF" class="h">${esc(txt)}</text>`;
 export const bubble = (bx: number, by: number, bw: number, bh: number, fs: number, txt: string, pad: boolean, tail: 'left' | 'down' = 'left') => {
   const f = Math.min(fs, (fs * (bw - bh * 0.6)) / textW(txt, fs));
@@ -45,40 +46,77 @@ export function clearGeo(dev: Dev) {
 }
 export function drawBakeClear(dev: Dev, o: ClearInfo) { return glossify(drawBakeClear0(dev, o)); }
 function drawBakeClear0(dev: Dev, o: ClearInfo) {
+  // 단계(.ovn 위 ph-bake / ph-ding / ph-tap / ph-open 클래스, rewards/oven.css)에 따라 보이는 것이 바뀐다:
+  // 굽는 중(타이머·김·노릇한 창) → 땡! → 오븐을 눌러 봐(통통·물결) → 문이 열리고 빵 친구가 짠!
   const pad = dev === 'pad', L = clearGeo(dev), W = L.W, H = L.H;
   let g = GOLD + awningBg(W, H, L.aw, pad);
-  const [ox, oy, ow, oh] = L.ov, cx = ox + ow / 2, fy = oy;
-  { const rc = pad ? 330 : 165; let ray = ''; for (let i = 0; i < 12; i++) { const a = i * 30 * Math.PI / 180, b = a + 0.2; ray += `<path d="M${cx} ${fy - 95 * L.fk} L${r(cx + rc * Math.cos(a))} ${r(fy - 95 * L.fk + rc * Math.sin(a))} L${r(cx + rc * Math.cos(b))} ${r(fy - 95 * L.fk + rc * Math.sin(b))} Z" fill="#FFE7A0"/>`; } g += `<g class="rays" opacity=".75">${ray}</g><circle cx="${cx}" cy="${fy - 95 * L.fk}" r="${pad ? 150 : 76}" fill="url(#gold)"/>`; }
-  g += confetti(W, H, pad) + ribbon(L.rib, o.title);
-  // oven
-  { const k = ow / 300; g += `<rect x="${ox + 4}" y="${oy + 7}" width="${ow}" height="${oh}" rx="${30 * k}" fill="${INK}" opacity=".18"/><rect x="${ox}" y="${oy}" width="${ow}" height="${oh}" rx="${30 * k}" fill="#FFD6DE" ${S(pad ? 4 : 3)}/>`;
-    g += `<rect x="${ox}" y="${oy}" width="${ow}" height="${78 * k}" rx="${30 * k}" fill="#FF8FA3" ${S(pad ? 4 : 3)}/><rect x="${ox + 2}" y="${oy + 50 * k}" width="${ow - 4}" height="${26 * k}" fill="#FF8FA3"/><path d="M${ox} ${oy + 78 * k} H${ox + ow}" stroke="${INK}" stroke-width="${pad ? 4 : 3}"/>`;
-    [0.16, 0.84].forEach((p) => { g += `<circle cx="${ox + ow * p}" cy="${oy + 39 * k}" r="${15 * k}" fill="#FFFFFF" ${S(pad ? 3 : 2.2)}/><path d="M${ox + ow * p} ${oy + 39 * k} V${oy + 28 * k}" stroke="${INK}" stroke-width="${pad ? 3.4 : 2.4}" stroke-linecap="round"/>`; });
+  const [ox, oy, ow, oh] = L.ov, cx = ox + ow / 2, fy = oy, k = ow / 300, sw = pad ? 4 : 3;
+  // 빵이 나온 뒤에 보이는 빛줄기
+  { const rc = pad ? 330 : 165; let ray = ''; for (let i = 0; i < 12; i++) { const a = i * 30 * Math.PI / 180, b = a + 0.2; ray += `<path d="M${cx} ${fy - 95 * L.fk} L${r(cx + rc * Math.cos(a))} ${r(fy - 95 * L.fk + rc * Math.sin(a))} L${r(cx + rc * Math.cos(b))} ${r(fy - 95 * L.fk + rc * Math.sin(b))} Z" fill="#FFE7A0"/>`; } g += `<g class="ovrv"><g class="rays" opacity=".75">${ray}</g><circle cx="${cx}" cy="${fy - 95 * L.fk}" r="${pad ? 150 : 76}" fill="url(#gold)"/></g>`; }
+  g += `<g class="ovrv">${confetti(W, H, pad)}</g>` + `<g class="ovtitle">${ribbon(L.rib, o.title)}</g>`;
+  // 김: 굽는 동안 오븐 위로 모락모락
+  g += `<g class="ovsteam">` + ([[0.28, 0, 13], [0.5, 0.45, 16], [0.72, 0.9, 12]] as const).map(([p, dl, rr]) => `<g class="ovpf" style="animation-delay: ${dl}s"><circle cx="${r(ox + ow * p)}" cy="${r(oy - 6 * k)}" r="${r(rr * k)}" fill="#FFFFFF" opacity=".92"/><circle cx="${r(ox + ow * p + rr * 0.8 * k)}" cy="${r(oy - 14 * k)}" r="${r(rr * 0.7 * k)}" fill="#FFFFFF" opacity=".85"/></g>`).join('') + `</g>`;
+  // 오븐
+  g += `<g class="ovbody">`;
+  [0.2, 0.8].forEach((p) => { g += `<rect x="${r(ox + ow * p - 20 * k)}" y="${r(oy + oh - 14 * k)}" width="${r(40 * k)}" height="${r(26 * k)}" rx="${r(10 * k)}" fill="#F0849B" ${S(sw * 0.8)}/>`; });
+  g += `<rect x="${ox + 4}" y="${oy + 7}" width="${ow}" height="${oh}" rx="${30 * k}" fill="${INK}" opacity=".18"/><rect x="${ox}" y="${oy}" width="${ow}" height="${oh}" rx="${30 * k}" fill="#FFD6DE" ${S(sw)}/>`;
+  g += `<rect x="${ox}" y="${oy}" width="${ow}" height="${78 * k}" rx="${30 * k}" fill="#FF8FA3" ${S(sw)}/><rect x="${ox + 2}" y="${oy + 50 * k}" width="${ow - 4}" height="${26 * k}" fill="#FF8FA3"/><path d="M${ox} ${oy + 78 * k} H${ox + ow}" stroke="${INK}" stroke-width="${sw}"/>`;
+  g += `<path d="M${r(ox + 24 * k)} ${r(oy + 12 * k)} Q${r(ox + 34 * k)} ${r(oy + 7 * k)} ${r(ox + 52 * k)} ${r(oy + 6 * k)}" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="${r(6 * k)}" stroke-linecap="round" fill="none"/>`;
+  { // 왼쪽 손잡이(장식), 오른쪽 타이머(똑딱 돌아감)
+    const lx = ox + ow * 0.16, rx2 = ox + ow * 0.84, dy = oy + 39 * k, dr = 15 * k;
+    g += `<circle cx="${r(lx)}" cy="${r(dy)}" r="${r(dr)}" fill="#FFFFFF" ${S(pad ? 3 : 2.2)}/><path d="M${r(lx)} ${r(dy)} V${r(dy - 11 * k)}" stroke="${INK}" stroke-width="${pad ? 3.4 : 2.4}" stroke-linecap="round"/>`;
+    let ticks = ''; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; ticks += `<circle cx="${r(rx2 + Math.sin(a) * dr * 0.74)}" cy="${r(dy - Math.cos(a) * dr * 0.74)}" r="${r(1.5 * k + 0.4)}" fill="${i ? '#FFB3C1' : '#E8573A'}"/>`; }
+    g += `<g class="ovdial"><circle cx="${r(rx2)}" cy="${r(dy)}" r="${r(dr)}" fill="#FFFFFF" ${S(pad ? 3 : 2.2)}/>${ticks}<path class="ovhand" style="transform-origin: ${r(rx2)}px ${r(dy)}px" d="M${r(rx2)} ${r(dy)} V${r(dy - 10 * k)}" stroke="#E8573A" stroke-width="${pad ? 3.4 : 2.4}" stroke-linecap="round"/><circle cx="${r(rx2)}" cy="${r(dy)}" r="${r(2.6 * k + 0.6)}" fill="#E8573A"/></g>`;
     const name = BREADS[o.newKey].name, nw = 150 * k, nh = 44 * k, nfs = Math.min(28 * k, (28 * k * (nw - 16 * k)) / textW(name, 28 * k));
-    g += `<rect x="${cx - nw / 2}" y="${oy + 17 * k}" width="${nw}" height="${nh}" rx="${nh * 0.3}" fill="#FFFFFF" ${S(pad ? 3 : 2.2)}/><text x="${cx}" y="${r(oy + 17 * k + nh / 2 + nfs * 0.36)}" text-anchor="middle" font-size="${r(nfs)}" class="h" fill="${DARK}">${esc(name)}</text>`;
-    const ix = ox + 34 * k, iy = oy + 100 * k, iw = ow - 68 * k, ih = 120 * k;
-    g += `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="${14 * k}" fill="#7A3B2A" ${S(pad ? 3.5 : 2.5)}/><ellipse cx="${cx}" cy="${iy + ih * 0.7}" rx="${iw * 0.42}" ry="${ih * 0.4}" fill="#FFB14A" opacity=".75" class="halo"/><path d="M${ix + 14 * k} ${iy + ih - 22 * k} H${ix + iw - 14 * k}" stroke="#D9D2C7" stroke-width="${6 * k}" stroke-linecap="round"/>`;
-    g += `<path d="M${ix} ${iy + ih + 4 * k} H${ix + iw} L${ix + iw + 14 * k} ${oy + oh - 10 * k} H${ix - 14 * k} Z" fill="#FFFFFF" ${S(pad ? 3.5 : 2.5)}/><rect x="${cx - 40 * k}" y="${iy + ih + 18 * k}" width="${80 * k}" height="${12 * k}" rx="${6 * k}" fill="#B9C3CE" ${S(pad ? 2.5 : 2)}/>`; }
-  // the new friend jumps out and lands on the oven
-  if (o.shiny) g += shinyHalo(cx, fy - 46 * L.fk, 70 * L.fk, pad);
-  g += `<g class="newf"><g class="newh">${breadAt(cx, fy - 2, L.fk, o.newKey)}</g></g>`;
-  g += `<g class="zzan"><text x="${cx + 96 * L.fk}" y="${fy - 98 * L.fk}" font-size="${pad ? 56 : 28}" class="h" fill="#FF8A3D" stroke="#FFFFFF" stroke-width="${pad ? 6 : 4}" paint-order="stroke">${o.shiny ? '반짝!' : '짠!'}</text></g>`;
-  ([[-1.15, -1.1, 0], [1.2, -0.55, 0.3], [-1.3, -0.35, 0.6], [0.95, -1.5, 0.9]] as const).forEach(([a, b, dl]) => { g += spark(cx + 80 * L.fk * a, fy + 70 * L.fk * b, pad ? 16 : 9, dl, 'spk', pad ? 2 : 1.4); });
-  { const [px, py, pw] = L.pento; g += `<g class="cheer2">${chef(px, py, pw)}</g>`; const [bx, by, bw, bh, bfs] = L.bub; g += bubble(bx, by, bw, bh, bfs, o.say, pad, 'down'); }
+    g += `<rect x="${cx - nw / 2}" y="${oy + 17 * k}" width="${nw}" height="${nh}" rx="${nh * 0.3}" fill="#FFFFFF" ${S(pad ? 3 : 2.2)}/>`
+      + `<text class="h nmq" x="${cx}" y="${r(oy + 17 * k + nh / 2 + 28 * k * 0.36)}" text-anchor="middle" font-size="${r(28 * k)}" fill="#C9A27A">? ? ?</text>`
+      + `<text class="h nmn" x="${cx}" y="${r(oy + 17 * k + nh / 2 + nfs * 0.36)}" text-anchor="middle" font-size="${r(nfs)}" fill="${DARK}">${esc(name)}</text>`; }
+  // 오븐 속(문이 열리면 보임)
+  const ix = ox + 34 * k, iy = oy + 100 * k, iw = ow - 68 * k, ih = 120 * k;
+  g += `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="${14 * k}" fill="#7A3B2A" ${S(pad ? 3.5 : 2.5)}/><ellipse cx="${cx}" cy="${iy + ih * 0.7}" rx="${iw * 0.42}" ry="${ih * 0.4}" fill="#FFB14A" opacity=".85"/><path d="M${ix + 14 * k} ${iy + ih - 22 * k} H${ix + iw - 14 * k}" stroke="#D9D2C7" stroke-width="${6 * k}" stroke-linecap="round"/>`;
+  { // 문: 유리창 안이 노릇하게 빛나고 반죽이 부풀어 오름. 열리면 아래로 젖혀짐
+    const dx = ix - 12 * k, dy = iy - 12 * k, dw = iw + 24 * k, dh = oy + oh - 22 * k - dy;
+    const gx = dx + 16 * k, gy = dy + 34 * k, gw = dw - 32 * k, gh = dh - 52 * k;
+    g += `<g class="ovdoor"><rect x="${r(dx)}" y="${r(dy)}" width="${r(dw)}" height="${r(dh)}" rx="${r(18 * k)}" fill="#FFFFFF" ${S(pad ? 3.5 : 2.5)}/>`
+      + `<g class="ovhandle"><rect x="${r(cx - 52 * k)}" y="${r(dy + 10 * k)}" width="${r(104 * k)}" height="${r(14 * k)}" rx="${r(7 * k)}" fill="#B9C3CE" ${S(pad ? 2.5 : 2)}/><rect class="ovhs" x="${r(cx - 44 * k)}" y="${r(dy + 12 * k)}" width="${r(30 * k)}" height="${r(5 * k)}" rx="${r(2.5 * k)}" fill="#FFFFFF"/></g>`
+      + `<rect x="${r(gx)}" y="${r(gy)}" width="${r(gw)}" height="${r(gh)}" rx="${r(12 * k)}" fill="#8A4A2E" ${S(pad ? 3 : 2.2)}/>`
+      + `<ellipse class="ovglow" cx="${r(cx)}" cy="${r(gy + gh * 0.62)}" rx="${r(gw * 0.42)}" ry="${r(gh * 0.34)}" fill="#FFB14A"/>`
+      + `<path class="ovdough" d="M${r(cx - gw * 0.26)} ${r(gy + gh - 10 * k)} Q${r(cx - gw * 0.26)} ${r(gy + gh * 0.36)} ${r(cx)} ${r(gy + gh * 0.36)} Q${r(cx + gw * 0.26)} ${r(gy + gh * 0.36)} ${r(cx + gw * 0.26)} ${r(gy + gh - 10 * k)} Z" fill="#D9803A" opacity=".8"/>`
+      + `<path d="M${r(gx + 8 * k)} ${r(gy + gh - 10 * k)} H${r(gx + gw - 8 * k)}" stroke="#D9D2C7" stroke-opacity=".7" stroke-width="${r(5 * k)}" stroke-linecap="round"/>`
+      + `<path d="M${r(gx + gw * 0.14)} ${r(gy + gh * 0.3)} L${r(gx + gw * 0.28)} ${r(gy + 8 * k)} M${r(gx + gw * 0.12)} ${r(gy + gh * 0.52)} L${r(gx + gw * 0.36)} ${r(gy + 10 * k)}" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="${r(6 * k)}" stroke-linecap="round"/></g>`;
+    // 눌러 봐: 문 가운데 물결
+    g += `<g class="ovhint">` + [0, 0.7].map((dl) => `<circle class="ovring" style="animation-delay: ${dl}s; transform-origin: ${r(cx)}px ${r(gy + gh * 0.5)}px" cx="${r(cx)}" cy="${r(gy + gh * 0.5)}" r="${r(40 * k)}" fill="none" stroke="#FFFFFF" stroke-width="${r(8 * k)}"/>`).join('')
+      // 톡 누르는 손
+      + `<g transform="translate(${r(cx + 26 * k)} ${r(gy + gh * 0.5 + 62 * k)}) rotate(-24)"><g class="ovhand2"><rect x="${r(-11 * k)}" y="${r(-60 * k)}" width="${r(22 * k)}" height="${r(58 * k)}" rx="${r(11 * k)}" fill="#FFFFFF" ${S(pad ? 3 : 2)}/><rect x="${r(-14 * k)}" y="${r(-14 * k)}" width="${r(56 * k)}" height="${r(48 * k)}" rx="${r(20 * k)}" fill="#FFFFFF" ${S(pad ? 3 : 2)}/><path d="M${r(-12 * k)} ${r(-2 * k)} Q${r(-26 * k)} ${r(6 * k)} ${r(-14 * k)} ${r(20 * k)}" fill="#FFFFFF" ${S(pad ? 3 : 2)}/><path d="M${r(10 * k)} ${r(-12 * k)} V${r(-2 * k)} M${r(26 * k)} ${r(-10 * k)} V${r(0 * k)}" stroke="#EADCC8" stroke-width="${r(3 * k)}" stroke-linecap="round"/><ellipse cx="0" cy="${r(-50 * k)}" rx="${r(6 * k)}" ry="${r(5 * k)}" fill="#FFD6DE"/></g></g>` + `</g>`;
+    // 문이 열릴 때 터지는 김
+    g += `<g class="ovburst">` + Array.from({ length: 7 }, (_, i) => { const a = Math.PI * (1.05 + i * 0.15), d = 80 * k; return `<circle class="ovbp" style="--bx: ${r(Math.cos(a) * d)}px; --by: ${r(Math.sin(a) * d)}px; animation-delay: ${(i % 3) * 0.05}s" cx="${r(cx)}" cy="${r(iy + ih * 0.3)}" r="${r((18 + (i % 3) * 5) * k)}" fill="#FFFFFF"/>`; }).join('') + `</g>`;
+  }
+  g += `</g>`;
+  // 땡!
+  { const tx = ox + ow * 0.84, ty = oy - (pad ? 30 : 16), fs = pad ? 64 : 32;
+    g += `<g class="ovding"><path d="M${r(tx - 22 * k)} ${r(oy + 10 * k)} l${r(-14 * k)} ${r(-16 * k)} M${r(tx + 22 * k)} ${r(oy + 10 * k)} l${r(14 * k)} ${r(-16 * k)}" stroke="#FF8A3D" stroke-width="${pad ? 6 : 3.5}" stroke-linecap="round"/>`
+      + `<text x="${r(tx + 30 * k)}" y="${r(ty)}" text-anchor="middle" font-size="${fs}" class="h" fill="#FF6B3D" stroke="#FFFFFF" stroke-width="${pad ? 7 : 4}" paint-order="stroke" transform="rotate(8 ${r(tx + 30 * k)} ${r(ty)})">땡!</text></g>`; }
+  // 새 빵 친구: 오븐 속에서 튀어나와 오븐 위에 앉음
+  g += `<g class="ovrv">${o.shiny ? shinyHalo(cx, fy - 46 * L.fk, 70 * L.fk, pad) : ''}</g>`;
+  g += `<g class="ovbread" style="--rise: ${r(oh * 0.5)}px"><g class="ovhop">${breadAt(cx, fy - 2, L.fk, o.newKey)}</g></g>`;
+  g += `<g class="ovrv">` + ([[-1.15, -1.1, 0], [1.2, -0.55, 0.3], [-1.3, -0.35, 0.6], [0.95, -1.5, 0.9]] as const).map(([a, b, dl]) => spark(cx + 80 * L.fk * a, fy + 70 * L.fk * b, pad ? 16 : 9, dl, 'spk', pad ? 2 : 1.4)).join('')
+    + `<g class="ovzz"><text x="${cx + 96 * L.fk}" y="${fy - 98 * L.fk}" font-size="${pad ? 56 : 28}" class="h" fill="#FF8A3D" stroke="#FFFFFF" stroke-width="${pad ? 6 : 4}" paint-order="stroke">${o.shiny ? '반짝!' : '짠!'}</text></g></g>`;
+  { const [px, py, pw] = L.pento; g += `<g class="ovchef">${chef(px, py, pw)}</g>`; const [bx, by, bw, bh, bfs] = L.bub;
+    g += `<g class="bq bq1">${bubble(bx, by, bw, bh, bfs, '어떤 친구가 나올까?', pad, 'down')}</g><g class="bq bq2">${bubble(bx, by, bw, bh, bfs, '오븐을 눌러 봐!', pad, 'down')}</g><g class="bq bq3">${bubble(bx, by, bw, bh, bfs, o.say, pad, 'down')}</g>`; }
   // next friend preview
-  { const [nx, ny, nw, nh] = L.next; g += card(nx, ny, nw, nh, pad ? 24 : 14, '#FFFFFF', pad ? 3.5 : 2.5, pad ? 5 : 3);
+  { const [nx, ny, nw, nh] = L.next; g += `<g class="ovnext">` + card(nx, ny, nw, nh, pad ? 24 : 14, '#FFFFFF', pad ? 3.5 : 2.5, pad ? 5 : 3);
     const head = o.nextKey ? '다음엔 누가 나올까?' : '빵 친구를 다 모았어요!';
     g += `<text x="${nx + nw / 2}" y="${ny + (pad ? 40 : 22)}" text-anchor="middle" font-size="${pad ? 24 : 14}" class="h" fill="${DARK}">${head}</text>`;
     g += `<ellipse cx="${nx + nw / 2}" cy="${ny + nh * 0.72}" rx="${nw * 0.3}" ry="${pad ? 10 : 6}" fill="#F1E4D0"/>`;
     if (o.nextKey) g += breadShadow(nx + nw / 2, ny + nh * 0.72, pad ? 1.05 : 0.58, o.nextKey) + `<g class="qm"><text x="${nx + nw / 2}" y="${ny + nh * 0.6}" text-anchor="middle" font-size="${pad ? 54 : 30}" class="h" fill="#C9A27A">?</text></g>`;
     else g += shinyHalo(nx + nw / 2, ny + nh * 0.52, nh * 0.22, pad) + breadAt(nx + nw / 2, ny + nh * 0.72, pad ? 0.9 : 0.5, 'sik');
     const tfs = Math.min(pad ? 19 : 11, ((pad ? 19 : 11) * (nw - 20)) / textW(o.nextText, pad ? 19 : 11));
-    g += `<text x="${nx + nw / 2}" y="${ny + nh - (pad ? 18 : 10)}" text-anchor="middle" font-size="${r(tfs)}" fill="#7A7F8C">${esc(o.nextText)}</text>`; }
+    g += `<text x="${nx + nw / 2}" y="${ny + nh - (pad ? 18 : 10)}" text-anchor="middle" font-size="${r(tfs)}" fill="#7A7F8C">${esc(o.nextText)}</text></g>`; }
   return g;
 }
 
 // ------------------------------------------------------------------ shelf
-export const UNIT_LABEL = ['① 수 세기', '② 순서', '③ 가르기', '④ 덧셈', '⑤ 뺄셈', '⑥ 곱셈'];
+export const UNIT_LABEL = ['① 수 세기', '② 순서', '③ 더하기 빼기', '④ 가르기', '⑤ 10 가르기', '⑥ 10으로 셈'];
 export type ShelfInfo = {
   page: 0 | 1;                       // units 0-2 or 3-5
   owned: (u: number, l: number) => boolean;
@@ -107,7 +145,7 @@ function drawShelf0(dev: Dev, o: ShelfInfo) {
   g += sign(L.sign[0], L.sign[1], L.sign[2], L.sign[3], L.sign[4], '빵 친구 진열장');
   // page tabs
   { const [tx, ty, tw, th] = L.tabs, half = tw / 2 - 4;
-    ['수 세기·순서·가르기', '덧셈·뺄셈·곱셈'].forEach((t, i) => { const on = o.page === i, x = tx + i * (half + 8), fs = Math.min(th * 0.42, (th * 0.42 * (half - 16)) / textW(t, th * 0.42));
+    ['수 세기·순서·더하기', '가르기·10 가르기·셈'].forEach((t, i) => { const on = o.page === i, x = tx + i * (half + 8), fs = Math.min(th * 0.42, (th * 0.42 * (half - 16)) / textW(t, th * 0.42));
       g += `<rect x="${x}" y="${ty + (on ? 0 : 3)}" width="${half}" height="${th}" rx="${th * 0.4}" fill="${on ? '#FF8FA3' : '#FFFFFF'}" ${S(pad ? 3 : 2.2)}/><text x="${x + half / 2}" y="${r(ty + (on ? 0 : 3) + th / 2 + fs * 0.36)}" text-anchor="middle" font-size="${r(fs)}" class="h" fill="${on ? '#FFFFFF' : INK}"${on ? ` stroke="${INK}" stroke-width="${r(fs * 0.08)}" paint-order="stroke"` : ''}>${t}</text>`; }); }
   { const [x, y, w, h] = L.chip; g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="#FFFFFF" ${S(pad ? 3 : 2.4)}/><g transform="translate(${x + h * 0.55} ${y + h * 0.86}) scale(${h / 150})">${TO.slice(0, 0, 1)}</g><text x="${x + h * 1.2}" y="${y + h * 0.66}" font-size="${h * 0.42}" class="h" fill="${DARK}"><tspan fill="#E8573A">${o.count}</tspan> / 30 모았어요</text>`; }
   const [cx0, cy0, cw, ch] = L.cab, fr = pad ? 18 : 10;
@@ -118,7 +156,7 @@ function drawShelf0(dev: Dev, o: ShelfInfo) {
   for (let ri = 0; ri < 3; ri++) {
     const u = o.page * 3 + ri, ry = iy + ri * rh, by = ry + rh - plank;
     g += `<rect x="${ix}" y="${by}" width="${iw}" height="${plank}" fill="#E2AA74" ${S(pad ? 3 : 2.2)}/>`;
-    const lw = pad ? 118 : 70, lh = pad ? 30 : 18;
+    const lh = pad ? 30 : 18, lw = Math.max(pad ? 118 : 70, r(textW(UNIT_LABEL[u], lh * 0.62) + lh));
     g += `<rect x="${ix + (pad ? 10 : 6)}" y="${ry + (pad ? 10 : 5)}" width="${lw}" height="${lh}" rx="${lh / 2}" fill="#FF8FA3" ${S(pad ? 2.5 : 2)}/><text x="${ix + (pad ? 10 : 6) + lw / 2}" y="${ry + (pad ? 10 : 5) + lh * 0.72}" text-anchor="middle" font-size="${lh * 0.62}" class="h" fill="#FFFFFF" stroke="${INK}" stroke-width="${lh * 0.06}" paint-order="stroke">${UNIT_LABEL[u]}</text>`;
     const firstMissing = [0, 1, 2, 3, 4].find((l) => !o.owned(u, l));
     for (let l = 0; l < 5; l++) {

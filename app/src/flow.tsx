@@ -5,6 +5,7 @@ import { addProfile, isCleared, lastPlayed, unitCleared, type CharKey } from './
 import { session } from './session';
 import { THINK_READY, THINK_UNITS } from './problems/think';
 import { SHORT as OP_SHORT } from './problems/op';
+import { playMusic } from './music';
 
 type V = Record<string, any>;
 type Ctx = { go: (s: string) => void; onProfile: () => void };
@@ -41,6 +42,9 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
     return {
       patch: (v: V) => {
         const open = OPEN_SUBJECTS.includes(v.subName);
+        // home music until the trip fades out; the number village has its own; villages not open yet stay quiet
+        const cls = String(v.paperCls || '');
+        playMusic(/\barrive\b/.test(cls) ? (open ? 'math' : null) : /\bleave\b/.test(cls) ? null : 'basic');
         // the memo only tells where the child got to; the one way in is the 출발 button
         const last = open ? lastPlayed() : null;
         const memo = !open ? { tagA: '', tagHi: '곧 만나요', tagB: '', tagC: '출발하면 마을 앞까지 가 볼 수 있어!' }

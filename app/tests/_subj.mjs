@@ -9,12 +9,12 @@ for (const [m, vp] of [['tablet', { width: 1180, height: 820 }], ['phone', { wid
   await page.goto('http://localhost:5173/'); await page.waitForTimeout(800);
   await page.evaluate(async () => { const req = indexedDB.open('keyval-store'); await new Promise((r) => (req.onsuccess = r)); const tx = req.result.transaction('keyval', 'readwrite'); const os = tx.objectStore('keyval'); os.put({ profiles: [{ id: 't', name: '테스트', char: 'glue', createdAt: 0 }], currentId: 't' }, 'ssukssuk/v1'); os.put({ levels: { 'op:2:0': { clears: 1, best: 9, at: 1 } }, days: [] }, 'ssukssuk/progress/t'); await new Promise((r) => (tx.oncomplete = r)); });
   await page.goto('http://localhost:5173/#/Subject'); await page.reload(); await page.waitForTimeout(1500);
-  ok(await page.locator('text=어떤 식빵').count() === 0, m + ' opens on the last unit (가르기)');
-  ok(await page.locator('text=가르기 · 레벨 2').count() === 1, m + ' first level not cleared is picked');
-  await page.click('button[aria-label="덧셈"]'); await page.waitForTimeout(300);
-  ok(await page.locator('text=덧셈 · 레벨 1').count() === 1, m + ' unit tap picks 덧셈 레벨 1');
+  ok(await page.locator('text=어떤 식빵').count() === 0, m + ' opens on the last unit (더하기 빼기)');
+  ok(await page.locator('text=더하기 빼기 · 레벨 2').count() === 1, m + ' first level not cleared is picked');
+  await page.click('button[aria-label="10으로 셈"]'); await page.waitForTimeout(300);
+  ok(await page.locator('text=10으로 셈 · 레벨 1').count() === 1, m + ' unit tap picks 10으로 셈 레벨 1');
   await page.click('button[aria-label="레벨 3"]', { force: true }); await page.waitForTimeout(300);
-  ok(await page.locator('text=두 자리 + 한 자리').count() === 1, m + ' level tap changes the description');
+  ok(await page.locator('text=10 넘는 덧셈 (그림)').count() === 1, m + ' level tap changes the description');
   ok(await page.locator('text=레벨 3 굽기').count() === 1, m + ' button says 레벨 3 굽기');
   await page.screenshot({ path: `${out}/subj-${m}-pick.png` });
   await page.click('.go', { force: true }); await page.waitForTimeout(3600);

@@ -1,7 +1,7 @@
 // Draws the 퍼즐 탑 problem screen for any generated problem.
 // Frame ported from design/generators/prob.js (problemThink) so it looks like ProblemThink.dc.html.
 import { SOUND } from '../speech';
-import { card, esc, helper, INK, numText, r, S, speaker, textW, type AnswerSpec, type Dev, type Result } from './kit';
+import { card, esc, INK, numText, r, S, speaker, textW, type AnswerSpec, type Dev, type Result } from './kit';
 import { THINK_UNITS, thingName, josa, type ColorKey, type ShapeKey, type Thing, type ThinkProblem } from './think';
 
 export const PZ = 'M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z';
@@ -139,9 +139,8 @@ function picture(P: ReturnType<typeof thinkGeo>, p: ThinkProblem) {
   let g = card(x, y, w, h, pad ? 26 : 16, '#C3B4FF', pad ? 3.5 : 2.5, pad ? 5 : 3) + `<path d="M${x + 16} ${y + 10} H${x + w - 16}" stroke="#E3DBFF" stroke-width="${pad ? 6 : 4}" stroke-linecap="round"/>`;
   // drifting pieces in the empty corner
   ([[0.84, 0.8, 0.26, 20, '#FFC845'], [0.94, 0.62, 0.18, -14, '#FF9EC4']] as const).forEach(([fx, fy, fs2, rot, c], i) => { const s2 = fs2 * (pad ? 1 : 0.6); g += `<g class="fly" style="animation-delay: -${i * 0.8}s"><g transform="translate(${r(x + w * fx)} ${r(y + h * fy)}) rotate(${rot}) scale(${r(s2)})"><path d="${PZ}" transform="translate(-50 -50)" fill="${c}" ${S(3.2 / s2)}/></g></g>`; });
-  // the friend with a tip (bottom left), leaving the area above for the puzzle
-  const pw = pad ? 96 : 46, ph = pw * 170 / 120, ppx = x + (pad ? 30 : 14), ppy = y + h - ph - (pad ? 16 : 8);
-  const B: Box = { x: x + (pad ? 20 : 10), y: y + (pad ? 26 : 14), w: w - (pad ? 40 : 20), h: ppy - y - (pad ? 34 : 18) };
+  // the friend with the tip now sits in the answer panel, so the puzzle gets the whole card
+  const B: Box = { x: x + (pad ? 20 : 10), y: y + (pad ? 26 : 14), w: w - (pad ? 40 : 20), h: h - (pad ? 52 : 28) };
   let pic = '';
   const pp = p.pic;
   if (pp.t === 'track') pic = track(B, pad, pp.items);
@@ -152,7 +151,6 @@ function picture(P: ReturnType<typeof thinkGeo>, p: ThinkProblem) {
   else if (pp.t === 'clocks') pic = clocks(B, pad, pp.a, pp.b);
   else if (pp.t === 'label') pic = label(B, pad, pp.text);
   g += `<g class="pic">${pic}</g>`;
-  g += helper(pad, ppx, ppy, pw, p.hint, x + w, false, pad ? 46 : 8);
   return g;
 }
 const board = (pad: boolean, x: number, y: number, w: number, h: number) => `<rect x="${r(x)}" y="${r(y)}" width="${r(w)}" height="${r(h)}" rx="${pad ? 20 : 12}" fill="#F4F0FF" ${S(pad ? 3 : 2.2)}/>`;
@@ -222,5 +220,5 @@ function label(B: Box, pad: boolean, text: string) {
 export function thinkAnswer(p: ThinkProblem): AnswerSpec {
   const name = thingName(p.choices[p.answer]);
   return { lead: '', color: ACCENT, choices: p.choices.map((t) => (cx: number, cy: number, box: number) => drawThing(t, cx, cy, box * 0.92)), answer: p.answer,
-    reveal: `정답은 ${name}${josa(name, '이야', '야')}!` };
+    reveal: `정답은 ${name}${josa(name, '이야', '야')}!`, helper: p.hint, hat: false };
 }

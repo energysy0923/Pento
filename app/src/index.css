@@ -65,16 +65,17 @@ input.need { animation: need .5s; }
 .dc-root svg.leaving .slotin { opacity: 0; transition: opacity .5s ease; }
 .dc-root svg.leaving .ch .cb { fill: #FFFFFF; transition: fill .5s ease; }
 
-/* problem screens: opening (blurred screen, big 시작!, then the problem clears into view) */
-.pintro { transition: opacity 1s ease, filter 1s ease; }
-.pintro.clear { opacity: 1; filter: blur(0); } /* blur(0), not none: blur -> none would snap instead of fading */
-.pintro.dim, .pintro.ready, .pintro.go { opacity: .55; filter: blur(6px); }
-.pintro.dim { animation: pintro-in .45s ease both; }
-@keyframes pintro-in { from { opacity: 0; } to { opacity: .55; } }
-.pstart { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: auto; }
-.pstart span { opacity: 0; -webkit-text-stroke: .05em #FFFFFF; paint-order: stroke fill; text-shadow: 0 .06em .02em rgba(43, 53, 96, .25); letter-spacing: .02em; }
-.pstart.ready span, .pstart.go span { animation: pstart-pop .6s cubic-bezier(.3,1.6,.5,1) both; }
-.pstart.clear span { opacity: 1; animation: pstart-out .6s ease both; }
-@keyframes pstart-pop { 0% { opacity: 0; transform: scale(.3) rotate(-8deg); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(1) rotate(-4deg); } }
-@keyframes pstart-out { from { opacity: 1; transform: scale(1) rotate(-4deg); } to { opacity: 0; transform: scale(1.35) rotate(-4deg); } }
-@media (prefers-reduced-motion: reduce) { .pintro, .pstart span { animation: none !important; transition: none; filter: none; } .pstart.ready span, .pstart.go span { opacity: 1; } }
+/* problem screens: the screen fades in; on the next problem the old one dissolves on top while the new choices rise in */
+.pintro.enter { animation: pin-enter .5s ease-out both; }
+@keyframes pin-enter { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+.pswap { animation: pin-out .32s ease-in both; }
+@keyframes pin-out { from { opacity: 1; } to { opacity: 0; } }
+.pintro.enter > svg .ch, .pintro.swapin > svg .ch { animation: ch-in .3s cubic-bezier(.3,1.4,.5,1) both; animation-delay: calc(.08s + var(--i, 0) * .04s); }
+@keyframes ch-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pintro.enter { animation: pin-fade .3s ease both; }
+  .pintro.enter > svg .ch, .pintro.swapin > svg .ch { animation: none; }
+}
+@keyframes pin-fade { from { opacity: 0; } to { opacity: 1; } }
+/* the outgoing copy keeps its last look: its pop-in animations must not play again */
+.pswap * { animation-delay: -30s !important; animation-play-state: paused !important; transition: none !important; }

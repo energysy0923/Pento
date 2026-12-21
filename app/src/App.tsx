@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { startTransition, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Stage, useLayout } from './Stage';
 import { preloadScreen, screenFor } from './screens/registry';
 import { AppVals } from './dc/runtime';
@@ -7,11 +7,14 @@ import { hooksFor } from './flow';
 import { CharIcon, HAT_DY } from './CharIcon';
 import { CHARS } from './chars';
 import { ProfileSheet } from './ProfileSheet';
+import { playMusic } from './music';
 
 // "#/Screen?x=1" — the part after ? is for testing only
 const readHash = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('?')[0];
 const SPLASH_MS = 4500, FADE_MS = 1000;
 const W = ['일', '월', '화', '수', '목', '금', '토'];
+// screens in the number village: math.mp3 keeps going through all of them
+const MATH_ROUTES = /^(Village|Subject|SubjectThink|ProblemOp|ProblemThink|BakeClear|BreadShelf|PuzzleClear)$/;
 
 export default function App() {
   const { phone, scale, d } = useLayout();
@@ -32,6 +35,7 @@ export default function App() {
     leaving.current = true;
     const target = afterSplash.current;
     preloadScreen(target, phoneRef.current);
+    if (!MATH_ROUTES.test(target)) playMusic('basic'); // the start screen is over: home music
     setShown(false);
     setTimeout(() => {
       setRoute((r) => (r === 'SplashDesk' ? target : r));
@@ -54,10 +58,22 @@ export default function App() {
       else { setRoute('SplashDesk'); preloadScreen(target, phoneRef.current); setTimeout(leaveSplash, SPLASH_MS); }
       setReady(true);
     });
-    const on = () => setRoute(readHash() || 'Home');
+    // a transition keeps the old screen on show while the next screen's code loads,
+    // instead of blanking the stage (Suspense fallback) for a moment
+    const on = () => startTransition(() => setRoute(readHash() || 'Home'));
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
+
+  // music by screen; the home screen picks its own (it changes on the trip to a village, see flow.tsx)
+  useEffect(() => {
+    if (!ready || route === 'SplashDesk') return;
+    if (MATH_ROUTES.test(route)) playMusic('math');
+    else if (route !== 'Home') playMusic('basic');
+  }, [route, ready]);
+
+  // first run ends on the home screen: load its code while the child fills in the form
+  useEffect(() => { if (route === 'OnboardingBg') preloadScreen('Home', phone); }, [route, phone]);
 
   const go = useCallback((s: string) => {
     if (!/^[A-Za-z]+$/.test(s)) return;
