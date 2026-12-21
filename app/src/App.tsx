@@ -15,7 +15,7 @@ const readHash = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')).sp
 const SPLASH_MS = 4500, FADE_MS = 1000;
 const W = ['일', '월', '화', '수', '목', '금', '토'];
 // screens in the number village: math.mp3 keeps going through all of them
-const MATH_ROUTES = /^(Village|Subject|SubjectThink|ProblemOp|ProblemThink|BakeClear|BreadShelf|PuzzleClear)$/;
+const MATH_ROUTES = /^(Village|Subject|SubjectThink|ProblemOp|ProblemThink|BakeClear|BreadShelf|PuzzleClear|WritingSubject|WritingProblem|WritingClear|WritingBook)$/;
 
 export default function App() {
   const { phone, portrait, scale, d } = useLayout();
@@ -123,7 +123,7 @@ export default function App() {
     };
   }, [p?.id, p?.name, p?.char, phone, rev, now.getDate()]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // "Village" = the home screen already arrived in the number village (back from the bakery or the tower)
+  // "Village" = the home screen already arrived in the number village (back from the bakery, the tower or the writing workshop)
   const isVillage = route === 'Village';
   const hooks = useMemo(() => hooksFor(isVillage ? 'Home' : route, { go, enter: enterFromBlank, onProfile: () => setRev((r) => r + 1) }), [route, isVillage, go, enterFromBlank, ready]); // ready: saved progress is loaded
   const Screen = ready ? screenFor(isVillage ? 'Home' : route, phone) : null;

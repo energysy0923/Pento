@@ -40,6 +40,7 @@ class Logic extends DCLogic {
     v.goSnd = () => depart('go');
     v.pickOp = () => next(9100);
     v.pickTh = () => next(9100, 'go-next-th');
+    v.pickWr = () => next(9100, 'go-next-wr');
     v.memoSnd = () => { if (cur.open) depart('memo'); };
     return v;
   }
@@ -555,9 +556,11 @@ export default function HomeScreen(props: ScreenProps) {
               </g>
               <path d="M-10 650 Q180 600 360 575 Q600 505 840 575 T1190 610 V820 H-10 Z" fill="url(#gvHillF)" />
               <path d="M-10 650 Q180 600 360 575 Q600 505 840 575 T1190 610" stroke="#FFFFFF" strokeOpacity=".35" strokeWidth="6" fill="none" />
+              <path d="M640 652 C628 606 594 566 588 504" fill="none" stroke="#E9C886" strokeWidth="32" strokeLinecap="round" />
               <path d="M640 652 C590 612 380 600 314 478" fill="none" stroke="#E9C886" strokeWidth="40" strokeLinecap="round" />
               <path d="M640 652 C700 612 990 600 1006 512" fill="none" stroke="#E9C886" strokeWidth="40" strokeLinecap="round" />
               <path d="M640 726 C640 700 640 672 640 650" fill="none" stroke="#E9C886" strokeWidth="52" strokeLinecap="round" />
+              <path d="M640 652 C628 606 594 566 588 504" fill="none" stroke="#FCEBC4" strokeWidth="24" strokeLinecap="round" />
               <path d="M640 652 C590 612 380 600 314 478" fill="none" stroke="#FCEBC4" strokeWidth="32" strokeLinecap="round" />
               <path d="M640 652 C700 612 990 600 1006 512" fill="none" stroke="#FCEBC4" strokeWidth="32" strokeLinecap="round" />
               <path d="M640 726 C640 700 640 672 640 650" fill="none" stroke="#FCEBC4" strokeWidth="44" strokeLinecap="round" />
@@ -697,6 +700,71 @@ export default function HomeScreen(props: ScreenProps) {
                 <circle cx="0" cy="-18" r="4.5" fill="#FFE066" />
                 <circle cx="-1.5" cy="-19.5" r="1.5" fill="#FFFFFF" opacity=".7" />
               </g>
+              <g transform="translate(588 500)">
+                <g id="vpWr" className="vpick vp-wr" tabIndex="0" role="button" aria-label="쓰기 글씨 공방" onClick={v.pickWr}>
+                  <g className="vbob">
+                    <ellipse className="vhalo" cx="0" cy="-74" rx="96" ry="104" fill="url(#vhalo)" />
+                    <ellipse cx="4" cy="3" rx="70" ry="8" fill="#2E2A3A" opacity=".12" />
+                    <g className="vhouse">
+                      <rect x="-50" y="-80" width="100" height="80" rx="8" fill="#FFFBF0" />
+                      <rect x="34" y="-80" width="16" height="80" rx="6" fill="#F6E3C2" />
+                      <rect x="-44" y="-74" width="7" height="62" rx="3.5" fill="#FFFFFF" opacity=".6" />
+                      <path d="M-62 -76 H62 L46 -106 H-46 Z" fill="#FFC845" />
+                      <path d="M0 -76 H62 L46 -106 H0 Z" fill="#F0B22E" />
+                      <path d="M-46 -106 H46 L13 -150 H-13 Z" fill="#F2CF9B" />
+                      <path d="M0 -106 H46 L13 -150 H0 Z" fill="#E4B97E" />
+                      <path d="M-46 -106 Q-34.5 -97 -23 -106 Q-11.5 -97 0 -106 Q11.5 -97 23 -106 Q34.5 -97 46 -106 Z" fill="#FFC845" />
+                      <path d="M0 -106 Q11.5 -97 23 -106 Q34.5 -97 46 -106 Z" fill="#F0B22E" />
+                      <path d="M-13 -150 H13 L0 -168 Z" fill="#3A4358" />
+                      <path d="M0 -150 H13 L0 -168 Z" fill="#2B3245" />
+                      <path d="M-54 -82 L-40 -102" stroke="#FFFFFF" strokeOpacity=".55" strokeWidth="5" strokeLinecap="round" />
+                      <path d="M-36 -112 L-14 -140" stroke="#FFFFFF" strokeOpacity=".45" strokeWidth="4" strokeLinecap="round" />
+                      <rect x="-40" y="-64" width="42" height="34" rx="9" fill="url(#gvGlass)" />
+                      <rect x="-36" y="-60" width="6" height="22" rx="3" fill="#FFFFFF" opacity=".6" />
+                      <text x="-30" y="-39" fontSize="15" fill="#FF7A8E" className="h">
+                        {"1"}
+                      </text>
+                      <text x="-20" y="-39" fontSize="15" fill="#4DABF7" className="h">
+                        {"2"}
+                      </text>
+                      <text x="-10" y="-39" fontSize="15" fill="#51CF66" className="h">
+                        {"3"}
+                      </text>
+                      <path className="vdoor" d="M12 0 V-38 A12.5 12.5 0 0 1 37 -38 V0 Z" fill="url(#gvDoor)" />
+                      <circle cx="31" cy="-20" r="2.2" fill="#FFD35A" />
+                      <g transform="translate(64 0)">
+                        <rect x="-6" y="-38" width="5" height="22" rx="2" fill="#FF8A6B" transform="rotate(-10 -4 -16)" />
+                        <rect x="0" y="-42" width="5" height="26" rx="2" fill="#5BC0EB" />
+                        <rect x="6" y="-36" width="5" height="20" rx="2" fill="#A6D84A" transform="rotate(10 8 -16)" />
+                        <rect x="-9" y="-20" width="22" height="20" rx="5" fill="#B79CF0" />
+                        <rect x="6" y="-20" width="7" height="20" rx="3" fill="#987CD8" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+              <path className="vtw" style={{"animationDelay":"0.5s"}} d="M510 370 Q512 378 520 380 Q512 382 510 390 Q508 382 500 380 Q508 378 510 370 Z" fill="#FFE14D" />
+              <path className="vtw" style={{"animationDelay":"1.4s"}} d="M670 354 Q672 362 680 364 Q672 366 670 374 Q668 366 660 364 Q668 362 670 354 Z" fill="#FFE14D" />
+              <g transform="translate(710 420)">
+                <g className="vboing">
+                  <rect x="-52" y="-17" width="104" height="42" rx="21" fill="#3F8FD6" />
+                  <rect x="-52" y="-21" width="104" height="42" rx="21" fill="#5AAEF0" />
+                  <rect x="-46" y="-15" width="92" height="8" rx="4" fill="#FFFFFF" opacity=".35" />
+                  <g transform="translate(-30 0)">
+                    <circle r="14" fill="#FFFFFF" />
+                    <g transform="scale(0.62) rotate(40)">
+                      <rect x="-5" y="-16" width="10" height="22" rx="2" fill="#FFC845" />
+                      <rect x="1.5" y="-16" width="3.5" height="22" fill="#000" opacity=".12" />
+                      <path d="M-5 6 L5 6 L0 16 Z" fill="#F2CF9B" />
+                      <path d="M-1.8 12.4 L1.8 12.4 L0 16 Z" fill="#2E2A3A" />
+                      <rect x="-5" y="-20" width="10" height="5" rx="2" fill="#F7A9A2" />
+                    </g>
+                  </g>
+                  <text x="14" y="9" textAnchor="middle" fontSize="25" fill="#FFFFFF" className="h">
+                    {"쓰기"}
+                  </text>
+                </g>
+              </g>
               <g className="vplay">
                 <ellipse cx="700" cy="597" rx="13" ry="3.5" fill="#2E2A3A" opacity=".12" />
                 <g transform="translate(682.5 554)">
@@ -774,62 +842,64 @@ export default function HomeScreen(props: ScreenProps) {
                   <animateMotion dur="2.4s" repeatCount="indefinite" path="M764 544 Q782 506 800 544 Q782 506 764 544" />
                 </circle>
               </g>
-              <g className="vplay">
-                <ellipse cx="452" cy="521" rx="15.5" ry="3.5" fill="#2E2A3A" opacity=".12" />
-                <g transform="translate(434.5 478)">
-                  <g>
-                    <animateTransform attributeName="transform" type="translate" values="0 0;0 -16;0 0;0 0" keyTimes="0;.18;.36;1" calcMode="spline" keySplines=".3 0 .6 1;.4 0 .7 1;0 0 1 1" dur="1.6s" repeatCount="indefinite" additive="sum" />
-                    <svg width="35" height="42" viewBox="0 0 40 48" overflow="visible">
-                      <path d="M21 23 C11 23 10 7 21 7 C32 7 31 23 21 23 C9 23 8 42 21 42 C34 42 33 23 21 23" stroke="#D67433" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 1.6)" />
-                      <path d="M21 23 C11 23 10 7 21 7 C32 7 31 23 21 23 C9 23 8 42 21 42 C34 42 33 23 21 23" stroke="#FF9854" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                      <path d="M21 23 C11 23 10 7 21 7 C32 7 31 23 21 23 C9 23 8 42 21 42 C34 42 33 23 21 23" stroke="#FFFFFF" strokeOpacity=".4" strokeWidth="3.0" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(-1.6 -1.8)" />
-                      <circle cx="17.7" cy="42" r="2.2" fill="#2E2A3A" />
-                      <circle cx="18.5" cy="41.2" r=".75" fill="#fff" />
-                      <circle cx="24.3" cy="42" r="2.2" fill="#2E2A3A" />
-                      <circle cx="25.1" cy="41.2" r=".75" fill="#fff" />
-                      <path d="M18.6 44.6 Q21 47.4 23.4 44.6" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-                      <ellipse cx="14.7" cy="45" rx="2" ry="1.2" fill="#FF8FA3" opacity=".85" />
-                      <ellipse cx="27.3" cy="45" rx="2" ry="1.2" fill="#FF8FA3" opacity=".85" />
-                    </svg>
+              <g transform="translate(-48 46)">
+                <g className="vplay">
+                  <ellipse cx="452" cy="521" rx="15.5" ry="3.5" fill="#2E2A3A" opacity=".12" />
+                  <g transform="translate(434.5 478)">
+                    <g>
+                      <animateTransform attributeName="transform" type="translate" values="0 0;0 -16;0 0;0 0" keyTimes="0;.18;.36;1" calcMode="spline" keySplines=".3 0 .6 1;.4 0 .7 1;0 0 1 1" dur="1.6s" repeatCount="indefinite" additive="sum" />
+                      <svg width="35" height="42" viewBox="0 0 40 48" overflow="visible">
+                        <path d="M21 23 C11 23 10 7 21 7 C32 7 31 23 21 23 C9 23 8 42 21 42 C34 42 33 23 21 23" stroke="#D67433" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 1.6)" />
+                        <path d="M21 23 C11 23 10 7 21 7 C32 7 31 23 21 23 C9 23 8 42 21 42 C34 42 33 23 21 23" stroke="#FF9854" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M21 23 C11 23 10 7 21 7 C32 7 31 23 21 23 C9 23 8 42 21 42 C34 42 33 23 21 23" stroke="#FFFFFF" strokeOpacity=".4" strokeWidth="3.0" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(-1.6 -1.8)" />
+                        <circle cx="17.7" cy="42" r="2.2" fill="#2E2A3A" />
+                        <circle cx="18.5" cy="41.2" r=".75" fill="#fff" />
+                        <circle cx="24.3" cy="42" r="2.2" fill="#2E2A3A" />
+                        <circle cx="25.1" cy="41.2" r=".75" fill="#fff" />
+                        <path d="M18.6 44.6 Q21 47.4 23.4 44.6" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                        <ellipse cx="14.7" cy="45" rx="2" ry="1.2" fill="#FF8FA3" opacity=".85" />
+                        <ellipse cx="27.3" cy="45" rx="2" ry="1.2" fill="#FF8FA3" opacity=".85" />
+                      </svg>
+                    </g>
                   </g>
-                </g>
-                <ellipse cx="512" cy="513" rx="15.5" ry="3.5" fill="#2E2A3A" opacity=".12" />
-                <g transform="translate(494.5 470)">
-                  <g>
-                    <animateTransform attributeName="transform" type="rotate" values="-10 17.5 42;10 17.5 42;-10 17.5 42" dur="1.4s" repeatCount="indefinite" additive="sum" />
-                    <svg width="35" height="42" viewBox="0 0 40 48" overflow="visible">
-                      <path d="M33 15 C33 5 9 5 9 15 C9 25 33 25 33 15 V30 C33 40 25 43 14 41" stroke="#4C76C9" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 1.6)" />
-                      <path d="M33 15 C33 5 9 5 9 15 C9 25 33 25 33 15 V30 C33 40 25 43 14 41" stroke="#6F9BF1" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                      <path d="M33 15 C33 5 9 5 9 15 C9 25 33 25 33 15 V30 C33 40 25 43 14 41" stroke="#FFFFFF" strokeOpacity=".4" strokeWidth="3.0" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(-1.6 -1.8)" />
-                      <circle cx="17.7" cy="6.5" r="2.2" fill="#2E2A3A" />
-                      <circle cx="18.5" cy="5.7" r=".75" fill="#fff" />
-                      <circle cx="24.3" cy="6.5" r="2.2" fill="#2E2A3A" />
-                      <circle cx="25.1" cy="5.7" r=".75" fill="#fff" />
-                      <path d="M18.6 9.1 Q21 11.9 23.4 9.1" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-                      <ellipse cx="14.7" cy="9.5" rx="2" ry="1.2" fill="#FF8FA3" opacity=".85" />
-                      <ellipse cx="27.3" cy="9.5" rx="2" ry="1.2" fill="#FF8FA3" opacity=".85" />
-                    </svg>
+                  <ellipse cx="512" cy="513" rx="15.5" ry="3.5" fill="#2E2A3A" opacity=".12" />
+                  <g transform="translate(494.5 470)">
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate" values="-10 17.5 42;10 17.5 42;-10 17.5 42" dur="1.4s" repeatCount="indefinite" additive="sum" />
+                      <svg width="35" height="42" viewBox="0 0 40 48" overflow="visible">
+                        <path d="M33 15 C33 5 9 5 9 15 C9 25 33 25 33 15 V30 C33 40 25 43 14 41" stroke="#4C76C9" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 1.6)" />
+                        <path d="M33 15 C33 5 9 5 9 15 C9 25 33 25 33 15 V30 C33 40 25 43 14 41" stroke="#6F9BF1" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M33 15 C33 5 9 5 9 15 C9 25 33 25 33 15 V30 C33 40 25 43 14 41" stroke="#FFFFFF" strokeOpacity=".4" strokeWidth="3.0" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(-1.6 -1.8)" />
+                        <circle cx="17.7" cy="6.5" r="2.2" fill="#2E2A3A" />
+                        <circle cx="18.5" cy="5.7" r=".75" fill="#fff" />
+                        <circle cx="24.3" cy="6.5" r="2.2" fill="#2E2A3A" />
+                        <circle cx="25.1" cy="5.7" r=".75" fill="#fff" />
+                        <path d="M18.6 9.1 Q21 11.9 23.4 9.1" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                        <ellipse cx="14.7" cy="9.5" rx="2" ry="1.2" fill="#FF8FA3" opacity=".85" />
+                        <ellipse cx="27.3" cy="9.5" rx="2" ry="1.2" fill="#FF8FA3" opacity=".85" />
+                      </svg>
+                    </g>
                   </g>
-                </g>
-                <ellipse cx="580" cy="509" rx="23.375" ry="3.5" fill="#2E2A3A" opacity=".12" />
-                <g transform="translate(554.625 466)">
-                  <g>
-                    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -16;0 0;0 0" keyTimes="0;.5;.68;.86;1" calcMode="spline" keySplines="0 0 1 1;.3 0 .6 1;.4 0 .7 1;0 0 1 1" dur="1.6s" repeatCount="indefinite" additive="sum" />
-                    <svg width="50.75" height="42" viewBox="0 0 58 48" overflow="visible">
-                      <path d="M7 13 L13 7 V42" stroke="#B24CAF" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 1.6)" />
-                      <path d="M7 13 L13 7 V42" stroke="#D96ED6" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                      <path d="M7 13 L13 7 V42" stroke="#FFFFFF" strokeOpacity=".4" strokeWidth="3.0" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(-1.6 -1.8)" />
-                      <path d="M37 7 C27 7 23 16 23 24.5 C23 33 27 42 37 42 C47 42 51 33 51 24.5 C51 16 47 7 37 7 Z" stroke="#B24CAF" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 1.6)" />
-                      <path d="M37 7 C27 7 23 16 23 24.5 C23 33 27 42 37 42 C47 42 51 33 51 24.5 C51 16 47 7 37 7 Z" stroke="#D96ED6" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                      <path d="M37 7 C27 7 23 16 23 24.5 C23 33 27 42 37 42 C47 42 51 33 51 24.5 C51 16 47 7 37 7 Z" stroke="#FFFFFF" strokeOpacity=".4" strokeWidth="3.0" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(-1.6 -1.8)" />
-                      <circle cx="33.7" cy="42" r="2.2" fill="#2E2A3A" />
-                      <circle cx="34.5" cy="41.2" r=".75" fill="#fff" />
-                      <circle cx="40.3" cy="42" r="2.2" fill="#2E2A3A" />
-                      <circle cx="41.099999999999994" cy="41.2" r=".75" fill="#fff" />
-                      <path d="M34.6 44.6 Q37 47.4 39.4 44.6" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-                      <ellipse cx="30.700000000000003" cy="45" rx="2" ry="1.2" fill="#FF8FA3" opacity=".85" />
-                      <ellipse cx="43.3" cy="45" rx="2" ry="1.2" fill="#FF8FA3" opacity=".85" />
-                    </svg>
+                  <ellipse cx="580" cy="509" rx="23.375" ry="3.5" fill="#2E2A3A" opacity=".12" />
+                  <g transform="translate(554.625 466)">
+                    <g>
+                      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -16;0 0;0 0" keyTimes="0;.5;.68;.86;1" calcMode="spline" keySplines="0 0 1 1;.3 0 .6 1;.4 0 .7 1;0 0 1 1" dur="1.6s" repeatCount="indefinite" additive="sum" />
+                      <svg width="50.75" height="42" viewBox="0 0 58 48" overflow="visible">
+                        <path d="M7 13 L13 7 V42" stroke="#B24CAF" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 1.6)" />
+                        <path d="M7 13 L13 7 V42" stroke="#D96ED6" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M7 13 L13 7 V42" stroke="#FFFFFF" strokeOpacity=".4" strokeWidth="3.0" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(-1.6 -1.8)" />
+                        <path d="M37 7 C27 7 23 16 23 24.5 C23 33 27 42 37 42 C47 42 51 33 51 24.5 C51 16 47 7 37 7 Z" stroke="#B24CAF" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 1.6)" />
+                        <path d="M37 7 C27 7 23 16 23 24.5 C23 33 27 42 37 42 C47 42 51 33 51 24.5 C51 16 47 7 37 7 Z" stroke="#D96ED6" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M37 7 C27 7 23 16 23 24.5 C23 33 27 42 37 42 C47 42 51 33 51 24.5 C51 16 47 7 37 7 Z" stroke="#FFFFFF" strokeOpacity=".4" strokeWidth="3.0" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(-1.6 -1.8)" />
+                        <circle cx="33.7" cy="42" r="2.2" fill="#2E2A3A" />
+                        <circle cx="34.5" cy="41.2" r=".75" fill="#fff" />
+                        <circle cx="40.3" cy="42" r="2.2" fill="#2E2A3A" />
+                        <circle cx="41.099999999999994" cy="41.2" r=".75" fill="#fff" />
+                        <path d="M34.6 44.6 Q37 47.4 39.4 44.6" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                        <ellipse cx="30.700000000000003" cy="45" rx="2" ry="1.2" fill="#FF8FA3" opacity=".85" />
+                        <ellipse cx="43.3" cy="45" rx="2" ry="1.2" fill="#FF8FA3" opacity=".85" />
+                      </svg>
+                    </g>
                   </g>
                 </g>
               </g>
@@ -928,6 +998,79 @@ export default function HomeScreen(props: ScreenProps) {
                   <animateTransform attributeName="transform" type="translate" values="567.2 678.6;567.2 678.6;567.2 663.9;567.2 651.9;567.2 644.9;567.2 644.3;567.2 650.7;567.2 663.6;567.2 681.5;567.2 702;567.2 702;580.4 697;593.6 702;606.7 697;619.9 702;633.1 697;640 695.7;640 677.7;640 669.3;640 651.5;632.5 646.9;620.9 636.4;608.7 635.8;596.3 627;583.8 627.2;571.2 619.1;558.6 619.4;546 611.7;533.3 611.9;520.7 604.3;508.1 604.1;495.6 596.4;483.1 595.8;470.7 588;458.4 586.7;446.1 578.6;434 576.6;422.1 568;410.3 565.1;398.7 556;387.4 552;376.4 542.2;365.8 537;355.6 526.2;345.9 519.8;336.8 507.9;328.4 500;320.8 487.2;314 478;314 478" keyTimes="0.0000;0.1389;0.1465;0.1542;0.1618;0.1694;0.1771;0.1847;0.1924;0.2000;0.2222;0.2311;0.2400;0.2489;0.2577;0.2666;0.2755;0.2844;0.2932;0.3021;0.3110;0.3199;0.3287;0.3376;0.3465;0.3554;0.3642;0.3731;0.3820;0.3909;0.3997;0.4086;0.4175;0.4264;0.4353;0.4441;0.4530;0.4619;0.4708;0.4796;0.4885;0.4974;0.5063;0.5151;0.5240;0.5329;0.5418;0.5506;0.5595;1" dur="9s" begin="vpOp.click" fill="freeze" />
                   <animateTransform attributeName="transform" type="scale" additive="sum" values="1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.992;0.975;0.958;0.941;0.924;0.907;0.890;0.873;0.856;0.840;0.823;0.806;0.789;0.772;0.755;0.738;0.721;0.704;0.687;0.670;0.653;0.636;0.619;0.602;0.585;0.569;0.552;0.535;0.518;0.501;0.484;0.467;0.450;0.450" keyTimes="0.0000;0.1389;0.1465;0.1542;0.1618;0.1694;0.1771;0.1847;0.1924;0.2000;0.2222;0.2311;0.2400;0.2489;0.2577;0.2666;0.2755;0.2844;0.2932;0.3021;0.3110;0.3199;0.3287;0.3376;0.3465;0.3554;0.3642;0.3731;0.3820;0.3909;0.3997;0.4086;0.4175;0.4264;0.4353;0.4441;0.4530;0.4619;0.4708;0.4796;0.4885;0.4974;0.5063;0.5151;0.5240;0.5329;0.5418;0.5506;0.5595;1" dur="9s" begin="vpOp.click" fill="freeze" />
                   <animate attributeName="opacity" values="1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0.88;0.44;0.00;0" keyTimes="0.0000;0.1389;0.1465;0.1542;0.1618;0.1694;0.1771;0.1847;0.1924;0.2000;0.2222;0.2311;0.2400;0.2489;0.2577;0.2666;0.2755;0.2844;0.2932;0.3021;0.3110;0.3199;0.3287;0.3376;0.3465;0.3554;0.3642;0.3731;0.3820;0.3909;0.3997;0.4086;0.4175;0.4264;0.4353;0.4441;0.4530;0.4619;0.4708;0.4796;0.4885;0.4974;0.5063;0.5151;0.5240;0.5329;0.5418;0.5506;0.5595;1" dur="9s" begin="vpOp.click" fill="freeze" />
+                  <svg x="-24.4" y="-59.2" width="48.8" height="59.2" viewBox="0 0 40 48" overflow="visible">
+                    <path d="M9 7 H30 L19 20 C29 19 33 25 33 31 C33 43 17 45 9 38" stroke="#3A6FE0" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    <g className="jeye">
+                      <circle cx="16" cy="6.5" r="2.3" fill="#2E2A3A" />
+                      <circle cx="16.805" cy="5.695" r="0.8049999999999999" fill="#FFFFFF" />
+                    </g>
+                    <g className="jeye">
+                      <circle cx="23" cy="6.5" r="2.3" fill="#2E2A3A" />
+                      <circle cx="23.805" cy="5.695" r="0.8049999999999999" fill="#FFFFFF" />
+                    </g>
+                    <path d="M16.9 9 Q19.5 11.86 22.1 9" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                    <ellipse cx="12.5" cy="9.5" rx="2.2" ry="1.3" fill="#FF8FA3" opacity=".85" />
+                    <ellipse cx="26.5" cy="9.5" rx="2.2" ry="1.3" fill="#FF8FA3" opacity=".85" />
+                  </svg>
+                </g>
+              </g>
+              <g className="vw vw-wr">
+                <g className="vwk w0" transform="translate(348.4 710.9)">
+                  <animateTransform attributeName="transform" type="translate" values="348.4 710.9;348.4 710.9;348.4 692.2;348.4 676.1;348.4 665;348.4 660.4;348.4 662.8;348.4 671.7;348.4 685.5;348.4 702;348.4 702;361.5 697;374.6 702;387.7 697;400.7 702;413.8 697;426.9 702;440 697;453.1 702;466.2 697;479.3 702;492.3 697;505.4 702;518.5 697;531.6 702;544.7 697;557.8 702;570.8 697;583.9 702;597 697;610.1 702;623.2 697;636.3 702;640 687.7;640 679.6;640 661.7;640 653.4;640.2 644.4;635.8 642.8;637.3 635.3;632.6 633.8;633.9 626.3;629 624.8;630.1 617.3;625.1 615.8;626 608.3;620.9 606.8;621.8 599.3;616.7 597.7;617.5 590.1;612.3 588.4;613.1 580.8;608 579;608.9 571.2;603.8 569.3;604.8 561.4;599.8 559.4;601 551.2;596.2 549;597.5 540.7;592.9 538.3;594.5 529.8;590.2 527.2;592 518.4;588 515.5;590.1 506.5;590.1 506.5" keyTimes="0.0000;0.0389;0.0465;0.0542;0.0618;0.0694;0.0771;0.0847;0.0924;0.1000;0.3082;0.3170;0.3258;0.3347;0.3435;0.3523;0.3611;0.3699;0.3787;0.3875;0.3963;0.4051;0.4140;0.4228;0.4316;0.4404;0.4492;0.4580;0.4668;0.4756;0.4844;0.4933;0.5021;0.5109;0.5197;0.5285;0.5373;0.5461;0.5549;0.5638;0.5726;0.5814;0.5902;0.5990;0.6078;0.6166;0.6254;0.6342;0.6431;0.6519;0.6607;0.6695;0.6783;0.6871;0.6959;0.7047;0.7136;0.7224;0.7312;0.7400;0.7488;0.7576;0.7664;0.7752;0.7840;0.7929;1" dur="9s" begin="vpWr.click" fill="freeze" />
+                  <animateTransform attributeName="transform" type="scale" additive="sum" values="1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.988;0.971;0.954;0.938;0.923;0.908;0.893;0.878;0.862;0.847;0.832;0.817;0.802;0.787;0.772;0.757;0.742;0.727;0.711;0.696;0.681;0.666;0.651;0.636;0.621;0.606;0.591;0.576;0.560;0.545;0.530;0.515;0.500;0.500" keyTimes="0.0000;0.0389;0.0465;0.0542;0.0618;0.0694;0.0771;0.0847;0.0924;0.1000;0.3082;0.3170;0.3258;0.3347;0.3435;0.3523;0.3611;0.3699;0.3787;0.3875;0.3963;0.4051;0.4140;0.4228;0.4316;0.4404;0.4492;0.4580;0.4668;0.4756;0.4844;0.4933;0.5021;0.5109;0.5197;0.5285;0.5373;0.5461;0.5549;0.5638;0.5726;0.5814;0.5902;0.5990;0.6078;0.6166;0.6254;0.6342;0.6431;0.6519;0.6607;0.6695;0.6783;0.6871;0.6959;0.7047;0.7136;0.7224;0.7312;0.7400;0.7488;0.7576;0.7664;0.7752;0.7840;0.7929;1" dur="9s" begin="vpWr.click" fill="freeze" />
+                  <animate attributeName="opacity" values="1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0.91;0.61;0.30;0.00;0" keyTimes="0.0000;0.0389;0.0465;0.0542;0.0618;0.0694;0.0771;0.0847;0.0924;0.1000;0.3082;0.3170;0.3258;0.3347;0.3435;0.3523;0.3611;0.3699;0.3787;0.3875;0.3963;0.4051;0.4140;0.4228;0.4316;0.4404;0.4492;0.4580;0.4668;0.4756;0.4844;0.4933;0.5021;0.5109;0.5197;0.5285;0.5373;0.5461;0.5549;0.5638;0.5726;0.5814;0.5902;0.5990;0.6078;0.6166;0.6254;0.6342;0.6431;0.6519;0.6607;0.6695;0.6783;0.6871;0.6959;0.7047;0.7136;0.7224;0.7312;0.7400;0.7488;0.7576;0.7664;0.7752;0.7840;0.7929;1" dur="9s" begin="vpWr.click" fill="freeze" />
+                  <g transform="translate(-46.4 -131.5)">
+                    <svg className="body" width="92.8" height="131.5" viewBox="0 0 120 170" aria-hidden="true" dangerouslySetInnerHTML={{ __html: v.charInner }} />
+                  </g>
+                  <g className="vsay" transform="translate(0 -161.5)">
+                    <rect x="-118" y="-26" width="236" height="48" rx="24" fill="#FFFFFF" />
+                    <path d="M-9 21 L0 34 L9 21" fill="#FFFFFF" />
+                    <rect x="-11" y="17" width="22" height="6" fill="#FFFFFF" />
+                    <text x="0" y="8" textAnchor="middle" fontSize="25" fill="#E8573A" className="h">
+                      {"글씨 공방으로 가자!"}
+                    </text>
+                  </g>
+                </g>
+                <g className="vwk w1" transform="translate(445.6 678.6)">
+                  <animateTransform attributeName="transform" type="translate" values="445.6 678.6;445.6 678.6;445.6 663.9;445.6 651.9;445.6 644.9;445.6 644.3;445.6 650.7;445.6 663.6;445.6 681.5;445.6 702;445.6 702;458.8 697;472.1 702;485.3 697;498.6 702;511.8 697;525.1 702;538.3 697;551.6 702;564.8 697;578 702;591.3 697;604.5 702;617.8 697;631 702;640 692.8;640 684.5;640 666.5;640 658;640.2 644.4;635.8 642.8;637.3 635.3;632.6 633.8;633.9 626.3;629 624.8;630.1 617.3;625.1 615.8;626 608.3;620.9 606.8;621.8 599.3;616.7 597.7;617.5 590.1;612.3 588.4;613.1 580.8;608 579;608.9 571.2;603.8 569.3;604.8 561.4;599.8 559.4;601 551.2;596.2 549;597.5 540.7;592.9 538.3;594.5 529.8;590.2 527.2;592 518.4;588 515.5;590.1 506.5;590.1 506.5" keyTimes="0.0000;0.0722;0.0799;0.0875;0.0951;0.1028;0.1104;0.1181;0.1257;0.1333;0.2959;0.3048;0.3137;0.3226;0.3316;0.3405;0.3494;0.3583;0.3672;0.3762;0.3851;0.3940;0.4029;0.4118;0.4208;0.4297;0.4386;0.4475;0.4564;0.4654;0.4743;0.4832;0.4921;0.5010;0.5099;0.5189;0.5278;0.5367;0.5456;0.5545;0.5635;0.5724;0.5813;0.5902;0.5991;0.6081;0.6170;0.6259;0.6348;0.6437;0.6526;0.6616;0.6705;0.6794;0.6883;0.6972;0.7062;0.7151;1" dur="9s" begin="vpWr.click" fill="freeze" />
+                  <animateTransform attributeName="transform" type="scale" additive="sum" values="1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.995;0.978;0.960;0.943;0.928;0.912;0.897;0.882;0.867;0.851;0.836;0.821;0.806;0.790;0.775;0.760;0.744;0.729;0.714;0.699;0.683;0.668;0.653;0.637;0.622;0.607;0.592;0.576;0.561;0.546;0.531;0.515;0.500;0.500" keyTimes="0.0000;0.0722;0.0799;0.0875;0.0951;0.1028;0.1104;0.1181;0.1257;0.1333;0.2959;0.3048;0.3137;0.3226;0.3316;0.3405;0.3494;0.3583;0.3672;0.3762;0.3851;0.3940;0.4029;0.4118;0.4208;0.4297;0.4386;0.4475;0.4564;0.4654;0.4743;0.4832;0.4921;0.5010;0.5099;0.5189;0.5278;0.5367;0.5456;0.5545;0.5635;0.5724;0.5813;0.5902;0.5991;0.6081;0.6170;0.6259;0.6348;0.6437;0.6526;0.6616;0.6705;0.6794;0.6883;0.6972;0.7062;0.7151;1" dur="9s" begin="vpWr.click" fill="freeze" />
+                  <animate attributeName="opacity" values="1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0.71;0.35;0.00;0" keyTimes="0.0000;0.0722;0.0799;0.0875;0.0951;0.1028;0.1104;0.1181;0.1257;0.1333;0.2959;0.3048;0.3137;0.3226;0.3316;0.3405;0.3494;0.3583;0.3672;0.3762;0.3851;0.3940;0.4029;0.4118;0.4208;0.4297;0.4386;0.4475;0.4564;0.4654;0.4743;0.4832;0.4921;0.5010;0.5099;0.5189;0.5278;0.5367;0.5456;0.5545;0.5635;0.5724;0.5813;0.5902;0.5991;0.6081;0.6170;0.6259;0.6348;0.6437;0.6526;0.6616;0.6705;0.6794;0.6883;0.6972;0.7062;0.7151;1" dur="9s" begin="vpWr.click" fill="freeze" />
+                  <svg x="-24.4" y="-59.2" width="48.8" height="59.2" viewBox="0 0 40 48" overflow="visible">
+                    <path d="M13 13 L21 6 V42" stroke="#E8573A" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    <g className="jeye">
+                      <circle cx="18.6" cy="20" r="2.3" fill="#2E2A3A" />
+                      <circle cx="19.405" cy="19.195" r="0.8049999999999999" fill="#FFFFFF" />
+                    </g>
+                    <g className="jeye">
+                      <circle cx="23.4" cy="20" r="2.1" fill="#2E2A3A" />
+                      <circle cx="24.134999999999998" cy="19.265" r="0.735" fill="#FFFFFF" />
+                    </g>
+                    <path d="M18.8 25 Q21 27.42 23.2 25" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                  </svg>
+                </g>
+                <g className="vwk w2" transform="translate(506.4 678.6)">
+                  <animateTransform attributeName="transform" type="translate" values="506.4 678.6;506.4 678.6;506.4 663.9;506.4 651.9;506.4 644.9;506.4 644.3;506.4 650.7;506.4 663.6;506.4 681.5;506.4 702;506.4 702;519.5 697;532.5 702;545.6 697;558.7 702;571.7 697;584.8 702;597.8 697;610.9 702;624 697;637 702;640 687;640 678.8;640 661;640 652.7;640.2 644.4;635.8 642.8;637.3 635.3;632.6 633.8;633.9 626.3;629 624.8;630.1 617.3;625.1 615.8;626 608.3;620.9 606.8;621.8 599.3;616.7 597.7;617.5 590.1;612.3 588.4;613.1 580.8;608 579;608.9 571.2;603.8 569.3;604.8 561.4;599.8 559.4;601 551.2;596.2 549;597.5 540.7;592.9 538.3;594.5 529.8;590.2 527.2;592 518.4;588 515.5;590.1 506.5;590.1 506.5" keyTimes="0.0000;0.1056;0.1132;0.1208;0.1285;0.1361;0.1437;0.1514;0.1590;0.1667;0.2591;0.2679;0.2766;0.2854;0.2942;0.3030;0.3118;0.3206;0.3294;0.3382;0.3470;0.3558;0.3646;0.3734;0.3822;0.3910;0.3998;0.4086;0.4174;0.4262;0.4350;0.4438;0.4526;0.4614;0.4702;0.4790;0.4878;0.4966;0.5054;0.5142;0.5229;0.5317;0.5405;0.5493;0.5581;0.5669;0.5757;0.5845;0.5933;0.6021;0.6109;0.6197;0.6285;0.6373;1" dur="9s" begin="vpWr.click" fill="freeze" />
+                  <animateTransform attributeName="transform" type="scale" additive="sum" values="1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.987;0.970;0.953;0.937;0.922;0.907;0.892;0.877;0.862;0.847;0.832;0.816;0.801;0.786;0.771;0.756;0.741;0.726;0.711;0.696;0.681;0.666;0.651;0.636;0.621;0.605;0.590;0.575;0.560;0.545;0.530;0.515;0.500;0.500" keyTimes="0.0000;0.1056;0.1132;0.1208;0.1285;0.1361;0.1437;0.1514;0.1590;0.1667;0.2591;0.2679;0.2766;0.2854;0.2942;0.3030;0.3118;0.3206;0.3294;0.3382;0.3470;0.3558;0.3646;0.3734;0.3822;0.3910;0.3998;0.4086;0.4174;0.4262;0.4350;0.4438;0.4526;0.4614;0.4702;0.4790;0.4878;0.4966;0.5054;0.5142;0.5229;0.5317;0.5405;0.5493;0.5581;0.5669;0.5757;0.5845;0.5933;0.6021;0.6109;0.6197;0.6285;0.6373;1" dur="9s" begin="vpWr.click" fill="freeze" />
+                  <animate attributeName="opacity" values="1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0.78;0.39;0.00;0" keyTimes="0.0000;0.1056;0.1132;0.1208;0.1285;0.1361;0.1437;0.1514;0.1590;0.1667;0.2591;0.2679;0.2766;0.2854;0.2942;0.3030;0.3118;0.3206;0.3294;0.3382;0.3470;0.3558;0.3646;0.3734;0.3822;0.3910;0.3998;0.4086;0.4174;0.4262;0.4350;0.4438;0.4526;0.4614;0.4702;0.4790;0.4878;0.4966;0.5054;0.5142;0.5229;0.5317;0.5405;0.5493;0.5581;0.5669;0.5757;0.5845;0.5933;0.6021;0.6109;0.6197;0.6285;0.6373;1" dur="9s" begin="vpWr.click" fill="freeze" />
+                  <svg x="-24.4" y="-59.2" width="48.8" height="59.2" viewBox="0 0 40 48" overflow="visible">
+                    <path d="M9 14 C9 2 32 2 32 14 C32 25 10 31 9 41 H32" stroke="#FFC845" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    <g className="jeye">
+                      <circle cx="18" cy="40.5" r="2.3" fill="#2E2A3A" />
+                      <circle cx="18.805" cy="39.695" r="0.8049999999999999" fill="#FFFFFF" />
+                    </g>
+                    <g className="jeye">
+                      <circle cx="25" cy="40.5" r="2.3" fill="#2E2A3A" />
+                      <circle cx="25.805" cy="39.695" r="0.8049999999999999" fill="#FFFFFF" />
+                    </g>
+                    <path d="M18.9 43 Q21.5 45.86 24.1 43" stroke="#3B2A1E" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                    <ellipse cx="14.5" cy="43.5" rx="2.2" ry="1.3" fill="#FF8FA3" opacity=".85" />
+                    <ellipse cx="28.5" cy="43.5" rx="2.2" ry="1.3" fill="#FF8FA3" opacity=".85" />
+                  </svg>
+                </g>
+                <g className="vwk w3" transform="translate(567.2 678.6)">
+                  <animateTransform attributeName="transform" type="translate" values="567.2 678.6;567.2 678.6;567.2 663.9;567.2 651.9;567.2 644.9;567.2 644.3;567.2 650.7;567.2 663.6;567.2 681.5;567.2 702;567.2 702;580.4 697;593.6 702;606.7 697;619.9 702;633.1 697;640 695.7;640 677.7;640 669.3;640 651.5;640.2 644.4;635.8 642.8;637.3 635.3;632.6 633.8;633.9 626.3;629 624.8;630.1 617.3;625.1 615.8;626 608.3;620.9 606.8;621.8 599.3;616.7 597.7;617.5 590.1;612.3 588.4;613.1 580.8;608 579;608.9 571.2;603.8 569.3;604.8 561.4;599.8 559.4;601 551.2;596.2 549;597.5 540.7;592.9 538.3;594.5 529.8;590.2 527.2;592 518.4;588 515.5;590.1 506.5;590.1 506.5" keyTimes="0.0000;0.1389;0.1465;0.1542;0.1618;0.1694;0.1771;0.1847;0.1924;0.2000;0.2222;0.2311;0.2400;0.2489;0.2577;0.2666;0.2755;0.2844;0.2932;0.3021;0.3110;0.3199;0.3287;0.3376;0.3465;0.3554;0.3642;0.3731;0.3820;0.3909;0.3997;0.4086;0.4175;0.4264;0.4353;0.4441;0.4530;0.4619;0.4708;0.4796;0.4885;0.4974;0.5063;0.5151;0.5240;0.5329;0.5418;0.5506;0.5595;1" dur="9s" begin="vpWr.click" fill="freeze" />
+                  <animateTransform attributeName="transform" type="scale" additive="sum" values="1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.992;0.975;0.958;0.941;0.926;0.911;0.895;0.880;0.865;0.850;0.835;0.819;0.804;0.789;0.774;0.759;0.743;0.728;0.713;0.698;0.682;0.667;0.652;0.637;0.622;0.606;0.591;0.576;0.561;0.546;0.530;0.515;0.500;0.500" keyTimes="0.0000;0.1389;0.1465;0.1542;0.1618;0.1694;0.1771;0.1847;0.1924;0.2000;0.2222;0.2311;0.2400;0.2489;0.2577;0.2666;0.2755;0.2844;0.2932;0.3021;0.3110;0.3199;0.3287;0.3376;0.3465;0.3554;0.3642;0.3731;0.3820;0.3909;0.3997;0.4086;0.4175;0.4264;0.4353;0.4441;0.4530;0.4619;0.4708;0.4796;0.4885;0.4974;0.5063;0.5151;0.5240;0.5329;0.5418;0.5506;0.5595;1" dur="9s" begin="vpWr.click" fill="freeze" />
+                  <animate attributeName="opacity" values="1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0.88;0.44;0.00;0" keyTimes="0.0000;0.1389;0.1465;0.1542;0.1618;0.1694;0.1771;0.1847;0.1924;0.2000;0.2222;0.2311;0.2400;0.2489;0.2577;0.2666;0.2755;0.2844;0.2932;0.3021;0.3110;0.3199;0.3287;0.3376;0.3465;0.3554;0.3642;0.3731;0.3820;0.3909;0.3997;0.4086;0.4175;0.4264;0.4353;0.4441;0.4530;0.4619;0.4708;0.4796;0.4885;0.4974;0.5063;0.5151;0.5240;0.5329;0.5418;0.5506;0.5595;1" dur="9s" begin="vpWr.click" fill="freeze" />
                   <svg x="-24.4" y="-59.2" width="48.8" height="59.2" viewBox="0 0 40 48" overflow="visible">
                     <path d="M9 7 H30 L19 20 C29 19 33 25 33 31 C33 43 17 45 9 38" stroke="#3A6FE0" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                     <g className="jeye">
@@ -1566,6 +1709,7 @@ export default function HomeScreen(props: ScreenProps) {
               </div>
             </>) : null}
             <a id="go-next-th" href="#" onClick={(e) => { e.preventDefault(); go("SubjectThink"); }} aria-hidden="true" tabIndex="-1" style={{"display":"none"}} />
+            <a id="go-next-wr" href="#" onClick={(e) => { e.preventDefault(); go("WritingSubject"); }} aria-hidden="true" tabIndex="-1" style={{"display":"none"}} />
             <div style={{"position":"absolute","right":"36px","bottom":"56px","--j":"1"}}>
               <div className="home-acro">
                 <div className="talk" role="img" aria-label={v.charName}>

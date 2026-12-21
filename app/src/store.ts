@@ -36,11 +36,12 @@ export async function selectProfile(id: string) {
 }
 
 // ------------------------------------------------------------------ progress (per profile)
-// levels: "op:3:0" = 셈 빵집 unit 3 level 0, "think:0:2" = 퍼즐 탑 unit 0 level 2
+// levels: "op:3:0" = 셈 빵집 unit 3 level 0, "think:0:2" = 퍼즐 탑 unit 0 level 2, "write:0:1" = 글씨 공방 level 1 (unit is always 0)
 export type LevelRec = { clears: number; best: number; shiny: boolean; at: number };
-/** bread: the bread friend picked on the shelf for 셈 빵집 problems (none = 식빵) */
-export type Progress = { levels: Record<string, LevelRec>; days: string[]; bread?: string | null };
-export type Kind = 'op' | 'think';
+/** bread: the bread friend picked on the shelf for 셈 빵집 problems (none = 식빵)
+ *  met: 글씨 공방 숫자 친구 — digit → level where it was first written; pen: 고른 펜 (0 크레용, 1 반짝이, 2 무지개) */
+export type Progress = { levels: Record<string, LevelRec>; days: string[]; bread?: string | null; met?: Record<number, number>; pen?: number };
+export type Kind = 'op' | 'think' | 'write';
 const PKEY = (id: string) => 'ssukssuk/progress/' + id;
 const prog = new Map<string, Progress>();
 const empty = (): Progress => ({ levels: {}, days: [] });
@@ -74,6 +75,26 @@ export async function chooseBread(key: string | null) {
   const p = currentProfile();
   if (!p) return;
   const next: Progress = { ...progress(), bread: key };
+  prog.set(p.id, next);
+  await set(PKEY(p.id), next);
+}
+
+/** 글씨 공방: 만난 숫자 친구 (digit → 처음 만난 레벨) */
+export const metFriends = (): Record<number, number> => progress().met || {};
+/** a digit written for the first time: returns true when it is a new friend */
+export async function meetFriend(d: number, level: number): Promise<boolean> {
+  const p = currentProfile();
+  const cur = progress();
+  if (cur.met && cur.met[d] != null) return false;
+  const next: Progress = { ...cur, met: { ...(cur.met || {}), [d]: level } };
+  if (p) { prog.set(p.id, next); await set(PKEY(p.id), next); }
+  return true;
+}
+export const chosenPen = () => progress().pen ?? 0;
+export async function choosePen(i: number) {
+  const p = currentProfile();
+  if (!p) return;
+  const next: Progress = { ...progress(), pen: i };
   prog.set(p.id, next);
   await set(PKEY(p.id), next);
 }

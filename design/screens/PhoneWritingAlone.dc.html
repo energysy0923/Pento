@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>PhoneWritingAlone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+body{margin:0}
+.paper{background-color:#F6F3EA;background-image:linear-gradient(rgba(31,42,68,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.07) 1px,transparent 1px);background-size:28px 28px}
+.h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.e-smile,.m-open,.m-oops,.m-o,.m-tng{display:none}
+.x-smile .e-open,.x-smile .m-idle,.x-happy .m-idle,.x-oops .m-idle{display:none}
+.x-smile .e-smile,.x-smile .m-open,.x-happy .m-open,.x-oops .m-oops{display:inline}
+.body{overflow:visible;animation:bob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.e-open{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite;animation-delay:var(--d,0s)}
+.leaf{transform-box:fill-box;transform-origin:50% 100%;animation:sway 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.x-happy .body{animation:jump .7s cubic-bezier(.3,1.6,.5,1) infinite}
+.x-happy .leaf{animation:grow .7s ease-out infinite}
+.x-oops .body{transform-origin:50% 100%;animation:tilt 2.2s ease-in-out infinite}
+.cheer .body{animation:jump .7s cubic-bezier(.3,1.6,.5,1) 2}
+.cheer .leaf{animation:grow .7s ease-out 2}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes sway{0%,100%{transform:rotate(-20deg) scale(1)}25%{transform:rotate(0deg) scale(1.12,.92)}50%{transform:rotate(20deg) scale(1)}75%{transform:rotate(0deg) scale(.94,1.1)}}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.92)}55%{transform:translateY(-26px) scale(.96,1.05)}}
+@keyframes grow{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@keyframes tilt{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-8deg)}}
+.talk .body{transform-origin:50% 100%;animation:wobble 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.talk .m-idle{animation:q1 3.2s infinite;animation-delay:var(--d,0s)}
+.talk .m-open,.talk .m-o,.talk .m-tng{display:inline;opacity:0}
+.talk .m-open{animation:q2 3.2s infinite;animation-delay:var(--d,0s)}
+.talk .m-o{animation:q3 3.2s infinite;animation-delay:var(--d,0s)}
+.talk .m-tng{animation:q4 3.2s infinite;animation-delay:var(--d,0s)}
+.pupil{animation:look 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes look{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-3px,0)}46%,62%{transform:translate(3px,-1px)}68%,84%{transform:translate(0,2px)}90%,100%{transform:translate(0,0)}}
+@keyframes q1{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
+@keyframes q2{0%,23%{opacity:0}25%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes q3{0%,48%{opacity:0}50%,73%{opacity:1}75%,100%{opacity:0}}
+@keyframes q4{0%,73%{opacity:0}75%,98%{opacity:1}100%{opacity:0}}
+@keyframes wobble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mA{0%,20%,45%,70%,100%{opacity:1}22%,43%,72%,95%{opacity:0}}
+@keyframes mB{0%,20%,45%,70%,100%{opacity:0}22%,43%,72%,95%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.body,.e-open,.leaf,.m-idle,.m-open,.m-o,.m-tng,.pupil{animation:none!important}.talk .m-open,.talk .m-o,.talk .m-tng{opacity:0}.talk .m-idle{opacity:1}}
+.h{font-family:'Jua',sans-serif;font-weight:400}
+.wglow{animation:wglow 1.4s ease-in-out infinite}@keyframes wglow{50%{opacity:.35}}
+.wpop{transform-box:fill-box;transform-origin:50% 100%;animation:wpop 1s cubic-bezier(.3,1.6,.5,1) infinite}@keyframes wpop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.06,.96)}}
+.wtw{transform-box:fill-box;transform-origin:center;animation:wtw 1.8s ease-in-out infinite}@keyframes wtw{50%{transform:scale(.5) rotate(30deg);opacity:.5}}
+.wbob{animation:wbob 2.4s ease-in-out infinite}@keyframes wbob{50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion: reduce){.wglow,.wpop,.wtw,.wbob{animation:none!important}}
+
+/* gloss.css */
+/* glossy style for both problem screens (셈 빵집, 퍼즐 탑) */
+.gprob .h { font-family: 'Jua', sans-serif; }
+.gprob .ch .ring { opacity: 0; transition: opacity .2s; }
+.gprob .ch.on .ring, .gprob .ch.right .ring { opacity: 1; }
+.gprob .ch .cg { transition: transform .2s, opacity .3s, filter .3s; }
+.gprob .ch.no .cg { filter: saturate(.25); opacity: .6; }
+.gprob .ch.dim .cg { opacity: .45; }
+.gprob .gbtn { border: none; color: #FFFFFF; position: relative; overflow: hidden; }
+.gprob .gbtn .gl { position: absolute; left: 6%; top: 8%; width: 88%; height: 38%; border-radius: 999px; background: rgba(255, 255, 255, .3); pointer-events: none; }
+.gprob .gback { background: #FFFFFF; border-radius: 50%; }
+
+
+/* breads.css */
+/* 빵 친구 얼굴 움직임 (design/generators/breadgloss.js CSS) — 전역 클래스 bf*, bb */
+.bfe{transform-box:fill-box;transform-origin:center;animation:bfblink 4.2s infinite;animation-delay:var(--bd,0s)}
+@keyframes bfblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bfp{animation:bflook 5s ease-in-out infinite;animation-delay:var(--bd,0s)}
+@keyframes bflook{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-2.5px,0)}46%,62%{transform:translate(2.5px,-1px)}68%,84%{transform:translate(0,1.5px)}90%,100%{transform:translate(0,0)}}
+.bfm1{animation:bfq1 4.6s infinite;animation-delay:var(--bd,0s)}
+.bfm2{opacity:0;animation:bfq2 4.6s infinite;animation-delay:var(--bd,0s)}
+.bfm3{opacity:0;animation:bfq3 4.6s infinite;animation-delay:var(--bd,0s)}
+@keyframes bfq1{0%,55%{opacity:1}57%,86%{opacity:0}88%,100%{opacity:1}}
+@keyframes bfq2{0%,55%{opacity:0}57%,70%{opacity:1}72%,100%{opacity:0}}
+@keyframes bfq3{0%,70%{opacity:0}72%,86%{opacity:1}88%,100%{opacity:0}}
+.bb{animation:bbhop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bbhop{0%,60%,100%{transform:translateY(0) scale(1,1)}68%{transform:translateY(0) scale(1.05,.94)}78%{transform:translateY(-6%) scale(.97,1.04)}88%{transform:translateY(0) scale(1,1)}}
+@media (prefers-reduced-motion: reduce){.bb,.bfe,.bfp,.bfm1,.bfm2,.bfm3{animation:none!important}
+.bfm2,.bfm3{opacity:0}
+.bfm1{opacity:1}}
+/* 문제 속 빵 (.pbq): 움직임을 줄임 — 눈동자 고정, 웃는 입 고정, 천천히 깜빡. 맞히면(.cheer) 다 같이 입 벌려 웃음 */
+.pbq .bfp{animation:none!important}
+.pbq .bfm2,.pbq .bfm3{animation:none!important;opacity:0}
+.pbq .bfm1{animation:none!important;opacity:1}
+.pbq .bfe{animation-duration:6.4s}
+.cheer .pbq .bfm1{opacity:0}
+.cheer .pbq .bfm2{opacity:1}
+
+/* /breads.css */
+
+/* writing.css */
+/* 글씨 공방 화면 공통 (루트 .wr). 펜토 표정·움직임은 design/generators/chars.js css와 같게, 이름만 wr로. */
+.wr .e-smile, .wr .m-open, .wr .m-oops, .wr .m-o, .wr .m-tng { display: none }
+.wr .x-smile .e-open, .wr .x-smile .m-idle, .wr .x-happy .m-idle, .wr .x-oops .m-idle { display: none }
+.wr .x-smile .e-smile, .wr .x-smile .m-open, .wr .x-happy .m-open, .wr .x-oops .m-oops { display: inline }
+.wr .wrc .body { overflow: visible; animation: wr-bob 2.4s ease-in-out infinite }
+.wr .wrc .e-open { transform-box: fill-box; transform-origin: center; animation: wr-blink 4.2s infinite }
+.wr .wrc .leaf { transform-box: fill-box; transform-origin: 50% 100%; animation: wr-sway 2.4s ease-in-out infinite }
+.wr .wrc .pupil { animation: wr-look 5s ease-in-out infinite }
+.wr .x-happy .body { animation: wr-jump .7s cubic-bezier(.3,1.6,.5,1) infinite }
+.wr .x-happy .leaf { animation: wr-grow .7s ease-out infinite }
+.wr .x-oops .body { transform-origin: 50% 100%; animation: wr-tilt 2.2s ease-in-out infinite }
+.wr .talk .body { transform-origin: 50% 100%; animation: wr-wobble 2.4s ease-in-out infinite }
+.wr .talk .m-idle { animation: wr-q1 3.2s infinite }
+.wr .talk .m-open, .wr .talk .m-o, .wr .talk .m-tng { display: inline; opacity: 0 }
+.wr .talk .m-open { animation: wr-q2 3.2s infinite }
+.wr .talk .m-o { animation: wr-q3 3.2s infinite }
+.wr .talk .m-tng { animation: wr-q4 3.2s infinite }
+@keyframes wr-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes wr-blink { 0%,92%,100% { transform: scaleY(1) } 95% { transform: scaleY(.1) } }
+@keyframes wr-sway { 0%,100% { transform: rotate(-20deg) scale(1) } 25% { transform: rotate(0deg) scale(1.12,.92) } 50% { transform: rotate(20deg) scale(1) } 75% { transform: rotate(0deg) scale(.94,1.1) } }
+@keyframes wr-jump { 0%,100% { transform: translateY(0) scale(1,1) } 20% { transform: translateY(0) scale(1.08,.92) } 55% { transform: translateY(-26px) scale(.96,1.05) } }
+@keyframes wr-grow { 0%,100% { transform: scale(1) } 50% { transform: scale(1.45) } }
+@keyframes wr-tilt { 0%,100% { transform: rotate(0) } 30%,60% { transform: rotate(-8deg) } }
+@keyframes wr-wobble { 0%,100% { transform: translateY(0) rotate(0) } 25% { transform: translateY(-6px) rotate(-4deg) } 50% { transform: translateY(0) rotate(0) } 75% { transform: translateY(-6px) rotate(4deg) } }
+@keyframes wr-look { 0%,18% { transform: translate(0,0) } 24%,40% { transform: translate(-3px,0) } 46%,62% { transform: translate(3px,-1px) } 68%,84% { transform: translate(0,2px) } 90%,100% { transform: translate(0,0) } }
+@keyframes wr-q1 { 0%,23% { opacity: 1 } 25%,98% { opacity: 0 } 100% { opacity: 1 } }
+@keyframes wr-q2 { 0%,23% { opacity: 0 } 25%,48% { opacity: 1 } 50%,100% { opacity: 0 } }
+@keyframes wr-q3 { 0%,48% { opacity: 0 } 50%,73% { opacity: 1 } 75%,100% { opacity: 0 } }
+@keyframes wr-q4 { 0%,73% { opacity: 0 } 75%,98% { opacity: 1 } 100% { opacity: 0 } }
+
+/* 시안의 반짝임·통통 */
+.wr .wglow { animation: wr-glow 1.4s ease-in-out infinite }
+@keyframes wr-glow { 50% { opacity: .35 } }
+.wr .wpop { transform-box: fill-box; transform-origin: 50% 100%; animation: wr-pop 1s cubic-bezier(.3,1.6,.5,1) infinite }
+@keyframes wr-pop { 0%,100% { transform: translateY(0) scale(1) } 40% { transform: translateY(-14px) scale(1.06,.96) } }
+.wr .wtw { transform-box: fill-box; transform-origin: center; animation: wr-tw 1.8s ease-in-out infinite }
+@keyframes wr-tw { 50% { transform: scale(.5) rotate(30deg); opacity: .5 } }
+.wr .wbob { animation: wr-bob 2.4s ease-in-out infinite }
+.wr .wblink { transform-box: fill-box; transform-origin: center; animation: wr-blink 3.8s infinite }
+/* 통과 화면: 친구들이 차례로 퐁 */
+.wr .wclr { transform-box: fill-box; transform-origin: 50% 100%; animation: wr-clr .7s cubic-bezier(.3,1.6,.5,1) both }
+@keyframes wr-clr { 0% { transform: translateY(30px) scale(.3); opacity: 0 } 100% { transform: none; opacity: 1 } }
+
+/* 화면 들어올 때·문제 바뀔 때 */
+.wr .wfade { animation: wr-in .5s ease both }
+@keyframes wr-in { from { opacity: 0 } to { opacity: 1 } }
+/* 길에서 벗어난 선: 반짝이며 사라짐 */
+.wr .woff { animation: wr-off .9s ease forwards }
+@keyframes wr-off { 0% { opacity: .9 } 100% { opacity: 0 } }
+/* 혼자 쓰기: 흐린 숫자가 잠깐 보였다가 사라짐 */
+.wr .wpeek { animation: wr-peek 2.6s ease forwards }
+@keyframes wr-peek { 0%,55% { opacity: 1 } 100% { opacity: 0 } }
+/* 쓰는 칸: 손가락·펜으로 그리기 (스크롤·확대 막기) */
+.wr .wpad { touch-action: none; cursor: crosshair }
+.wr .whit { position: absolute; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.wr .whit:active { transform: translateY(3px) }
+@media (prefers-reduced-motion: reduce) {
+  .wr .wglow, .wr .wpop, .wr .wtw, .wr .wbob, .wr .wblink, .wr .wrc .body, .wr .wrc .e-open, .wr .wrc .leaf, .wr .wrc .pupil, .wr .wclr, .wr .wfade { animation: none !important }
+}
+
+/* /writing.css */
+</style>
+</helmet>
+<div class="dc-root wr dc-PhoneWritingProblem" data-level="2" data-phase="write" data-idx="0" style="width: 844px; height: 390px;"><div style="position: relative; width: 844px; height: 390px; overflow: hidden;"><svg class="wfade" width="844" height="390" viewBox="0 0 844 390" style="position: absolute; left: 0px; top: 0px;"><defs>
+<pattern id="wpeg" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="2.4" fill="#C3E6DA"></circle></pattern>
+<pattern id="wgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0 H0 V24" fill="none" stroke="#E2F1EC" stroke-width="1.4"></path></pattern>
+<linearGradient id="wrb" x1="0" y1="0" x2="100" y2="140" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF6B6B"></stop><stop offset=".2" stop-color="#FF9F43"></stop><stop offset=".4" stop-color="#FFD43B"></stop><stop offset=".6" stop-color="#51CF66"></stop><stop offset=".8" stop-color="#4DABF7"></stop><stop offset="1" stop-color="#9775FA"></stop></linearGradient>
+<linearGradient id="wrbh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF6B6B"></stop><stop offset=".25" stop-color="#FFD43B"></stop><stop offset=".5" stop-color="#51CF66"></stop><stop offset=".75" stop-color="#4DABF7"></stop><stop offset="1" stop-color="#9775FA"></stop></linearGradient>
+<radialGradient id="wsoft"><stop offset="0" stop-color="#FFF4B8" stop-opacity=".95"></stop><stop offset="1" stop-color="#FFF4B8" stop-opacity="0"></stop></radialGradient>
+</defs><rect width="844" height="390" fill="#E4F5EF"></rect><rect width="844" height="362" fill="url(#wpeg)"></rect><rect y="362" width="844" height="28" fill="#8FD9C5"></rect><rect y="362" width="844" height="7" fill="#F6E6C8"></rect><rect y="369" width="844" height="3" fill="#E2CFA8"></rect><path d="M-10 3 Q427 13 854 3" stroke="#9C7A58" stroke-width="1.4" fill="none"></path><g transform="translate(22 3.7) scale(0.34) rotate(-5)"><rect x="-20" y="4" width="40" height="46" rx="4" fill="#DCEFE8"></rect><rect x="-21" y="2" width="40" height="46" rx="4" fill="#FFFFFF"></rect><text x="-1" y="38" text-anchor="middle" font-size="30" fill="#FF7A59" class="h">1</text><rect x="-4" y="-6" width="7" height="16" rx="2" fill="#FFC845"></rect></g><g transform="translate(80 4.9) scale(0.34) rotate(5)"><rect x="-20" y="4" width="40" height="46" rx="4" fill="#DCEFE8"></rect><rect x="-21" y="2" width="40" height="46" rx="4" fill="#FFFFFF"></rect><text x="-1" y="38" text-anchor="middle" font-size="30" fill="#4DABF7" class="h">2</text><rect x="-4" y="-6" width="7" height="16" rx="2" fill="#FF9EC4"></rect></g><g transform="translate(138 5.8) scale(0.34) rotate(-5)"><rect x="-20" y="4" width="40" height="46" rx="4" fill="#DCEFE8"></rect><rect x="-21" y="2" width="40" height="46" rx="4" fill="#FFFFFF"></rect><text x="-1" y="38" text-anchor="middle" font-size="30" fill="#51CF66" class="h">3</text><rect x="-4" y="-6" width="7" height="16" rx="2" fill="#7FD6C2"></rect></g><g transform="translate(196 6.6) scale(0.34) rotate(5)"><rect x="-20" y="4" width="40" height="46" rx="4" fill="#DCEFE8"></rect><rect x="-21" y="2" width="40" height="46" rx="4" fill="#FFFFFF"></rect><text x="-1" y="38" text-anchor="middle" font-size="30" fill="#9775FA" class="h">4</text><rect x="-4" y="-6" width="7" height="16" rx="2" fill="#FFC845"></rect></g><g transform="translate(254 7.2) scale(0.34) rotate(-5)"><rect x="-20" y="4" width="40" height="46" rx="4" fill="#DCEFE8"></rect><rect x="-21" y="2" width="40" height="46" rx="4" fill="#FFFFFF"></rect><text x="-1" y="38" text-anchor="middle" font-size="30" fill="#FFB020" class="h">5</text><rect x="-4" y="-6" width="7" height="16" rx="2" fill="#FF9EC4"></rect></g><g transform="translate(312 7.7) scale(0.34) rotate(5)"><rect x="-20" y="4" width="40" height="46" rx="4" fill="#DCEFE8"></rect><rect x="-21" y="2" width="40" height="46" rx="4" fill="#FFFFFF"></rect><text x="-1" y="38" text-anchor="middle" font-size="30" fill="#FF6B9A" class="h">6</text><rect x="-4" y="-6" width="7" height="16" rx="2" fill="#7FD6C2"></rect></g><g transform="translate(370 7.9) scale(0.34) rotate(-5)"><rect x="-20" y="4" width="40" height="46" rx="4" fill="#DCEFE8"></rect><rect x="-21" y="2" width="40" height="46" rx="4" fill="#FFFFFF"></rect><text x="-1" y="38" text-anchor="middle" font-size="30" fill="#FF7A59" class="h">7</text><rect x="-4" y="-6" width="7" height="16" rx="2" fill="#FFC845"></rect></g><g transform="translate(428 8) scale(0.34) rotate(5)"><rect x="-20" y="4" width="40" height="46" rx="4" fill="#DCEFE8"></rect><rect x="-21" y="2" width="40" height="46" rx="4" fill="#FFFFFF"></rect><text x="-1" y="38" text-anchor="middle" font-size="30" fill="#4DABF7" class="h">8</text><rect x="-4" y="-6" width="7" height="16" rx="2" fill="#FF9EC4"></rect></g><g transform="translate(486 7.9) scale(0.34) rotate(-5)"><rect x="-20" y="4" width="40" height="46" rx="4" fill="#DCEFE8"></rect><rect x="-21" y="2" width="40" height="46" rx="4" fill="#FFFFFF"></rect><text x="-1" y="38" text-anchor="middle" font-size="30" fill="#51CF66" class="h">9</text><rect x="-4" y="-6" width="7" height="16" rx="2" fill="#7FD6C2"></rect></g><g transform="translate(544 7.6) scale(0.34) rotate(5)"><rect x="-20" y="4" width="40" height="46" rx="4" fill="#DCEFE8"></rect><rect x="-21" y="2" width="40" height="46" rx="4" fill="#FFFFFF"></rect><text x="-1" y="38" text-anchor="middle" font-size="30" fill="#9775FA" class="h">1</text><rect x="-4" y="-6" width="7" height="16" rx="2" fill="#FFC845"></rect></g><g transform="translate(602 7.1) scale(0.34) rotate(-5)"><rect x="-20" y="4" width="40" height="46" rx="4" fill="#DCEFE8"></rect><rect x="-21" y="2" width="40" height="46" rx="4" fill="#FFFFFF"></rect><text x="-1" y="38" text-anchor="middle" font-size="30" fill="#FFB020" class="h">2</text><rect x="-4" y="-6" width="7" height="16" rx="2" fill="#FF9EC4"></rect></g><g transform="translate(660 6.5) scale(0.34) rotate(5)"><rect x="-20" y="4" width="40" height="46" rx="4" fill="#DCEFE8"></rect><rect x="-21" y="2" width="40" height="46" rx="4" fill="#FFFFFF"></rect><text x="-1" y="38" text-anchor="middle" font-size="30" fill="#FF6B9A" class="h">3</text><rect x="-4" y="-6" width="7" height="16" rx="2" fill="#7FD6C2"></rect></g><g transform="translate(718 5.7) scale(0.34) rotate(-5)"><rect x="-20" y="4" width="40" height="46" rx="4" fill="#DCEFE8"></rect><rect x="-21" y="2" width="40" height="46" rx="4" fill="#FFFFFF"></rect><text x="-1" y="38" text-anchor="middle" font-size="30" fill="#FF7A59" class="h">4</text><rect x="-4" y="-6" width="7" height="16" rx="2" fill="#FFC845"></rect></g><g transform="translate(776 4.6) scale(0.34) rotate(5)"><rect x="-20" y="4" width="40" height="46" rx="4" fill="#DCEFE8"></rect><rect x="-21" y="2" width="40" height="46" rx="4" fill="#FFFFFF"></rect><text x="-1" y="38" text-anchor="middle" font-size="30" fill="#4DABF7" class="h">5</text><rect x="-4" y="-6" width="7" height="16" rx="2" fill="#FF9EC4"></rect></g><circle cx="34" cy="46" r="20" fill="#E5D3BC"></circle><circle cx="34" cy="42" r="20" fill="#FFFFFF"></circle><path d="M28.8 36.8 L39.2 47.2 M39.2 36.8 L28.8 47.2" stroke="#C08A5A" stroke-width="2.8000000000000003" stroke-linecap="round"></path><rect x="62" y="27" width="219.32" height="42" rx="21" fill="#3F8FD6"></rect><rect x="62" y="22" width="219.32" height="42" rx="21" fill="#5AAEF0"></rect><rect x="74.6" y="27.04" width="194.12" height="8.4" rx="4.2" fill="#FFFFFF" opacity=".35"></rect><g transform="translate(86 43)"><g transform="scale(0.8) rotate(40)"><rect x="-5" y="-16" width="10" height="22" rx="2" fill="#FFC845"></rect><rect x="1.5" y="-16" width="3.5" height="22" fill="#000" opacity=".12"></rect><path d="M-5 6 L5 6 L0 16 Z" fill="#F2CF9B"></path><path d="M-1.8 12.4 L1.8 12.4 L0 16 Z" fill="#2E2A3A"></path><rect x="-5" y="-20" width="10" height="5" rx="2" fill="#F7A9A2"></rect></g></g><text x="183.66" y="51" text-anchor="middle" font-size="19" fill="#FFFFFF" class="h">혼자 쓰기 · 레벨 3</text><rect x="302.32" y="28" width="26" height="26" rx="8" fill="#FFFFFF" stroke="#5AAEF0" stroke-width="2.2" stroke-dasharray="0"></rect><text x="315.32" y="47" text-anchor="middle" font-size="15" fill="#5AAEF0" class="h">1</text><rect x="348.788" y="28" width="26" height="26" rx="8" fill="none" stroke="#A9D3F3" stroke-width="2.2" stroke-dasharray="4 3.5"></rect><rect x="395.256" y="28" width="26" height="26" rx="8" fill="none" stroke="#A9D3F3" stroke-width="2.2" stroke-dasharray="4 3.5"></rect><rect x="441.724" y="28" width="26" height="26" rx="8" fill="none" stroke="#A9D3F3" stroke-width="2.2" stroke-dasharray="4 3.5"></rect><rect x="488.192" y="28" width="26" height="26" rx="8" fill="none" stroke="#A9D3F3" stroke-width="2.2" stroke-dasharray="4 3.5"></rect><rect x="534.6600000000001" y="28" width="26" height="26" rx="8" fill="none" stroke="#A9D3F3" stroke-width="2.2" stroke-dasharray="4 3.5"></rect><rect x="581.1279999999999" y="28" width="26" height="26" rx="8" fill="none" stroke="#A9D3F3" stroke-width="2.2" stroke-dasharray="4 3.5"></rect><rect x="627.596" y="28" width="26" height="26" rx="8" fill="none" stroke="#A9D3F3" stroke-width="2.2" stroke-dasharray="4 3.5"></rect><rect x="674.0640000000001" y="28" width="26" height="26" rx="8" fill="none" stroke="#A9D3F3" stroke-width="2.2" stroke-dasharray="4 3.5"></rect><rect x="720.532" y="28" width="26" height="26" rx="8" fill="none" stroke="#A9D3F3" stroke-width="2.2" stroke-dasharray="4 3.5"></rect><text x="806" y="47" text-anchor="middle" font-size="15" fill="#3F8FD6" class="h">1/10</text><rect x="14" y="78" width="816" height="42" rx="18" fill="#C9D6E6" opacity=".6"></rect><rect x="14" y="72" width="816" height="42" rx="18" fill="#FFFFFF"></rect><text x="36" y="100" font-size="20" fill="#2B3560" class="h">숫자 <tspan fill="#FF8A3D">6</tspan>을 혼자 써 봐!</text><rect x="14" y="130" width="512" height="254" rx="20" fill="#5DBBA6" opacity=".6"></rect><rect x="14" y="124" width="512" height="254" rx="20" fill="#7FD6C2"></rect><rect x="22" y="136" width="496" height="234" rx="12" fill="#FFFDF7"></rect><rect x="22" y="136" width="496" height="234" rx="12" fill="url(#wgrid)"></rect><rect x="228" y="119" width="84" height="16" rx="4.8" fill="#A9B6C4"></rect><rect x="228" y="116" width="84" height="16" rx="4.8" fill="#D5DDE6"></rect><rect x="236" y="120" width="68" height="3.52" rx="2" fill="#FFFFFF" opacity=".7"></rect><circle cx="270" cy="126" r="3.5" fill="#8C99A8"></circle><rect x="184" y="140" width="232" height="232" rx="11.600000000000001" fill="#D7E8F6"></rect><rect x="184" y="135" width="232" height="232" rx="11.600000000000001" fill="#FFFDF7"></rect><rect x="187" y="138" width="226" height="226" rx="10.44" fill="none" stroke="#A9D3F3" stroke-width="2.0879999999999996"></rect><path d="M300 145 V357 M194 251 H406" stroke="#C6E2F7" stroke-width="1.5" stroke-dasharray="5.800000000000001 4.64"></path><rect x="538" y="130" width="292" height="254" rx="20" fill="#B9DDD2" opacity=".6"></rect><rect x="538" y="124" width="292" height="254" rx="20" fill="#FFFDF7"></rect><rect x="546" y="132" width="276" height="238" rx="16" fill="url(#wgrid)"></rect><rect x="548" y="122" width="28" height="10" rx="2" fill="#FFB3C7" opacity=".85" transform="rotate(-14 548 122)"></rect><rect x="794" y="122" width="28" height="10" rx="2" fill="#FFE08A" opacity=".85" transform="rotate(12 794 122)"></rect><rect x="550" y="136" width="268" height="102" rx="14" fill="#F2F9FF"></rect><text x="630.4" y="215.56" text-anchor="middle" font-size="76" fill="#FF9F5A" class="h">6</text><text x="732.24" y="178.84" text-anchor="middle" font-size="14" fill="#2B3560" class="h">잘 보고</text><text x="732.24" y="198.84" text-anchor="middle" font-size="14" fill="#2B3560" class="h">혼자 써 봐!</text><g class="wrc talk"><svg x="548" y="246" width="62" height="87.8" viewBox="0 0 120 170" overflow="visible"><g class="body"><path d="M60 34 C60 26 60 20 60 12" stroke="#5DA632" stroke-width="4" fill="none" stroke-linecap="round"></path><g class="leaf"><path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#9BD94A"></path><path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#8ACF3C"></path><path d="M43 15 C47 11 52 11 55 15" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"></path></g><path d="M30 50 V40 Q30 32 38 32 H82 Q90 32 90 40 V50 Z" fill="#F7A9A2"></path><path d="M80 32 H82 Q90 32 90 40 V50 H80 Z" fill="#E88A82"></path><path d="M34 38 Q36 35 42 35" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="3" fill="none" stroke-linecap="round"></path><rect x="30" y="48" width="60" height="11" fill="#DCE1EA"></rect><rect x="80" y="48" width="10" height="11" fill="#BFC7D4"></rect><path d="M30 52 H90 M30 55.5 H90" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.4"></path><rect x="30" y="58" width="60" height="70" fill="#5CC08A"></rect><rect x="78" y="58" width="12" height="70" fill="#45A874"></rect><rect x="36" y="63" width="7" height="58" rx="3.5" fill="#FFFFFF" opacity=".42"></rect><g class="e-open"><ellipse cx="47" cy="85" rx="9.6" ry="10" fill="#2E2A3A" opacity=".1"></ellipse><ellipse cx="73" cy="85" rx="9.6" ry="10" fill="#2E2A3A" opacity=".1"></ellipse><ellipse cx="47" cy="84" rx="9" ry="9.5" fill="#FFFFFF"></ellipse><ellipse cx="73" cy="84" rx="9" ry="9.5" fill="#FFFFFF"></ellipse><g class="pupil"><circle cx="48" cy="85" r="5.6" fill="#2E2A3A"></circle><circle cx="74" cy="85" r="5.6" fill="#2E2A3A"></circle><circle cx="50" cy="82.6" r="2.1" fill="#FFFFFF"></circle><circle cx="76" cy="82.6" r="2.1" fill="#FFFFFF"></circle></g></g><g class="e-smile" fill="none" stroke="#2E2A3A" stroke-width="3.4" stroke-linecap="round"><path d="M40 87 Q47 77 54 87"></path><path d="M66 87 Q73 77 80 87"></path></g><ellipse cx="39" cy="98" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85"></ellipse><ellipse cx="81" cy="98" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85"></ellipse><path class="m-idle" d="M53 98 Q60 105 67 98" stroke="#2E2A3A" stroke-width="3" fill="none" stroke-linecap="round"></path><path class="m-open" d="M51 96 Q60 111 69 96 Z" fill="#8A2F3A"></path><ellipse class="m-o" cx="60" cy="102" rx="4.3" ry="5.2" fill="#2E2A3A"></ellipse><g class="m-tng"><path d="M49 96 Q60 113 71 96 Z" fill="#8A2F3A"></path><ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#FF9DB0"></ellipse></g><path class="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#2E2A3A" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B"></path><path d="M60 128 L90 128 L60 166 Z" fill="#E4B97E"></path><path d="M51 155 L69 155 L60 166 Z" fill="#2E2A3A"></path></g></svg></g><rect x="624" y="256" width="194" height="60" rx="28" fill="#C9D6E6" opacity=".55"></rect><rect x="624" y="252" width="194" height="60" rx="28" fill="#FFFFFF"></rect><path d="M626 277.2 L608 286.8 L628 291.6 Z" fill="#FFFFFF"></path><text x="721" y="278" text-anchor="middle" font-size="15" fill="#2B3560" class="h">숫자를 잘 보고</text><text x="721" y="296.8" text-anchor="middle" font-size="15" fill="#2B3560" class="h">혼자 써 볼까?</text><rect x="624" y="327" width="194" height="40" rx="20" fill="#D7E8F6"></rect><rect x="624" y="322" width="194" height="40" rx="20" fill="#FFFFFF"></rect><rect x="636" y="326.8" width="170" height="8" rx="4" fill="#FFFFFF" opacity=".35"></rect><g transform="translate(656 342) scale(.7)"><rect x="-16" y="-11" width="32" height="22" rx="6" fill="#FFB3BE" transform="rotate(-20)"></rect><rect x="-16" y="-11" width="14" height="22" rx="5" fill="#6FA8F5" transform="rotate(-20)"></rect></g><text x="734" y="348" text-anchor="middle" font-size="17" fill="#2B3560" class="h">다시 쓰기</text></svg><svg class="wfade" width="844" height="390" viewBox="0 0 844 390" style="position: absolute; left: 0px; top: 0px; pointer-events: none;"><g></g><g transform="translate(238.7 165.2) scale(1.2263)" data-wrbox="1" data-digit="6" data-mode="free" data-strokes="[&quot;M76 18 C68 11 60 9 52 9 C28 9 16 40 16 82 C16 112 30 131 52 131 C72 131 86 116 86 96 C86 76 72 62 52 62 C36 62 22 72 16 86&quot;]" data-cur="0"><g class="wpeek"><path d="M76 18 C68 11 60 9 52 9 C28 9 16 40 16 82 C16 112 30 131 52 131 C72 131 86 116 86 96 C86 76 72 62 52 62 C36 62 22 72 16 86" stroke="#CFE3F5" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g><g></g><g></g></g><g></g></svg><svg width="844" height="390" viewBox="0 0 844 390" style="position: absolute; left: 0px; top: 0px; pointer-events: none;"><rect class="wpad" data-wrpad="1" x="156.16" y="130" width="287.68" height="287.68" fill="transparent" style="pointer-events: auto;"></rect></svg><svg width="844" height="390" viewBox="0 0 844 390" style="position: absolute; left: 0px; top: 0px; pointer-events: none;"><rect x="28" y="190" width="44" height="168" rx="22" fill="#D7E8F6"></rect><rect x="28" y="186" width="44" height="168" rx="22" fill="#FFFFFF"></rect><circle cx="50" cy="214" r="18.48" fill="#FFF1C2"></circle><circle cx="50" cy="214" r="18.48" fill="none" stroke="#FFC845" stroke-width="2.357142857142857"></circle><g transform="translate(50 214) scale(0.904) rotate(35)"><rect x="-6" y="-17" width="12" height="26" rx="3" fill="#FF7A59"></rect><rect x="-6" y="-9" width="12" height="5" fill="#FFFFFF" opacity=".6"></rect><path d="M-6 9 L6 9 L3 17 L-3 17 Z" fill="#FF7A59"></path><rect x="2" y="-17" width="4" height="26" fill="#000" opacity=".1"></rect></g><g transform="translate(50 270) scale(0.904) rotate(35)"><rect x="-5" y="-18" width="10" height="26" rx="3" fill="#9B7BF0"></rect><path d="M-5 8 L5 8 L0 17 Z" fill="#C9B8FF"></path><path d="M10 -16 l1.6 3.4 3.4 1.6 -3.4 1.6 -1.6 3.4 -1.6 -3.4 -3.4 -1.6 3.4 -1.6 Z" fill="#FFC845"></path><path d="M-12 2 l1 2 2 1 -2 1 -1 2 -1 -2 -2 -1 2 -1 Z" fill="#FFC845"></path></g><g transform="translate(50 326) scale(0.904) rotate(35)"><rect x="-5" y="-18" width="3.4" height="26" fill="#FF6B6B"></rect><rect x="-1.6" y="-18" width="3.4" height="26" fill="#51CF66"></rect><rect x="1.8" y="-18" width="3.2" height="26" fill="#4DABF7"></rect><path d="M-5 8 L5 8 L0 17 Z" fill="#F2CF9B"></path></g></svg></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+// 앱 화면을 떠 온 시안 (app/tools/snapdc.mjs). 다시 뜨려면 그 도구를 실행.
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

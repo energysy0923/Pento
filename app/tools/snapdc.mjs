@@ -12,6 +12,7 @@ const SCREENS = path.resolve(here, '../../design/screens');
 const GLOSS = fs.readFileSync(path.resolve(here, '../src/problems/gloss.css'), 'utf8');
 const OVEN = fs.readFileSync(path.resolve(here, '../src/rewards/oven.css'), 'utf8');
 const BREADCSS = fs.readFileSync(path.resolve(here, '../src/rewards/breads.css'), 'utf8');
+const WRCSS = fs.readFileSync(path.resolve(here, '../src/writing/writing.css'), 'utf8');
 
 // 시안 이름 → 앱 경로, 스타일을 빌려 올 시안, 기다릴 시간, 보여 줄 상태
 const LIST = [
@@ -46,6 +47,10 @@ const LIST = [
   ['PhoneProblemOpBreadCroissant', 'ProblemOp?u=5&l=1&b=croissant', 'PhoneProblemOp', 4200, 'pick'],
   ['PuzzleClear', 'PuzzleClear', 'BakeClear', 4800],
   ['PhonePuzzleClear', 'PuzzleClear', 'PhoneBakeClear', 4800],
+  // 글씨 공방 (2026-12-21): 앱 화면 그대로 (?l= 레벨, d= 숫자, ph= draw|oops|done 상태 고정)
+  ...[['WritingSubject', 'WritingSubject'], ['WritingTrace', 'WritingProblem?l=0&d=2'], ['WritingDraw', 'WritingProblem?l=0&d=3&ph=draw'], ['WritingOops', 'WritingProblem?l=0&d=4&ph=oops'],
+    ['WritingDone', 'WritingProblem?l=0&d=2&ph=done'], ['WritingArrow', 'WritingProblem?l=1&d=7'], ['WritingAlone', 'WritingProblem?l=2&d=6'], ['WritingCount', 'WritingProblem?l=3&d=5'], ['WritingTwo', 'WritingProblem?l=4&d=14'],
+    ['WritingClear', 'WritingClear'], ['WritingBook', 'WritingBook?d=2']].flatMap(([n, r]) => [[n, r, 'WritingBook', 1800], ['Phone' + n, r, 'PhoneWritingBook', 1800]]),
 ];
 
 const DEV = process.env.DEV || 'http://localhost:5173';
@@ -66,7 +71,8 @@ for (const [name, route, styleFrom, wait, state] of LIST) {
     const tx = req.result.transaction('keyval', 'readwrite'); const os = tx.objectStore('keyval');
     os.put({ profiles: [{ id: 't', name: '테스트', char: 'eraser', createdAt: 0 }], currentId: 't' }, 'ssukssuk/v1');
     const lv = {}; ['op:0:0', 'op:0:1', 'op:0:2', 'op:1:0', 'op:3:0', 'op:3:1', 'op:4:0', 'think:0:0', 'think:0:1', 'think:1:0'].forEach((k, i) => (lv[k] = { clears: 1, best: 9, shiny: i === 0, at: i }));
-    os.put({ levels: lv, days: [] }, 'ssukssuk/progress/t');
+    lv['write:0:0'] = { clears: 1, best: 9, at: -1 };
+    os.put({ levels: lv, days: [], met: { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 } }, 'ssukssuk/progress/t');
     await new Promise((r) => (tx.oncomplete = r));
   });
   await page.goto(DEV + '/#/' + route); await page.reload(); await page.waitForTimeout(wait);
@@ -133,6 +139,9 @@ for (const [name, route, styleFrom, wait, state] of LIST) {
   if (name.includes('BakeClear')) helmet = helmet.replace('</style>', `\n/* oven.css */\n${OVEN}\n/* /oven.css */\n</style>`);
   // 빵 친구 얼굴 움직임(전역 bf* 클래스): 늘 최신 breads.css로 갈아 끼움
   helmet = helmet.replace(/\n\/\* breads\.css \*\/[\s\S]*?\/\* \/breads\.css \*\//, '').replace('</style>', `\n/* breads.css */\n${BREADCSS}\n/* /breads.css */\n</style>`);
+  // 글씨 공방 스타일(.wr): 늘 최신 writing.css로 갈아 끼움
+  helmet = helmet.replace(/\n\/\* writing\.css \*\/[\s\S]*?\/\* \/writing\.css \*\//, '');
+  if (name.includes('Writing')) helmet = helmet.replace('</style>', `\n/* writing.css */\n${WRCSS}\n/* /writing.css */\n</style>`);
   const W = phone ? 844 : 1180, H = phone ? 390 : 820;
   const out = `${head.replace(/<title>[^<]*<\/title>/, `<title>${name}</title>`)}<x-dc>
 ${helmet}

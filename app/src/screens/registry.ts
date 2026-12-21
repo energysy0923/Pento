@@ -28,6 +28,11 @@ const CUSTOM: Record<string, () => Promise<{ default: ComponentType<ScreenProps>
   BakeClear: () => import('./BakeClearScreen'),
   BreadShelf: () => import('./BreadShelfScreen'),
   PuzzleClear: () => import('./PuzzleClearScreen'),
+  // 글씨 공방 (2026-12-21)
+  WritingSubject: () => import('./WritingSubjectScreen'),
+  WritingProblem: () => import('./WritingProblemScreen'),
+  WritingClear: () => import('./WritingClearScreen'),
+  WritingBook: () => import('./WritingBookScreen'),
 };
 
 const cache = new Map<string, L>();
@@ -47,8 +52,8 @@ export function preloadScreen(name: string, phone: boolean): Promise<unknown> {
 }
 
 // the number village's screens: loaded early, while the old code (if any) can still be found and before
-// the child taps, so the trip into the bakery or the tower never waits on the network
-const VILLAGE = ['Home', 'Subject', 'SubjectThink', 'ProblemOp', 'ProblemThink', 'BakeClear', 'BreadShelf', 'PuzzleClear'];
+// the child taps, so the trip into the bakery, the tower or the writing workshop never waits on the network
+const VILLAGE = ['Home', 'Subject', 'SubjectThink', 'ProblemOp', 'ProblemThink', 'BakeClear', 'BreadShelf', 'PuzzleClear', 'WritingSubject', 'WritingProblem', 'WritingClear', 'WritingBook'];
 export function preloadVillage(phone: boolean) {
   for (const n of VILLAGE) preloadScreen(n, phone).catch(() => {});
 }

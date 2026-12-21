@@ -51,7 +51,7 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
         // the memo only tells where the child got to; the one way in is the 출발 button
         const last = open ? lastPlayed() : null;
         const memo = !open ? { tagA: '', tagHi: '곧 만나요', tagB: '', tagC: '출발하면 마을 앞까지 가 볼 수 있어!' }
-          : last ? { tagA: '지난번엔 ', tagHi: `${(last.kind === 'op' ? OP_SHORT : THINK_UNITS)[last.unit]} 레벨 ${last.level + 1}`, tagB: '까지 했어!', tagC: '오늘도 출발을 눌러 봐!' }
+          : last ? { tagA: '지난번엔 ', tagHi: `${last.kind === 'write' ? '글씨 공방' : (last.kind === 'op' ? OP_SHORT : THINK_UNITS)[last.unit]} 레벨 ${last.level + 1}`, tagB: '까지 했어!', tagC: '오늘도 출발을 눌러 봐!' }
           : { tagA: '오늘도 ', tagHi: v.subName + ' 마을', tagB: ' 가 볼까?', tagC: '출발을 눌러 봐!' };
         return { ...v, ...memo, memoSnd: () => {} };
       },

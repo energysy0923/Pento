@@ -1,0 +1,59 @@
+/* 글씨 공방 화면 공통 (루트 .wr). 펜토 표정·움직임은 design/generators/chars.js css와 같게, 이름만 wr로. */
+.wr .e-smile, .wr .m-open, .wr .m-oops, .wr .m-o, .wr .m-tng { display: none }
+.wr .x-smile .e-open, .wr .x-smile .m-idle, .wr .x-happy .m-idle, .wr .x-oops .m-idle { display: none }
+.wr .x-smile .e-smile, .wr .x-smile .m-open, .wr .x-happy .m-open, .wr .x-oops .m-oops { display: inline }
+.wr .wrc .body { overflow: visible; animation: wr-bob 2.4s ease-in-out infinite }
+.wr .wrc .e-open { transform-box: fill-box; transform-origin: center; animation: wr-blink 4.2s infinite }
+.wr .wrc .leaf { transform-box: fill-box; transform-origin: 50% 100%; animation: wr-sway 2.4s ease-in-out infinite }
+.wr .wrc .pupil { animation: wr-look 5s ease-in-out infinite }
+.wr .x-happy .body { animation: wr-jump .7s cubic-bezier(.3,1.6,.5,1) infinite }
+.wr .x-happy .leaf { animation: wr-grow .7s ease-out infinite }
+.wr .x-oops .body { transform-origin: 50% 100%; animation: wr-tilt 2.2s ease-in-out infinite }
+.wr .talk .body { transform-origin: 50% 100%; animation: wr-wobble 2.4s ease-in-out infinite }
+.wr .talk .m-idle { animation: wr-q1 3.2s infinite }
+.wr .talk .m-open, .wr .talk .m-o, .wr .talk .m-tng { display: inline; opacity: 0 }
+.wr .talk .m-open { animation: wr-q2 3.2s infinite }
+.wr .talk .m-o { animation: wr-q3 3.2s infinite }
+.wr .talk .m-tng { animation: wr-q4 3.2s infinite }
+@keyframes wr-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes wr-blink { 0%,92%,100% { transform: scaleY(1) } 95% { transform: scaleY(.1) } }
+@keyframes wr-sway { 0%,100% { transform: rotate(-20deg) scale(1) } 25% { transform: rotate(0deg) scale(1.12,.92) } 50% { transform: rotate(20deg) scale(1) } 75% { transform: rotate(0deg) scale(.94,1.1) } }
+@keyframes wr-jump { 0%,100% { transform: translateY(0) scale(1,1) } 20% { transform: translateY(0) scale(1.08,.92) } 55% { transform: translateY(-26px) scale(.96,1.05) } }
+@keyframes wr-grow { 0%,100% { transform: scale(1) } 50% { transform: scale(1.45) } }
+@keyframes wr-tilt { 0%,100% { transform: rotate(0) } 30%,60% { transform: rotate(-8deg) } }
+@keyframes wr-wobble { 0%,100% { transform: translateY(0) rotate(0) } 25% { transform: translateY(-6px) rotate(-4deg) } 50% { transform: translateY(0) rotate(0) } 75% { transform: translateY(-6px) rotate(4deg) } }
+@keyframes wr-look { 0%,18% { transform: translate(0,0) } 24%,40% { transform: translate(-3px,0) } 46%,62% { transform: translate(3px,-1px) } 68%,84% { transform: translate(0,2px) } 90%,100% { transform: translate(0,0) } }
+@keyframes wr-q1 { 0%,23% { opacity: 1 } 25%,98% { opacity: 0 } 100% { opacity: 1 } }
+@keyframes wr-q2 { 0%,23% { opacity: 0 } 25%,48% { opacity: 1 } 50%,100% { opacity: 0 } }
+@keyframes wr-q3 { 0%,48% { opacity: 0 } 50%,73% { opacity: 1 } 75%,100% { opacity: 0 } }
+@keyframes wr-q4 { 0%,73% { opacity: 0 } 75%,98% { opacity: 1 } 100% { opacity: 0 } }
+
+/* 시안의 반짝임·통통 */
+.wr .wglow { animation: wr-glow 1.4s ease-in-out infinite }
+@keyframes wr-glow { 50% { opacity: .35 } }
+.wr .wpop { transform-box: fill-box; transform-origin: 50% 100%; animation: wr-pop 1s cubic-bezier(.3,1.6,.5,1) infinite }
+@keyframes wr-pop { 0%,100% { transform: translateY(0) scale(1) } 40% { transform: translateY(-14px) scale(1.06,.96) } }
+.wr .wtw { transform-box: fill-box; transform-origin: center; animation: wr-tw 1.8s ease-in-out infinite }
+@keyframes wr-tw { 50% { transform: scale(.5) rotate(30deg); opacity: .5 } }
+.wr .wbob { animation: wr-bob 2.4s ease-in-out infinite }
+.wr .wblink { transform-box: fill-box; transform-origin: center; animation: wr-blink 3.8s infinite }
+/* 통과 화면: 친구들이 차례로 퐁 */
+.wr .wclr { transform-box: fill-box; transform-origin: 50% 100%; animation: wr-clr .7s cubic-bezier(.3,1.6,.5,1) both }
+@keyframes wr-clr { 0% { transform: translateY(30px) scale(.3); opacity: 0 } 100% { transform: none; opacity: 1 } }
+
+/* 화면 들어올 때·문제 바뀔 때 */
+.wr .wfade { animation: wr-in .5s ease both }
+@keyframes wr-in { from { opacity: 0 } to { opacity: 1 } }
+/* 길에서 벗어난 선: 반짝이며 사라짐 */
+.wr .woff { animation: wr-off .9s ease forwards }
+@keyframes wr-off { 0% { opacity: .9 } 100% { opacity: 0 } }
+/* 혼자 쓰기: 흐린 숫자가 잠깐 보였다가 사라짐 */
+.wr .wpeek { animation: wr-peek 2.6s ease forwards }
+@keyframes wr-peek { 0%,55% { opacity: 1 } 100% { opacity: 0 } }
+/* 쓰는 칸: 손가락·펜으로 그리기 (스크롤·확대 막기) */
+.wr .wpad { touch-action: none; cursor: crosshair }
+.wr .whit { position: absolute; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.wr .whit:active { transform: translateY(3px) }
+@media (prefers-reduced-motion: reduce) {
+  .wr .wglow, .wr .wpop, .wr .wtw, .wr .wbob, .wr .wblink, .wr .wrc .body, .wr .wrc .e-open, .wr .wrc .leaf, .wr .wrc .pupil, .wr .wclr, .wr .wfade { animation: none !important }
+}

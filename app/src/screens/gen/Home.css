@@ -275,14 +275,14 @@
 .dc-Home .vwk .e-smile,.dc-Home .vwk .m-idle,.dc-Home .vwk .m-o,.dc-Home .vwk .m-tng,.dc-Home .vwk .m-oops{display:none}
 .dc-Home .vwk .m-open{display:inline}
 .dc-Home .vw{opacity:0;pointer-events:none}
-.dc-Home .village.go-op .vw-op,.dc-Home .village:has(.vp-op:focus) .vw-op{opacity:1}
+.dc-Home .village.go-op .vw-op,.dc-Home .village:has(.vp-op:focus) .vw-op,.dc-Home .village.go-wr .vw-wr,.dc-Home .village:has(.vp-wr:focus) .vw-wr{opacity:1}
 .dc-Home .village.go-th .vw-th,.dc-Home .village:has(.vp2:focus) .vw-th{opacity:1}
-.dc-Home .village.go-op .varr .vrider,.dc-Home .village:has(.vp-op:focus) .varr .vrider,.dc-Home .village.go-th .varr .vrider,.dc-Home .village:has(.vp2:focus) .varr .vrider,.dc-Home .village.go-op .varrq,.dc-Home .village:has(.vp-op:focus) .varrq,.dc-Home .village.go-th .varrq,.dc-Home .village:has(.vp2:focus) .varrq,.dc-Home .village.go-op .varrbub,.dc-Home .village:has(.vp-op:focus) .varrbub,.dc-Home .village.go-th .varrbub,.dc-Home .village:has(.vp2:focus) .varrbub,.dc-Home .village.go-op .vptr,.dc-Home .village:has(.vp-op:focus) .vptr,.dc-Home .village.go-th .vptr,.dc-Home .village:has(.vp2:focus) .vptr,.dc-Home .village.go-op .vhand,.dc-Home .village:has(.vp-op:focus) .vhand,.dc-Home .village.go-th .vhand,.dc-Home .village:has(.vp2:focus) .vhand{visibility:hidden;animation:none}
-.dc-Home .village.go-op .varr,.dc-Home .village:has(.vp-op:focus) .varr,.dc-Home .village.go-th .varr,.dc-Home .village:has(.vp2:focus) .varr{animation:Home__vleave 2.6s cubic-bezier(.5,0,.8,.6) 1.9s both}
+.dc-Home .village.go-op .varr .vrider,.dc-Home .village:has(.vp-op:focus) .varr .vrider,.dc-Home .village.go-th .varr .vrider,.dc-Home .village:has(.vp2:focus) .varr .vrider,.dc-Home .village.go-op .varrq,.dc-Home .village:has(.vp-op:focus) .varrq,.dc-Home .village.go-th .varrq,.dc-Home .village:has(.vp2:focus) .varrq,.dc-Home .village.go-op .varrbub,.dc-Home .village:has(.vp-op:focus) .varrbub,.dc-Home .village.go-th .varrbub,.dc-Home .village:has(.vp2:focus) .varrbub,.dc-Home .village.go-op .vptr,.dc-Home .village:has(.vp-op:focus) .vptr,.dc-Home .village.go-th .vptr,.dc-Home .village:has(.vp2:focus) .vptr,.dc-Home .village.go-op .vhand,.dc-Home .village:has(.vp-op:focus) .vhand,.dc-Home .village.go-th .vhand,.dc-Home .village:has(.vp2:focus) .vhand,.dc-Home .village.go-wr .varr .vrider,.dc-Home .village:has(.vp-wr:focus) .varr .vrider,.dc-Home .village.go-wr .varrq,.dc-Home .village:has(.vp-wr:focus) .varrq,.dc-Home .village.go-wr .varrbub,.dc-Home .village:has(.vp-wr:focus) .varrbub,.dc-Home .village.go-wr .vptr,.dc-Home .village:has(.vp-wr:focus) .vptr,.dc-Home .village.go-wr .vhand,.dc-Home .village:has(.vp-wr:focus) .vhand{visibility:hidden;animation:none}
+.dc-Home .village.go-op .varr,.dc-Home .village:has(.vp-op:focus) .varr,.dc-Home .village.go-th .varr,.dc-Home .village:has(.vp2:focus) .varr,.dc-Home .village.go-wr .varr,.dc-Home .village:has(.vp-wr:focus) .varr{animation:Home__vleave 2.6s cubic-bezier(.5,0,.8,.6) 1.9s both}
 @keyframes Home__vleave{0%{transform:translate(0,0)}100%{transform:translate(-1500px,0)}}
-.dc-Home .village.go-op .vbob,.dc-Home .village:has(.vp-op:focus) .vbob,.dc-Home .village.go-th .vbob,.dc-Home .village:has(.vp2:focus) .vbob{animation:none}
+.dc-Home .village.go-op .vbob,.dc-Home .village:has(.vp-op:focus) .vbob,.dc-Home .village.go-th .vbob,.dc-Home .village:has(.vp2:focus) .vbob,.dc-Home .village.go-wr .vbob,.dc-Home .village:has(.vp-wr:focus) .vbob{animation:none}
 .dc-Home .vsay{opacity:0}
-.dc-Home .village.go-op .vsay,.dc-Home .village:has(.vp-op:focus) .vsay,.dc-Home .village.go-th .vsay,.dc-Home .village:has(.vp2:focus) .vsay{animation:Home__vsay 2.6s ease both}
+.dc-Home .village.go-op .vsay,.dc-Home .village:has(.vp-op:focus) .vsay,.dc-Home .village.go-th .vsay,.dc-Home .village:has(.vp2:focus) .vsay,.dc-Home .village.go-wr .vsay,.dc-Home .village:has(.vp-wr:focus) .vsay{animation:Home__vsay 2.6s ease both}
 @keyframes Home__vsay{0%{opacity:0}8%,85%{opacity:1}100%{opacity:0}}
 @keyframes Home__vride{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-3deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-4px) rotate(3deg)}}
 .dc-Home .varr .e-smile,.dc-Home .varr .m-open{display:inline}
@@ -303,6 +303,7 @@
 .dc-Home .vbob{transform-box:fill-box;transform-origin:50% 100%;filter:drop-shadow(0 0 5px #FFF27A) drop-shadow(0 0 14px #FFD21F) drop-shadow(0 0 26px rgba(255,200,0,.55))}
 .dc-Home .arrive .vbob{animation:Home__vbob 2.4s ease-in-out 7.9s infinite}
 .dc-Home .arrive .vp2 .vbob{animation-delay:9.1s}
+.dc-Home .arrive .vp-wr .vbob{animation-delay:8.5s}
 @keyframes Home__vbob{0%,30%,100%{transform:translateY(0);filter:drop-shadow(0 0 5px #FFF27A) drop-shadow(0 0 14px #FFD21F) drop-shadow(0 0 26px rgba(255,200,0,.55))}8%{transform:translateY(-12px) scale(1.03);filter:drop-shadow(0 0 6px #FFF27A) drop-shadow(0 0 20px #FFD21F) drop-shadow(0 0 36px rgba(255,200,0,.7))}16%{transform:translateY(0);filter:drop-shadow(0 0 6px #FFF27A) drop-shadow(0 0 20px #FFD21F) drop-shadow(0 0 36px rgba(255,200,0,.7))}}
 .dc-Home .vptr{opacity:0}
 .dc-Home .arrive .vptr{animation:Home__vptr .9s ease-in-out 7.9s infinite alternate}
