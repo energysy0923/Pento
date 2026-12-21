@@ -67,12 +67,15 @@ export type AnswerSpec = {
   candy?: boolean;   // coloured candy tiles (numbers); otherwise white tiles (pictures)
   helper?: string;   // set: no check button; picking answers at once and the friend + tip sits at the bottom
   hat?: boolean;     // the friend wears a chef hat (셈 빵집); default true
+  big?: boolean;     // bigger tiles for detailed pictures (시계 고르기)
 };
 
-export function answerGeo(dev: Dev, n: number): AnsGeo {
+export function answerGeo(dev: Dev, n: number, big = false): AnsGeo {
   const pad = dev === 'pad', [x, y, w, h] = ansRect(dev);
   const ss = pad ? 128 : 72, sy = y + (pad ? 30 : 12);
-  const ts = pad ? (n > 3 ? 100 : 112) : (n > 3 ? 56 : 62), tg = pad ? 20 : 12, ty = sy + ss + (pad ? 40 : 16), tx0 = x + (w - (n * ts + (n - 1) * tg)) / 2;
+  // big: larger tiles with tighter gaps, still one row inside the panel and above the friend
+  const ts = big ? (pad ? (n > 3 ? 116 : 130) : (n > 3 ? 70 : 76)) : pad ? (n > 3 ? 100 : 112) : (n > 3 ? 56 : 62);
+  const tg = big ? (pad ? 14 : 9) : pad ? 20 : 12, ty = sy + ss + (big ? (pad ? 36 : 10) : pad ? 40 : 16), tx0 = x + (w - (n * ts + (n - 1) * tg)) / 2;
   return { tiles: Array.from({ length: n }, (_, i) => ({ x: tx0 + i * (ts + tg), y: ty, s: ts })),
     done: { x: x + (pad ? 24 : 14), y: y + h - (pad ? 104 : 58), w: w - (pad ? 48 : 28), h: pad ? 80 : 44, fs: pad ? 34 : 20 } };
 }
@@ -98,7 +101,7 @@ export function drawAnswer(dev: Dev, o: AnswerSpec, st: AnsState) {
   if (shown == null) g += `<g class="qm"><text x="${r(sx + ss / 2)}" y="${r(sy + ss * 0.7)}" text-anchor="middle" font-size="${ss * 0.56}" class="h" fill="${sc}">?</text></g>`;
   else g += `<g class="slotin">${o.candy ? `<g style="fill: ${right ? '#2E9E3A' : DARK}">${o.choices[shown](sx + ss / 2, sy + ss / 2, ss).replace(/fill="#FFFFFF"/, `fill="${right ? '#2E9E3A' : DARK}"`)}</g>` : o.choices[shown](sx + ss / 2, sy + ss / 2, ss)}</g>`;
   // choice tiles
-  const A = answerGeo(dev, o.choices.length);
+  const A = answerGeo(dev, o.choices.length, o.big);
   o.choices.forEach((draw, i) => {
     const { x: tx, y: ty, s: ts } = A.tiles[i];
     const ok = (st.res === 'ok' && st.sel === i) || (st.res === 'reveal' && i === o.answer);

@@ -1,0 +1,23 @@
+// deployed site, but the tower screen's code chunk is "gone" (as after a new deploy): what does the child see?
+import { chromium } from 'playwright-core';
+const BASE = process.env.BASE || 'https://pento.guru2109.workers.dev';
+const out = 'C:/Users/JH/AppData/Local/Temp/claude/s/155249710016/scratchpad/pz';
+const m = process.argv[2] || 'pad';
+const vp = m === 'phone' ? { width: 844, height: 390 } : { width: 1180, height: 820 };
+const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
+const ctx = await b.newContext({ viewport: vp, serviceWorkers: 'block' });
+const page = await ctx.newPage();
+let failOnce = Number(process.env.FAILS ?? 99);
+await page.route(/SubjectThink[-.][^/]*\.(js|tsx)/, async (r) => { if (failOnce-- > 0) { return r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><html></html>' }); } return r.continue(); });
+const errs = []; page.on('pageerror', (e) => errs.push('PE ' + e.message)); page.on('console', (x) => { if (x.type() === 'error') errs.push(x.text().slice(0, 200)); });
+await page.goto(BASE + '/'); await page.waitForTimeout(1000);
+await page.evaluate(async () => { const req = indexedDB.open('keyval-store'); await new Promise((r) => (req.onsuccess = r)); const tx = req.result.transaction('keyval', 'readwrite'); tx.objectStore('keyval').put({ profiles: [{ id: 't', name: '테스트', char: 'pento', createdAt: 0 }], currentId: 't' }, 'ssukssuk/v1'); await new Promise((r) => (tx.oncomplete = r)); });
+await page.goto(BASE + '/#/Home'); await page.reload(); await page.waitForTimeout(2500);
+await page.locator('.subj').nth(1).click(); await page.waitForTimeout(400);
+await page.locator('.go').first().click(); await page.waitForTimeout(21500);
+await page.locator('.vpick').nth(1).click();
+await page.waitForTimeout(14000); console.log('reloaded?', await page.evaluate(() => sessionStorage.getItem('pento-recover')));
+console.log(m, 'url', page.url(), 'tower shown', await page.locator('[class*=dc-][class*=SubjectThink]').count(), 'home shown', await page.locator('.dc-Home, .dc-PhoneHome').count(), 'body len', (await page.content()).length);
+await page.screenshot({ path: `${out}/stale-${m}.png` });
+console.log('errors', errs);
+await b.close();

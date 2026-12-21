@@ -1,7 +1,7 @@
 import { startTransition, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Stage, useLayout } from './Stage';
 import { RotateHint, useLandscapeLock } from './RotateHint';
-import { preloadScreen, screenFor } from './screens/registry';
+import { preloadScreen, preloadVillage, RECOVER_KEY, screenFor } from './screens/registry';
 import { AppVals } from './dc/runtime';
 import { currentProfile, loadProgress, loadStore, MAX_PROFILES, profiles, resetAll, selectProfile } from './store';
 import { hooksFor } from './flow';
@@ -61,7 +61,10 @@ export default function App() {
     // TESTING: every visit (reload, reopening the home-screen app) starts over from the first-run screen,
     // on the dev server and the deployed site alike. Turning the phone or going full screen does not reload.
     // Automated checks (navigator.webdriver) keep their data. 출시 전 되돌릴 것 (remove before release).
-    const fresh = !navigator.webdriver;
+    // a reload to pick up new code after a deploy (registry.ts) goes back to the same screen, not to the start
+    let recovering = false;
+    try { recovering = Date.now() - Number(sessionStorage.getItem(RECOVER_KEY) || 0) < 30000; } catch { /* storage off */ }
+    const fresh = !navigator.webdriver && !recovering;
     if (fresh) history.replaceState(null, '', location.pathname);
     (fresh ? resetAll() : Promise.resolve()).then(loadStore).then(loadProgress).then(() => {
       let target = readHash();
@@ -69,7 +72,7 @@ export default function App() {
       else if (!target || (target === 'OnboardingBg' && profiles().length >= MAX_PROFILES)) target = 'Home';
       afterSplash.current = target;
       // the start screen (쑥쑥펜 logo) first, then on by itself; automated checks skip it
-      if (navigator.webdriver) setRoute(target);
+      if (navigator.webdriver || recovering) setRoute(target);
       else { setRoute('SplashDesk'); preloadScreen(target, phoneRef.current); setTimeout(leaveSplash, SPLASH_MS); }
       setReady(true);
     });
@@ -86,6 +89,13 @@ export default function App() {
     if (MATH_ROUTES.test(route)) playMusic('math');
     else if (route !== 'Home') playMusic('basic');
   }, [route, ready]);
+
+  // load the number village's screens soon after start (see preloadVillage)
+  useEffect(() => {
+    if (!ready || route === 'SplashDesk') return;
+    const t = setTimeout(() => preloadVillage(phone), 1500);
+    return () => clearTimeout(t);
+  }, [ready, route === 'SplashDesk', phone]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // first run ends on the home screen: load its code while the child fills in the form
   useEffect(() => { if (route === 'OnboardingBg') preloadScreen('Home', phone); }, [route, phone]);

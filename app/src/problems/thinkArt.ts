@@ -219,6 +219,8 @@ function label(B: Box, pad: boolean, text: string) {
 /** the right-hand answer panel for a tower problem */
 export function thinkAnswer(p: ThinkProblem): AnswerSpec {
   const name = thingName(p.choices[p.answer]);
-  return { lead: '', color: ACCENT, choices: p.choices.map((t) => (cx: number, cy: number, box: number) => drawThing(t, cx, cy, box * 0.92)), answer: p.answer,
-    reveal: `정답은 ${name}${josa(name, '이야', '야')}!`, helper: p.hint, hat: false };
+  // 시계 고르기: bigger tiles, and the clock nearly fills its tile so the numbers and hands are easy to read
+  const big = p.choices.every((t) => t.k === 'clock');
+  return { lead: '', color: ACCENT, choices: p.choices.map((t) => (cx: number, cy: number, box: number) => drawThing(t, cx, cy, box * (big ? 1.1 : 0.92))), answer: p.answer,
+    reveal: `정답은 ${name}${josa(name, '이야', '야')}!`, helper: p.hint, hat: false, big };
 }

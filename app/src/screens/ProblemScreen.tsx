@@ -61,7 +61,7 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
 
   const frame = useMemo(() => kit.frame(dev, p, idx, set.length, results), [kit, dev, p, idx, set.length, results]);
   const answer = useMemo(() => drawAnswer(dev, spec, st), [dev, spec, st]);
-  const A = answerGeo(dev, spec.choices.length);
+  const A = answerGeo(dev, spec.choices.length, spec.big);
   const finished = st.res === 'ok' || st.res === 'reveal';
   const last = idx === set.length - 1;
 
