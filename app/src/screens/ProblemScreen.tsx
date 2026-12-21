@@ -1,4 +1,4 @@
-// A set of 10 problems: choose an answer, check (try again once, then the answer is shown), next.
+// A set of 10 problems: choose an answer, check (try again until it is right; the answer is never given away), next.
 // Used by both 셈 빵집 (ProblemOpScreen) and 퍼즐 탑 (ProblemThinkScreen).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ScreenProps } from '../dc/runtime';
@@ -20,7 +20,6 @@ export type ProblemKit<P> = {
   answer: (p: P) => AnswerSpec;
   say: (p: P) => string;               // the question read aloud
   names: (p: P) => string[];           // each choice in words (for screen readers and tests)
-  revealSay: (p: P) => string;
   W: (dev: Dev) => [number, number];
   qRect: (dev: Dev) => number[];       // question card: speaker button lives at its left
   backRect: (dev: Dev) => number[];
@@ -29,7 +28,7 @@ export type ProblemKit<P> = {
 // opening: the screen fades in (ENTER_MS). next problem: the old one dissolves away on top of the new one
 // while the new choices rise in one after another (SWAP_MS, taps wait until it is over)
 const ENTER_MS = 500, SWAP_MS = 450;
-const AUTO_NEXT_MS = 2200, REVEAL_NEXT_MS = 3000, RETRY_SHOW_MS = 1700, RETRY_FADE_MS = 500;
+const AUTO_NEXT_MS = 2200, RETRY_SHOW_MS = 1700, RETRY_FADE_MS = 500;
 
 export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { kit: ProblemKit<P> }) {
   const dev: Dev = phone ? 'phone' : 'pad';
@@ -62,7 +61,7 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
   const frame = useMemo(() => kit.frame(dev, p, idx, set.length, results), [kit, dev, p, idx, set.length, results]);
   const answer = useMemo(() => drawAnswer(dev, spec, st), [dev, spec, st]);
   const A = answerGeo(dev, spec.choices.length, spec.big);
-  const finished = st.res === 'ok' || st.res === 'reveal';
+  const finished = st.res === 'ok';
   const last = idx === set.length - 1;
 
   const instant = spec.helper != null; // 고르자마자 채점 (셈 빵집·퍼즐 탑)
@@ -86,7 +85,7 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
   // right: move on by itself after a moment (the button still works sooner)
   // wrong: the "다시 골라 볼까?" banner goes away and the wrong pick is cleared
   useEffect(() => {
-    if (st.res === 'ok' || (st.res === 'reveal' && instant)) { const t = setTimeout(() => advanceRef.current(), st.res === 'ok' ? AUTO_NEXT_MS : REVEAL_NEXT_MS); return () => clearTimeout(t); }
+    if (st.res === 'ok') { const t = setTimeout(() => advanceRef.current(), AUTO_NEXT_MS); return () => clearTimeout(t); }
     if (st.res === 'no') {
       const t1 = setTimeout(() => setLeaving(true), RETRY_SHOW_MS);
       const t2 = setTimeout(() => { setLeaving(false); setSt((s) => (s.res === 'no' ? { sel: null, res: null } : s)); }, RETRY_SHOW_MS + RETRY_FADE_MS);
@@ -103,9 +102,9 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
   const grade = (sel: number) => {
     const mark = (r: Result) => setResults((rs) => rs.map((x, i) => (i === idx ? r : x)));
     if (sel === spec.answer) { mark(tries.current === 0 ? 'first' : 'second'); setSt({ sel, res: 'ok' }); say('딩동댕! 맞았어!'); return; }
+    // wrong: try again as many times as it takes (the answer is never shown)
     tries.current += 1;
-    if (tries.current >= 2) { mark('miss'); setSt({ sel, res: 'reveal' }); say(kit.revealSay(p)); }
-    else { setSt({ sel, res: 'no' }); say('아깝다! 다시 골라 볼까?'); }
+    setSt({ sel, res: 'no' }); say('아깝다! 다시 골라 볼까?');
   };
 
   const canCheck = finished || (st.sel != null && st.res !== 'no');

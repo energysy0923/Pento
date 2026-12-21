@@ -134,7 +134,7 @@ export const BAKERY: LevelDef[] = [
         pic: { t: 'plates', groups: ['=a', '=b'], tags: ['{a}개', '{b}개'] } },
     ] },
 
-  // ================================================================ 5. 10 가르기·모으기 (새싹)
+  // ================================================================ 5. 10 만들기 (새싹)
   { id: 'sprout.ten.L1', stage: 'sprout', unit: 4, level: 0, title: '10칸 쟁반 채우기', range: [1, 10], noRepeat: ['a'],
     skill: 'tenframe-fill', vars: { a: [1, 9] }, answer: '10 - a', near: ['a', '11 - a'],
     prompt: '쟁반에 식빵 {a}개가 있어요. 몇 개 더 있으면 가득 찰까요?', lead: '10 = {a} +', hint: '빈칸을 세어 봐!',

@@ -61,7 +61,7 @@ export default function BreadShelfScreen({ go = () => {}, phone: isPhone }: Scre
           <svg width={bs * 0.42} height={bs * 0.42} viewBox="0 0 24 24" fill="none" stroke="#C7A27A" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </a>
         {[0, 1].map((i) => (
-          <div key={i} role="button" tabIndex={0} aria-label={i ? '가르기 10 가르기 셈 칸' : '수 세기 순서 더하기 칸'} className="press" onClick={() => setPage(i as 0 | 1)}
+          <div key={i} role="button" tabIndex={0} aria-label={i ? '모으기 가르기 10 만들기 10 넘는 셈 칸' : '수 세기 순서 더하기 칸'} className="press" onClick={() => setPage(i as 0 | 1)}
             style={{ position: 'absolute', left: tx + i * (half + 8), top: ty - 6, width: half, height: th + 12 }} />
         ))}
         {S.out.filter((s) => owned(s.u, s.l)).map((s) => {

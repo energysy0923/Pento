@@ -20,7 +20,6 @@ const kit: ProblemKit<ThinkProblem> = {
   answer: glossyAnswer,
   say: thinkSay,
   names: (p) => p.choices.map(thingName),
-  revealSay: (p) => `${thinkAnswer(p).reveal} 다음에 또 해 보자!`,
   W: (dev) => [thinkGeo(dev).W, thinkGeo(dev).H],
   qRect: (dev) => thinkGeo(dev).q,
   backRect: (dev) => thinkGeo(dev).back,

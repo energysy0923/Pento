@@ -83,5 +83,98 @@ for (const def of BAKERY) {
   const ex = generate(def)!.p;
   console.log(`ok  ${def.id.padEnd(18)} ${SHORT[def.unit]} L${def.level + 1} ${def.title.padEnd(14)} | ${sayText(ex.q)} | ${ex.lead} [${ex.answer}] ${ex.choices.join(',')} ${ex.pic.t} | ${made} made, ${[...skills.keys()].join('/')}`);
 }
+// ---------------------------------------------------------------- 퍼즐 탑 새 단원 (공간 감각 · 논리 퍼즐 · 시간 알기)
+// 정답이 하나뿐인지 그림에서 다시 풀어 확인. 패턴·비교·시계 읽기 단원은 예전대로 눈으로.
+{
+  const { makeThinkSet, same, THINK_UNITS, SKY, DAYS } = await import('../src/problems/think.ts');
+  const norm = (cs: number[][]) => { const mx = Math.min(...cs.map((c) => c[0])), my = Math.min(...cs.map((c) => c[1])); return JSON.stringify(cs.map(([x, y]) => [x - mx, y - my]).sort((a, b) => a[1] - b[1] || a[0] - b[0])); };
+  const rot = (cs: number[][]) => cs.map(([x, y]) => [-y, x]);
+  const rots = (cs: number[][]) => { const o = [cs]; for (let i = 0; i < 3; i++) o.push(rot(o[i])); return o.map(norm); };
+  const solve = (p: any): ((t: any) => boolean) | null => {
+    const pic = p.pic, q = p.q.join('');
+    if (p.unit === 2) {
+      if (pic.t === 'cubes') return (t) => t.n === pic.h.reduce((a: number, b: number) => a + b, 0);
+      if (pic.t === 'shelf') {
+        const from = pic.items.findIndex((t: any) => t && q.startsWith(({ circ: '동그라미', tri: '세모', sq: '네모', star: '별', heart: '하트' } as any)[t.s] + ' '));
+        const [dx, dy] = q.includes('오른쪽') ? [1, 0] : q.includes('왼쪽') ? [-1, 0] : q.includes('위에') ? [0, -1] : [0, 1];
+        const x = (from % pic.cols) + dx, y = Math.floor(from / pic.cols) + dy, to = pic.items[y * pic.cols + x];
+        return (t) => !!to && same(t, to);
+      }
+      if (pic.t === 'poly' && pic.mirror) return (t) => norm(t.cells) === norm(pic.cells.map(([x, y]: number[]) => [-x, y]));
+      if (pic.t === 'poly' && q.includes('돌렸')) return (t) => rots(pic.cells).includes(norm(t.cells)) && norm(t.cells) !== norm(pic.cells);
+      if (pic.t === 'poly') return (t) => norm(t.cells) === norm(pic.cells);
+    }
+    if (p.unit === 3) {
+      if (pic.t === 'eqs') {
+        const r0 = pic.rows[0], a = r0.sum / r0.items.length;
+        if (pic.rows.length === 1) return (t) => t.n === a;
+        return (t) => t.n === pic.rows[1].sum - a;
+      }
+      if (pic.t === 'scales') {
+        const w = new Map<string, number>(); const k = (t: any) => JSON.stringify(t);
+        for (const pr of pic.pairs) { const hv = pr.heavy ? pr.b : pr.a; w.set(k(hv), (w.get(k(hv)) || 0) + 1); }
+        const losers = new Set(pic.pairs.map((pr: any) => k(pr.heavy ? pr.a : pr.b)));
+        const all = [...new Set(pic.pairs.flatMap((pr: any) => [k(pr.a), k(pr.b)]))] as string[];
+        const top = all.filter((x) => !losers.has(x)), bottom = all.filter((x) => !w.has(x));
+        return q.includes('무거운') ? (t) => top.length === 1 && k(t) === top[0] : (t) => bottom.length === 1 && k(t) === bottom[0];
+      }
+      if (pic.t === 'walk') {
+        let [x, y] = pic.start; for (const m of pic.moves) { x += m === 'R' ? 1 : m === 'L' ? -1 : 0; y += m === 'D' ? 1 : m === 'U' ? -1 : 0; }
+        if (x < 0 || y < 0 || x >= pic.n || y >= pic.n) return null;
+        const hit = pic.items.filter((it: any) => it.x === x && it.y === y);
+        return (t) => hit.length === 1 && same(t, hit[0].t);
+      }
+      if (pic.t === 'lineup') {
+        const SN: any = { circ: '동그라미', tri: '세모', sq: '네모', star: '별', heart: '하트' }, CN: any = { pink: '분홍', blue: '파랑', yellow: '노랑', green: '초록', purple: '보라', orange: '주황' };
+        if (q.includes('아니고')) return (t) => !q.startsWith(SN[t.s]) && !q.includes(', ' + CN[t.c] + '색도');
+        return (t) => q.startsWith(CN[t.c] + '색이면서 ' + SN[t.s] + '인');
+      }
+    }
+    if (p.unit === 5) {
+      const nums = (q.match(/\d+/g) || []).map(Number);
+      if (pic.t === 'clock' && q.includes('시간 뒤')) return (t) => t.h === nums[0] + nums[1] && t.m === 0;
+      if (pic.t === 'clock' && q.includes('시간 전')) return (t) => t.h === nums[0] - nums[1] && t.m === 0;
+      if (pic.t === 'clock' && q.includes('30분 뒤')) { const tot = pic.h * 60 + pic.m + 30; return (t) => t.h * 60 + t.m === tot; }
+      if (pic.t === 'runs') { const da = pic.a[1][0] - pic.a[0][0], db = pic.b[1][0] - pic.b[0][0]; const pickA = q.includes('오래') ? da > db : da < db; return (t) => t.t === (pickA ? '가' : '나'); }
+      if (pic.t === 'week') { const off = q.includes('내일') ? 1 : q.includes('어제') ? -1 : (q.includes('뒤') ? 1 : -1) * nums[0]; return (t) => t.t === DAYS[(pic.today + off + 7) % 7] + '요일'; }
+      if (pic.t === 'label') { const i = SKY.indexOf(pic.text); return (t) => t.p === i; }
+      if (pic.t === 'track') {
+        const blank = pic.items.findIndex((x: any) => x == null);
+        const want = blank === pic.items.length - 1 && pic.items.length === 2 ? (pic.items[0].p + 1) % 4 : blank;
+        return (t) => t.p === want;
+      }
+    }
+    return null;
+  };
+  for (const unit of [2, 3, 5]) for (let level = 0; level < 5; level++) {
+    const id = `tower.${THINK_UNITS[unit]}.L${level + 1}`, kinds = new Set<string>();
+    let sets = 0, dup = 0, ex: any = null;
+    for (let k = 0; k < (onlyU ? 0 : 200); k++) {
+      const set = makeThinkSet(unit, level);
+      if (set.length !== 10) fail(id, 'set shorter than 10');
+      const keys = set.map((p) => JSON.stringify([p.q, p.pic])), cnt = new Map<string, number>();
+      keys.forEach((x) => cnt.set(x, (cnt.get(x) || 0) + 1));
+      if ([...cnt.values()].some((v) => v > 2)) dup++;
+      sets++;
+      for (const p of set) {
+        ex = ex || p; kinds.add(p.pic.t);
+        const c = p.choices;
+        if (c.length < 2 || c.length > 4) fail(id, 'choices not 2..4', p);
+        if (c.some((a, i) => c.some((b, j) => i < j && same(a, b)))) fail(id, 'repeated choice', p);
+        if (p.answer < 0 || p.answer >= c.length) fail(id, 'answer index', p);
+        const text = p.q.join('') + ' | ' + p.hint;
+        if (/[{}]|undefined|NaN/.test(text)) fail(id, 'template left over: ' + text);
+        if (JSON.stringify(p).match(/null,"?NaN|NaN/)) fail(id, 'NaN in problem', p);
+        const ok = solve(p);
+        if (!ok) { fail(id, 'checker cannot solve ' + p.pic.t, p); continue; }
+        const right = c.map(ok);
+        if (right.filter(Boolean).length !== 1 || !right[p.answer]) fail(id, `not exactly one right choice (${right})`, p);
+        if (c.some((t: any) => (t.k === 'clock' || t.k === 'time') && (t.h < 1 || t.h > 12))) fail(id, 'clock hour out of 1..12', p);
+      }
+    }
+    if (dup > sets * 0.2) fail(id, `same problem 3+ times in a set in ${dup}/${sets}`);
+    if (ex) console.log(`ok  ${id.padEnd(18)} ${[...kinds].join('/')} | ${ex.q.join('')}`);
+  }
+}
 console.log(fails ? `\n${fails} FAIL` : '\nall ok');
 if (fails) process.exit(1);

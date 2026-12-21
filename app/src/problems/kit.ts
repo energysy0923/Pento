@@ -54,7 +54,7 @@ export const numText = (v: number | string, cx: number, cy: number, box: number,
 };
 
 // ------------------------------------------------------------------ answer panel
-export type AnsState = { sel: number | null; res: 'ok' | 'no' | 'reveal' | null };
+export type AnsState = { sel: number | null; res: 'ok' | 'no' | null };
 export type AnsGeo = { tiles: { x: number; y: number; s: number }[]; done: { x: number; y: number; w: number; h: number; fs: number } };
 /** draws one choice centred at cx,cy inside a square of size box */
 export type Drawer = (cx: number, cy: number, box: number) => string;
@@ -63,7 +63,6 @@ export type AnswerSpec = {
   color: string;     // slot outline colour
   choices: Drawer[];
   answer: number;    // index of the right choice
-  reveal: string;    // shown after the second miss, e.g. "정답은 7이야!"
   candy?: boolean;   // coloured candy tiles (numbers); otherwise white tiles (pictures)
   helper?: string;   // set: no check button; picking answers at once and the friend + tip sits at the bottom
   hat?: boolean;     // the friend wears a chef hat (셈 빵집); default true
@@ -95,18 +94,18 @@ export function drawAnswer(dev: Dev, o: AnswerSpec, st: AnsState) {
   if (leadW > room) { lfs = (lfs * room) / leadW; leadW = room; }
   const total = leadW + gap + ss, lx = x + (w - total) / 2, sx = lx + leadW + gap;
   if (o.lead) g += `<text x="${r(lx)}" y="${r(sy + ss / 2 + lfs * 0.36)}" font-size="${r(lfs)}" class="h" fill="${DARK}">${esc(o.lead)}</text>`;
-  const right = st.res === 'ok' || st.res === 'reveal';
+  const right = st.res === 'ok';
   g += `<rect x="${r(sx)}" y="${sy}" width="${ss}" height="${ss}" rx="${ss * 0.22}" fill="${right ? '#EAFBEA' : sf}" stroke="${right ? '#3DBE4A' : sc}" stroke-width="${pad ? 5 : 3.5}" stroke-dasharray="${pad ? '14 9' : '8 6'}"/>`;
-  const shown = st.res === 'reveal' ? o.answer : st.sel;
+  const shown = st.sel;
   if (shown == null) g += `<g class="qm"><text x="${r(sx + ss / 2)}" y="${r(sy + ss * 0.7)}" text-anchor="middle" font-size="${ss * 0.56}" class="h" fill="${sc}">?</text></g>`;
   else g += `<g class="slotin">${o.candy ? `<g style="fill: ${right ? '#2E9E3A' : DARK}">${o.choices[shown](sx + ss / 2, sy + ss / 2, ss).replace(/fill="#FFFFFF"/, `fill="${right ? '#2E9E3A' : DARK}"`)}</g>` : o.choices[shown](sx + ss / 2, sy + ss / 2, ss)}</g>`;
   // choice tiles
   const A = answerGeo(dev, o.choices.length, o.big);
   o.choices.forEach((draw, i) => {
     const { x: tx, y: ty, s: ts } = A.tiles[i];
-    const ok = (st.res === 'ok' && st.sel === i) || (st.res === 'reveal' && i === o.answer);
-    const no = (st.res === 'no' || st.res === 'reveal') && st.sel === i && i !== o.answer;
-    const cls = 'ch' + (st.sel === i && st.res !== 'reveal' ? ' on' : '') + (ok ? ' right' : '') + (no ? ' no' : '') + (st.res === 'ok' && !ok ? ' dim' : '');
+    const ok = st.res === 'ok' && st.sel === i;
+    const no = st.res === 'no' && st.sel === i && i !== o.answer;
+    const cls = 'ch' + (st.sel === i ? ' on' : '') + (ok ? ' right' : '') + (no ? ' no' : '') + (st.res === 'ok' && !ok ? ' dim' : '');
     const [f, d] = o.candy ? CANDY[i % 4] : ['#FFFFFF', '#E6DAF2'], rr = ts * 0.26, dz = pad ? 7 : 4;
     g += `<g class="${cls}" style="--i: ${i}"><g class="cg"><rect x="${tx}" y="${ty + dz}" width="${ts}" height="${ts}" rx="${rr}" fill="${d}"/><rect class="cgf" x="${tx}" y="${ty}" width="${ts}" height="${ts}" rx="${rr}" fill="${f}"/>`
       + `<rect x="${r(tx + ts * 0.12)}" y="${r(ty + ts * 0.07)}" width="${r(ts * 0.76)}" height="${r(ts * 0.34)}" rx="${r(ts * 0.17)}" fill="#FFFFFF" opacity="${o.candy ? 0.3 : 0.9}"/><circle cx="${r(tx + ts * 0.22)}" cy="${r(ty + ts * 0.18)}" r="${r(ts * 0.05)}" fill="#FFFFFF" opacity=".9"/>`
@@ -116,17 +115,17 @@ export function drawAnswer(dev: Dev, o: AnswerSpec, st: AnsState) {
   // the friend with a tip where the check button would be
   if (o.helper != null) {
     const pw = pad ? 84 : 40, ph = pw * 170 / 120;
-    const tip = st.res === 'ok' ? '잘했어!' : st.res === 'no' ? '괜찮아, 다시 해 보자!' : st.res === 'reveal' ? '다음엔 맞힐 수 있어!' : o.helper;
+    const tip = st.res === 'ok' ? '잘했어!' : st.res === 'no' ? '괜찮아, 다시 해 보자!' : o.helper;
     g += helper(pad, x + (pad ? 28 : 14), y + h - ph - (pad ? 22 : 10), pw, tip, x + w - (pad ? 4 : 2), o.hat !== false, (ph - (pad ? 66 : 38)) / 2, true);
   }
   // feedback banners
   const bcx = x + w / 2, bcy = y + h * (pad ? 0.36 : 0.32), bh = pad ? 86 : 50;
   g += banner(bcx, bcy, pad ? 360 : 220, bh, pad ? 38 : 22, '딩동댕! 맞았어', '#3DBE6B', st.res === 'ok', true);
-  const noTxt = st.res === 'reveal' ? o.reveal : '아깝다! 다시 골라 볼까?';
+  const noTxt = '아깝다! 다시 골라 볼까?';
   let nfs = pad ? 32 : 19;
   const maxBw = w - (pad ? 20 : 10), needW = textW(noTxt, nfs) + bh * 1.5;
   if (needW > maxBw) nfs = (nfs * (maxBw - bh * 1.5)) / textW(noTxt, nfs);
-  g += banner(bcx, bcy, Math.min(maxBw, Math.max(pad ? 400 : 240, needW)), bh, r(nfs), noTxt, '#FF9A3C', st.res === 'no' || st.res === 'reveal', false);
+  g += banner(bcx, bcy, Math.min(maxBw, Math.max(pad ? 400 : 240, needW)), bh, r(nfs), noTxt, '#FF9A3C', st.res === 'no', false);
   return g;
 }
 /** a glossy pill banner: green for right, orange for "try again" */

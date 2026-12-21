@@ -2,7 +2,7 @@
 // Frame ported from design/generators/prob.js (problemThink) so it looks like ProblemThink.dc.html.
 import { SOUND } from '../speech';
 import { card, esc, INK, numText, r, S, speaker, textW, type AnswerSpec, type Dev, type Result } from './kit';
-import { THINK_UNITS, thingName, josa, type ColorKey, type ShapeKey, type Thing, type ThinkProblem } from './think';
+import { DAYS, THINK_UNITS, type ColorKey, type ShapeKey, type Thing, type ThinkProblem } from './think';
 
 export const PZ = 'M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z';
 const COL: Record<ColorKey, string> = { pink: '#FF8FA3', blue: '#5BC0EB', yellow: '#FFC845', green: '#A6D84A', purple: '#B79CF0', orange: '#FF9A2E' };
@@ -104,6 +104,12 @@ export function drawThing(t: Thing, cx: number, cy: number, box: number): string
       for (const [i, j] of t.cells) g += `<rect x="${r(x0 + i * c)}" y="${r(y0 + j * c)}" width="${r(c)}" height="${r(c)}" fill="${COL[t.c]}" ${S(Math.max(1.4, k * 2.2))}/>`;
       return g;
     }
+    case 'sky': return skyTile(t.p, cx, cy, box * 0.86);
+    case 'tag': {
+      const s = box * 0.8;
+      return `<rect x="${r(cx - s / 2)}" y="${r(cy - s / 2)}" width="${r(s)}" height="${r(s)}" rx="${r(s * 0.28)}" fill="${COL[t.c]}" ${S(Math.max(1.5, k * 2.6))}/><ellipse cx="${r(cx - s * 0.14)}" cy="${r(cy - s * 0.3)}" rx="${r(s * 0.24)}" ry="${r(s * 0.08)}" fill="#FFFFFF" opacity=".45"/><text x="${r(cx)}" y="${r(cy + s * 0.2)}" text-anchor="middle" font-size="${r(s * 0.56)}" class="h" fill="#FFFFFF">${esc(t.t)}</text>`;
+    }
+    case 'poly': return polyCells(t.cells, COL[t.c], cx, cy, (box * 0.84) / 3);
   }
 }
 
@@ -147,9 +153,18 @@ function picture(P: ReturnType<typeof thinkGeo>, p: ThinkProblem) {
   else if (pp.t === 'lineup') pic = lineup(B, pad, pp.items);
   else if (pp.t === 'seesaw') pic = seesaw(B, pad, pp.a, pp.b, pp.heavy);
   else if (pp.t === 'scatter') pic = scatter(B, pad, pp.items);
+  else if (pp.t === 'clock' && pp.tag) pic = clockTag(B, pad, pp.h, pp.m, pp.tag);
   else if (pp.t === 'clock') pic = clockFace(B.x + B.w / 2, B.y + B.h / 2 + (pad ? 10 : 4), Math.min(B.h, B.w) * 0.42, pp.h, pp.m, true);
   else if (pp.t === 'clocks') pic = clocks(B, pad, pp.a, pp.b);
   else if (pp.t === 'label') pic = label(B, pad, pp.text);
+  else if (pp.t === 'runs') pic = runs(B, pad, pp.a, pp.b);
+  else if (pp.t === 'week') pic = week(B, pad, pp.today);
+  else if (pp.t === 'shelf') pic = shelf(B, pad, pp.cols, pp.items);
+  else if (pp.t === 'poly') pic = polyPic(B, pad, pp.cells, pp.c, pp.mirror);
+  else if (pp.t === 'cubes') pic = cubes(B, pad, pp.h);
+  else if (pp.t === 'scales') pic = scales(B, pad, pp.pairs);
+  else if (pp.t === 'eqs') pic = eqs(B, pad, pp.rows);
+  else if (pp.t === 'walk') pic = walk(B, pad, pp.n, pp.start, pp.moves, pp.items);
   g += `<g class="pic">${pic}</g>`;
   return g;
 }
@@ -181,14 +196,14 @@ function lineup(B: Box, pad: boolean, items: Thing[]) {
   items.forEach((t, i) => { const tx = bx + edge + i * (tile + gap), ty = by + edge; g += tileBg(tx, ty, tile, pad) + drawThing(t, tx + tile / 2, ty + tile / 2, tile); });
   return g;
 }
-function seesaw(B: Box, pad: boolean, a: Thing, b: Thing, heavy: 0 | 1) {
+function seesaw(B: Box, pad: boolean, a: Thing, b: Thing, heavy: 0 | 1, even = false) {
   const cx = B.x + B.w / 2, base = B.y + B.h - (pad ? 10 : 4), ph = B.h * 0.3, L = Math.min(B.w * 0.86, B.h * 2.4), ang = (heavy === 0 ? -1 : 1) * 10 * Math.PI / 180;
   const top = base - ph, dx = (L / 2) * Math.cos(ang), dy = (L / 2) * Math.sin(ang);
   let g = `<path d="M${r(cx)} ${r(top)} L${r(cx + ph * 0.7)} ${r(base)} H${r(cx - ph * 0.7)} Z" fill="#FFB070" ${S(pad ? 3 : 2.2)}/>`;
   g += `<g transform="rotate(${r((ang * 180) / Math.PI)} ${r(cx)} ${r(top)})"><rect x="${r(cx - L / 2)}" y="${r(top - (pad ? 14 : 8))}" width="${r(L)}" height="${pad ? 14 : 8}" rx="${pad ? 6 : 4}" fill="#8B5A3C" ${S(pad ? 3 : 2.2)}/></g>`;
-  const s = Math.min(B.h * 0.62, L * 0.36), lift = (pad ? 14 : 8) + s * 0.36;
+  const s = Math.min(B.h * 0.62, L * 0.36) * (even ? 1.25 : 1), lift = (pad ? 14 : 8) + s * 0.36;
   // the heavy one is drawn bigger: it weighs more
-  const sa = heavy === 0 ? s : s * 0.78, sb = heavy === 1 ? s : s * 0.78;
+  const sa = heavy === 0 || even ? s : s * 0.78, sb = heavy === 1 || even ? s : s * 0.78;
   g += drawThing(a, cx - dx * 0.78, top - dy * 0.78 - lift - (sa - s) * 0.36, sa);
   g += drawThing(b, cx + dx * 0.78, top + dy * 0.78 - lift - (sb - s) * 0.36, sb);
   return g;
@@ -216,11 +231,163 @@ function label(B: Box, pad: boolean, text: string) {
   return `<rect x="${r(x)}" y="${r(y)}" width="${r(w)}" height="${r(h)}" rx="${r(h * 0.3)}" fill="#FFFFFF" ${S(pad ? 3.5 : 2.5)}/><text x="${r(x + w / 2)}" y="${r(y + h / 2 + fs * 0.36)}" text-anchor="middle" font-size="${r(fs)}" class="h" fill="${INK}">${esc(text)}</text>`;
 }
 
+
+// ------------------------------------------------------------------ new tower units (공간 감각 · 논리 퍼즐 · 시간 알기)
+/** 아침 · 낮 · 저녁 · 밤 as a little window picture, s = side */
+function skyTile(p: number, cx: number, cy: number, s: number) {
+  const x = cx - s / 2, y = cy - s / 2, rx = s * 0.2;
+  const SKYC = ['#CFEFFF', '#7CC8F4', '#FFB07A', '#3C3F82'], HILL = ['#A6D84A', '#8CCB45', '#C07AB8', '#2E5E58'];
+  let g = `<rect x="${r(x)}" y="${r(y)}" width="${r(s)}" height="${r(s)}" rx="${r(rx)}" fill="${SKYC[p]}" ${S(Math.max(1.5, s * 0.025))}/>`;
+  const sun = (sx: number, sy: number, R: number, c: string) => {
+    let d = '';
+    for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4; d += `M${r(sx + R * 1.3 * Math.cos(a))} ${r(sy + R * 1.3 * Math.sin(a))} L${r(sx + R * 1.65 * Math.cos(a))} ${r(sy + R * 1.65 * Math.sin(a))} `; }
+    return `<path d="${d}" stroke="${c}" stroke-width="${r(s * 0.03)}" stroke-linecap="round"/><circle cx="${r(sx)}" cy="${r(sy)}" r="${r(R)}" fill="${c}"/><ellipse cx="${r(sx - R * 0.3)}" cy="${r(sy - R * 0.4)}" rx="${r(R * 0.35)}" ry="${r(R * 0.2)}" fill="#FFFFFF" opacity=".5"/>`;
+  };
+  const hy = y + s * 0.72;
+  if (p === 0) g += sun(x + s * 0.3, hy - s * 0.04, s * 0.12, '#FFC845');
+  if (p === 1) g += sun(cx, y + s * 0.26, s * 0.12, '#FFD84D') + `<ellipse cx="${r(x + s * 0.24)}" cy="${r(y + s * 0.5)}" rx="${r(s * 0.12)}" ry="${r(s * 0.05)}" fill="#FFFFFF"/><ellipse cx="${r(x + s * 0.3)}" cy="${r(y + s * 0.46)}" rx="${r(s * 0.07)}" ry="${r(s * 0.05)}" fill="#FFFFFF"/>`;
+  if (p === 2) g += `<circle cx="${r(x + s * 0.7)}" cy="${r(hy)}" r="${r(s * 0.15)}" fill="#FF6B4A"/>`;
+  if (p === 3) {
+    g += `<circle cx="${r(x + s * 0.68)}" cy="${r(y + s * 0.3)}" r="${r(s * 0.13)}" fill="#FFE58A"/><circle cx="${r(x + s * 0.74)}" cy="${r(y + s * 0.26)}" r="${r(s * 0.12)}" fill="${SKYC[3]}"/>`;
+    [[0.22, 0.22], [0.4, 0.4], [0.18, 0.52], [0.48, 0.18]].forEach(([fx, fy]) => { const sx = x + s * fx, sy = y + s * fy, a = s * 0.035; g += `<path d="M${r(sx)} ${r(sy - a * 2)} L${r(sx + a * 0.6)} ${r(sy - a * 0.6)} L${r(sx + a * 2)} ${r(sy)} L${r(sx + a * 0.6)} ${r(sy + a * 0.6)} L${r(sx)} ${r(sy + a * 2)} L${r(sx - a * 0.6)} ${r(sy + a * 0.6)} L${r(sx - a * 2)} ${r(sy)} L${r(sx - a * 0.6)} ${r(sy - a * 0.6)} Z" fill="#FFF3B0"/>`; });
+  }
+  // hill in front (covers the low sun), bottom corners rounded like the tile
+  g += `<path d="M${r(x)} ${r(hy)} Q${r(x + s * 0.3)} ${r(hy - s * 0.12)} ${r(x + s * 0.55)} ${r(hy - s * 0.02)} T${r(x + s)} ${r(hy - s * 0.04)} V${r(y + s - rx)} Q${r(x + s)} ${r(y + s)} ${r(x + s - rx)} ${r(y + s)} H${r(x + rx)} Q${r(x)} ${r(y + s)} ${r(x)} ${r(y + s - rx)} Z" fill="${HILL[p]}"/>`;
+  g += `<path d="M${r(x + s * 0.12)} ${r(y + s * 0.1)} H${r(x + s * 0.4)}" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="${r(s * 0.04)}" stroke-linecap="round"/>`;
+  return g;
+}
+/** squares of a 3 x 3 piece, centred, c = cell side */
+function polyCells(cells: [number, number][], fill: string, cx: number, cy: number, c: number) {
+  const w = Math.max(...cells.map((q) => q[0])) + 1, h = Math.max(...cells.map((q) => q[1])) + 1, x0 = cx - (w * c) / 2, y0 = cy - (h * c) / 2;
+  let g = '';
+  for (const [i, j] of cells) g += `<rect x="${r(x0 + i * c)}" y="${r(y0 + j * c)}" width="${r(c)}" height="${r(c)}" rx="${r(c * 0.14)}" fill="${fill}" ${S(Math.max(1.4, c * 0.06))}/><rect x="${r(x0 + i * c + c * 0.18)}" y="${r(y0 + j * c + c * 0.14)}" width="${r(c * 0.36)}" height="${r(c * 0.12)}" rx="${r(c * 0.06)}" fill="#FFFFFF" opacity=".45"/>`;
+  return g;
+}
+const pill = (pad: boolean, cx: number, cy: number, text: string, fs: number, fill = '#FFFFFF', color = INK) => {
+  const w = textW(text, fs) + fs * 1.4, h = fs * 1.7;
+  return `<rect x="${r(cx - w / 2)}" y="${r(cy - h / 2)}" width="${r(w)}" height="${r(h)}" rx="${r(h / 2)}" fill="${fill}" ${S(pad ? 3 : 2.2)}/><text x="${r(cx)}" y="${r(cy + fs * 0.36)}" text-anchor="middle" font-size="${r(fs)}" class="h" fill="${color}">${esc(text)}</text>`;
+};
+function clockTag(B: Box, pad: boolean, h: number, m: number, tag: string) {
+  const R = Math.min(B.h * 0.4, B.w * 0.3), cx = B.x + B.w * 0.36, cy = B.y + B.h / 2 + (pad ? 10 : 4), fs = pad ? 30 : 17;
+  const tx = B.x + B.w * 0.82;
+  return clockFace(cx, cy, R, h, m, true) + pill(pad, cx, cy + R + fs * 0.2 > B.y + B.h ? cy : cy - R - fs * 1.4, '지금', fs * 0.7) +
+    `<path d="M${r(cx + R + 10)} ${r(cy)} H${r(tx - fs * 2.4)}" stroke="${ACCENT}" stroke-width="${pad ? 4 : 3}" stroke-linecap="round" stroke-dasharray="${pad ? '8 7' : '5 5'}"/>` +
+    pill(pad, tx, cy, tag, fs, '#FFF7D6', '#E8573A');
+}
+function runs(B: Box, pad: boolean, a: [[number, number], [number, number]], b: [[number, number], [number, number]]) {
+  const rowH = B.h / 2, R = Math.min(rowH * 0.4, B.w * 0.15);
+  let g = '';
+  ([[a, '가', 'pink'], [b, '나', 'blue']] as const).forEach(([[s, e], t, c], i) => {
+    const cy = B.y + rowH * (i + 0.5), bx = B.x + B.w * 0.1, x1 = B.x + B.w * 0.42, x2 = B.x + B.w * 0.82;
+    g += board(pad, B.x, B.y + rowH * i + (pad ? 6 : 3), B.w, rowH - (pad ? 12 : 6));
+    g += drawThing({ k: 'tag', t, c }, bx, cy, R * 2.2);
+    g += clockFace(x1, cy, R, s[0], s[1], false) + clockFace(x2, cy, R, e[0], e[1], false);
+    g += `<path d="M${r(x1 + R + 8)} ${r(cy)} H${r(x2 - R - 10)}" stroke="${INK}" stroke-width="${pad ? 4 : 3}" stroke-linecap="round"/><path d="M${r(x2 - R - 20)} ${r(cy - 8)} L${r(x2 - R - 10)} ${r(cy)} L${r(x2 - R - 20)} ${r(cy + 8)}" fill="none" stroke="${INK}" stroke-width="${pad ? 4 : 3}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  });
+  return g;
+}
+function week(B: Box, pad: boolean, today: number) {
+  const gap = pad ? 8 : 5, tw = Math.min((B.w - 6 * gap - (pad ? 24 : 12)) / 7, pad ? 66 : 46), th = tw * 1.25;
+  const w = 7 * tw + 6 * gap, x0 = B.x + (B.w - w) / 2, y0 = B.y + B.h / 2 - th / 2 + (pad ? 16 : 8);
+  let g = board(pad, x0 - (pad ? 14 : 8), y0 - th * 0.55, w + (pad ? 28 : 16), th * 1.55 + (pad ? 14 : 8));
+  g += `<rect x="${r(x0 - (pad ? 14 : 8))}" y="${r(y0 - th * 0.55)}" width="${r(w + (pad ? 28 : 16))}" height="${r(th * 0.36)}" rx="${pad ? 18 : 10}" fill="#FF8A6B"/>`;
+  DAYS.forEach((d, i) => {
+    const x = x0 + i * (tw + gap), on = i === today, col = i === 5 ? '#3A6FE0' : i === 6 ? '#E8573A' : INK;
+    g += `<rect x="${r(x)}" y="${r(y0)}" width="${r(tw)}" height="${r(th)}" rx="${r(tw * 0.2)}" fill="${on ? '#FFE14D' : '#FFFFFF'}" ${S(pad ? 3 : 2.2)}/>`;
+    g += `<text x="${r(x + tw / 2)}" y="${r(y0 + th / 2 + tw * 0.2)}" text-anchor="middle" font-size="${r(tw * 0.56)}" class="h" fill="${col}">${d}</text>`;
+    if (on) g += pill(pad, x + tw / 2, y0 + th + (pad ? 26 : 15), '오늘', pad ? 22 : 12, '#FFFFFF', '#E8573A');
+  });
+  return g;
+}
+function shelf(B: Box, pad: boolean, cols: number, items: (Thing | null)[]) {
+  const rows = Math.ceil(items.length / cols), cs = Math.min((B.w - (pad ? 40 : 20)) / cols, (B.h - (pad ? 40 : 20)) / rows, pad ? 150 : 90);
+  const w = cols * cs, h = rows * cs, x0 = B.x + (B.w - w) / 2, y0 = B.y + (B.h - h) / 2;
+  let g = `<rect x="${r(x0 - (pad ? 12 : 7))}" y="${r(y0 - (pad ? 12 : 7))}" width="${r(w + (pad ? 24 : 14))}" height="${r(h + (pad ? 24 : 14))}" rx="${pad ? 18 : 11}" fill="#E7A86A" ${S(pad ? 3 : 2.2)}/>`;
+  items.forEach((t, i) => {
+    const x = x0 + (i % cols) * cs, y = y0 + Math.floor(i / cols) * cs;
+    g += `<rect x="${r(x + 3)}" y="${r(y + 3)}" width="${r(cs - 6)}" height="${r(cs - 6)}" rx="${r(cs * 0.12)}" fill="#FFF4E2"/>`;
+    if (t) g += `<g class="ph" style="animation-delay: ${(i * 0.1).toFixed(2)}s">${drawThing(t, x + cs / 2, y + cs / 2, cs * 0.8)}</g>`;
+  });
+  return g;
+}
+function polyPic(B: Box, pad: boolean, cells: [number, number][], c: ColorKey, mirror?: boolean) {
+  const side = Math.min(B.h * 0.8, mirror ? B.w * 0.4 : B.w * 0.6), cell = side / (mirror ? 3.8 : 3.4);
+  if (!mirror) {
+    const x = B.x + (B.w - side) / 2, y = B.y + (B.h - side) / 2;
+    return board(pad, x, y, side, side) + polyCells(cells, COL[c], x + side / 2, y + side / 2, cell);
+  }
+  const mx = B.x + B.w / 2, x1 = mx - side - (pad ? 18 : 10), x2 = mx + (pad ? 18 : 10), y = B.y + (B.h - side) / 2;
+  let g = board(pad, x1, y, side, side) + polyCells(cells, COL[c], x1 + side / 2, y + side / 2, cell);
+  g += `<rect x="${r(mx - (pad ? 7 : 4))}" y="${r(y - (pad ? 10 : 6))}" width="${pad ? 14 : 8}" height="${r(side + (pad ? 20 : 12))}" rx="${pad ? 7 : 4}" fill="#BFE6FF" ${S(pad ? 3 : 2)}/><path d="M${r(mx - 1)} ${r(y + side * 0.1)} V${r(y + side * 0.4)}" stroke="#FFFFFF" stroke-width="${pad ? 3 : 2}" stroke-linecap="round"/>`;
+  g += `<rect x="${r(x2)}" y="${r(y)}" width="${r(side)}" height="${r(side)}" rx="${pad ? 20 : 12}" fill="#FFF7D6" stroke="${ACCENT}" stroke-width="${pad ? 3.5 : 2.5}" stroke-dasharray="${pad ? '9 6' : '6 4'}"/><g class="qm"><text x="${r(x2 + side / 2)}" y="${r(y + side / 2 + side * 0.17)}" text-anchor="middle" font-size="${r(side * 0.46)}" class="h" fill="${ACCENT}">?</text></g>`;
+  g += `<text x="${r(mx)}" y="${r(y + side + (pad ? 40 : 22))}" text-anchor="middle" font-size="${pad ? 20 : 12}" class="h" fill="#7A68D8">거울</text>`;
+  return g;
+}
+function cubes(B: Box, pad: boolean, hs: number[]) {
+  const n = hs.length, maxH = Math.max(...hs), dk = 0.45;
+  const s = Math.min((B.w * 0.8) / (n + dk), (B.h * 0.78) / (maxH + dk), pad ? 110 : 64), d = s * dk;
+  const w = n * s + d, h = maxH * s + d, x0 = B.x + (B.w - w) / 2, base = B.y + (B.h + h) / 2;
+  const FR = ['#FFC845', '#7FD3F7', '#FF9EB5', '#A6D84A'], TOP = ['#FFE08A', '#B8E8FF', '#FFC9D6', '#CDEB94'], SIDE = ['#E9A92C', '#4FB2DF', '#E87C97', '#86BC30'];
+  let g = `<ellipse cx="${r(x0 + w / 2)}" cy="${r(base + (pad ? 8 : 5))}" rx="${r(w * 0.6)}" ry="${pad ? 12 : 7}" fill="#9C8AE8" opacity=".25"/>`;
+  const sw2 = pad ? 2.6 : 1.8;
+  hs.forEach((hh, i) => {
+    for (let j = 0; j < hh; j++) {
+      const x = x0 + i * s, y = base - (j + 1) * s, ci = i % 4;
+      g += `<rect x="${r(x)}" y="${r(y)}" width="${r(s)}" height="${r(s)}" fill="${FR[ci]}" ${S(sw2)}/>`;
+      g += `<path d="M${r(x + s)} ${r(y)} L${r(x + s + d)} ${r(y - d)} V${r(y + s - d)} L${r(x + s)} ${r(y + s)} Z" fill="${SIDE[ci]}" ${S(sw2)}/>`;
+      g += `<path d="M${r(x)} ${r(y)} L${r(x + d)} ${r(y - d)} H${r(x + s + d)} L${r(x + s)} ${r(y)} Z" fill="${TOP[ci]}" ${S(sw2)}/>`;
+      g += `<rect x="${r(x + s * 0.14)}" y="${r(y + s * 0.12)}" width="${r(s * 0.3)}" height="${r(s * 0.1)}" rx="${r(s * 0.05)}" fill="#FFFFFF" opacity=".5"/>`;
+    }
+  });
+  return g;
+}
+function scales(B: Box, pad: boolean, pairs: { a: Thing; b: Thing; heavy: 0 | 1 }[]) {
+  const gap = pad ? 16 : 8, w = (B.w - gap) / 2;
+  return pairs.map((p, i) => { const bx = B.x + i * (w + gap); return board(pad, bx, B.y + B.h * 0.12, w, B.h * 0.8) + seesaw({ x: bx + w * 0.04, y: B.y + B.h * 0.16, w: w * 0.92, h: B.h * 0.72 }, pad, p.a, p.b, p.heavy, true); }).join('');
+}
+function eqs(B: Box, pad: boolean, rows: { items: Thing[]; sum: number }[]) {
+  const n = Math.max(...rows.map((q) => q.items.length)), slots = n * 2 + 1; // thing, +, thing, =, sum
+  const rowH = Math.min(B.h / rows.length, pad ? 150 : 90), t = Math.min(rowH * 0.78, (B.w * 0.92) / (slots * 0.82)), opW = t * 0.62;
+  const W = n * t + (n - 1) * opW + opW + t, x0 = B.x + (B.w - W) / 2, y0 = B.y + (B.h - rowH * rows.length) / 2;
+  let g = '';
+  rows.forEach((row, ri2) => {
+    const cy = y0 + rowH * (ri2 + 0.5);
+    g += board(pad, x0 - (pad ? 14 : 8), cy - t / 2 - (pad ? 8 : 5), W + (pad ? 28 : 16), t + (pad ? 16 : 10));
+    let x = x0 + (n - row.items.length) * (t + opW);
+    row.items.forEach((it, i) => {
+      g += drawThing(it, x + t / 2, cy, t * 0.95);
+      x += t;
+      g += `<text x="${r(x + opW / 2)}" y="${r(cy + t * 0.16)}" text-anchor="middle" font-size="${r(t * 0.46)}" class="h" fill="${INK}">${i < row.items.length - 1 ? '+' : '='}</text>`;
+      x += opW;
+    });
+    g += tileBg(x, cy - t / 2, t, pad) + numText(row.sum, x + t / 2, cy, t);
+  });
+  return g;
+}
+const ARROW: Record<string, number> = { R: 0, D: 90, L: 180, U: 270 };
+function walk(B: Box, pad: boolean, n: number, start: [number, number], moves: string, items: { x: number; y: number; t: Thing }[]) {
+  const stripW = Math.min(B.w * 0.26, pad ? 120 : 76), gs = Math.min(B.h, B.w - stripW - (pad ? 24 : 12)), cs = gs / n;
+  const gx = B.x + (B.w - gs - stripW - (pad ? 24 : 12)) / 2, gy = B.y + (B.h - gs) / 2;
+  let g = `<rect x="${r(gx)}" y="${r(gy)}" width="${r(gs)}" height="${r(gs)}" rx="${pad ? 16 : 10}" fill="#CDEB94" ${S(pad ? 3 : 2.2)}/>`;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) g += `<rect x="${r(gx + i * cs + 3)}" y="${r(gy + j * cs + 3)}" width="${r(cs - 6)}" height="${r(cs - 6)}" rx="${r(cs * 0.14)}" fill="${(i + j) % 2 ? '#F6FBEA' : '#FFFFFF'}"/>`;
+  // flag at the start
+  { const fx = gx + start[0] * cs + cs * 0.36, fy = gy + start[1] * cs + cs * 0.84, fh = cs * 0.66;
+    g += `<path d="M${r(fx)} ${r(fy)} V${r(fy - fh)}" stroke="#8B5A3C" stroke-width="${r(Math.max(2, cs * 0.06))}" stroke-linecap="round"/><path d="M${r(fx)} ${r(fy - fh)} L${r(fx + cs * 0.4)} ${r(fy - fh + cs * 0.15)} L${r(fx)} ${r(fy - fh + cs * 0.3)} Z" fill="#FF5A5F"/><ellipse cx="${r(fx)}" cy="${r(fy)}" rx="${r(cs * 0.16)}" ry="${r(cs * 0.05)}" fill="#8B5A3C" opacity=".35"/>`; }
+  items.forEach((it) => { g += drawThing(it.t, gx + it.x * cs + cs / 2, gy + it.y * cs + cs / 2, cs * 0.86); });
+  // the arrows to follow, top to bottom
+  const sx = gx + gs + (pad ? 24 : 12), k = moves.length, at = Math.min((gs - (k - 1) * (pad ? 8 : 5)) / k, stripW * 0.62), sh2 = k * at + (k - 1) * (pad ? 8 : 5);
+  g += board(pad, sx, B.y + (B.h - sh2) / 2 - (pad ? 14 : 8), stripW, sh2 + (pad ? 28 : 16));
+  [...moves].forEach((m, i) => {
+    const cx = sx + stripW * 0.58, cy = B.y + (B.h - sh2) / 2 + i * (at + (pad ? 8 : 5)) + at / 2, a = at * 0.34;
+    g += `<text x="${r(sx + stripW * 0.16)}" y="${r(cy + at * 0.12)}" text-anchor="middle" font-size="${r(at * 0.34)}" class="h" fill="#7A68D8">${i + 1}</text>`;
+    g += `<g transform="translate(${r(cx)} ${r(cy)}) rotate(${ARROW[m]})"><circle r="${r(at * 0.46)}" fill="#FF8A6B"/><path d="M${r(-a)} 0 H${r(a * 0.7)} M${r(a * 0.1)} ${r(-a * 0.6)} L${r(a * 0.75)} 0 L${r(a * 0.1)} ${r(a * 0.6)}" stroke="#FFFFFF" stroke-width="${r(at * 0.12)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  });
+  return g;
+}
+
 /** the right-hand answer panel for a tower problem */
 export function thinkAnswer(p: ThinkProblem): AnswerSpec {
-  const name = thingName(p.choices[p.answer]);
   // 시계 고르기: bigger tiles, and the clock nearly fills its tile so the numbers and hands are easy to read
-  const big = p.choices.every((t) => t.k === 'clock');
-  return { lead: '', color: ACCENT, choices: p.choices.map((t) => (cx: number, cy: number, box: number) => drawThing(t, cx, cy, box * (big ? 1.1 : 0.92))), answer: p.answer,
-    reveal: `정답은 ${name}${josa(name, '이야', '야')}!`, helper: p.hint, hat: false, big };
+  const big = p.choices.every((t) => t.k === 'clock' || t.k === 'sky' || t.k === 'poly');
+  return { lead: '', color: ACCENT, choices: p.choices.map((t) => (cx: number, cy: number, box: number) => drawThing(t, cx, cy, box * (big ? 1.1 : 0.92))), answer: p.answer, helper: p.hint, hat: false, big };
 }

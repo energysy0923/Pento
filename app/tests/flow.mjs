@@ -59,7 +59,7 @@ await page.locator('.vpick').first().click();
 await page.waitForTimeout(10500);
 ok(page.url().endsWith('#/Subject'), 'village -> 셈 빵집: ' + page.url());
 await shot('5-bakery');
-await page.getByRole('button', { name: '10으로 셈', exact: true }).click({ force: true });
+await page.getByRole('button', { name: '10 넘는 셈', exact: true }).click({ force: true });
 await page.waitForTimeout(600);
 await shot('6-levels');
 ok((await page.locator('.lv.done').count()) === 0, 'no fake cleared levels');

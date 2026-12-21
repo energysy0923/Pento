@@ -1,6 +1,6 @@
 // 셈 빵집 문제 화면
 import type { ScreenProps } from '../dc/runtime';
-import { jo, makeSet, sayText, type OpProblem } from '../problems/op';
+import { makeSet, sayText, type OpProblem } from '../problems/op';
 import { drawFrame, geo, opAnswer } from '../problems/opArt';
 import { BREADS, problemBread, swapBreadName } from '../rewards/breads';
 import { session } from '../session';
@@ -27,7 +27,6 @@ const kit: ProblemKit<OpProblem> = {
   answer: opAnswer,
   say: (p) => sayText(p.q),
   names: (p) => p.choices.map(String),
-  revealSay: (p) => `정답은 ${p.answer}${jo(p.answer, '이야', '야')}. 다음에 또 해 보자!`,
   W: (dev) => [geo(dev).W, geo(dev).H],
   qRect: (dev) => geo(dev).q,
   backRect: (dev) => geo(dev).back,

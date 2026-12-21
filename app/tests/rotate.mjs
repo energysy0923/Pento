@@ -24,7 +24,7 @@ await page.setViewportSize(LAND); await page.waitForTimeout(500);
 ok(await hint(page) === 0, 'phone turned: hint gone');
 ok(await page.locator('.stage.phone').count() === 1, 'phone landscape layout');
 await shot(page, 'phone-landscape-subject');
-await page.getByRole('button', { name: '10으로 셈', exact: true }).click({ force: true }); await page.waitForTimeout(300);
+await page.getByRole('button', { name: '10 넘는 셈', exact: true }).click({ force: true }); await page.waitForTimeout(300);
 await page.getByText('레벨 1 굽기').click(); await page.waitForURL(/ProblemOp/, { timeout: 15000 }).catch(() => {}); await page.waitForTimeout(2500);
 ok(page.url().includes('#/ProblemOp'), 'problem screen opened');
 const lead = async () => (await page.locator('svg text').allTextContents()).find((t) => / =$/.test(t.trim()))?.trim();

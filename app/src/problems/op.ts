@@ -33,9 +33,9 @@ export type OpProblem = {
   bread?: string;
 };
 
-export const UNITS = ['수 세기', '수의 순서', '1·2 더하기 빼기', '가르기·모으기', '10 가르기·모으기', '10을 이용한 더하기·빼기'];
+export const UNITS = ['수 세기', '수의 순서', '1·2 더하기 빼기', '모으기·가르기', '10 만들기', '10 넘는 더하기·빼기'];
 /** 진열장 이름표·문제 제목·보상 문구에 쓰는 짧은 이름 */
-export const SHORT = ['수 세기', '순서', '더하기 빼기', '가르기', '10 가르기', '10으로 셈'];
+export const SHORT = ['수 세기', '순서', '더하기 빼기', '모으기 가르기', '10 만들기', '10 넘는 셈']; // 2026-12-21 사용자 결정: 4·5·6 이름 바꿈
 
 /** Korean particle after a number read aloud: 3(삼)과, 2(이)와 … */
 export function jo(n: number, withBatchim: string, without: string) {

@@ -11,8 +11,8 @@ for (const [m, vp] of [['tablet', { width: 1180, height: 820 }], ['phone', { wid
   await page.goto('http://localhost:5173/#/Subject'); await page.reload(); await page.waitForTimeout(1500);
   ok(await page.locator('text=어떤 식빵').count() === 0, m + ' opens on the last unit (더하기 빼기)');
   ok(await page.locator('text=더하기 빼기 · 레벨 2').count() === 1, m + ' first level not cleared is picked');
-  await page.click('button[aria-label="10으로 셈"]'); await page.waitForTimeout(300);
-  ok(await page.locator('text=10으로 셈 · 레벨 1').count() === 1, m + ' unit tap picks 10으로 셈 레벨 1');
+  await page.click('button[aria-label="10 넘는 셈"]'); await page.waitForTimeout(300);
+  ok(await page.locator('text=10 넘는 셈 · 레벨 1').count() === 1, m + ' unit tap picks 10 넘는 셈 레벨 1');
   await page.click('button[aria-label="레벨 3"]', { force: true }); await page.waitForTimeout(300);
   ok(await page.locator('text=10 넘는 덧셈 (그림)').count() === 1, m + ' level tap changes the description');
   ok(await page.locator('text=레벨 3 굽기').count() === 1, m + ' button says 레벨 3 굽기');

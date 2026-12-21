@@ -12,7 +12,7 @@ const KF: Record<string, string> = {"bob":"PhoneSubject__bob","blink":"PhoneSubj
 class Logic extends DCLogic {
   renderVals() {
     const st = this.state || {};
-    const SH = ["수 세기","순서","더하기 빼기","가르기","10 가르기","10으로 셈"];
+    const SH = ["수 세기","순서","더하기 빼기","모으기 가르기","10 만들기","10 넘는 셈"];
     const DESC = [["10까지 세기","20까지 세기","거꾸로 세기","2씩 뛰어 세기","많고 적음"],["다음 수","이전 수","1 큰 수","1 작은 수","빈칸 수 채우기"],["1 더하기","1 빼기","2 더하기","2 빼기","섞어서 더하고 빼기"],["그림으로 모으기 (5까지)","그림으로 가르기 (5까지)","그림과 수 (7까지)","수만 (9까지)","모으기·가르기 섞기"],["10칸 쟁반 채우기","10의 짝꿍 (그림)","10의 짝꿍 (수만)","10 만들기","10 가르기·모으기 섞기"],["10 + 몇","10 − 몇","10 넘는 덧셈 (그림)","10 넘는 덧셈 (수만)","10을 지나는 뺄셈"]];
     const DONE = [[1,1,1,1,1],[1,1,1,1,1],[1,0,1,1,0],[1,0,0,1,0],[0,0,0,0,0],[0,0,0,0,0]];
     const t = st.t == null ? null : st.t;   // nothing picked yet when the screen opens
@@ -332,7 +332,7 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
               <path d="M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-18 -91 -9 -96 0 -96 V0 Z" fill="url(#gCrust)" />
               <path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4" />
               <path d="M-56 -58 C-56 -74 -44 -80 -32 -77" stroke="#FFFFFF" strokeOpacity=".6" strokeWidth="5" fill="none" strokeLinecap="round" />
-              <g transform="translate(-33 -33.12) scale(0.66)" style={{"--bd":"-2.86s"}}>
+              <g transform="translate(-33 -33.12) scale(0.66)" style={{"--bd":"-0.64s"}}>
                 <g className="bfe">
                   <ellipse cx="-13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
                   <ellipse cx="13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
@@ -357,7 +357,7 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
               <path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4" />
             </g>
             <g transform="translate(9 0)">
-              <g transform="translate(33 -33.12) scale(0.66)" style={{"--bd":"-4.48s"}}>
+              <g transform="translate(33 -33.12) scale(0.66)" style={{"--bd":"-2.26s"}}>
                 <g className="bfe">
                   <ellipse cx="-13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
                   <ellipse cx="13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
@@ -385,12 +385,12 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
               <path d="M-3 -78 V-62" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity=".6" />
             </g>
           </svg>
-          <button type="button" className="press" aria-label="가르기" onClick={v.pick_t3} style={{"position":"absolute","left":"30px","top":"225px","width":"135px","height":"119px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
-          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"36px","top":"312px","width":"122px","height":"26px","boxSizing":"border-box","borderRadius":"13px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"18.2px","font":"13px/1 'Jua', sans-serif"}}>
+          <button type="button" className="press" aria-label="모으기 가르기" onClick={v.pick_t3} style={{"position":"absolute","left":"30px","top":"225px","width":"135px","height":"119px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
+          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"36px","top":"312px","width":"122px","height":"26px","boxSizing":"border-box","borderRadius":"13px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"30.159999999999997px","font":"12px/1 'Jua', sans-serif"}}>
             <span style={{"position":"absolute","left":"-3.12px","top":"-3.12px","width":"32.24px","height":"32.24px","borderRadius":"50%","background":"linear-gradient(180deg, #8CC8FF, #4F8EF7)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"13px/1 'Jua', sans-serif"}}>
               {"4"}
             </span>
-            {"가르기"}
+            {"모으기 가르기"}
             {v.uc_3 ? (<>
               <span style={{"position":"absolute","right":"-4.68px","top":"-7.280000000000001px","width":"17.16px","height":"17.16px","borderRadius":"50%","background":"linear-gradient(180deg, #8BE05F, #4DBA36)","display":"flex","alignItems":"center","justifyContent":"center"}}>
                 <svg width="10.4" height="10.4" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
@@ -413,12 +413,12 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
           <svg className="tb" viewBox="-62 -110 124 118" width="23" height="22" aria-hidden="true" style={{"position":"absolute","left":"228px","top":"275px","overflow":"visible","--d":"0.7s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
           <svg className="tb" viewBox="-62 -110 124 118" width="23" height="22" aria-hidden="true" style={{"position":"absolute","left":"243px","top":"275px","overflow":"visible","--d":"0.7999999999999999s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
           <svg className="tb" viewBox="-62 -110 124 118" width="23" height="22" aria-hidden="true" style={{"position":"absolute","left":"257px","top":"275px","overflow":"visible","--d":"0.8999999999999999s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
-          <button type="button" className="press" aria-label="10 가르기" onClick={v.pick_t4} style={{"position":"absolute","left":"173px","top":"225px","width":"135px","height":"119px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
+          <button type="button" className="press" aria-label="10 만들기" onClick={v.pick_t4} style={{"position":"absolute","left":"173px","top":"225px","width":"135px","height":"119px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
           <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"179px","top":"312px","width":"122px","height":"26px","boxSizing":"border-box","borderRadius":"13px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"18.2px","font":"13px/1 'Jua', sans-serif"}}>
             <span style={{"position":"absolute","left":"-3.12px","top":"-3.12px","width":"32.24px","height":"32.24px","borderRadius":"50%","background":"linear-gradient(180deg, #8CC8FF, #4F8EF7)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"13px/1 'Jua', sans-serif"}}>
               {"5"}
             </span>
-            {"10 가르기"}
+            {"10 만들기"}
             {v.uc_4 ? (<>
               <span style={{"position":"absolute","right":"-4.68px","top":"-7.280000000000001px","width":"17.16px","height":"17.16px","borderRadius":"50%","background":"linear-gradient(180deg, #8BE05F, #4DBA36)","display":"flex","alignItems":"center","justifyContent":"center"}}>
                 <svg width="10.4" height="10.4" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
@@ -431,24 +431,26 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
         <div className={v.cls_t5}>
           <span className="glw" aria-hidden="true" style={{"position":"absolute","left":"317.37333333333333px","top":"225px","width":"131.25333333333333px","height":"76px","borderRadius":"57.06666666666666px 57.06666666666666px 10px 10px","background":"radial-gradient(ellipse at 50% 100%, rgba(255, 226, 120, .9), rgba(255, 226, 120, 0) 70%)"}} />
           <span aria-hidden="true" style={{"position":"absolute","left":"323.08px","top":"293px","width":"119.83999999999999px","height":"12px","borderRadius":"50%","background":"linear-gradient(180deg, #FFFFFF, #E9E4F2)","boxShadow":"0 2px 0 #D6CFE4"}} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="23" height="22" aria-hidden="true" style={{"position":"absolute","left":"336px","top":"249px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="23" height="22" aria-hidden="true" style={{"position":"absolute","left":"349px","top":"249px","overflow":"visible","--d":"0.1s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="23" height="22" aria-hidden="true" style={{"position":"absolute","left":"362px","top":"249px","overflow":"visible","--d":"0.2s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
-          <span aria-hidden="true" style={{"position":"absolute","left":"387px","top":"252px","width":"17px","height":"17px","borderRadius":"50%","background":"linear-gradient(180deg, #5C9BFF, #2F6BF0)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"14px/1 'Jua', sans-serif"}}>
-            {"−"}
+          <svg className="tb" viewBox="-62 -110 124 118" width="18" height="17" aria-hidden="true" style={{"position":"absolute","left":"335px","top":"258px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="18" height="17" aria-hidden="true" style={{"position":"absolute","left":"345px","top":"258px","overflow":"visible","--d":"0.1s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="18" height="17" aria-hidden="true" style={{"position":"absolute","left":"355px","top":"258px","overflow":"visible","--d":"0.2s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="18" height="17" aria-hidden="true" style={{"position":"absolute","left":"365px","top":"258px","overflow":"visible","--d":"0.30000000000000004s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="18" height="17" aria-hidden="true" style={{"position":"absolute","left":"375px","top":"258px","overflow":"visible","--d":"0.4s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="18" height="17" aria-hidden="true" style={{"position":"absolute","left":"335px","top":"280px","overflow":"visible","--d":"0.5s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="18" height="17" aria-hidden="true" style={{"position":"absolute","left":"345px","top":"280px","overflow":"visible","--d":"0.6s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="18" height="17" aria-hidden="true" style={{"position":"absolute","left":"355px","top":"280px","overflow":"visible","--d":"0.7s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="18" height="17" aria-hidden="true" style={{"position":"absolute","left":"365px","top":"280px","overflow":"visible","--d":"0.7999999999999999s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <svg className="tb" viewBox="-62 -110 124 118" width="18" height="17" aria-hidden="true" style={{"position":"absolute","left":"375px","top":"280px","overflow":"visible","--d":"0.8999999999999999s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <span aria-hidden="true" style={{"position":"absolute","left":"390px","top":"278px","width":"17px","height":"17px","borderRadius":"50%","background":"linear-gradient(180deg, #FF9A7A, #F2663F)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"14px/1 'Jua', sans-serif"}}>
+            {"+"}
           </span>
-          <svg className="tb" viewBox="-62 -110 124 118" width="23" height="22" aria-hidden="true" style={{"position":"absolute","left":"407px","top":"249px","overflow":"visible","--d":"0.30000000000000004s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
-          <span aria-hidden="true" style={{"position":"absolute","left":"352px","top":"278px","width":"17px","height":"17px","borderRadius":"50%","background":"linear-gradient(180deg, #FFC845, #F2A30F)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"14px/1 'Jua', sans-serif"}}>
-            {"="}
-          </span>
-          <svg className="tb" viewBox="-62 -110 124 118" width="23" height="22" aria-hidden="true" style={{"position":"absolute","left":"371px","top":"275px","overflow":"visible","--d":"0.4s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
-          <svg className="tb" viewBox="-62 -110 124 118" width="23" height="22" aria-hidden="true" style={{"position":"absolute","left":"390px","top":"275px","overflow":"visible","--d":"0.5s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
-          <button type="button" className="press" aria-label="10으로 셈" onClick={v.pick_t5} style={{"position":"absolute","left":"315px","top":"225px","width":"135px","height":"119px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
-          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"322px","top":"312px","width":"122px","height":"26px","boxSizing":"border-box","borderRadius":"13px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"18.2px","font":"13px/1 'Jua', sans-serif"}}>
+          <svg className="tb" viewBox="-62 -110 124 118" width="23" height="22" aria-hidden="true" style={{"position":"absolute","left":"409px","top":"275px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+          <button type="button" className="press" aria-label="10 넘는 셈" onClick={v.pick_t5} style={{"position":"absolute","left":"315px","top":"225px","width":"135px","height":"119px","border":"none","background":"none","cursor":"pointer","padding":"0"}} />
+          <span className="lbl" aria-hidden="true" style={{"position":"absolute","left":"322px","top":"312px","width":"122px","height":"26px","boxSizing":"border-box","borderRadius":"13px","display":"flex","alignItems":"center","justifyContent":"center","paddingLeft":"30.159999999999997px","font":"12px/1 'Jua', sans-serif"}}>
             <span style={{"position":"absolute","left":"-3.12px","top":"-3.12px","width":"32.24px","height":"32.24px","borderRadius":"50%","background":"linear-gradient(180deg, #8CC8FF, #4F8EF7)","color":"#FFFFFF","display":"flex","alignItems":"center","justifyContent":"center","font":"13px/1 'Jua', sans-serif"}}>
               {"6"}
             </span>
-            {"10으로 셈"}
+            {"10 넘는 셈"}
             {v.uc_5 ? (<>
               <span style={{"position":"absolute","right":"-4.68px","top":"-7.280000000000001px","width":"17.16px","height":"17.16px","borderRadius":"50%","background":"linear-gradient(180deg, #8BE05F, #4DBA36)","display":"flex","alignItems":"center","justifyContent":"center"}}>
                 <svg width="10.4" height="10.4" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
@@ -482,7 +484,7 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
             <span style={{"display":"inline-block","padding":"3px 8px","borderRadius":"999px","background":"linear-gradient(180deg, #FF9A7A, #F2663F)","color":"#FFFFFF","font":"12px/1 'Jua', sans-serif"}}>
               {v.lvTitle}
             </span>
-            <span style={{"font":"16px/1.2 'Jua', sans-serif","color":"#2B3560"}}>
+            <span style={{"font":"16px/1.2 'Jua', sans-serif","color":"#2B3560","wordBreak":"keep-all"}}>
               {v.desc}
             </span>
           </>) : null}
@@ -543,7 +545,7 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
                   <path d="M-66 0 V-52 C-66 -82 -40 -92 -22 -84 C-18 -91 -9 -96 0 -96 V0 Z" fill="url(#gCrust)" />
                   <path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4" />
                   <path d="M-56 -58 C-56 -74 -44 -80 -32 -77" stroke="#FFFFFF" strokeOpacity=".6" strokeWidth="5" fill="none" strokeLinecap="round" />
-                  <g transform="translate(-33 -33.12) scale(0.66)" style={{"--bd":"-2.16s"}}>
+                  <g transform="translate(-33 -33.12) scale(0.66)" style={{"--bd":"-3.43s"}}>
                     <g className="bfe">
                       <ellipse cx="-13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
                       <ellipse cx="13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
@@ -568,7 +570,7 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
                   <path d="M-7 -93 C-4 -95 -2 -96 0 -96 V0 H-7 Z" fill="#FBE3B4" />
                 </g>
                 <g transform="translate(9 0)">
-                  <g transform="translate(33 -33.12) scale(0.66)" style={{"--bd":"-3.78s"}}>
+                  <g transform="translate(33 -33.12) scale(0.66)" style={{"--bd":"-0.45s"}}>
                     <g className="bfe">
                       <ellipse cx="-13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
                       <ellipse cx="13" cy="1" rx="9.6" ry="10" fill="#3B2A1E" opacity=".1" />
@@ -614,18 +616,20 @@ export default function PhoneSubjectScreen(props: ScreenProps) {
           </>) : null}
           {v.in_t5 ? (<>
             <div className="ovart">
-              <svg className="tb" viewBox="-62 -110 124 118" width="20" height="19" aria-hidden="true" style={{"position":"absolute","left":"16px","top":"85px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
-              <svg className="tb" viewBox="-62 -110 124 118" width="20" height="19" aria-hidden="true" style={{"position":"absolute","left":"27px","top":"85px","overflow":"visible","--d":"0.1s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
-              <svg className="tb" viewBox="-62 -110 124 118" width="20" height="19" aria-hidden="true" style={{"position":"absolute","left":"38px","top":"85px","overflow":"visible","--d":"0.2s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
-              <span aria-hidden="true" style={{"position":"absolute","left":"60px","top":"87px","width":"14px","height":"14px","borderRadius":"50%","background":"linear-gradient(180deg, #5C9BFF, #2F6BF0)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"11px/1 'Jua', sans-serif"}}>
-                {"−"}
+              <svg className="tb" viewBox="-62 -110 124 118" width="16" height="15" aria-hidden="true" style={{"position":"absolute","left":"15px","top":"93px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="16" height="15" aria-hidden="true" style={{"position":"absolute","left":"23px","top":"93px","overflow":"visible","--d":"0.1s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="16" height="15" aria-hidden="true" style={{"position":"absolute","left":"32px","top":"93px","overflow":"visible","--d":"0.2s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="16" height="15" aria-hidden="true" style={{"position":"absolute","left":"40px","top":"93px","overflow":"visible","--d":"0.30000000000000004s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="16" height="15" aria-hidden="true" style={{"position":"absolute","left":"49px","top":"93px","overflow":"visible","--d":"0.4s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="16" height="15" aria-hidden="true" style={{"position":"absolute","left":"15px","top":"111px","overflow":"visible","--d":"0.5s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="16" height="15" aria-hidden="true" style={{"position":"absolute","left":"23px","top":"111px","overflow":"visible","--d":"0.6s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="16" height="15" aria-hidden="true" style={{"position":"absolute","left":"32px","top":"111px","overflow":"visible","--d":"0.7s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="16" height="15" aria-hidden="true" style={{"position":"absolute","left":"40px","top":"111px","overflow":"visible","--d":"0.7999999999999999s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="16" height="15" aria-hidden="true" style={{"position":"absolute","left":"49px","top":"111px","overflow":"visible","--d":"0.8999999999999999s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <span aria-hidden="true" style={{"position":"absolute","left":"62px","top":"109px","width":"14px","height":"14px","borderRadius":"50%","background":"linear-gradient(180deg, #FF9A7A, #F2663F)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"11px/1 'Jua', sans-serif"}}>
+                {"+"}
               </span>
-              <svg className="tb" viewBox="-62 -110 124 118" width="20" height="19" aria-hidden="true" style={{"position":"absolute","left":"76px","top":"85px","overflow":"visible","--d":"0.30000000000000004s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
-              <span aria-hidden="true" style={{"position":"absolute","left":"30px","top":"109px","width":"14px","height":"14px","borderRadius":"50%","background":"linear-gradient(180deg, #FFC845, #F2A30F)","boxShadow":"0 2px 0 rgba(0, 0, 0, .15)","display":"flex","alignItems":"center","justifyContent":"center","color":"#FFFFFF","font":"11px/1 'Jua', sans-serif"}}>
-                {"="}
-              </span>
-              <svg className="tb" viewBox="-62 -110 124 118" width="20" height="19" aria-hidden="true" style={{"position":"absolute","left":"46px","top":"107px","overflow":"visible","--d":"0.4s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
-              <svg className="tb" viewBox="-62 -110 124 118" width="20" height="19" aria-hidden="true" style={{"position":"absolute","left":"62px","top":"107px","overflow":"visible","--d":"0.5s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
+              <svg className="tb" viewBox="-62 -110 124 118" width="20" height="19" aria-hidden="true" style={{"position":"absolute","left":"78px","top":"107px","overflow":"visible","--d":"0s"}} dangerouslySetInnerHTML={{ __html: v.breadInner }} />
             </div>
           </>) : null}
           {v.none ? (<>

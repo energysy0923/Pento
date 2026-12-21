@@ -116,7 +116,7 @@ function drawBakeClear0(dev: Dev, o: ClearInfo) {
 }
 
 // ------------------------------------------------------------------ shelf
-export const UNIT_LABEL = ['① 수 세기', '② 순서', '③ 더하기 빼기', '④ 가르기', '⑤ 10 가르기', '⑥ 10으로 셈'];
+export const UNIT_LABEL = ['① 수 세기', '② 순서', '③ 더하기 빼기', '④ 모으기 가르기', '⑤ 10 만들기', '⑥ 10 넘는 셈'];
 export type ShelfInfo = {
   page: 0 | 1;                       // units 0-2 or 3-5
   owned: (u: number, l: number) => boolean;
@@ -145,7 +145,7 @@ function drawShelf0(dev: Dev, o: ShelfInfo) {
   g += sign(L.sign[0], L.sign[1], L.sign[2], L.sign[3], L.sign[4], '빵 친구 진열장');
   // page tabs
   { const [tx, ty, tw, th] = L.tabs, half = tw / 2 - 4;
-    ['수 세기·순서·더하기', '가르기·10 가르기·셈'].forEach((t, i) => { const on = o.page === i, x = tx + i * (half + 8), fs = Math.min(th * 0.42, (th * 0.42 * (half - 16)) / textW(t, th * 0.42));
+    ['수 세기·순서·더하기', '모으기 가르기·10'].forEach((t, i) => { const on = o.page === i, x = tx + i * (half + 8), fs = Math.min(th * 0.42, (th * 0.42 * (half - 16)) / textW(t, th * 0.42));
       g += `<rect x="${x}" y="${ty + (on ? 0 : 3)}" width="${half}" height="${th}" rx="${th * 0.4}" fill="${on ? '#FF8FA3' : '#FFFFFF'}" ${S(pad ? 3 : 2.2)}/><text x="${x + half / 2}" y="${r(ty + (on ? 0 : 3) + th / 2 + fs * 0.36)}" text-anchor="middle" font-size="${r(fs)}" class="h" fill="${on ? '#FFFFFF' : INK}"${on ? ` stroke="${INK}" stroke-width="${r(fs * 0.08)}" paint-order="stroke"` : ''}>${t}</text>`; }); }
   { const [x, y, w, h] = L.chip; g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="#FFFFFF" ${S(pad ? 3 : 2.4)}/><g transform="translate(${x + h * 0.55} ${y + h * 0.86}) scale(${h / 150})">${TO.slice(0, 0, 1)}</g><text x="${x + h * 1.2}" y="${y + h * 0.66}" font-size="${h * 0.42}" class="h" fill="${DARK}"><tspan fill="#E8573A">${o.count}</tspan> / 30 모았어요</text>`; }
   const [cx0, cy0, cw, ch] = L.cab, fr = pad ? 18 : 10;

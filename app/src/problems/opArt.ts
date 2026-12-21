@@ -3,7 +3,7 @@
 import { SOUND } from '../speech';
 import * as TO from './art/toast';
 import { ansRect, card, DARK, esc, numText, r, speaker, textW, type AnswerSpec, type Dev, type Result } from './kit';
-import { jo, SHORT, type OpProblem, type Pic, type Seg } from './op';
+import { SHORT, type OpProblem, type Pic, type Seg } from './op';
 import { breadAt, breadFit, breadOutline, BREADS } from '../rewards/breads';
 export { textW };
 
@@ -326,33 +326,40 @@ function topText(C: Ctx, t: string) {
   return `<rect x="${r(cx - tw / 2)}" y="${r(ty)}" width="${r(tw)}" height="${r(th)}" rx="${r(th / 2)}" fill="#FFFFFF" opacity=".92"/><text x="${r(cx)}" y="${r(ty + th * 0.68)}" text-anchor="middle" font-size="${fs}" class="h" fill="${DARK}">${esc(t)}</text>`;
 }
 
-/** 수 줄 뛰기 (2026-12-21): 진열대 위 흰 자, 눈금 lo~hi, 출발 칸에 식빵, 칸마다 점선 무지개 뜀, 도착 칸 위에 ? */
+/** 수 줄 뛰기 (2026-12-21, 빵은 자 아래·뜀은 위): 진열대 위 흰 자(눈금 lo~hi), 출발 숫자 밑에 작은 빵이 꼬리로 출발 칸을 가리킴,
+ *  자 위는 뜀 전용(칸마다 크고 둥근 점선 무지개 + 꼭대기 흰 숫자 배지), 도착 칸 위 높이 ? */
 function jump(C: Ctx, pic: Extract<Pic, { t: 'jump' }>) {
-  const k = C.k, n = pic.hi - pic.lo, x0 = C.x + 46 * k, x1 = C.x + C.w - 46 * k, step = (x1 - x0) / n;
-  const ry = C.cy - 6 * k, rh = 48 * k, X = (v: number) => x0 + (v - pic.lo) * step;
-  const end = pic.from + pic.dir * pic.n, fs = C.pad ? 24 : 14;
+  const k = C.k, n = pic.hi - pic.lo, x0 = C.x + 40 * k, x1 = C.x + C.w - 40 * k, step = (x1 - x0) / n;
+  const ry = C.cy - 22 * k, rh = 54 * k, X = (v: number) => x0 + (v - pic.lo) * step;
+  const end = pic.from + pic.dir * pic.n, fs = C.pad ? 28 : 17, d = pic.dir;
+  const orange = '#FF8A68', sw = r(Math.max(2, 4.5 * k));
   // 자: 그림자 + 흰 판 + 눈금·숫자
   let g = `<rect x="${r(x0 - 26 * k)}" y="${r(ry + 5 * k)}" width="${r(x1 - x0 + 52 * k)}" height="${r(rh)}" rx="${r(rh / 2)}" fill="#C27D41" opacity=".35"/><rect x="${r(x0 - 26 * k)}" y="${r(ry)}" width="${r(x1 - x0 + 52 * k)}" height="${r(rh)}" rx="${r(rh / 2)}" fill="#FFFFFF"/>`;
   for (let v = pic.lo; v <= pic.hi; v++) {
     const x = X(v), start = v === pic.from;
-    g += `<path d="M${r(x)} ${r(ry)} V${r(ry + 10 * k)}" stroke="#D9B98C" stroke-width="${r(Math.max(1.5, 3 * k))}" stroke-linecap="round"/>`;
-    if (start) g += `<circle cx="${r(x)}" cy="${r(ry + rh * 0.6)}" r="${r(17 * k)}" fill="#FF8A68"/>`;
+    g += `<path d="M${r(x)} ${r(ry)} V${r(ry + 11 * k)}" stroke="#D9B98C" stroke-width="${r(Math.max(1.5, 3 * k))}" stroke-linecap="round"/>`;
+    if (start) g += `<circle cx="${r(x)}" cy="${r(ry + rh * 0.6)}" r="${r(19 * k)}" fill="${orange}"/>`;
     g += `<text x="${r(x)}" y="${r(ry + rh * 0.6 + fs * 0.36)}" text-anchor="middle" font-size="${fs}" class="h" fill="${start ? '#FFFFFF' : DARK}">${v}</text>`;
   }
-  // 뜀: 한 칸마다 점선 무지개, 끝에 화살촉
-  const hy = ry - 4 * k, hh = Math.min(64 * k, step * 0.9);
+  // 뜀: 한 칸마다 크고 둥근 점선 무지개, 끝에 화살촉, 꼭대기에 흰 동그라미 숫자 배지
+  const hy = ry - 4 * k, P = step * 0.85, br = Math.min(15 * k, step * 0.42);
+  let badges = '';
   for (let i = 0; i < pic.n; i++) {
-    const a = X(pic.from + pic.dir * i), b = X(pic.from + pic.dir * (i + 1)), mx = (a + b) / 2;
-    g += `<path d="M${r(a)} ${r(hy)} Q${r(mx)} ${r(hy - hh * 1.6)} ${r(b)} ${r(hy)}" fill="none" stroke="#FF8A68" stroke-width="${r(Math.max(2, 4 * k))}" stroke-dasharray="${r(8 * k)} ${r(6 * k)}" stroke-linecap="round"/>`;
-    const d = pic.dir;
-    g += `<path d="M${r(b - d * 9 * k)} ${r(hy - 11 * k)} L${r(b)} ${r(hy)} L${r(b - d * 13 * k)} ${r(hy - 1 * k)}" fill="none" stroke="#FF8A68" stroke-width="${r(Math.max(2, 4 * k))}" stroke-linecap="round" stroke-linejoin="round"/>`;
-    g += `<text x="${r(mx)}" y="${r(hy - hh * 0.95)}" text-anchor="middle" font-size="${C.pad ? 20 : 12}" class="h" fill="#E0663F">${i + 1}</text>`;
+    const a = X(pic.from + d * i), b = X(pic.from + d * (i + 1)), mx = (a + b) / 2, top = hy - P;
+    // 두 개의 3차 곡선 대신 하나의 둥근 아치(시작·끝이 거의 수직으로 올라감)
+    g += `<path d="M${r(a)} ${r(hy)} C${r(a)} ${r(hy - P * 1.33)} ${r(b)} ${r(hy - P * 1.33)} ${r(b)} ${r(hy)}" fill="none" stroke="${orange}" stroke-width="${sw}" stroke-dasharray="${r(8 * k)} ${r(6 * k)}" stroke-linecap="round"/>`;
+    g += `<path d="M${r(b - 7 * k)} ${r(hy - 11 * k)} L${r(b)} ${r(hy)} L${r(b + 7 * k)} ${r(hy - 11 * k)}" fill="none" stroke="${orange}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    badges += `<circle cx="${r(mx)}" cy="${r(top + 2 * k)}" r="${r(br)}" fill="#C27D41" opacity=".25"/><circle cx="${r(mx)}" cy="${r(top)}" r="${r(br)}" fill="#FFFFFF" stroke="${orange}" stroke-width="${r(Math.max(1.5, 2.5 * k))}"/>`
+      + `<text x="${r(mx)}" y="${r(top + br * 0.42)}" text-anchor="middle" font-size="${r(br * 1.25)}" class="h" fill="#E0663F">${i + 1}</text>`;
   }
-  // 출발 식빵, 도착 ?
-  const s = Math.min(0.62 * k, (step * 1.1) / 90);
-  const pics = bread(X(pic.from), hy - 2 * k, s * (pic.n === 1 && step < 60 * k ? 0.8 : 1))
-    + `<circle cx="${r(X(end))}" cy="${r(hy - 30 * k)}" r="${r(22 * k)}" fill="#FFFFFF" stroke="#FF5FA0" stroke-width="${r(Math.max(2, 3.5 * k))}" stroke-dasharray="${r(6 * k)} ${r(4 * k)}"/><text x="${r(X(end))}" y="${r(hy - 30 * k + 13 * k)}" text-anchor="middle" font-size="${r(36 * k)}" class="h qm" fill="#FF5FA0">?</text>`;
-  return g + `<g class="pic">${pics}</g>`;
+  g += badges;
+  // 도착 ?: 마지막 무지개 배지보다 위, 도착 눈금 바로 위
+  const qr = 22 * k, qy = hy - P - br - qr - 8 * k, ex = X(end);
+  const qm = `<circle cx="${r(ex)}" cy="${r(qy)}" r="${r(qr)}" fill="#FFFFFF" stroke="#FF5FA0" stroke-width="${r(Math.max(2, 3.5 * k))}" stroke-dasharray="${r(6 * k)} ${r(4 * k)}"/><text x="${r(ex)}" y="${r(qy + 13 * k)}" text-anchor="middle" font-size="${r(36 * k)}" class="h qm" fill="#FF5FA0">?</text>`;
+  // 출발 빵: 자 아래, 출발 숫자 바로 밑 (위로 뾰족한 꼬리가 출발 칸을 가리킴)
+  const sx = X(pic.from), tb = ry + rh + 2 * k, s = 0.5 * k, bb = tb + 10 * k + 90 * s;
+  const tail = `<path d="M${r(sx)} ${r(tb)} L${r(sx + 9 * k)} ${r(tb + 11 * k)} H${r(sx - 9 * k)} Z" fill="${orange}"/>`;
+  return g + qm + `<g class="pic">${tail}${bread(sx, bb, s)}</g>`;
 }
 
 /** 10칸 쟁반 (2026-12-21): 5×2 칸. fill = 처음부터 있던 빵, add = 반짝이는 새 빵(빈칸을 채움),
@@ -405,5 +412,5 @@ function bond(C: Ctx, pic: Extract<Pic, { t: 'bond' }>) {
 /** the right-hand answer panel for a bakery problem */
 export function opAnswer(p: OpProblem): AnswerSpec {
   return { lead: p.lead, color: '#E8573A', choices: p.choices.map((v) => (cx: number, cy: number, box: number) => numText(v, cx, cy, box, '#FFFFFF')), candy: true, helper: p.hint,
-    answer: p.choices.indexOf(p.answer), reveal: `정답은 ${p.answer}${jo(p.answer, '이야', '야')}!` };
+    answer: p.choices.indexOf(p.answer) };
 }

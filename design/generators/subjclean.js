@@ -7,7 +7,7 @@ const { css: charCss, CH } = require('./chars.js');
 const K = require('./gloss.js');
 
 // 2026-12-21 새 레벨표 (사용자 승인): 곱셈은 나무(초2) 단계로 옮김. 이름은 app/src/problems/op.ts SHORT, 레벨 문구는 types/bakery.ts title과 같음
-const UNITS = ['수 세기', '순서', '더하기 빼기', '가르기', '10 가르기', '10으로 셈'];
+const UNITS = ['수 세기', '순서', '더하기 빼기', '모으기 가르기', '10 만들기', '10 넘는 셈'];
 const DESC = [
   ['10까지 세기', '20까지 세기', '거꾸로 세기', '2씩 뛰어 세기', '많고 적음'],
   ['다음 수', '이전 수', '1 큰 수', '1 작은 수', '빈칸 수 채우기'],
@@ -31,9 +31,9 @@ function scene(u, cx, sb, k) {
   // 식을 줄 단위로: 줄마다 가운데 정렬, 아래 줄이 접시 위.
   // 항목: 1 = 빵, 2 = 흐린 빵(빼는 빵), {n, step} = 겹쳐 놓은 빵 n개(빵 폭 × step 간격), ['+', 색1, 색2] = 기호
   // 휴대폰(k < 1)은 1.3배, 패드는 접시(가운데에서 ±72) 안에 드는 만큼 padF배
-  const eq = (rows, tw0, bs0, gap0, padF = 1) => { const f = k < 1 ? 1.3 : padF, tw = tw0 * f, bs = bs0 * f, gap = gap0 * f; const th = tw * 118 / 124, rh = th + 6; let r = '', d = 0;
+  const eq = (rows, tw0, bs0, gap0, padF = 1, ox = 0) => { const f = k < 1 ? 1.3 : padF, tw = tw0 * f, bs = bs0 * f, gap = gap0 * f; const th = tw * 118 / 124, rh = th + 6; let r = '', d = 0;
     const wOf = (it) => (Array.isArray(it) ? bs : typeof it === 'object' ? tw + (it.n - 1) * tw * it.step : tw);
-    const bread = (x, y, faded) => { r += K.toast(Math.round(cx + x * k), Math.round(sb - (y + th) * k), Math.round(tw * k), { d, ...(faded ? { style: ' opacity: .35;' } : {}) }); d += 0.1; };
+    const bread = (x, y, faded) => { r += K.toast(Math.round(cx + (x + ox) * k), Math.round(sb - (y + th) * k), Math.round(tw * k), { d, ...(faded ? { style: ' opacity: .35;' } : {}) }); d += 0.1; };
     // 기호만 있는 줄(=)은 낮게
     const hOf = (items) => (items.every(Array.isArray) ? bs + 4 : rh), ys = []; let acc = 0; for (let i = rows.length - 1; i >= 0; i--) { ys[i] = acc; acc += hOf(rows[i]); }
     // 빵 몸통이 보이는 범위: 칸 아래에서 0.068th ~ 0.9th. = 은 위아래 빵 사이 한가운데에
@@ -41,7 +41,7 @@ function scene(u, cx, sb, k) {
     rows.forEach((items, ri) => { const sym = items.every(Array.isArray) && ri > 0 && ri < rows.length - 1, y = ys[ri], lh = items.every(Array.isArray) ? bs : th;
       let x = -(items.reduce((t, it) => t + wOf(it), 0) + gap * (items.length - 1)) / 2;
       for (const it of items) {
-        if (Array.isArray(it)) r += K.opBadge(Math.round(cx + x * k), Math.round(sb - ((sym ? mid(ri) : y + lh / 2) + bs / 2) * k), Math.round(bs * k), it[0], it[1], it[2]);
+        if (Array.isArray(it)) r += K.opBadge(Math.round(cx + (x + ox) * k), Math.round(sb - ((sym ? mid(ri) : y + lh / 2) + bs / 2) * k), Math.round(bs * k), it[0], it[1], it[2]);
         else if (typeof it === 'object') for (let i = 0; i < it.n; i++) bread(x + i * tw * it.step, y, false);
         else bread(x, y, it === 2);
         x += wOf(it) + gap; } });
@@ -49,10 +49,10 @@ function scene(u, cx, sb, k) {
   const PLUS = ['+', '#FF9A7A', '#F2663F'], MINUS = ['−', '#5C9BFF', '#2F6BF0'], TIMES = ['×', '#C49BFF', '#9A63F2'], EQ = ['=', '#FFC845', '#F2A30F'];
   // 더하기 빼기: 1 + 1 / = 2
   if (u === 2) return eq([[1, PLUS, 1], [EQ, { n: 2, step: 0.82 }]], 34, 22, 4, 1.15);
-  // 10 가르기: 10칸 쟁반처럼 식빵 5개씩 두 줄
+  // 10 만들기: 10칸 쟁반처럼 식빵 5개씩 두 줄
   if (u === 4) return eq([[{ n: 5, step: 0.62 }], [{ n: 5, step: 0.62 }]], 28, 20, 3, 1.15);
-  // 10으로 셈: 3 − 1 / = 2 (처음 세 개는 겹쳐 놓음)
-  if (u === 5) return eq([[{ n: 3, step: 0.55 }, MINUS, 1], [EQ, { n: 2, step: 0.82 }]], 28, 20, 3, 1.25);
+  // 10 넘는 셈 (2026-12-21): 10칸 쟁반처럼 식빵 5개씩 두 줄 + 낱개 1개 (예전 3 − 1 = 2 그림은 옛 뺄셈 단원 것)
+  if (u === 5) return eq([[{ n: 5, step: 0.55 }], [{ n: 5, step: 0.55 }]], 22, 20, 3, 1.15, -30) + eq([[PLUS, 1]], 28, 20, 3, 1.15, 44);
   // 곱셈 2 × 2 / = 4 (화면에서 뺌, 나무 단계에서 다시 씀)
   return eq([[{ n: 2, step: 0.6 }, TIMES, { n: 2, step: 0.6 }], [EQ, { n: 4, step: 0.62 }]], 28, 20, 3, 1.22);
 }
@@ -195,8 +195,9 @@ function board(pad, bg, awn = 'scallop', tag = '', awnColor = 'mint') {
       g += scene(u, cx, sb, G.k);
       // the unit button covers the whole column
       g += `<button type="button" class="press" aria-label="${UNITS[u]}" onClick="{{pick_t${u}}}" style="position: absolute; left: ${Math.round(ix + colW * c + 4)}px; top: ${Math.round(top + 4)}px; width: ${Math.round(colW - 8)}px; height: ${Math.round(rowH - 8)}px; border: none; background: none; cursor: pointer; padding: 0"></button>`;
+      // 긴 이름(모으기 가르기)은 번호 동그라미와 붙지 않게 글자를 오른쪽으로 밀고 조금 작게 (2026-12-21)
       const lx = cx - pw / 2, ly = py + G.plankH + pd - ph / 2;
-      g += `<span class="lbl" aria-hidden="true" style="position: absolute; left: ${lx}px; top: ${ly}px; width: ${pw}px; height: ${ph}px; box-sizing: border-box; border-radius: ${ph / 2}px; display: flex; align-items: center; justify-content: center; padding-left: ${ph * 0.7}px; font: ${pfs}px/1 'Jua', sans-serif"><span style="position: absolute; left: ${-ph * 0.12}px; top: ${-ph * 0.12}px; width: ${ph * 1.24}px; height: ${ph * 1.24}px; border-radius: 50%; background: linear-gradient(180deg, #8CC8FF, #4F8EF7); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font: ${pfs}px/1 'Jua', sans-serif">${u + 1}</span>${UNITS[u]}<sc-if value="{{uc_${u}}}" hint-placeholder-val="{{ ${DONE[u].every(Boolean)} }}"><span style="position: absolute; right: ${-ph * 0.18}px; top: ${-ph * 0.28}px; width: ${ph * 0.66}px; height: ${ph * 0.66}px; border-radius: 50%; background: linear-gradient(180deg, #8BE05F, #4DBA36); display: flex; align-items: center; justify-content: center"><svg width="${ph * 0.4}" height="${ph * 0.4}" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></sc-if></span></div>`;
+      g += `<span class="lbl" aria-hidden="true" style="position: absolute; left: ${lx}px; top: ${ly}px; width: ${pw}px; height: ${ph}px; box-sizing: border-box; border-radius: ${ph / 2}px; display: flex; align-items: center; justify-content: center; padding-left: ${UNITS[u].length > 6 ? ph * 1.16 : ph * 0.7}px; font: ${UNITS[u].length > 6 ? Math.round(pfs * 0.9) : pfs}px/1 'Jua', sans-serif"><span style="position: absolute; left: ${-ph * 0.12}px; top: ${-ph * 0.12}px; width: ${ph * 1.24}px; height: ${ph * 1.24}px; border-radius: 50%; background: linear-gradient(180deg, #8CC8FF, #4F8EF7); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font: ${pfs}px/1 'Jua', sans-serif">${u + 1}</span>${UNITS[u]}<sc-if value="{{uc_${u}}}" hint-placeholder-val="{{ ${DONE[u].every(Boolean)} }}"><span style="position: absolute; right: ${-ph * 0.18}px; top: ${-ph * 0.28}px; width: ${ph * 0.66}px; height: ${ph * 0.66}px; border-radius: 50%; background: linear-gradient(180deg, #8BE05F, #4DBA36); display: flex; align-items: center; justify-content: center"><svg width="${ph * 0.4}" height="${ph * 0.4}" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></sc-if></span></div>`;
     }
   }
   // Pento chef + description card
@@ -206,7 +207,7 @@ function board(pad, bg, awn = 'scallop', tag = '', awnColor = 'mint') {
     g += `<div class="bub" style="position: absolute; left: ${x}px; top: ${y}px; width: ${w}px; height: ${h}px; box-sizing: border-box; border-radius: ${h * 0.26}px; background: #FFFFFF; box-shadow: 0 ${pad ? 6 : 3}px 0 #F0D7B4; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: ${pad ? 10 : 5}px; padding: 0 ${pad ? 22 : 12}px">
       <span aria-hidden="true" style="position: absolute; left: ${-(pad ? 14 : 8)}px; top: ${h * 0.4}px; width: 0; height: 0; border-top: ${pad ? 10 : 6}px solid transparent; border-bottom: ${pad ? 10 : 6}px solid transparent; border-right: ${pad ? 16 : 9}px solid #FFFFFF"></span>
       <sc-if value="{{none}}" hint-placeholder-val="{{ true }}"><span style="font: ${fs}px/1.2 'Jua', sans-serif; color: ${INKB}">{{say}}</span></sc-if>
-      <sc-if value="{{picked}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; padding: ${pad ? '6px 14px' : '3px 8px'}; border-radius: 999px; background: linear-gradient(180deg, #FF9A7A, #F2663F); color: #FFFFFF; font: ${cfs}px/1 'Jua', sans-serif">{{lvTitle}}</span><span style="font: ${fs}px/1.2 'Jua', sans-serif; color: ${INKB}">{{desc}}</span></sc-if>
+      <sc-if value="{{picked}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; padding: ${pad ? '6px 14px' : '3px 8px'}; border-radius: 999px; background: linear-gradient(180deg, #FF9A7A, #F2663F); color: #FFFFFF; font: ${cfs}px/1 'Jua', sans-serif">{{lvTitle}}</span><span style="font: ${fs}px/1.2 'Jua', sans-serif; color: ${INKB}; word-break: keep-all">{{desc}}</span></sc-if>
     </div>`; }
   // oven
   { const [x, y, w, h] = G.oven, [wx, wy, ww, wh] = G.win;

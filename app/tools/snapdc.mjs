@@ -19,6 +19,13 @@ const LIST = [
   ['PhoneProblemOp', 'ProblemOp?u=3&l=0', 'PhoneProblemOp', 4200, 'pick'],
   ['ProblemThink', 'ProblemThink?u=0&l=1', 'ProblemThink', 4200, 'pick'],
   ['PhoneProblemThink', 'ProblemThink?u=0&l=1', 'PhoneProblemThink', 4200, 'pick'],
+  // 퍼즐 탑 새 단원 (2026-12-21): 공간 감각 L4 돌린 모양 / 논리 퍼즐 L4 화살표 길 / 시간 알기 L2 몇 시간 뒤
+  ['ProblemThinkSpace', 'ProblemThink?u=2&l=3', 'ProblemThink', 4200, 'pick'],
+  ['PhoneProblemThinkSpace', 'ProblemThink?u=2&l=3', 'PhoneProblemThink', 4200, 'pick'],
+  ['ProblemThinkLogic', 'ProblemThink?u=3&l=3', 'ProblemThink', 4200, 'pick'],
+  ['PhoneProblemThinkLogic', 'ProblemThink?u=3&l=3', 'PhoneProblemThink', 4200, 'pick'],
+  ['ProblemThinkTime', 'ProblemThink?u=5&l=1', 'ProblemThink', 4200, 'pick'],
+  ['PhoneProblemThinkTime', 'ProblemThink?u=5&l=1', 'PhoneProblemThink', 4200, 'pick'],
   // 레벨 통과 오븐: 굽는 중 / 땡!·눌러 봐 / 문 열고 짠! (?ph= 로 그 단계에 멈춤)
   ['BakeClearBake', 'BakeClear?ph=bake', 'BakeClear', 1500],
   ['PhoneBakeClearBake', 'BakeClear?ph=bake', 'PhoneBakeClear', 1500],
