@@ -27,7 +27,7 @@ export default defineConfig({
       },
       workbox: {
         // every screen, font, picture and music file is cached so the app opens with no internet
-        globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2,mp3}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2,mp3,wav}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
     }),

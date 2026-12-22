@@ -40,7 +40,10 @@ export async function selectProfile(id: string) {
 export type LevelRec = { clears: number; best: number; shiny: boolean; at: number };
 /** bread: the bread friend picked on the shelf for 셈 빵집 problems (none = 식빵)
  *  met: 글씨 공방 숫자 친구 — digit → level where it was first written; pen: 고른 펜 (0 크레용, 1 반짝이, 2 무지개) */
-export type Progress = { levels: Record<string, LevelRec>; days: string[]; bread?: string | null; met?: Record<number, number>; pen?: number };
+export type Progress = { levels: Record<string, LevelRec>; days: string[]; bread?: string | null; met?: Record<number, number>; pen?: number; hanja?: HanjaProg };
+/** 한자 마을: learned = 익힌 한자 (처음 익힌 날, 마지막으로 익힌 때, 익힌 횟수), reviewDay = 복습을 마친 날, shop = 만두 가게에서 빚은 횟수 */
+export type HanjaRec = { day: string; at: number; n: number };
+export type HanjaProg = { learned: Record<string, HanjaRec>; reviewDay?: string; shop?: number };
 export type Kind = 'op' | 'think' | 'write';
 const PKEY = (id: string) => 'ssukssuk/progress/' + id;
 const prog = new Map<string, Progress>();
@@ -97,6 +100,30 @@ export async function choosePen(i: number) {
   const next: Progress = { ...progress(), pen: i };
   prog.set(p.id, next);
   await set(PKEY(p.id), next);
+}
+
+/** 한자 마을 */
+export const hanjaProg = (): HanjaProg => progress().hanja || { learned: {} };
+async function saveHanja(h: HanjaProg) {
+  const p = currentProfile();
+  const cur = progress();
+  const today = dayKey();
+  const next: Progress = { ...cur, hanja: h, days: cur.days.includes(today) ? cur.days : [...cur.days, today].slice(-400) };
+  if (p) { prog.set(p.id, next); await set(PKEY(p.id), next); }
+}
+/** 한자 하나를 다 익힘 (도장 쾅): 처음이면 true */
+export async function learnHanja(ch: string): Promise<boolean> {
+  const h = hanjaProg(), old = h.learned[ch];
+  await saveHanja({ ...h, learned: { ...h.learned, [ch]: { day: old?.day || dayKey(), at: Date.now(), n: (old?.n || 0) + 1 } } });
+  return !old;
+}
+export async function setReviewDay(day = dayKey()) { await saveHanja({ ...hanjaProg(), reviewDay: day }); }
+export async function shopMade() { const h = hanjaProg(); await saveHanja({ ...h, shop: (h.shop || 0) + 1 }); }
+/** 가장 최근에 익힌 한자 */
+export function lastHanja(): string | null {
+  let best: [number, string] | null = null;
+  for (const [ch, r] of Object.entries(hanjaProg().learned)) if (!best || r.at > best[0]) best = [r.at, ch];
+  return best ? best[1] : null;
 }
 
 /** the level this profile finished most recently (of one kind if given), or null */

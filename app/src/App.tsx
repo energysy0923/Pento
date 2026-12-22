@@ -9,13 +9,17 @@ import { CharIcon, HAT_DY } from './CharIcon';
 import { CHARS } from './chars';
 import { ProfileSheet } from './ProfileSheet';
 import { playMusic } from './music';
+import { loadSfx, playSfx, stopSfx } from './sfx';
+
+loadSfx('splash'); // 첫 화면이 뜨기 전에 미리 받아 둠
+loadSfx('hello');
 
 // "#/Screen?x=1" — the part after ? is for testing only
 const readHash = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('?')[0];
 const SPLASH_MS = 4500, FADE_MS = 1000;
 const W = ['일', '월', '화', '수', '목', '금', '토'];
 // screens in the number village: math.mp3 keeps going through all of them
-const MATH_ROUTES = /^(Village|Subject|SubjectThink|ProblemOp|ProblemThink|BakeClear|BreadShelf|PuzzleClear|WritingSubject|WritingProblem|WritingClear|WritingBook)$/;
+const MATH_ROUTES = /^(Village|Subject|SubjectThink|ProblemOp|ProblemThink|BakeClear|BreadShelf|PuzzleClear|WritingSubject|WritingProblem|WritingClear|WritingBook|HanjaVillage|HanjaPond|HanjaLesson|HanjaStamp|HanjaStampBook|HanjaReview|HanjaShop|HanjaWord|HanjaMerge)$/;
 
 export default function App() {
   const { phone, portrait, scale, d } = useLayout();
@@ -98,6 +102,31 @@ export default function App() {
   }, [ready, route === 'SplashDesk', phone]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // first run ends on the home screen: load its code while the child fills in the form
+  // 첫 로딩 화면 효과음: 화면이 실제로 그려진 순간(움직임 시작)에 맞춰 한 번
+  useEffect(() => {
+    if (route !== 'SplashDesk') return;
+    loadSfx('splash');
+    let raf = 0, n = 0;
+    const wait = () => {
+      if (document.querySelector('.dc-SplashDesk, .dc-PhoneSplashDesk')) { void playSfx('splash'); return; }
+      if (++n < 180) raf = requestAnimationFrame(wait);
+    };
+    raf = requestAnimationFrame(wait);
+    return () => { cancelAnimationFrame(raf); stopSfx(); }; // 첫 화면을 눌러 건너뛰면 소리도 멈춤
+  }, [route]);
+  // 친구 고르기 화면: 말풍선 '안녕! 함께할 친구를 골라 줘!'가 뜰 때 펜토 목소리. 친구를 누르면 멈춤.
+  useEffect(() => {
+    if (route !== 'OnboardingBg') return;
+    let raf = 0, n = 0, t = 0;
+    const wait = () => {
+      if (document.querySelector('.dc-OnboardingBg, .dc-PhoneOnboardingBg')) { t = window.setTimeout(() => void playSfx('hello'), 1100); return; }
+      if (++n < 180) raf = requestAnimationFrame(wait);
+    };
+    raf = requestAnimationFrame(wait);
+    const stop = (e: PointerEvent) => { if ((e.target as Element)?.closest?.('.pk')) stopSfx(); };
+    window.addEventListener('pointerdown', stop, true);
+    return () => { cancelAnimationFrame(raf); clearTimeout(t); window.removeEventListener('pointerdown', stop, true); stopSfx(); };
+  }, [route]);
   useEffect(() => { if (route === 'OnboardingBg') preloadScreen('Home', phone); }, [route, phone]);
 
   const go = useCallback((s: string) => {

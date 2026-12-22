@@ -33,6 +33,16 @@ const CUSTOM: Record<string, () => Promise<{ default: ComponentType<ScreenProps>
   WritingProblem: () => import('./WritingProblemScreen'),
   WritingClear: () => import('./WritingClearScreen'),
   WritingBook: () => import('./WritingBookScreen'),
+  // 한자 마을 (2026-12-21)
+  HanjaPond: () => import('./HanjaPondScreen'),
+  HanjaLesson: () => import('./HanjaLessonScreen'),
+  HanjaStamp: () => import('./HanjaStampScreen'),
+  HanjaStampBook: () => import('./HanjaStampBookScreen'),
+  HanjaReview: () => import('./HanjaReviewScreen'),
+  HanjaShop: () => import('./HanjaShopScreen'),
+  HanjaWord: () => import('./HanjaWordScreen'),
+  HanjaMerge: () => import('./HanjaMergeScreen'),
+  HanjaWordsIcons: () => import('./HanjaWordsIconsScreen'), // 시안용: ③ 낱말 친구 그림 모음 (?u=단원)
 };
 
 const cache = new Map<string, L>();
@@ -53,7 +63,8 @@ export function preloadScreen(name: string, phone: boolean): Promise<unknown> {
 
 // the number village's screens: loaded early, while the old code (if any) can still be found and before
 // the child taps, so the trip into the bakery, the tower or the writing workshop never waits on the network
-const VILLAGE = ['Home', 'Subject', 'SubjectThink', 'ProblemOp', 'ProblemThink', 'BakeClear', 'BreadShelf', 'PuzzleClear', 'WritingSubject', 'WritingProblem', 'WritingClear', 'WritingBook'];
+const VILLAGE = ['Home', 'Subject', 'SubjectThink', 'ProblemOp', 'ProblemThink', 'BakeClear', 'BreadShelf', 'PuzzleClear', 'WritingSubject', 'WritingProblem', 'WritingClear', 'WritingBook',
+  'HanjaVillage', 'HanjaPond', 'HanjaLesson', 'HanjaStamp', 'HanjaStampBook', 'HanjaReview', 'HanjaShop', 'HanjaWord', 'HanjaMerge'];
 export function preloadVillage(phone: boolean) {
   for (const n of VILLAGE) preloadScreen(n, phone).catch(() => {});
 }

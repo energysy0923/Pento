@@ -14,3 +14,14 @@ app/shots/
 app/undefined/
 app/phone/
 app/tablet/
+
+# 한자·한글 참고 그림 (참고용, 저장소에 올리지 않음)
+한자참고/
+한글참고/
+# 테스트가 tests 폴더에 남긴 스크린샷
+app/tests/*.png
+app/tests/tablet/
+app/tests/phone/
+# 원본 녹음 (저장소에 올리지 않음)
+말/
+app/tests/shots/

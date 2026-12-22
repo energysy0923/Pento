@@ -1,7 +1,10 @@
 // App-level behaviour layered on top of the design screens:
 // saving the profile at first run, "곧 만나요" for subjects that are not open yet, real progress.
 import type { ScreenProps } from './dc/runtime';
-import { addProfile, isCleared, lastPlayed, unitCleared, type CharKey } from './store';
+import { useEffect } from 'react';
+import { addProfile, isCleared, lastHanja, lastPlayed, unitCleared, type CharKey } from './store';
+import { preloadScreen } from './screens/registry';
+import { hunEum } from './hanja/data';
 import { session } from './session';
 import { THINK_READY, THINK_UNITS } from './problems/think';
 import { SHORT as OP_SHORT } from './problems/op';
@@ -13,7 +16,14 @@ type Ctx = { go: (s: string) => void; enter?: (s: string) => void; onProfile: ()
 export type RouteHooks = Pick<ScreenProps, 'patch' | 'extra' | 'init'>;
 
 const CHARS: CharKey[] = ['pento', 'eraser', 'scissors', 'glue', 'ruler'];
-const OPEN_SUBJECTS = ['숫자']; // release build: only the number village is open
+const OPEN_SUBJECTS = ['숫자', '한자']; // 숫자 마을, 한자 마을 (2026-12-21) 열림
+/** 마을이 따로 화면으로 있는 과목: 출발하면 홈 안이 아니라 그 화면으로 감 */
+const VILLAGE_SCREEN: Record<string, string> = { 한자: 'HanjaVillage' };
+/** 홈 여행이 하얗게 사라질 때(leave) 그 마을 화면으로 넘어감 (arrive 전에) */
+function EnterOnce({ to, enter }: { to: string; enter: (s: string) => void }) {
+  useEffect(() => { preloadScreen(to, false).catch(() => {}); const t = setTimeout(() => enter(to), 900); return () => clearTimeout(t); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
+}
 const SOON_NAME: Record<string, string> = { 한글: '한글 마을', 영어: '영어 마을', 한자: '한자 마을' };
 
 let finishing = false;
@@ -49,13 +59,16 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
         const cls = String(v.paperCls || '');
         playMusic(/\barrive\b/.test(cls) ? (open ? 'math' : null) : /\bleave\b/.test(cls) ? null : 'basic');
         // the memo only tells where the child got to; the one way in is the 출발 button
-        const last = open ? lastPlayed() : null;
-        const memo = !open ? { tagA: '', tagHi: '곧 만나요', tagB: '', tagC: '출발하면 마을 앞까지 가 볼 수 있어!' }
+        const last = open && v.subName === '숫자' ? lastPlayed() : null;
+        const lastHj = v.subName === '한자' ? lastHanja() : null;
+        const memo = lastHj ? { tagA: '지난번엔 ', tagHi: `${lastHj}(${hunEum(lastHj)})`, tagB: '까지 했어!', tagC: '오늘도 출발을 눌러 봐!' }
+          : !open ? { tagA: '', tagHi: '곧 만나요', tagB: '', tagC: '출발하면 마을 앞까지 가 볼 수 있어!' }
           : last ? { tagA: '지난번엔 ', tagHi: `${last.kind === 'write' ? '글씨 공방' : (last.kind === 'op' ? OP_SHORT : THINK_UNITS)[last.unit]} 레벨 ${last.level + 1}`, tagB: '까지 했어!', tagC: '오늘도 출발을 눌러 봐!' }
           : { tagA: '오늘도 ', tagHi: v.subName + ' 마을', tagB: ' 가 볼까?', tagC: '출발을 눌러 봐!' };
         return { ...v, ...memo, memoSnd: () => {} };
       },
       extra: (v: V) => {
+        if (VILLAGE_SCREEN[v.subName]) return /\bleave\b/.test(v.paperCls || '') ? <EnterOnce to={VILLAGE_SCREEN[v.subName]} enter={ctx.enter || ctx.go} /> : null;
         if (OPEN_SUBJECTS.includes(v.subName)) {
           // in the village: a way back home (the design has none)
           if (!/\barrive\b/.test(v.paperCls || '')) return null;
@@ -77,6 +90,26 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
           </div>
         );
       },
+    };
+  }
+  if (route === 'HanjaVillage') {
+    // 한자 마을 지도: 연못(왼쪽) → 한자 연못, 가게(오른쪽) → 만두 가게. 배에서 내려 길을 따라 걸어 들어가고 하얗게 바뀌는 연출(약 6.6s)이 끝날 때 넘어감
+    let leaving = false;
+    // 하얗게 바뀌는 애니메이션(vfadego*)이 끝나면 바로 넘어감. 패드 약 5.3~5.9s, 휴대폰 약 6.6~7.3s. 혹시 끝 신호가 없으면 8s 뒤
+    const trip = (f: () => void, to: string) => () => {
+      if (leaving) return; leaving = true; preloadScreen(to, false).catch(() => {}); f();
+      let done = false; const fin = () => { if (done) return; done = true; document.removeEventListener('animationend', onEnd); ctx.go(to); };
+      const onEnd = (e: AnimationEvent) => { if (e.animationName.includes('vfadego')) fin(); };
+      document.addEventListener('animationend', onEnd);
+      setTimeout(fin, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1200 : 8000);
+    };
+    return {
+      patch: (v: V) => ({ ...v, pick_a: trip(v.pick_a, 'HanjaPond'), pick_b: trip(v.pick_b, 'HanjaShop') }),
+      extra: () => (
+        <button className="press vhome" aria-label="홈으로" onClick={() => ctx.go('Home')}>
+          <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 L12 3 L21 11 M6 9 V20 H18 V9" fill="none" stroke="#2F8A7B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+      ),
     };
   }
   if (route === 'Subject' || route === 'SubjectThink') {

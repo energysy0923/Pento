@@ -149,7 +149,7 @@ export default function PhoneSplashDeskScreen(props: ScreenProps) {
         </div>
         <div style={{"position":"absolute","left":"0","right":"0","bottom":"0","display":"flex","flexDirection":"column","alignItems":"center"}}>
           <div style={{"display":"flex","alignItems":"flex-end","gap":"30px"}}>
-            <div className="rise talk" style={{"--r":"0.50s","--d":"0.00s"}}>
+            <div className="rise talk" style={{"--r":"1.30s","--d":"0.00s"}}>
               <svg className="body" width="62" height="88" viewBox="0 0 120 170" aria-hidden="true">
                 <path d="M60 34 C60 26 60 20 60 12" stroke="#5DA632" strokeWidth="4" fill="none" strokeLinecap="round" />
                 <g className="leaf">
@@ -197,7 +197,7 @@ export default function PhoneSplashDeskScreen(props: ScreenProps) {
                 <path d="M51 155 L69 155 L60 166 Z" fill="#2E2A3A" />
               </svg>
             </div>
-            <div className="rise talk" style={{"--r":"0.62s","--d":"0.37s"}}>
+            <div className="rise talk" style={{"--r":"1.45s","--d":"0.37s"}}>
               <svg className="body" width="62" height="88" viewBox="0 0 120 170" aria-hidden="true">
                 <path d="M60 46 C60 38 60 32 60 24" stroke="#5DA632" strokeWidth="4" fill="none" strokeLinecap="round" />
                 <g className="leaf">
@@ -240,7 +240,7 @@ export default function PhoneSplashDeskScreen(props: ScreenProps) {
                 <path className="m-oops" d="M53 92 Q57 88 60 92 Q63 96 67 92" stroke="#2E2A3A" strokeWidth="3" fill="none" strokeLinecap="round" />
               </svg>
             </div>
-            <div className="rise talk" style={{"--r":"0.74s","--d":"0.74s"}}>
+            <div className="rise talk" style={{"--r":"1.60s","--d":"0.74s"}}>
               <svg className="body" width="62" height="88" viewBox="0 0 120 170" aria-hidden="true">
                 <g transform="translate(86 73) rotate(55) scale(.85) translate(-60 0)">
                   <path d="M60 0 C60 -8 60 -14 60 -22" stroke="#5DA632" strokeWidth="4" fill="none" strokeLinecap="round" />
@@ -290,7 +290,7 @@ export default function PhoneSplashDeskScreen(props: ScreenProps) {
                 <path className="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#2E2A3A" strokeWidth="3" fill="none" strokeLinecap="round" />
               </svg>
             </div>
-            <div className="rise talk" style={{"--r":"0.86s","--d":"1.11s"}}>
+            <div className="rise talk" style={{"--r":"1.75s","--d":"1.11s"}}>
               <svg className="body" width="62" height="88" viewBox="0 0 120 170" aria-hidden="true">
                 <path d="M60 52 C60 44 60 38 60 30" stroke="#5DA632" strokeWidth="4" fill="none" strokeLinecap="round" />
                 <g className="leaf">
@@ -337,7 +337,7 @@ export default function PhoneSplashDeskScreen(props: ScreenProps) {
                 <path className="m-oops" d="M53 114 Q57 110 60 114 Q63 118 67 114" stroke="#2E2A3A" strokeWidth="3" fill="none" strokeLinecap="round" />
               </svg>
             </div>
-            <div className="rise talk" style={{"--r":"0.98s","--d":"1.48s"}}>
+            <div className="rise talk" style={{"--r":"1.90s","--d":"1.48s"}}>
               <svg className="body" width="62" height="88" viewBox="0 0 120 170" aria-hidden="true">
                 <path d="M60 38 C60 30 60 24 60 16" stroke="#5DA632" strokeWidth="4" fill="none" strokeLinecap="round" />
                 <g className="leaf">

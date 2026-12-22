@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>PhoneHanjaReview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@900&display=swap">
+<style>
+body{margin:0}
+.paper{background-color:#F6F3EA;background-image:linear-gradient(rgba(31,42,68,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.07) 1px,transparent 1px);background-size:28px 28px}
+.h{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.e-smile,.m-open,.m-oops,.m-o,.m-tng{display:none}
+.x-smile .e-open,.x-smile .m-idle,.x-happy .m-idle,.x-oops .m-idle{display:none}
+.x-smile .e-smile,.x-smile .m-open,.x-happy .m-open,.x-oops .m-oops{display:inline}
+.body{overflow:visible;animation:bob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.e-open{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite;animation-delay:var(--d,0s)}
+.leaf{transform-box:fill-box;transform-origin:50% 100%;animation:sway 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.x-happy .body{animation:jump .7s cubic-bezier(.3,1.6,.5,1) infinite}
+.x-happy .leaf{animation:grow .7s ease-out infinite}
+.x-oops .body{transform-origin:50% 100%;animation:tilt 2.2s ease-in-out infinite}
+.cheer .body{animation:jump .7s cubic-bezier(.3,1.6,.5,1) 2}
+.cheer .leaf{animation:grow .7s ease-out 2}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes sway{0%,100%{transform:rotate(-20deg) scale(1)}25%{transform:rotate(0deg) scale(1.12,.92)}50%{transform:rotate(20deg) scale(1)}75%{transform:rotate(0deg) scale(.94,1.1)}}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.92)}55%{transform:translateY(-26px) scale(.96,1.05)}}
+@keyframes grow{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@keyframes tilt{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-8deg)}}
+.talk .body{transform-origin:50% 100%;animation:wobble 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.talk .m-idle{animation:q1 3.2s infinite;animation-delay:var(--d,0s)}
+.talk .m-open,.talk .m-o,.talk .m-tng{display:inline;opacity:0}
+.talk .m-open{animation:q2 3.2s infinite;animation-delay:var(--d,0s)}
+.talk .m-o{animation:q3 3.2s infinite;animation-delay:var(--d,0s)}
+.talk .m-tng{animation:q4 3.2s infinite;animation-delay:var(--d,0s)}
+.pupil{animation:look 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes look{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-3px,0)}46%,62%{transform:translate(3px,-1px)}68%,84%{transform:translate(0,2px)}90%,100%{transform:translate(0,0)}}
+@keyframes q1{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
+@keyframes q2{0%,23%{opacity:0}25%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes q3{0%,48%{opacity:0}50%,73%{opacity:1}75%,100%{opacity:0}}
+@keyframes q4{0%,73%{opacity:0}75%,98%{opacity:1}100%{opacity:0}}
+@keyframes wobble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mA{0%,20%,45%,70%,100%{opacity:1}22%,43%,72%,95%{opacity:0}}
+@keyframes mB{0%,20%,45%,70%,100%{opacity:0}22%,43%,72%,95%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.body,.e-open,.leaf,.m-idle,.m-open,.m-o,.m-tng,.pupil{animation:none!important}.talk .m-open,.talk .m-o,.talk .m-tng{opacity:0}.talk .m-idle{opacity:1}}
+.h{font-family:'Jua',sans-serif;font-weight:400}
+.hj{font-family:'Noto Sans KR',sans-serif;font-weight:900}
+.hglow{animation:hglow 1.4s ease-in-out infinite}@keyframes hglow{50%{opacity:.35}}
+.hpop{transform-box:fill-box;transform-origin:50% 100%;animation:hpop 1.1s cubic-bezier(.3,1.6,.5,1) infinite}@keyframes hpop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-12px) scale(1.05,.96)}}
+.htw{transform-box:fill-box;transform-origin:center;animation:htw 1.8s ease-in-out infinite}@keyframes htw{50%{transform:scale(.5) rotate(30deg);opacity:.5}}
+.hbob{animation:hbob 2.4s ease-in-out infinite}@keyframes hbob{50%{transform:translateY(-5px)}}
+.hsteam{animation:hsteam 2.2s ease-in-out infinite}@keyframes hsteam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-18px)}}
+@media (prefers-reduced-motion: reduce){.hglow,.hpop,.htw,.hbob,.hsteam{animation:none!important}}
+
+/* gloss.css */
+/* glossy style for both problem screens (셈 빵집, 퍼즐 탑) */
+.gprob .h { font-family: 'Jua', sans-serif; }
+.gprob .ch .ring { opacity: 0; transition: opacity .2s; }
+.gprob .ch.on .ring, .gprob .ch.right .ring { opacity: 1; }
+.gprob .ch .cg { transition: transform .2s, opacity .3s, filter .3s; }
+.gprob .ch.no .cg { filter: saturate(.25); opacity: .6; }
+.gprob .ch.dim .cg { opacity: .45; }
+.gprob .gbtn { border: none; color: #FFFFFF; position: relative; overflow: hidden; }
+.gprob .gbtn .gl { position: absolute; left: 6%; top: 8%; width: 88%; height: 38%; border-radius: 999px; background: rgba(255, 255, 255, .3); pointer-events: none; }
+.gprob .gback { background: #FFFFFF; border-radius: 50%; }
+
+
+/* breads.css */
+/* 빵 친구 얼굴 움직임 (design/generators/breadgloss.js CSS) — 전역 클래스 bf*, bb */
+.bfe{transform-box:fill-box;transform-origin:center;animation:bfblink 4.2s infinite;animation-delay:var(--bd,0s)}
+@keyframes bfblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bfp{animation:bflook 5s ease-in-out infinite;animation-delay:var(--bd,0s)}
+@keyframes bflook{0%,18%{transform:translate(0,0)}24%,40%{transform:translate(-2.5px,0)}46%,62%{transform:translate(2.5px,-1px)}68%,84%{transform:translate(0,1.5px)}90%,100%{transform:translate(0,0)}}
+.bfm1{animation:bfq1 4.6s infinite;animation-delay:var(--bd,0s)}
+.bfm2{opacity:0;animation:bfq2 4.6s infinite;animation-delay:var(--bd,0s)}
+.bfm3{opacity:0;animation:bfq3 4.6s infinite;animation-delay:var(--bd,0s)}
+@keyframes bfq1{0%,55%{opacity:1}57%,86%{opacity:0}88%,100%{opacity:1}}
+@keyframes bfq2{0%,55%{opacity:0}57%,70%{opacity:1}72%,100%{opacity:0}}
+@keyframes bfq3{0%,70%{opacity:0}72%,86%{opacity:1}88%,100%{opacity:0}}
+.bb{animation:bbhop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bbhop{0%,60%,100%{transform:translateY(0) scale(1,1)}68%{transform:translateY(0) scale(1.05,.94)}78%{transform:translateY(-6%) scale(.97,1.04)}88%{transform:translateY(0) scale(1,1)}}
+@media (prefers-reduced-motion: reduce){.bb,.bfe,.bfp,.bfm1,.bfm2,.bfm3{animation:none!important}
+.bfm2,.bfm3{opacity:0}
+.bfm1{opacity:1}}
+/* 문제 속 빵 (.pbq): 움직임을 줄임 — 눈동자 고정, 웃는 입 고정, 천천히 깜빡. 맞히면(.cheer) 다 같이 입 벌려 웃음 */
+.pbq .bfp{animation:none!important}
+.pbq .bfm2,.pbq .bfm3{animation:none!important;opacity:0}
+.pbq .bfm1{animation:none!important;opacity:1}
+.pbq .bfe{animation-duration:6.4s}
+.cheer .pbq .bfm1{opacity:0}
+.cheer .pbq .bfm2{opacity:1}
+
+/* /breads.css */
+
+/* hanja.css */
+/* 한자 마을 화면 공통 (루트 .hjr, 펜토 표정은 writing.css의 .wr 규칙을 같이 씀) */
+/* 한자 글꼴: Noto Sans KR 900을 앱에서 쓰는 한자만 담아 받아 둠 (Google Fonts, OFL) — 인터넷 없이도 나옴 */
+.hjr .hj { font-family: 'HanjaKR', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-weight: 900 }
+.hjr .h { font-family: 'Jua', sans-serif; font-weight: 400 }
+
+.hjr .hglow { animation: hj-glow 1.4s ease-in-out infinite }
+@keyframes hj-glow { 50% { opacity: .35 } }
+.hjr .hpop { transform-box: fill-box; transform-origin: 50% 100%; animation: hj-pop 1.1s cubic-bezier(.3,1.6,.5,1) infinite }
+@keyframes hj-pop { 0%,100% { transform: translateY(0) scale(1) } 40% { transform: translateY(-12px) scale(1.05,.96) } }
+.hjr .htw { transform-box: fill-box; transform-origin: center; animation: hj-tw 1.8s ease-in-out infinite }
+@keyframes hj-tw { 50% { transform: scale(.5) rotate(30deg); opacity: .5 } }
+.hjr .hbob { animation: hj-bob 2.4s ease-in-out infinite }
+@keyframes hj-bob { 50% { transform: translateY(-5px) } }
+.hjr .hsteam { animation: hj-steam 2.2s ease-in-out infinite }
+@keyframes hj-steam { 0% { opacity: 0; transform: translateY(8px) } 40% { opacity: .9 } 100% { opacity: 0; transform: translateY(-18px) } }
+
+/* ① 변신: 그림 → 획 → 글자가 차례로 나타남 */
+.hjr .hm1 { animation: hj-in .6s ease both }
+.hjr .hm2 { animation: hj-in .6s ease 1.1s both }
+.hjr .hm3 { animation: hj-in .6s cubic-bezier(.3,1.6,.5,1) 2.2s both }
+.hjr .ha1 { animation: hj-in .4s ease .8s both }
+.hjr .ha2 { animation: hj-in .4s ease 1.9s both }
+.hjr .hmstroke { stroke-dasharray: 400; stroke-dashoffset: 400; animation: hj-draw .9s ease 1.2s forwards }
+@keyframes hj-draw { to { stroke-dashoffset: 0 } }
+@keyframes hj-in { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+.hjr .hin { animation: hj-in .5s ease both }
+
+/* 찾기: 찾은 것 동그라미, 틀린 것 흔들 */
+.hjr .hring { transform-box: fill-box; transform-origin: center; animation: hj-ring .45s cubic-bezier(.3,1.6,.5,1) both }
+@keyframes hj-ring { from { transform: scale(.3); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+.hjr .hshake { animation: hj-shake .5s ease both }
+@keyframes hj-shake { 0%,100% { transform: translateX(0) } 20% { transform: translateX(-8px) } 40% { transform: translateX(8px) } 60% { transform: translateX(-5px) } 80% { transform: translateX(5px) } }
+
+/* 도장 쾅: 도장이 내려왔다 올라가고, 찍힌 자국이 커졌다 자리 잡음 */
+.hjr .hstool { animation: hj-stool 1.2s cubic-bezier(.5,0,.3,1) both }
+@keyframes hj-stool { 0% { transform: translate(0, -300px) } 42% { transform: translate(0, 0) } 52% { transform: translate(0, -10px) } 70% { transform: translate(40px, -90px) } 100% { transform: translate(330px, -30px) } }
+.hjr .hseal { transform-box: fill-box; transform-origin: center; animation: hj-seal .5s cubic-bezier(.3,1.6,.5,1) .55s both }
+@keyframes hj-seal { from { transform: scale(1.4); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+.hjr .hkwang { animation: hj-in .3s ease .6s both }
+.hjr .hrays { animation: hj-rays .6s ease .55s both }
+@keyframes hj-rays { from { opacity: 0; transform: scale(.6) } 50% { opacity: 1 } to { opacity: 1; transform: none } }
+.hjr .hrays { transform-box: fill-box; transform-origin: center }
+
+.hjr .hhit { position: absolute; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.hjr .hhit.off { cursor: default }
+
+@media (prefers-reduced-motion: reduce) {
+  .hjr .hglow, .hjr .hpop, .hjr .htw, .hjr .hbob, .hjr .hsteam, .hjr .hm1, .hjr .hm2, .hjr .hm3, .hjr .ha1, .hjr .ha2, .hjr .hin,
+  .hjr .hring, .hjr .hshake, .hjr .hstool, .hjr .hseal, .hjr .hkwang, .hjr .hrays { animation: none !important }
+  .hjr .hmstroke { animation: none !important; stroke-dashoffset: 0 }
+}
+
+/* /hanja.css */
+
+/* writing.css */
+/* 글씨 공방 화면 공통 (루트 .wr). 펜토 표정·움직임은 design/generators/chars.js css와 같게, 이름만 wr로. */
+.wr .e-smile, .wr .m-open, .wr .m-oops, .wr .m-o, .wr .m-tng { display: none }
+.wr .x-smile .e-open, .wr .x-smile .m-idle, .wr .x-happy .m-idle, .wr .x-oops .m-idle { display: none }
+.wr .x-smile .e-smile, .wr .x-smile .m-open, .wr .x-happy .m-open, .wr .x-oops .m-oops { display: inline }
+.wr .wrc .body { overflow: visible; animation: wr-bob 2.4s ease-in-out infinite }
+.wr .wrc .e-open { transform-box: fill-box; transform-origin: center; animation: wr-blink 4.2s infinite }
+.wr .wrc .leaf { transform-box: fill-box; transform-origin: 50% 100%; animation: wr-sway 2.4s ease-in-out infinite }
+.wr .wrc .pupil { animation: wr-look 5s ease-in-out infinite }
+.wr .x-happy .body { animation: wr-jump .7s cubic-bezier(.3,1.6,.5,1) infinite }
+.wr .x-happy .leaf { animation: wr-grow .7s ease-out infinite }
+.wr .x-oops .body { transform-origin: 50% 100%; animation: wr-tilt 2.2s ease-in-out infinite }
+.wr .talk .body { transform-origin: 50% 100%; animation: wr-wobble 2.4s ease-in-out infinite }
+.wr .talk .m-idle { animation: wr-q1 3.2s infinite }
+.wr .talk .m-open, .wr .talk .m-o, .wr .talk .m-tng { display: inline; opacity: 0 }
+.wr .talk .m-open { animation: wr-q2 3.2s infinite }
+.wr .talk .m-o { animation: wr-q3 3.2s infinite }
+.wr .talk .m-tng { animation: wr-q4 3.2s infinite }
+@keyframes wr-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes wr-blink { 0%,92%,100% { transform: scaleY(1) } 95% { transform: scaleY(.1) } }
+@keyframes wr-sway { 0%,100% { transform: rotate(-20deg) scale(1) } 25% { transform: rotate(0deg) scale(1.12,.92) } 50% { transform: rotate(20deg) scale(1) } 75% { transform: rotate(0deg) scale(.94,1.1) } }
+@keyframes wr-jump { 0%,100% { transform: translateY(0) scale(1,1) } 20% { transform: translateY(0) scale(1.08,.92) } 55% { transform: translateY(-26px) scale(.96,1.05) } }
+@keyframes wr-grow { 0%,100% { transform: scale(1) } 50% { transform: scale(1.45) } }
+@keyframes wr-tilt { 0%,100% { transform: rotate(0) } 30%,60% { transform: rotate(-8deg) } }
+@keyframes wr-wobble { 0%,100% { transform: translateY(0) rotate(0) } 25% { transform: translateY(-6px) rotate(-4deg) } 50% { transform: translateY(0) rotate(0) } 75% { transform: translateY(-6px) rotate(4deg) } }
+@keyframes wr-look { 0%,18% { transform: translate(0,0) } 24%,40% { transform: translate(-3px,0) } 46%,62% { transform: translate(3px,-1px) } 68%,84% { transform: translate(0,2px) } 90%,100% { transform: translate(0,0) } }
+@keyframes wr-q1 { 0%,23% { opacity: 1 } 25%,98% { opacity: 0 } 100% { opacity: 1 } }
+@keyframes wr-q2 { 0%,23% { opacity: 0 } 25%,48% { opacity: 1 } 50%,100% { opacity: 0 } }
+@keyframes wr-q3 { 0%,48% { opacity: 0 } 50%,73% { opacity: 1 } 75%,100% { opacity: 0 } }
+@keyframes wr-q4 { 0%,73% { opacity: 0 } 75%,98% { opacity: 1 } 100% { opacity: 0 } }
+
+/* 시안의 반짝임·통통 */
+.wr .wglow { animation: wr-glow 1.4s ease-in-out infinite }
+@keyframes wr-glow { 50% { opacity: .35 } }
+.wr .wpop { transform-box: fill-box; transform-origin: 50% 100%; animation: wr-pop 1s cubic-bezier(.3,1.6,.5,1) infinite }
+@keyframes wr-pop { 0%,100% { transform: translateY(0) scale(1) } 40% { transform: translateY(-14px) scale(1.06,.96) } }
+.wr .wtw { transform-box: fill-box; transform-origin: center; animation: wr-tw 1.8s ease-in-out infinite }
+@keyframes wr-tw { 50% { transform: scale(.5) rotate(30deg); opacity: .5 } }
+.wr .wbob { animation: wr-bob 2.4s ease-in-out infinite }
+.wr .wblink { transform-box: fill-box; transform-origin: center; animation: wr-blink 3.8s infinite }
+/* 통과 화면: 친구들이 차례로 퐁 */
+.wr .wclr { transform-box: fill-box; transform-origin: 50% 100%; animation: wr-clr .7s cubic-bezier(.3,1.6,.5,1) both }
+@keyframes wr-clr { 0% { transform: translateY(30px) scale(.3); opacity: 0 } 100% { transform: none; opacity: 1 } }
+
+/* 화면 들어올 때·문제 바뀔 때 */
+.wr .wfade { animation: wr-in .5s ease both }
+@keyframes wr-in { from { opacity: 0 } to { opacity: 1 } }
+/* 길에서 벗어난 선: 반짝이며 사라짐 */
+.wr .woff { animation: wr-off .9s ease forwards }
+@keyframes wr-off { 0% { opacity: .9 } 100% { opacity: 0 } }
+/* 혼자 쓰기: 흐린 숫자가 잠깐 보였다가 사라짐 */
+.wr .wpeek { animation: wr-peek 2.6s ease forwards }
+@keyframes wr-peek { 0%,55% { opacity: 1 } 100% { opacity: 0 } }
+/* 쓰는 칸: 손가락·펜으로 그리기 (스크롤·확대 막기) */
+.wr .wpad { touch-action: none; cursor: crosshair }
+.wr .whit { position: absolute; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.wr .whit:active { transform: translateY(3px) }
+@media (prefers-reduced-motion: reduce) {
+  .wr .wglow, .wr .wpop, .wr .wtw, .wr .wbob, .wr .wblink, .wr .wrc .body, .wr .wrc .e-open, .wr .wrc .leaf, .wr .wrc .pupil, .wr .wclr, .wr .wfade { animation: none !important }
+}
+
+/* /writing.css */
+</style>
+</helmet>
+<div class="dc-root wr hjr dc-PhoneHanjaReview" data-idx="0" data-n="2" data-ch="火" data-right="-1" data-wrong="-1" data-ans="2" style="width: 844px; height: 390px;"><div style="position: relative; width: 844px; height: 390px; overflow: hidden;"><svg class="wfade" width="844" height="390" viewBox="0 0 844 390" style="position: absolute; left: 0px; top: 0px;"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEFE6"></stop><stop offset="1" stop-color="#EAF8F2"></stop></linearGradient></defs><rect width="844" height="390" fill="url(#hsky)"></rect><path d="M0 234 L135 140.4 L253.2 202.8 L388.2 117 L540.2 210.6 L675.2 148.2 L844 226.2 V390 H0 Z" fill="#BFE3D6"></path><path d="M388.2 117 L362.9 136.5 L388.2 132.6 L413.6 136.5 Z" fill="#FFFFFF" opacity=".8"></path><rect y="241.8" width="844" height="148.2" fill="#A9DDA4"></rect><path d="M0 364 Q422 356 844 364 V390 H0 Z" fill="#7FD0F0"></path><path d="M30 376 q3.8 -2.9 7.7 0 t7.7 0" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"></path><path d="M140 376 q3.8 -2.9 7.7 0 t7.7 0" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"></path><path d="M250 376 q3.8 -2.9 7.7 0 t7.7 0" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"></path><path d="M360 376 q3.8 -2.9 7.7 0 t7.7 0" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"></path><path d="M470 376 q3.8 -2.9 7.7 0 t7.7 0" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"></path><path d="M580 376 q3.8 -2.9 7.7 0 t7.7 0" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"></path><path d="M690 376 q3.8 -2.9 7.7 0 t7.7 0" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"></path><path d="M800 376 q3.8 -2.9 7.7 0 t7.7 0" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"></path><path d="M50 378 L54.5 370.7 A18 7.6 0 1 1 45.6 370.7 Z" fill="#6FC27A" transform="translate(0 1.5)"></path><path d="M50 378 L54.5 370.7 A18 7.6 0 1 1 45.6 370.7 Z" fill="#8ED68A"></path><path d="M50 378 L39.2 375 M50 378 L44.6 383.3 M50 378 L57.2 383" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"></path><path d="M784 379 L788 372.5 A16 6.7 0 1 1 780.1 372.5 Z" fill="#6FC27A" transform="translate(0 1.3)"></path><path d="M784 379 L788 372.5 A16 6.7 0 1 1 780.1 372.5 Z" fill="#8ED68A"></path><path d="M784 379 L774.4 376.3 M784 379 L779.2 383.7 M784 379 L790.4 383.4" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"></path><path d="M796 375 C789.5 370.5 792.8 363 796 360 C799.2 363 802.5 370.5 796 375 Z" fill="#FF9DB0"></path><path d="M796 375 C787.9 373.5 787.4 367.5 789 365.7 C791.7 369 794.4 372 796 375 Z M796 375 C804.1 373.5 804.6 367.5 803 365.7 C800.3 369 797.6 372 796 375 Z" fill="#F07A92"></path><path d="M794.9 363.8 Q794.1 367.5 794.7 370.5" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.5" fill="none" stroke-linecap="round"></path><rect x="2" y="78" width="8" height="312" rx="4" fill="#6FC27A"></rect><rect x="3.6" y="78" width="1.76" height="312" fill="#FFFFFF" opacity=".25"></rect><rect x="1" y="97.2" width="10" height="2.9" fill="#4FA35E"></rect><rect x="1" y="126" width="10" height="2.9" fill="#4FA35E"></rect><rect x="1" y="154.8" width="10" height="2.9" fill="#4FA35E"></rect><rect x="1" y="183.6" width="10" height="2.9" fill="#4FA35E"></rect><rect x="1" y="212.4" width="10" height="2.9" fill="#4FA35E"></rect><rect x="1" y="241.2" width="10" height="2.9" fill="#4FA35E"></rect><rect x="1" y="270" width="10" height="2.9" fill="#4FA35E"></rect><rect x="1" y="298.8" width="10" height="2.9" fill="#4FA35E"></rect><rect x="1" y="327.6" width="10" height="2.9" fill="#4FA35E"></rect><rect x="1" y="356.4" width="10" height="2.9" fill="#4FA35E"></rect><rect x="1" y="385.2" width="10" height="2.9" fill="#4FA35E"></rect><rect x="12" y="132.59999999999997" width="6" height="257.40000000000003" rx="3" fill="#6FC27A"></rect><rect x="13.2" y="132.59999999999997" width="1.32" height="257.40000000000003" fill="#FFFFFF" opacity=".25"></rect><rect x="11" y="151.8" width="8" height="2.9" fill="#4FA35E"></rect><rect x="11" y="180.6" width="8" height="2.9" fill="#4FA35E"></rect><rect x="11" y="209.4" width="8" height="2.9" fill="#4FA35E"></rect><rect x="11" y="238.2" width="8" height="2.9" fill="#4FA35E"></rect><rect x="11" y="267" width="8" height="2.9" fill="#4FA35E"></rect><rect x="11" y="295.8" width="8" height="2.9" fill="#4FA35E"></rect><rect x="11" y="324.6" width="8" height="2.9" fill="#4FA35E"></rect><rect x="11" y="353.4" width="8" height="2.9" fill="#4FA35E"></rect><rect x="11" y="382.2" width="8" height="2.9" fill="#4FA35E"></rect><rect x="834" y="85.80000000000001" width="8" height="304.2" rx="4" fill="#6FC27A"></rect><rect x="835.6" y="85.80000000000001" width="1.76" height="304.2" fill="#FFFFFF" opacity=".25"></rect><rect x="833" y="105" width="10" height="2.9" fill="#4FA35E"></rect><rect x="833" y="133.8" width="10" height="2.9" fill="#4FA35E"></rect><rect x="833" y="162.6" width="10" height="2.9" fill="#4FA35E"></rect><rect x="833" y="191.4" width="10" height="2.9" fill="#4FA35E"></rect><rect x="833" y="220.2" width="10" height="2.9" fill="#4FA35E"></rect><rect x="833" y="249" width="10" height="2.9" fill="#4FA35E"></rect><rect x="833" y="277.8" width="10" height="2.9" fill="#4FA35E"></rect><rect x="833" y="306.6" width="10" height="2.9" fill="#4FA35E"></rect><rect x="833" y="335.4" width="10" height="2.9" fill="#4FA35E"></rect><rect x="833" y="364.2" width="10" height="2.9" fill="#4FA35E"></rect><rect x="825" y="148.2" width="6" height="241.8" rx="3" fill="#6FC27A"></rect><rect x="826.2" y="148.2" width="1.32" height="241.8" fill="#FFFFFF" opacity=".25"></rect><rect x="824" y="167.4" width="8" height="2.9" fill="#4FA35E"></rect><rect x="824" y="196.2" width="8" height="2.9" fill="#4FA35E"></rect><rect x="824" y="225" width="8" height="2.9" fill="#4FA35E"></rect><rect x="824" y="253.8" width="8" height="2.9" fill="#4FA35E"></rect><rect x="824" y="282.6" width="8" height="2.9" fill="#4FA35E"></rect><rect x="824" y="311.4" width="8" height="2.9" fill="#4FA35E"></rect><rect x="824" y="340.2" width="8" height="2.9" fill="#4FA35E"></rect><rect x="824" y="369" width="8" height="2.9" fill="#4FA35E"></rect><path d="M-10 8 Q422 24 854 8" stroke="#8C6A4A" stroke-width="1.2" fill="none"></path><g transform="translate(46.9 17.7) scale(0.2)"><path d="M0 -34 V-24" stroke="#8C6A4A" stroke-width="2"></path><rect x="-8" y="-26" width="16" height="6" rx="2" fill="#8C6A4A"></rect><ellipse cx="0" cy="2" rx="22" ry="24" fill="#B5473A"></ellipse><ellipse cx="0" cy="0" rx="22" ry="24" fill="#FF7A6B"></ellipse><ellipse cx="-9" cy="-12" rx="5" ry="3" fill="#FFFFFF" opacity=".45"></ellipse><rect x="-8" y="22" width="16" height="6" rx="2" fill="#8C6A4A"></rect></g><g transform="translate(140.7 20.4) scale(0.2)"><path d="M0 -34 V-24" stroke="#8C6A4A" stroke-width="2"></path><rect x="-8" y="-26" width="16" height="6" rx="2" fill="#8C6A4A"></rect><ellipse cx="0" cy="2" rx="22" ry="24" fill="#B5473A"></ellipse><ellipse cx="0" cy="0" rx="22" ry="24" fill="#FF7A6B"></ellipse><ellipse cx="-9" cy="-12" rx="5" ry="3" fill="#FFFFFF" opacity=".45"></ellipse><rect x="-8" y="22" width="16" height="6" rx="2" fill="#8C6A4A"></rect></g><g transform="translate(234.4 22.4) scale(0.2)"><path d="M0 -34 V-24" stroke="#8C6A4A" stroke-width="2"></path><rect x="-8" y="-26" width="16" height="6" rx="2" fill="#8C6A4A"></rect><ellipse cx="0" cy="2" rx="22" ry="24" fill="#B5473A"></ellipse><ellipse cx="0" cy="0" rx="22" ry="24" fill="#FF7A6B"></ellipse><ellipse cx="-9" cy="-12" rx="5" ry="3" fill="#FFFFFF" opacity=".45"></ellipse><rect x="-8" y="22" width="16" height="6" rx="2" fill="#8C6A4A"></rect></g><g transform="translate(328.2 23.6) scale(0.2)"><path d="M0 -34 V-24" stroke="#8C6A4A" stroke-width="2"></path><rect x="-8" y="-26" width="16" height="6" rx="2" fill="#8C6A4A"></rect><ellipse cx="0" cy="2" rx="22" ry="24" fill="#B5473A"></ellipse><ellipse cx="0" cy="0" rx="22" ry="24" fill="#FF7A6B"></ellipse><ellipse cx="-9" cy="-12" rx="5" ry="3" fill="#FFFFFF" opacity=".45"></ellipse><rect x="-8" y="22" width="16" height="6" rx="2" fill="#8C6A4A"></rect></g><g transform="translate(422 24) scale(0.2)"><path d="M0 -34 V-24" stroke="#8C6A4A" stroke-width="2"></path><rect x="-8" y="-26" width="16" height="6" rx="2" fill="#8C6A4A"></rect><ellipse cx="0" cy="2" rx="22" ry="24" fill="#B5473A"></ellipse><ellipse cx="0" cy="0" rx="22" ry="24" fill="#FF7A6B"></ellipse><ellipse cx="-9" cy="-12" rx="5" ry="3" fill="#FFFFFF" opacity=".45"></ellipse><rect x="-8" y="22" width="16" height="6" rx="2" fill="#8C6A4A"></rect></g><g transform="translate(515.8 23.6) scale(0.2)"><path d="M0 -34 V-24" stroke="#8C6A4A" stroke-width="2"></path><rect x="-8" y="-26" width="16" height="6" rx="2" fill="#8C6A4A"></rect><ellipse cx="0" cy="2" rx="22" ry="24" fill="#B5473A"></ellipse><ellipse cx="0" cy="0" rx="22" ry="24" fill="#FF7A6B"></ellipse><ellipse cx="-9" cy="-12" rx="5" ry="3" fill="#FFFFFF" opacity=".45"></ellipse><rect x="-8" y="22" width="16" height="6" rx="2" fill="#8C6A4A"></rect></g><g transform="translate(609.6 22.4) scale(0.2)"><path d="M0 -34 V-24" stroke="#8C6A4A" stroke-width="2"></path><rect x="-8" y="-26" width="16" height="6" rx="2" fill="#8C6A4A"></rect><ellipse cx="0" cy="2" rx="22" ry="24" fill="#B5473A"></ellipse><ellipse cx="0" cy="0" rx="22" ry="24" fill="#FF7A6B"></ellipse><ellipse cx="-9" cy="-12" rx="5" ry="3" fill="#FFFFFF" opacity=".45"></ellipse><rect x="-8" y="22" width="16" height="6" rx="2" fill="#8C6A4A"></rect></g><g transform="translate(703.3 20.4) scale(0.2)"><path d="M0 -34 V-24" stroke="#8C6A4A" stroke-width="2"></path><rect x="-8" y="-26" width="16" height="6" rx="2" fill="#8C6A4A"></rect><ellipse cx="0" cy="2" rx="22" ry="24" fill="#B5473A"></ellipse><ellipse cx="0" cy="0" rx="22" ry="24" fill="#FF7A6B"></ellipse><ellipse cx="-9" cy="-12" rx="5" ry="3" fill="#FFFFFF" opacity=".45"></ellipse><rect x="-8" y="22" width="16" height="6" rx="2" fill="#8C6A4A"></rect></g><g transform="translate(797.1 17.7) scale(0.2)"><path d="M0 -34 V-24" stroke="#8C6A4A" stroke-width="2"></path><rect x="-8" y="-26" width="16" height="6" rx="2" fill="#8C6A4A"></rect><ellipse cx="0" cy="2" rx="22" ry="24" fill="#B5473A"></ellipse><ellipse cx="0" cy="0" rx="22" ry="24" fill="#FF7A6B"></ellipse><ellipse cx="-9" cy="-12" rx="5" ry="3" fill="#FFFFFF" opacity=".45"></ellipse><rect x="-8" y="22" width="16" height="6" rx="2" fill="#8C6A4A"></rect></g><circle cx="34" cy="46" r="20" fill="#CFE3DA"></circle><circle cx="34" cy="42" r="20" fill="#FFFFFF"></circle><path d="M36.4 35.6 L30 42 L36.4 48.4" stroke="#2F8A7B" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><rect x="62" y="27" width="180" height="42" rx="21" fill="#2F8A7B"></rect><rect x="62" y="22" width="180" height="42" rx="21" fill="#3FA796"></rect><rect x="74.6" y="27" width="154.8" height="8.4" rx="4.2" fill="#FFFFFF" opacity=".3"></rect><text x="152" y="51" text-anchor="middle" font-size="20" fill="#FFFFFF" class="h">어제 친구 복습</text><text x="808" y="52" text-anchor="end" font-size="16" fill="#6F7F99" class="h">복습 1 / 2</text><rect x="14" y="80" width="816" height="46" rx="23" fill="#BFD9D0" opacity=".6"></rect><rect x="14" y="74" width="816" height="46" rx="23" fill="#FFFFFF"></rect><text x="36" y="105" font-size="19" class="h" fill="#2B3560"><tspan fill="#2B3560">어제 만난 친구, </tspan><tspan fill="#2F8A7B">기억나</tspan><tspan fill="#2B3560">? 이름을 골라 봐!</tspan></text><rect x="14" y="138" width="400" height="246" rx="17" fill="#BFD9D0" opacity=".6"></rect><rect x="14" y="132" width="400" height="246" rx="17" fill="#FFFFFF"></rect><g transform="translate(14 132) scale(0.5179)"><rect x="14" y="14" width="744.4" height="447" rx="22" fill="#BFE9F7"></rect><g transform="translate(139 70) scale(1)"><circle r="16" fill="#FFFFFF"></circle><circle cx="18" cy="4" r="13" fill="#FFFFFF"></circle><circle cx="-17" cy="5" r="11" fill="#FFFFFF"></circle><rect x="-28" y="4" width="58" height="12" rx="6" fill="#FFFFFF"></rect></g><g transform="translate(633.3 60) scale(0.8)"><circle r="16" fill="#FFFFFF"></circle><circle cx="18" cy="4" r="13" fill="#FFFFFF"></circle><circle cx="-17" cy="5" r="11" fill="#FFFFFF"></circle><rect x="-28" y="4" width="58" height="12" rx="6" fill="#FFFFFF"></rect></g><path d="M386.2 360 L430.9 286.8 A180 75.6 0 1 1 341.8 286.7 Z" fill="#6FC27A" transform="translate(0 15.1)"></path><path d="M386.2 360 L430.9 286.8 A180 75.6 0 1 1 341.8 286.7 Z" fill="#8ED68A"></path><path d="M386.2 360 L278.2 329.8 M386.2 360 L332.2 412.9 M386.2 360 L458.2 409.9" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="5.4" stroke-linecap="round"></path><path d="M536.2 350 C510.3 332 523.2 302 536.2 290 C549.1 302 562.1 332 536.2 350 Z" fill="#FF9DB0"></path><path d="M536.2 350 C503.8 344 501.6 320 508.1 312.8 C518.9 326 529.7 338 536.2 350 Z M536.2 350 C568.6 344 570.7 320 564.3 312.8 C553.5 326 542.7 338 536.2 350 Z" fill="#F07A92"></path><path d="M531.9 305 Q528.6 320 530.8 332" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M226.2 356 C206.3 342.2 216.2 319.2 226.2 310 C236.1 319.2 246.1 342.2 226.2 356 Z" fill="#FFC2CF"></path><path d="M226.2 356 C201.3 351.4 199.7 333 204.7 327.5 C212.9 337.6 221.2 346.8 226.2 356 Z M226.2 356 C251 351.4 252.7 333 247.7 327.5 C239.4 337.6 231.1 346.8 226.2 356 Z" fill="#FF9DB0"></path><path d="M222.9 321.5 Q220.4 333 222 342.2" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.3" fill="none" stroke-linecap="round"></path><g class="hbob"><rect x="276.2" y="121" width="220" height="220" rx="44" fill="#F2C7B0"></rect><rect x="276.2" y="110" width="220" height="220" rx="44" fill="#FFFFFF"></rect><rect x="302.6" y="123.2" width="110" height="15.4" rx="7.7" fill="#FFFFFF" opacity=".5"></rect><rect x="270.2" y="104" width="232" height="232" rx="52.4" fill="none" stroke="#FFD84D" stroke-width="5"></rect><text x="386.2" y="279.4" text-anchor="middle" font-size="149.6" fill="#E56A3C" class="hj">火</text></g><path class="htw" style="animation-delay:0s" d="M516.2 97 Q518.8 107.4 529.2 110 Q518.8 112.6 516.2 123 Q513.6 112.6 503.2 110 Q513.6 107.4 516.2 97 Z" fill="#FFD84D"></path><path class="htw" style="animation-delay:0.6s" d="M250.2 130 Q252.2 138 260.2 140 Q252.2 142 250.2 150 Q248.2 142 240.2 140 Q248.2 138 250.2 130 Z" fill="#FFD84D"></path><rect x="266.2" y="400" width="240" height="44" rx="22" fill="#FFFFFF"></rect><text x="386.2" y="430" text-anchor="middle" font-size="29.7" fill="#2F6F7E" class="h">어제 만난 친구</text></g><rect x="424" y="138" width="406" height="246" rx="17" fill="#BFD9D0" opacity=".6"></rect><rect x="424" y="132" width="406" height="246" rx="17" fill="#FFFFFF"></rect><g transform="translate(424 132) scale(0.5179)"><g class=""><rect x="30" y="46" width="347" height="92" rx="24" fill="#CFE3DA"></rect><rect x="30" y="40" width="347" height="92" rx="24" fill="#FFFFFF" stroke="#E2EEE9" stroke-width="3"></rect><text x="203.5" y="98" text-anchor="middle" font-size="34" fill="#2B3560" class="h">나무 목</text></g><g class=""><rect x="407" y="46" width="347" height="92" rx="24" fill="#CFE3DA"></rect><rect x="407" y="40" width="347" height="92" rx="24" fill="#FFFFFF" stroke="#E2EEE9" stroke-width="3"></rect><text x="580.5" y="98" text-anchor="middle" font-size="34" fill="#2B3560" class="h">날 일</text></g><g class=""><rect x="30" y="166" width="347" height="92" rx="24" fill="#CFE3DA"></rect><rect x="30" y="160" width="347" height="92" rx="24" fill="#FFFFFF" stroke="#E2EEE9" stroke-width="3"></rect><text x="203.5" y="218" text-anchor="middle" font-size="34" fill="#2B3560" class="h">불 화</text></g><g class=""><rect x="407" y="166" width="347" height="92" rx="24" fill="#CFE3DA"></rect><rect x="407" y="160" width="347" height="92" rx="24" fill="#FFFFFF" stroke="#E2EEE9" stroke-width="3"></rect><text x="580.5" y="218" text-anchor="middle" font-size="34" fill="#2B3560" class="h">두 이</text></g><text x="392" y="300" text-anchor="middle" font-size="28.4" fill="#6F7F99" class="h">생각이 안 나면 그림을 떠올려 봐요</text><g class="wrc "><ellipse cx="70" cy="427" rx="28.6" ry="5" fill="#2E2A3A" opacity=".12"></ellipse><svg x="28" y="310" width="84" height="119" viewBox="0 0 120 170" overflow="visible"><g class="body"><path d="M60 34 C60 26 60 20 60 12" stroke="#5DA632" stroke-width="4" fill="none" stroke-linecap="round"></path><g class="leaf"><path d="M60 20 C50 6 36 8 36 18 C44 24 54 24 60 20 Z" fill="#9BD94A"></path><path d="M60 16 C70 2 86 4 86 14 C78 20 66 22 60 16 Z" fill="#8ACF3C"></path><path d="M43 15 C47 11 52 11 55 15" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"></path></g><path d="M30 50 V40 Q30 32 38 32 H82 Q90 32 90 40 V50 Z" fill="#F7A9A2"></path><path d="M80 32 H82 Q90 32 90 40 V50 H80 Z" fill="#E88A82"></path><path d="M34 38 Q36 35 42 35" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="3" fill="none" stroke-linecap="round"></path><rect x="30" y="48" width="60" height="11" fill="#DCE1EA"></rect><rect x="80" y="48" width="10" height="11" fill="#BFC7D4"></rect><path d="M30 52 H90 M30 55.5 H90" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.4"></path><rect x="30" y="58" width="60" height="70" fill="#5CC08A"></rect><rect x="78" y="58" width="12" height="70" fill="#45A874"></rect><rect x="36" y="63" width="7" height="58" rx="3.5" fill="#FFFFFF" opacity=".42"></rect><g class="e-open"><ellipse cx="47" cy="85" rx="9.6" ry="10" fill="#2E2A3A" opacity=".1"></ellipse><ellipse cx="73" cy="85" rx="9.6" ry="10" fill="#2E2A3A" opacity=".1"></ellipse><ellipse cx="47" cy="84" rx="9" ry="9.5" fill="#FFFFFF"></ellipse><ellipse cx="73" cy="84" rx="9" ry="9.5" fill="#FFFFFF"></ellipse><g class="pupil"><circle cx="48" cy="85" r="5.6" fill="#2E2A3A"></circle><circle cx="74" cy="85" r="5.6" fill="#2E2A3A"></circle><circle cx="50" cy="82.6" r="2.1" fill="#FFFFFF"></circle><circle cx="76" cy="82.6" r="2.1" fill="#FFFFFF"></circle></g></g><g class="e-smile" fill="none" stroke="#2E2A3A" stroke-width="3.4" stroke-linecap="round"><path d="M40 87 Q47 77 54 87"></path><path d="M66 87 Q73 77 80 87"></path></g><ellipse cx="39" cy="98" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85"></ellipse><ellipse cx="81" cy="98" rx="6" ry="3.8" fill="#FF9DB0" opacity=".85"></ellipse><path class="m-idle" d="M53 98 Q60 105 67 98" stroke="#2E2A3A" stroke-width="3" fill="none" stroke-linecap="round"></path><path class="m-open" d="M51 96 Q60 111 69 96 Z" fill="#8A2F3A"></path><ellipse class="m-o" cx="60" cy="102" rx="4.3" ry="5.2" fill="#2E2A3A"></ellipse><g class="m-tng"><path d="M49 96 Q60 113 71 96 Z" fill="#8A2F3A"></path><ellipse cx="61" cy="105" rx="5" ry="3.2" fill="#FF9DB0"></ellipse></g><path class="m-oops" d="M53 102 Q57 98 60 102 Q63 106 67 102" stroke="#2E2A3A" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M30 128 L90 128 L60 166 Z" fill="#F2CF9B"></path><path d="M60 128 L90 128 L60 166 Z" fill="#E4B97E"></path><path d="M51 155 L69 155 L60 166 Z" fill="#2E2A3A"></path></g></svg></g><rect x="140" y="334" width="310" height="114.2" rx="28" fill="#BCD3CB" opacity=".6"></rect><rect x="140" y="330" width="310" height="114.2" rx="28" fill="#FFFFFF"></rect><path d="M142 369.5 L124 384.5 L144 393.9 Z" fill="#FFFFFF"></path><text x="295" y="374.7" text-anchor="middle" font-size="32.4" fill="#2B3560" class="h">활활 타오르는…</text><text x="295" y="416.8" text-anchor="middle" font-size="32.4" fill="#2B3560" class="h">노래 기억나?</text></g></svg></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+// 앱 화면을 떠 온 시안 (app/tools/snapdc.mjs). 다시 뜨려면 그 도구를 실행.
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

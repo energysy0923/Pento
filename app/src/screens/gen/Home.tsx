@@ -1941,7 +1941,7 @@ export default function HomeScreen(props: ScreenProps) {
                   <span className="jamos" aria-hidden="true" style={{"display":"flex","alignItems":"flex-end","gap":"18px"}}>
                     <svg className="jamo jm0" style={{"--jd":"0.00s"}} width="33" height="40" viewBox="0 0 40 48" overflow="visible">
                       <path d="M13 4 L8 13 M10 11 H33 M11 21 H31 M5 32 H35 M21 11 V45 M11 21 V32" stroke="rgba(160, 110, 60, .28)" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                      <path d="M13 4 L8 13 M10 11 H33 M11 21 H31 M5 32 H35 M21 11 V45 M11 21 V32" stroke="#8E57C8" strokeWidth="8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M13 4 L8 13 M10 11 H33 M11 21 H31 M5 32 H35 M21 11 V45 M11 21 V32" stroke="#3A6FE0" strokeWidth="8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                       <g className="jeye">
                         <circle cx="14" cy="31.6" r="2" fill="#2E2A3A" />
                         <circle cx="14.7" cy="30.900000000000002" r="0.7" fill="#FFFFFF" />
@@ -2336,7 +2336,7 @@ export default function HomeScreen(props: ScreenProps) {
                 <div className="trd" style={{"left":"164px","top":"36px","animation":"Home__tj_ha9 2s linear 5.20s both"}}>
                   <svg className="jamo jm0" style={{"--jd":"0.00s"}} width="33" height="40" viewBox="0 0 40 48" overflow="visible">
                     <path d="M13 4 L8 13 M10 11 H33 M11 21 H31 M5 32 H35 M21 11 V45 M11 21 V32" stroke="rgba(160, 110, 60, .28)" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M13 4 L8 13 M10 11 H33 M11 21 H31 M5 32 H35 M21 11 V45 M11 21 V32" stroke="#8E57C8" strokeWidth="8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M13 4 L8 13 M10 11 H33 M11 21 H31 M5 32 H35 M21 11 V45 M11 21 V32" stroke="#3A6FE0" strokeWidth="8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                     <g className="jeye">
                       <circle cx="14" cy="31.6" r="2" fill="#2E2A3A" />
                       <circle cx="14.7" cy="30.900000000000002" r="0.7" fill="#FFFFFF" />

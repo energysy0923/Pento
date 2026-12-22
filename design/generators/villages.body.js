@@ -300,6 +300,7 @@ function hanjaVillage(dev) {
   // river + arched bridge + boat
   g += `<rect x="0" y="${Y(728)}" width="${W}" height="${H - Y(728)}" fill="#7FD0F0" ${S(3)}/>`;
   for (let i = 0; i < 8; i++) g += `<path d="M${X(0.03 + i * 0.13)} ${Y(770 + (i % 2) * 22)} q${r(10 * s)} ${r(-8 * s)} ${r(20 * s)} 0 t${r(20 * s)} 0" stroke="#FFFFFF" stroke-width="${r(3 * s)}" fill="none" stroke-linecap="round"/>`;
+  // 배에서 내려 걸어 들어가기는 hanjawalk.js 가 이 보드에 덧붙임 (배는 떠나지 않음)
   g += arrival(W, H, s, { kind: 'boat', ch: '日', c: '#FF8A6B', x: X(0.2), y: Y(806), k: s * 0.9, from: [W, 0], leave: [-W, 0], says: ['연못에 한자 보러 가자!', '만두 가게에서 단어 만들자!'] });
   g += G(X(0.5), Y(800), s, `<path d="M-110 0 C-90 -70 90 -70 110 0 L94 0 C76 -50 -76 -50 -94 0 Z" fill="#E8573A" ${S(3.5)}/><path d="M-100 -26 C-60 -84 60 -84 100 -26" stroke="${INK}" stroke-width="3" fill="none"/>` + [-80, -40, 0, 40, 80].map((x) => `<path d="M${x} ${-Math.round(52 - x * x / 300)} V${-Math.round(72 - x * x / 300)}" stroke="${INK}" stroke-width="5"/>`).join(''));
 

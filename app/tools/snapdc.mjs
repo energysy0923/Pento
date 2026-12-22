@@ -13,6 +13,8 @@ const GLOSS = fs.readFileSync(path.resolve(here, '../src/problems/gloss.css'), '
 const OVEN = fs.readFileSync(path.resolve(here, '../src/rewards/oven.css'), 'utf8');
 const BREADCSS = fs.readFileSync(path.resolve(here, '../src/rewards/breads.css'), 'utf8');
 const WRCSS = fs.readFileSync(path.resolve(here, '../src/writing/writing.css'), 'utf8');
+// 한자 마을: 글꼴 파일(@font-face)은 앱 안에만 있으니 빼고, 시안은 Google Fonts의 Noto Sans KR로
+const HJCSS = fs.readFileSync(path.resolve(here, '../src/hanja/hanja.css'), 'utf8').replace(/@font-face \{[\s\S]*?\}\n/, '');
 
 // 시안 이름 → 앱 경로, 스타일을 빌려 올 시안, 기다릴 시간, 보여 줄 상태
 const LIST = [
@@ -51,6 +53,12 @@ const LIST = [
   ...[['WritingSubject', 'WritingSubject'], ['WritingTrace', 'WritingProblem?l=0&d=2'], ['WritingDraw', 'WritingProblem?l=0&d=3&ph=draw'], ['WritingOops', 'WritingProblem?l=0&d=4&ph=oops'],
     ['WritingDone', 'WritingProblem?l=0&d=2&ph=done'], ['WritingArrow', 'WritingProblem?l=1&d=7'], ['WritingAlone', 'WritingProblem?l=2&d=6'], ['WritingCount', 'WritingProblem?l=3&d=5'], ['WritingTwo', 'WritingProblem?l=4&d=14'],
     ['WritingClear', 'WritingClear'], ['WritingBook', 'WritingBook?d=2']].flatMap(([n, r]) => [[n, r, 'WritingBook', 1800], ['Phone' + n, r, 'PhoneWritingBook', 1800]]),
+  // 한자 마을 (2026-12-21): 스타일은 같은 이름의 처음 시안에서 (Jua·Noto Sans KR 글꼴 링크)
+  ...[['HanjaPond', 'HanjaPond'], ['HanjaShop', 'HanjaShop'], ['HanjaMorph', 'HanjaLesson?c=日&s=0&u=0'], ['HanjaName', 'HanjaLesson?c=日&s=1&u=0'], ['HanjaWords', 'HanjaLesson?c=日&s=2&u=0'], ['HanjaWordsTap', 'HanjaLesson?c=日&s=2&u=0&wc=0&ws=0'], ['HanjaWordsDone', 'HanjaLesson?c=日&s=2&u=0&wc=2&ws=012'], ['HanjaFind', 'HanjaLesson?c=日&s=3&u=0'],
+    ['HanjaWrite', 'HanjaLesson?c=火&s=4&u=0'], ['HanjaNumber', 'HanjaLesson?c=三&s=3&u=1'], ['HanjaWeek', 'HanjaLesson?c=金&s=3&u=4'], ['HanjaWord', 'HanjaWord'], ['HanjaMerge', 'HanjaMerge'],
+    ['HanjaReview', 'HanjaReview?c=火木'], ['HanjaRewardStamp', 'HanjaStamp?c=火'], ['HanjaStampBook', 'HanjaStampBook?u=0']].flatMap(([n, r]) => [[n, r, n, 2200], ['Phone' + n, r, 'Phone' + n, 2200]]),
+  // ③ 낱말 친구 그림 모음 (패드만, 단원별: 1단원은 시안 보드 이름 그대로)
+  ...[0, 1, 2, 3, 4].map((u) => [u ? 'HanjaWordsIcons' + (u + 1) : 'HanjaWordsIcons', 'HanjaWordsIcons?u=' + u, 'HanjaWordsIcons', 1500]),
 ];
 
 const DEV = process.env.DEV || 'http://localhost:5173';
@@ -72,7 +80,9 @@ for (const [name, route, styleFrom, wait, state] of LIST) {
     os.put({ profiles: [{ id: 't', name: '테스트', char: 'eraser', createdAt: 0 }], currentId: 't' }, 'ssukssuk/v1');
     const lv = {}; ['op:0:0', 'op:0:1', 'op:0:2', 'op:1:0', 'op:3:0', 'op:3:1', 'op:4:0', 'think:0:0', 'think:0:1', 'think:1:0'].forEach((k, i) => (lv[k] = { clears: 1, best: 9, shiny: i === 0, at: i }));
     lv['write:0:0'] = { clears: 1, best: 9, at: -1 };
-    os.put({ levels: lv, days: [], met: { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 } }, 'ssukssuk/progress/t');
+    const d = new Date(), day = (n) => { const x = new Date(d); x.setDate(d.getDate() - n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+    const hj = {}; ['日', '月', '木', '人', '火'].forEach((c, i) => (hj[c] = { day: day(3 - (i >> 1)), at: i + 1, n: 1 }));
+    os.put({ levels: lv, days: [], met: { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 }, hanja: { learned: hj, reviewDay: day(0) } }, 'ssukssuk/progress/t');
     await new Promise((r) => (tx.oncomplete = r));
   });
   await page.goto(DEV + '/#/' + route); await page.reload(); await page.waitForTimeout(wait);
@@ -141,7 +151,9 @@ for (const [name, route, styleFrom, wait, state] of LIST) {
   helmet = helmet.replace(/\n\/\* breads\.css \*\/[\s\S]*?\/\* \/breads\.css \*\//, '').replace('</style>', `\n/* breads.css */\n${BREADCSS}\n/* /breads.css */\n</style>`);
   // 글씨 공방 스타일(.wr): 늘 최신 writing.css로 갈아 끼움
   helmet = helmet.replace(/\n\/\* writing\.css \*\/[\s\S]*?\/\* \/writing\.css \*\//, '');
-  if (name.includes('Writing')) helmet = helmet.replace('</style>', `\n/* writing.css */\n${WRCSS}\n/* /writing.css */\n</style>`);
+  helmet = helmet.replace(/\n\/\* hanja\.css \*\/[\s\S]*?\/\* \/hanja\.css \*\//, '');
+  if (name.includes('Hanja')) helmet = helmet.replace('</style>', `\n/* hanja.css */\n${HJCSS}\n/* /hanja.css */\n</style>`);
+  if (name.includes('Writing') || name.includes('Hanja')) helmet = helmet.replace('</style>', `\n/* writing.css */\n${WRCSS}\n/* /writing.css */\n</style>`);
   const W = phone ? 844 : 1180, H = phone ? 390 : 820;
   const out = `${head.replace(/<title>[^<]*<\/title>/, `<title>${name}</title>`)}<x-dc>
 ${helmet}
