@@ -9,7 +9,7 @@ import { session } from './session';
 import { THINK_READY, THINK_UNITS } from './problems/think';
 import { SHORT as OP_SHORT } from './problems/op';
 import { playMusic } from './music';
-import { loadSfx, playSfx, stopSfx, type Sfx, type VillageSfx } from './sfx';
+import { loadSfx, playSfx, stopSfx, voiceBusy, type Sfx, type VillageSfx } from './sfx';
 import { numBakeLevel, numPreload, numSay } from './voice/num';
 import { BREADS, problemBread, subjectBreadInner } from './rewards/breads';
 
@@ -33,7 +33,7 @@ const SOON_NAME: Record<string, string> = { 한글: '한글 마을', 영어: '�
 
 let finishing = false;
 
-let subjectAskAt = 0;
+let subjectAskAt = 0, homeHelloAt = 0;
 export function hooksFor(route: string, ctx: Ctx): RouteHooks {
   if (route === 'OnboardingBg') {
     return {
@@ -62,6 +62,21 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
     };
   }
   if (route === 'Home') {
+    // 마을 고르기 화면이 처음 열리면(숫자 마을이 골라져 있음) 화면이 밝아진 뒤 내 친구가 '나와 함께 숫자 마을로 떠나볼까?~'
+    // (숫자 마을에서 돌아온 Village 화면, 이미 출발했거나 다른 마을을 눌렀으면 하지 않음)
+    if (!/Village/.test(location.hash)) {
+      loadSfx(`v_${currentProfile()?.char || 'pento'}_ma` as VillageSfx);
+      setTimeout(() => {
+        const me = currentProfile()?.char || 'pento';
+        if (Date.now() - homeHelloAt < 3000) return; // 저장된 진도를 읽고 다시 불려도 한 번만
+        homeHelloAt = Date.now();
+        const h = location.hash.replace(/^#\/?/, '');
+        if (h !== '' && h !== 'Home') return;
+        if (document.querySelector('.paper.trip')) return;
+        if (!document.body.innerText.includes('떠나볼까')) return;
+        void playSfx(`v_${me}_ma` as VillageSfx);
+      }, 1300);
+    }
     return {
       patch: (v: V) => {
         const open = OPEN_SUBJECTS.includes(v.subName);
@@ -86,7 +101,17 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
           picks['pick_' + k] = () => { orig?.(); void playSfx(`v_${me}_${k}` as VillageSfx); };
         }
         for (const k of ['ready', 'go', 'goKo', 'goEn', 'goHa', 'arrive', 'where']) loadSfx(`t_${me}_${k}` as Sfx); // 출발~도착 목소리 미리 받아 둠
-        numPreload(['빵집으로 셈하러 가자!', '퍼즐탑으로 가보자!', '쓰기 공방으로 가자!']); // 숫자 마을 장소 고르기 말 (App.tsx .vsay)
+        numPreload(['빵집으로 셈하러 가자!', '퍼즐탑으로 가보자!', '쓰기 공방으로 가자!']);
+        // 숫자 마을 장소 고르기: 누르는 순간 말풍선(.village.go-op 등)과 내 친구 목소리.
+        // (예전엔 눌린 그림의 :focus로 말풍선이 뜨고 그 애니메이션에 맞춰 말했는데, iPad·폰 터치는 SVG 그림에 focus가 안 가서 말이 안 나왔음)
+        for (const [k, cls, line] of [['pickOp', 'go-op', '빵집으로 셈하러 가자!'], ['pickTh', 'go-th', '퍼즐탑으로 가보자!'], ['pickWr', 'go-wr', '쓰기 공방으로 가자!']] as const) {
+          const orig = v[k];
+          picks[k] = () => {
+            orig?.();
+            document.querySelectorAll('.village').forEach((el) => { el.classList.remove('go-op', 'go-th', 'go-wr'); void (el as HTMLElement).getBoundingClientRect(); el.classList.add(cls); });
+            numSay(line);
+          };
+        }
         // 출발: '다 했어요'와 같은 또로롱!
         const go0 = v.goSnd;
         const goSnd = () => { if (!v.trip) void playSfx('done'); go0?.(); };
@@ -147,7 +172,14 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
     // 빵집 첫 화면(아직 아무것도 안 고름): 친구가 '어떤 빵을 구워 볼까?' — 말풍선이 보일 때만
     if (route === 'Subject' && !last) {
       const now = Date.now();
-      if (now - subjectAskAt > 3000) { subjectAskAt = now; numPreload(['어떤 빵을 구워 볼까?']); setTimeout(() => { if (location.hash.includes('Subject') && !location.hash.includes('Think') && document.body.innerText.includes('어떤 빵을 구워 볼까')) numSay('어떤 빵을 구워 볼까?'); }, 900); }
+      if (now - subjectAskAt > 3000) { subjectAskAt = now; numPreload(['어떤 빵을 구워 볼까?']); // 마을에서 '빵집으로 셈하러 가자!'가 아직 나오는 중이면 끝난 뒤에 (끊지 않게)
+        let tries = 0;
+        const ask = () => {
+          if (!location.hash.includes('Subject') || location.hash.includes('Think') || !document.body.innerText.includes('어떤 빵을 구워 볼까')) return;
+          if (voiceBusy() && tries++ < 25) { setTimeout(ask, 200); return; }
+          numSay('어떤 빵을 구워 볼까?');
+        };
+        setTimeout(ask, 900); }
     }
     return {
       ...(last ? { init: { t: last.unit, l: firstOpen(last.unit) } } : {}),

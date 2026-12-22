@@ -10,7 +10,6 @@ import { CHARS } from './chars';
 import { ProfileSheet } from './ProfileSheet';
 import { playMusic } from './music';
 import { loadSfx, playSfx, stopSfx, type Sfx, type TripSfx } from './sfx';
-import { numSay } from './voice/num';
 
 loadSfx('splash'); // 첫 화면이 뜨기 전에 미리 받아 둠
 loadSfx('hello');
@@ -38,10 +37,7 @@ if (typeof document !== 'undefined' && !(window as any).__tripVoice) {
     if (document.visibilityState === 'hidden') return;
     if (c.contains('tsay')) say('ready');
     else if (c.contains('tbub')) void playSfx('together');
-    else if (c.contains('vsay') && /__vsay$/.test(n)) { // 숫자 마을 장소 고르기 말 (voice/num.ts, 고른 친구 녹음이 있을 때)
-      const w = el.closest('.vw')?.classList;
-      numSay(w?.contains('vw-op') ? '빵집으로 셈하러 가자!' : w?.contains('vw-th') ? '퍼즐탑으로 가보자!' : w?.contains('vw-wr') ? '쓰기 공방으로 가자!' : null);
-    }
+    // 숫자 마을 장소 고르기 말(.vsay)은 누를 때 바로 (flow.tsx Home pickOp 등)
     else if (c.contains('tgo')) { const t = el.textContent || ''; if (t.includes('숫자 마을')) say('go'); else if (t.includes('한글 마을')) say('goKo'); else if (t.includes('영어 마을')) say('goEn'); else if (t.includes('한자 마을')) say('goHa'); }
     else if ((c.contains('varrbub') && /__varrbub$/.test(n)) || (c.contains('ab1') && /__bin$/.test(n))) say('arrive');
     else if ((c.contains('varrq') && /__varrbub$/.test(n)) || (c.contains('ab2') && /__bin$/.test(n))) say('where');

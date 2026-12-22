@@ -60,6 +60,8 @@ function stopWhere(pick: (v: boolean) => boolean) {
 export function stopSfx() { gen++; voiceGen++; stopWhere(() => true); }
 
 /** 하던 말(목소리)만 멈춤 */
+/** 지금 목소리가 나오는 중인가 (앞 말이 끝난 뒤에 말하려고) */
+export const voiceBusy = () => [...live].some((x) => x.voice);
 export function stopVoice() { voiceGen++; stopWhere((v) => v); }
 
 // 말하는 도중에 버튼(친구 카드, 큰 캐릭터, 다 했어요 등)을 누르면 그 말은 멈춤. 이름 칸에 글씨를 쓰려고 누를 때는 계속 말함.
