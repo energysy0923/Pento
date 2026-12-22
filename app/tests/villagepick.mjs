@@ -21,8 +21,8 @@ await ctx.addInitScript(() => {
   document.addEventListener('mousedown', (e) => e.preventDefault(), true);
 });
 const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(e.message));
-await page.goto(BASE + '/'); await page.waitForTimeout(800);
-await page.evaluate(async (ch) => { const req = indexedDB.open('keyval-store'); await new Promise((r) => (req.onsuccess = r)); const tx = req.result.transaction('keyval', 'readwrite'); const os = tx.objectStore('keyval'); os.put({ profiles: [{ id: 't', name: '테스트', char: ch, createdAt: 0 }], currentId: 't' }, 'ssukssuk/v1'); await new Promise((r) => (tx.oncomplete = r)); }, CHAR);
+await page.goto(BASE + '/'); await page.waitForTimeout(process.env.BASE ? 4000 : 800);
+await page.evaluate(async (ch) => { const req = indexedDB.open('keyval-store'); req.onupgradeneeded = () => req.result.createObjectStore('keyval'); await new Promise((r) => (req.onsuccess = r)); const tx = req.result.transaction('keyval', 'readwrite'); const os = tx.objectStore('keyval'); os.put({ profiles: [{ id: 't', name: '테스트', char: ch, createdAt: 0 }], currentId: 't' }, 'ssukssuk/v1'); await new Promise((r) => (tx.oncomplete = r)); }, CHAR);
 let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
 for (const [label, code, vw] of [['연산 셈 빵집', 'f0', 'vw-op'], ['사고력 생각 탑', 'f1', 'vw-th'], ['쓰기 글씨 공방', 'f2', 'vw-wr']]) {
   await page.goto(BASE + '/#/Village'); await page.reload(); await page.waitForTimeout(3500);
