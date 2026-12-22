@@ -9,10 +9,15 @@ import { CharIcon, HAT_DY } from './CharIcon';
 import { CHARS } from './chars';
 import { ProfileSheet } from './ProfileSheet';
 import { playMusic } from './music';
-import { loadSfx, playSfx, stopSfx } from './sfx';
+import { loadSfx, playSfx, stopSfx, type Sfx } from './sfx';
 
 loadSfx('splash'); // 첫 화면이 뜨기 전에 미리 받아 둠
 loadSfx('hello');
+loadSfx('pento');
+loadSfx('eraser');
+loadSfx('scissors');
+loadSfx('glue');
+loadSfx('ruler');
 
 // "#/Screen?x=1" — the part after ? is for testing only
 const readHash = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('?')[0];
@@ -123,7 +128,22 @@ export default function App() {
       if (++n < 180) raf = requestAnimationFrame(wait);
     };
     raf = requestAnimationFrame(wait);
-    const stop = (e: PointerEvent) => { if ((e.target as Element)?.closest?.('.pk')) stopSfx(); };
+    // 처음엔 '안녕! 함께할 친구를 골라 줘!'(자동). 친구(아래 줄 카드나 말풍선 아래 큰 캐릭터)를 누르면 그 친구 자기소개.
+    // (다섯 친구 모두 목소리 있음)
+    const ORDER = ['pento', 'eraser', 'scissors', 'glue', 'ruler'];
+    const LABEL: Record<string, string> = { 펜토: 'pento', 지우니: 'eraser', 싹둑이: 'scissors', 쫀쫀이: 'glue', 재미: 'ruler' };
+    const VOICE: Record<string, Sfx> = { pento: 'pento', eraser: 'eraser', scissors: 'scissors', glue: 'glue', ruler: 'ruler' };
+    const stop = (e: PointerEvent) => {
+      const el = e.target as Element;
+      const card = el?.closest?.('.pk');
+      const big = el?.closest?.('.acro');
+      let who = '';
+      if (card) who = LABEL[(card.getAttribute('aria-label') || '').replace(' 고르기', '')] || '';
+      else if (big) who = ORDER[[...document.querySelectorAll('.acro')].indexOf(big)] || '';
+      if (!who) return;
+      stopSfx();
+      if (VOICE[who]) void playSfx(VOICE[who]);
+    };
     window.addEventListener('pointerdown', stop, true);
     return () => { cancelAnimationFrame(raf); clearTimeout(t); window.removeEventListener('pointerdown', stop, true); stopSfx(); };
   }, [route]);

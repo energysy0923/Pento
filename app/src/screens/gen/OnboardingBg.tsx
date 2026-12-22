@@ -308,16 +308,16 @@ export default function OnboardingBgScreen(props: ScreenProps) {
                     <span className="fr">
                       {"지우니"}
                     </span>
-                    {"! 지우개야."}
+                    {"! 지우개지."}
                     <br />
                     {"틀려도 쓱싹 지우면 돼~"}
                   </span>
                   <span className={`say ${v.say_scissors}`}>
-                    {"나는 "}
+                    {"나는 가위 "}
                     <span className="fr">
                       {"싹둑이"}
                     </span>
-                    {"! 가위야."}
+                    {"야!"}
                     <br />
                     {"어려운 문제도 싹둑싹둑~"}
                   </span>
@@ -326,18 +326,20 @@ export default function OnboardingBgScreen(props: ScreenProps) {
                     <span className="fr">
                       {"쫀쫀이"}
                     </span>
-                    {"! 풀이야."}
+                    {"! 풀이지."}
                     <br />
                     {"끝까지 딱 붙어 있을게~"}
                   </span>
                   <span className={`say ${v.say_ruler}`}>
-                    {"나는 "}
+                    {"내 이름은 "}
                     <span className="fr">
                       {"재미"}
                     </span>
-                    {"! 자야."}
+                    {"라고 해!"}
                     <br />
-                    {"길이도 크기도 내가 재 줄게~"}
+                    {"길이 재는 자야."}
+                    <br />
+                    {"내가 무엇이든지 재 줄게!"}
                   </span>
                 </h1>
                 <svg className="tw " style={{"position":"absolute","left":"0","top":"0","--t":"0s"}} width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">

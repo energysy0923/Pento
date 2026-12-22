@@ -3,10 +3,11 @@
 // 화면 움직임과 맞춰야 해서, 화면이 그려진 순간에 시작하고 막히면(첫 터치 전 브라우저 정책) 늦게 틀지 않는다.
 
 // hello: 친구 고르기 화면 첫 말풍선 '안녕! 함께할 친구를 골라 줘!' 펜토 목소리 (사용자 녹음, 말/ 폴더 원본)
-const SRC = { splash: 'sfx/splash.wav', hello: 'voice/hello-pick.mp3' } as const;
+// 친구 자기소개(친구를 누르면): pento '나는 펜토! 연필이야…', eraser '나는 지우니! 지우개지…', scissors '나는 가위 싹둑이야!…', glue '나는 쫀쫀이! 풀이지…', ruler '내 이름은 재미라고 해!…' (사용자 녹음, 말/ 폴더 원본)
+const SRC = { splash: 'sfx/splash.wav', hello: 'voice/hello-pick.mp3', pento: 'voice/pento-intro.mp3', eraser: 'voice/eraser-intro.mp3', scissors: 'voice/scissors-intro.mp3', glue: 'voice/glue-intro.mp3', ruler: 'voice/ruler-intro.mp3' } as const;
 export type Sfx = keyof typeof SRC;
 export const SFX_VOLUME = 0.7;
-const VOL: Partial<Record<Sfx, number>> = { hello: 1 }; // 목소리는 또렷하게
+const VOL: Partial<Record<Sfx, number>> = { hello: 1, pento: 1, eraser: 1, scissors: 1, glue: 1, ruler: 1 }; // 목소리는 또렷하게
 
 // automated checks run silently
 const enabled = () => typeof window !== 'undefined' && !navigator.webdriver;
