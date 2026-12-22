@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent as RPE } from '
 import type { ScreenProps } from '../dc/runtime';
 import { jo } from '../problems/op';
 import { say } from '../speech';
+import { numPreload, numSay } from '../voice/num';
 import { chosenPen, choosePen, meetFriend, metFriends, recordSet } from '../store';
 import { session } from '../session';
 import {
@@ -99,6 +100,8 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { const t = setTimeout(() => say(question(p).replace(/<[^>]+>/g, '')), 450); return () => clearTimeout(t); }, [p]);
+  // 녹음 목소리: 이 세트의 문제 말('숫자 3을 따라 써 봐!')과 다 쓴 칭찬('와! 3을 다 썼어!')을 미리 받아 둠
+  useEffect(() => { numPreload(set.flatMap((q) => { const n = Number(q.digits.join('')); return [question(q).replace(/<[^>]+>/g, ''), `와! ${n}${jo(n, '을', '를')} 다 썼어!`]; })); }, [set]);
 
   const resetInk = () => { setDone([]); setPend([]); setLive([]); setCur(0); fol.current = { reach: 0, started: false }; active.current = null; clearTimeout(idle.current); };
 
@@ -138,7 +141,7 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
     setFresh(isNew);
     const n = Number(p.digits.join(''));
     setTalk({ say: [`와! ${n}${jo(n, '을', '를')} 다 썼어!`, '딩동댕~'], mood: 'x-happy' });
-    say('딩동댕!');
+    if (!numSay(`와! ${n}${jo(n, '을', '를')} 다 썼어!`)) say('딩동댕!');
     setMarks((ms) => ms.map((m, i) => (i === idx ? (mistakes.current === 0 ? 'first' : 'again') : m)));
     later(() => nextRef.current(), DONE_MS);
   };

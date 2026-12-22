@@ -1027,7 +1027,7 @@ export default function HomeScreen(props: ScreenProps) {
                     <path d="M-9 21 L0 34 L9 21" fill="#FFFFFF" />
                     <rect x="-11" y="17" width="22" height="6" fill="#FFFFFF" />
                     <text x="0" y="8" textAnchor="middle" fontSize="25" fill="#E8573A" className="h">
-                      {"글씨 공방으로 가자!"}
+                      {"쓰기 공방으로 가자!"}
                     </text>
                   </g>
                 </g>

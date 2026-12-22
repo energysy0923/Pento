@@ -54,7 +54,7 @@ function patch(file, phone) {
     });
     return blk;
   });
-  w = w.replace('빵집으로 셈하러 가자!', '글씨 공방으로 가자!');
+  w = w.replace('빵집으로 셈하러 가자!', '쓰기 공방으로 가자!');
   s = s.slice(0, e) + w + s.slice(e);
   // CSS: 셈 빵집(vp-op) 규칙에 공방(vp-wr) 짝 붙이기
   const st = s.indexOf('<style'), se = s.indexOf('</style>', st);

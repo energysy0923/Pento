@@ -105,3 +105,35 @@ export function playPath(path: string) {
 export function preloadPaths(paths: string[]) {
   for (const p of paths) { (SRC as Record<string, string>)[p] ??= p; loadSfx(p as Sfx); }
 }
+
+/** 목소리 여러 개를 차례로: 앞 말이 끝나면 gapMs 쉬고 다음 말 (예: 친구 '레벨 통과!' → 해설 '식빵 친구가 나왔어!').
+ *  버튼을 누르거나 다른 목소리가 나오면 남은 말은 하지 않음. 첫 말은 playSfx처럼 늦게 받아지면(400ms+) 통째로 건너뜀. */
+export async function playVoiceSeq(paths: string[], gapMs = 150) {
+  if (!enabled() || !audio() || !paths.length) return;
+  for (const p of paths) { (SRC as Record<string, string>)[p] ??= p; loadSfx(p as Sfx); }
+  const g0 = gen, v0 = voiceGen;
+  try { if (ctx!.state !== 'running') await ctx!.resume(); } catch { /* locked */ }
+  const t0 = performance.now();
+  const first = await buf[paths[0] as Sfx];
+  if (!first || ctx!.state !== 'running' || performance.now() - t0 > 400) return;
+  if (gen !== g0 || voiceGen !== v0) return;
+  stopVoice(); // 하던 말은 멈추고
+  const mine = voiceGen;
+  for (let i = 0; i < paths.length; i++) {
+    const b = i === 0 ? first : await buf[paths[i] as Sfx];
+    if (gen !== g0 || voiceGen !== mine) return;
+    if (!b) continue;
+    const src = ctx!.createBufferSource();
+    const g = ctx!.createGain();
+    g.gain.value = 1;
+    src.buffer = b;
+    src.connect(g).connect(ctx!.destination);
+    const me = { src, voice: true };
+    const ended = new Promise<void>((ok) => { src.onended = () => { live.delete(me); ok(); }; });
+    live.add(me);
+    src.start();
+    await ended;
+    if (gen !== g0 || voiceGen !== mine) return;
+    if (i < paths.length - 1) await new Promise((ok) => setTimeout(ok, gapMs));
+  }
+}

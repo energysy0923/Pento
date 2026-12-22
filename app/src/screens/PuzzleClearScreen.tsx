@@ -9,6 +9,7 @@ import { THINK_READY, THINK_UNITS } from '../problems/think';
 import { COLS, drawPuzzleClear, puzzleGeo, ROWS, type PuzzleInfo } from '../rewards/puzzleArt';
 import { session } from '../session';
 import { say } from '../speech';
+import { numPreload, numSeq } from '../voice/num';
 import { isCleared, levelKey, progress } from '../store';
 import { hashPick } from './ProblemScreen';
 // the bakery reward screen's animations (confetti, sparkles, cheering friend), renamed for this screen
@@ -49,8 +50,11 @@ export default function PuzzleClearScreen({ go = () => {}, phone: isPhone }: Scr
   const { u, l, info } = useMemo(puzzleInfo, []);
   const svg = useMemo(() => drawPuzzleClear(dev, info), [dev, info]);
   const style = useMemo(() => (isPhone ? css(bakePhone, 'PhoneBakeClear', 'PhonePuzzleClear') : css(bakePad, 'BakeClear', 'PuzzleClear')), [isPhone]);
+  // 녹음 목소리: 친구 '레벨 통과!' → '퍼즐 조각 쏙!' 등 (그림을 다 맞추면 '그림을 다 맞췄어요!' '최고야! 정말 대단해!'까지)
+  const voiceLines = useMemo(() => ['레벨 통과!', info.say, ...(info.count >= ROWS * COLS ? ['그림을 다 맞췄어요!', '최고야! 정말 대단해!'] : [])], [info]);
   useEffect(() => {
-    const t = setTimeout(() => say(`${info.title} ${info.say}`), 600);
+    numPreload(voiceLines);
+    const t = setTimeout(() => { if (!numSeq(voiceLines)) say(`${info.title} ${info.say}`); }, 600);
     return () => { clearTimeout(t); speechSynthesis?.cancel(); };
   }, [info]);
   const last = l === COLS - 1;

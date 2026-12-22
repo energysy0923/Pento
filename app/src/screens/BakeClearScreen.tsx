@@ -9,6 +9,7 @@ import { BREADS, BREAD_GRID } from '../rewards/breads';
 import { clearGeo, drawBakeClear, type ClearInfo } from '../rewards/rewardArt';
 import { session } from '../session';
 import { say } from '../speech';
+import { numPreload, numSeq } from '../voice/num';
 import { isCleared } from '../store';
 import { hashPick } from './ProblemScreen';
 import pad from './gen/BakeClear.css?inline';
@@ -65,9 +66,13 @@ export default function BakeClearScreen({ go = () => {}, phone: isPhone }: Scree
     if (phRef.current !== 'ding' && phRef.current !== 'tap') return;
     timers.current.forEach(clearTimeout); timers.current = [];
     setPh('open');
-    later(reduce ? 300 : 700, () => say(`${info.title} ${BREADS[info.newKey].name} 친구가 나왔어!`));
+    // 녹음 목소리: (짠!) → 친구 '레벨 통과!' → 해설 '○○ 친구가 나왔어!' → 친구 '와! 새 빵 친구다!' 등 → 다음 빵 안내
+    later(reduce ? 300 : 450, () => { if (!numSeq(voiceLines)) say(`${info.title} ${BREADS[info.newKey].name} 친구가 나왔어!`); });
     later(reduce ? 450 : 1000, () => setBtnOn(true));
   };
+  const voiceLines = useMemo(() => [info.shiny ? null : '짠!', '레벨 통과!', `${BREADS[info.newKey].name} 친구가 나왔어!`, info.say,
+    info.nextKey ? '다음엔 누가 나올까?' : '빵 친구를 다 모았어요!', info.nextKey ? null : info.nextText], [info]);
+  useEffect(() => { numPreload(['어떤 친구가 나올까?', '오븐을 눌러 봐!', ...voiceLines]); }, [voiceLines]);
   useEffect(() => {
     if (!frozen) { later(400, () => say('어떤 친구가 나올까?')); later(reduce ? 1200 : 2200, ding); }
     return () => { timers.current.forEach(clearTimeout); timers.current = []; speechSynthesis?.cancel(); };

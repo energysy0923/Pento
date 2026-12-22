@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ScreenProps } from '../dc/runtime';
 import { answerGeo, drawAnswer, type AnswerSpec, type AnsState, type Dev, type Result } from '../problems/kit';
 import { say, SOUND } from '../speech';
+import { numPath, numPreload, numSay, numSeq } from '../voice/num';
+const NO_TXT = '아깝다! 다시 골라 볼까?';
 import { recordSet, type Kind } from '../store';
 import { session } from '../session';
 import '../problems/gloss.css';
@@ -56,6 +58,13 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
     const t = setTimeout(() => say(kit.say(p)), 450);
     return () => clearTimeout(t);
   }, [kit, p]);
+  // 녹음 목소리: 이 세트의 힌트·맞음·틀림 말을 미리 받아 두고, 문제가 뜨면 친구 말풍선의 힌트를 읽어 줌
+  useEffect(() => { numPreload([...set.map((q) => kit.answer(q).helper), '딩동댕! 맞았어!', '아깝다! 다시 골라 볼까?']); }, [kit, set]);
+  useEffect(() => {
+    if (spec.helper == null) return;
+    const t = setTimeout(() => numSay(spec.helper), ENTER_MS + 300);
+    return () => clearTimeout(t);
+  }, [spec]);
   useEffect(() => () => speechSynthesis?.cancel(), []);
 
   const frame = useMemo(() => kit.frame(dev, p, idx, set.length, results), [kit, dev, p, idx, set.length, results]);
@@ -88,7 +97,7 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
     if (st.res === 'ok') { const t = setTimeout(() => advanceRef.current(), AUTO_NEXT_MS); return () => clearTimeout(t); }
     if (st.res === 'no') {
       const t1 = setTimeout(() => setLeaving(true), RETRY_SHOW_MS);
-      const t2 = setTimeout(() => { setLeaving(false); setSt((s) => (s.res === 'no' ? { sel: null, res: null } : s)); }, RETRY_SHOW_MS + RETRY_FADE_MS);
+      const t2 = setTimeout(() => { setLeaving(false); setSt((s) => (s.res === 'no' ? { sel: null, res: null } : s)); if (!numPath(NO_TXT)) numSay(spec.helper); }, RETRY_SHOW_MS + RETRY_FADE_MS);
       return () => { clearTimeout(t1); clearTimeout(t2); setLeaving(false); };
     }
   }, [st.res, idx]);
@@ -104,7 +113,10 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
     if (sel === spec.answer) { mark(tries.current === 0 ? 'first' : 'second'); setSt({ sel, res: 'ok' }); say('딩동댕! 맞았어!'); return; }
     // wrong: try again as many times as it takes (the answer is never shown)
     tries.current += 1;
-    setSt({ sel, res: 'no' }); say('아깝다! 다시 골라 볼까?');
+    setSt({ sel, res: 'no' });
+    // 아깝다! 다음에 (말풍선이 힌트로 돌아올 즈음) 힌트를 한 번 더. 정답은 말하지 않음
+    //   (고른 친구의 '아깝다!' 녹음이 아직 없으면 힌트만, 말풍선이 힌트로 돌아올 때 — 아래 st.res 'no' 처리)
+    if (!numPath(NO_TXT) || !numSeq([NO_TXT, spec.helper], 500)) say(NO_TXT);
   };
 
   const canCheck = finished || (st.sel != null && st.res !== 'no');

@@ -1,10 +1,11 @@
 // 글씨 공방 레벨 통과: 이번에 쓴 숫자 친구들이 차례로 퐁 튀어나와 인사. 새로 만난 친구에는 "새 친구".
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import type { ScreenProps } from '../dc/runtime';
 import { gbtn } from './gbtn';
 import { session } from '../session';
 import { clearArt, clearBtns, LV, WH } from '../writing/art';
 import '../writing/writing.css';
+import { KO_COUNT, numPreload, numSeq } from '../voice/num';
 
 export default function WritingClearScreen({ go = () => {}, phone }: ScreenProps) {
   const P = !phone;
@@ -17,6 +18,13 @@ export default function WritingClearScreen({ go = () => {}, phone }: ScreenProps
   const shiny = !!c?.shiny;
   const say = c?.newShiny ? '반짝반짝, 멋져!' : fresh.length ? `새 친구를 ${fresh.length}명 만났어!` : c && !c.firstClear ? '또 해냈다!' : '숫자 친구들이 반가워해!';
   const svg = useMemo(() => clearArt(P, { title: `${LV[level].title} 레벨 ${level + 1} 통과!`, digits, fresh, say, shiny }), [P]); // eslint-disable-line react-hooks/exhaustive-deps
+  // 녹음 목소리: 친구 '레벨 통과!' → '숫자 친구들이 반가워해!' 등 (새 친구는 해설 '새 친구를 세 명 만났어!')
+  useEffect(() => {
+    const lines = ['레벨 통과!', !c?.newShiny && fresh.length ? `새 친구를 ${KO_COUNT[fresh.length]} 명 만났어!` : say];
+    numPreload(lines);
+    const t = setTimeout(() => numSeq(lines), 600);
+    return () => clearTimeout(t);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const B = clearBtns(P);
   const last = level === 4;
   const leave = () => { session.clear = null; session.write = { unit: 0, level: last ? level : level + 1 }; go('WritingSubject'); };
