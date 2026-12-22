@@ -434,6 +434,9 @@ export const NUM_LINES: Record<string, string> = {
   "슝미끄럼타자": 'd7',
   "동글동글두번동글": 'd8',
   "풍선타고높이높이": 'd9',
+  "어떤빵을구워볼까": 'f27',
+  "땡": 'f28',
+  "또구우러가자": 'f29',
 };
 /** 고른 친구 녹음이 없을 때 해설·숫자 친구 줄을 대신 읽는 친구 */
 export const NUM_NARRATOR = 'pento';
@@ -445,3 +448,5 @@ export const NUM_FRIEND_HAS: Record<string, 'all' | string[]> = {
   glue: "all",
   pento: "all",
 };
+/** 빵집 레벨 안내 녹음이 있는 친구 (voice/num/<친구>-bl<단원><레벨>a|b.mp3) */
+export const NUM_BAKE_LV: string[] = ["pento","eraser","scissors","glue","ruler"];

@@ -1,0 +1,34 @@
+// 빵집 추가 녹음: 첫 화면 '어떤 빵을 구워 볼까?', 진열장 '또 구우러 가자!'
+import { chromium } from 'playwright-core';
+const BASE = 'http://localhost:5173', CHAR = process.env.CHAR || 'pento';
+const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
+const ctx = await b.newContext({ viewport: process.env.PHONE ? { width: 844, height: 390 } : { width: 1180, height: 820 }, serviceWorkers: 'block' });
+await ctx.addInitScript(() => {
+  Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });
+  sessionStorage.setItem('pento-recover', String(Date.now()));
+  window.__played = [];
+  const ab2url = new WeakMap(), buf2url = new WeakMap(); const f0 = window.fetch;
+  window.fetch = async (u, ...a) => { const r = await f0(u, ...a); const ab = r.arrayBuffer.bind(r); r.arrayBuffer = async () => { const x = await ab(); ab2url.set(x, String(u)); return x; }; return r; };
+  const dec = BaseAudioContext.prototype.decodeAudioData;
+  BaseAudioContext.prototype.decodeAudioData = function (a, ok, no) { const u = ab2url.get(a); return dec.call(this, a, (bf) => { if (u) buf2url.set(bf, u); ok?.(bf); }, no); };
+  const st = AudioBufferSourceNode.prototype.start;
+  AudioBufferSourceNode.prototype.start = function (...a) { window.__played.push(buf2url.get(this.buffer) || '?'); return st.apply(this, a); };
+});
+const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+await page.goto(BASE + '/'); await page.waitForTimeout(800);
+await page.evaluate(async (ch) => { const req = indexedDB.open('keyval-store'); await new Promise((r) => (req.onsuccess = r)); const tx = req.result.transaction('keyval', 'readwrite'); const os = tx.objectStore('keyval'); os.put({ profiles: [{ id: 't', name: '테스트', char: ch, createdAt: 0 }], currentId: 't' }, 'ssukssuk/v1'); os.put({ levels: {}, days: [] }, 'ssukssuk/progress/t'); await new Promise((r) => (tx.oncomplete = r)); }, CHAR);
+const take = async () => (await page.evaluate(() => { const x = window.__played; window.__played = []; return x; })).filter((u) => u.includes('voice/num/')).map((u) => u.replace(/^.*?(voice\/num\/)/, '$1'));
+let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
+await page.goto(BASE + '/#/Subject'); await page.reload(); await page.waitForTimeout(300); await page.mouse.click(600, 790); await page.waitForTimeout(2200);
+let p = await take(); ok(p.includes(`voice/num/${CHAR}-f27.mp3`), '빵집 첫 화면 어떤 빵을 구워 볼까: ' + p.join(' '));
+await page.click('button[aria-label="수 세기"]'); await page.waitForTimeout(3000);
+p = await take(); ok(p.join() === ['voice/num/' + CHAR + '-bl00a.mp3', 'voice/num/' + CHAR + '-bl00b.mp3'].join(), '수 세기 고르기 → 레벨 1 안내: ' + p.join(' '));
+await page.click('button[aria-label="레벨 3"]', { force: true }); await page.waitForTimeout(3000);
+p = await take(); ok(p.join() === ['voice/num/' + CHAR + '-bl02a.mp3', 'voice/num/' + CHAR + '-bl02b.mp3'].join(), '레벨 3 고르기: ' + p.join(' '));
+await page.click('button[aria-label="10 넘는 셈"]'); await page.waitForTimeout(400); await page.click('button[aria-label="레벨 5"]', { force: true }); await page.waitForTimeout(3000);
+p = await take(); ok(p.slice(-2).join() === ['voice/num/' + CHAR + '-bl54a.mp3', 'voice/num/' + CHAR + '-bl54b.mp3'].join(), '10 넘는 셈 → 레벨 5 (앞 안내는 끊김): ' + p.join(' '));
+await page.goto(BASE + '/#/BreadShelf'); await page.reload(); await page.waitForTimeout(300); await page.mouse.click(600, 805); await page.waitForTimeout(2200);
+p = await take(); ok(p.includes(`voice/num/${CHAR}-f29.mp3`), '진열장 또 구우러 가자: ' + p.join(' '));
+await page.evaluate(() => import('/src/speech.ts').then((m) => { location.hash = '#/BakeClear'; }));
+ok(errs.length === 0, 'page errors ' + errs.join(' | '));
+await b.close(); console.log(fail ? fail + ' FAIL' : 'ALL PASS');

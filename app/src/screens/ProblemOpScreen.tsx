@@ -4,6 +4,7 @@ import { makeSet, sayText, type OpProblem } from '../problems/op';
 import { drawFrame, geo, opAnswer } from '../problems/opArt';
 import { BREADS, problemBread, swapBreadName } from '../rewards/breads';
 import { session } from '../session';
+import { bakeQPath } from '../voice/common';
 import { hashPick, ProblemScreen, type ProblemKit } from './ProblemScreen';
 import pad from './gen/ProblemOp.css?inline';
 import phone from './gen/PhoneProblemOp.css?inline';
@@ -13,9 +14,10 @@ import phone from './gen/PhoneProblemOp.css?inline';
 function withBread(set: OpProblem[]): OpProblem[] {
   const forced = new URLSearchParams(location.hash.split('?')[1] || '').get('b');
   const key = forced && BREADS[forced] ? forced : problemBread();
-  if (key === 'sik') return set;
+  // 녹음(공통 목소리)은 빵 이름을 바꾸기 전 문장으로 찾음 (voice/common.ts: 어떤 빵이든 '빵'으로 녹음)
+  if (key === 'sik') return set.map((p) => ({ ...p, vq: sayText(p.q) }));
   const name = BREADS[key].name, sw = (s: string) => swapBreadName(s, name);
-  return set.map((p) => ({ ...p, bread: key, q: p.q.map((x) => (typeof x === 'string' ? sw(x) : x)), lead: sw(p.lead), hint: sw(p.hint) }));
+  return set.map((p) => ({ ...p, vq: sayText(p.q), bread: key, q: p.q.map((x) => (typeof x === 'string' ? sw(x) : x)), lead: sw(p.lead), hint: sw(p.hint) }));
 }
 
 const kit: ProblemKit<OpProblem> = {
@@ -26,6 +28,7 @@ const kit: ProblemKit<OpProblem> = {
   frame: drawFrame,
   answer: opAnswer,
   say: (p) => sayText(p.q),
+  voice: (p) => bakeQPath(p.vq),
   names: (p) => p.choices.map(String),
   W: (dev) => [geo(dev).W, geo(dev).H],
   qRect: (dev) => geo(dev).q,

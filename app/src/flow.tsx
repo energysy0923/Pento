@@ -10,7 +10,7 @@ import { THINK_READY, THINK_UNITS } from './problems/think';
 import { SHORT as OP_SHORT } from './problems/op';
 import { playMusic } from './music';
 import { loadSfx, playSfx, stopSfx, type Sfx, type VillageSfx } from './sfx';
-import { numPreload, numSay } from './voice/num';
+import { numBakeLevel, numPreload, numSay } from './voice/num';
 import { BREADS, problemBread, subjectBreadInner } from './rewards/breads';
 
 type V = Record<string, any>;
@@ -33,6 +33,7 @@ const SOON_NAME: Record<string, string> = { 한글: '한글 마을', 영어: '�
 
 let finishing = false;
 
+let subjectAskAt = 0;
 export function hooksFor(route: string, ctx: Ctx): RouteHooks {
   if (route === 'OnboardingBg') {
     return {
@@ -143,11 +144,18 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
     const firstOpen = (t: number) => { const i = [0, 1, 2, 3, 4].findIndex((l) => !isCleared(kind, t, l)); return i < 0 ? 0 : i; };
     // something played here before: open on that unit, at its first level not cleared yet
     const last = lastPlayed(kind);
+    // 빵집 첫 화면(아직 아무것도 안 고름): 친구가 '어떤 빵을 구워 볼까?' — 말풍선이 보일 때만
+    if (route === 'Subject' && !last) {
+      const now = Date.now();
+      if (now - subjectAskAt > 3000) { subjectAskAt = now; numPreload(['어떤 빵을 구워 볼까?']); setTimeout(() => { if (location.hash.includes('Subject') && !location.hash.includes('Think') && document.body.innerText.includes('어떤 빵을 구워 볼까')) numSay('어떤 빵을 구워 볼까?'); }, 900); }
+    }
     return {
       ...(last ? { init: { t: last.unit, l: firstOpen(last.unit) } } : {}),
       patch: (v: V, setState, state) => {
         const o: V = { ...v };
-        for (let i = 0; i < 6; i++) { o['pick_t' + i] = () => setState({ t: i, l: firstOpen(i) }); o['uc_' + i] = unitCleared(kind, i); }
+        for (let i = 0; i < 6; i++) { o['pick_t' + i] = () => { const l0 = firstOpen(i); setState({ t: i, l: l0 }); if (route === 'Subject') numBakeLevel(i, l0); }; o['uc_' + i] = unitCleared(kind, i); }
+        // 빵집: 레벨을 고르면 친구가 레벨 안내를 읽어 줌 ('수 세기 레벨 1. 10까지 세기')
+        if (route === 'Subject' && state?.t != null) for (let i = 0; i < 5; i++) { const pl = v['pick_l' + i]; o['pick_l' + i] = () => { pl?.(); numBakeLevel(state.t, i); }; }
         const t = state?.t ?? null, l = state?.l ?? 0;
         for (let i = 0; i < 5; i++) {
           const done = t != null && isCleared(kind, t, i);

@@ -1,5 +1,5 @@
 // 빵 친구 진열장: 구운 빵 친구를 모아 보는 곳.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { ScreenProps } from '../dc/runtime';
 import { type Dev } from '../problems/kit';
 import { gbtn } from './gbtn';
@@ -8,6 +8,7 @@ import { BREADS, BREAD_GRID, hasBatchim, problemBread } from '../rewards/breads'
 import { drawShelf, shelfGeo, shelfSlots } from '../rewards/rewardArt';
 import { session } from '../session';
 import { say } from '../speech';
+import { numSay } from '../voice/num';
 import { chooseBread, progress, isCleared, levelKey } from '../store';
 import { OP_SHORT } from './BakeClearScreen';
 import pad from './gen/BreadShelf.css?inline';
@@ -22,6 +23,8 @@ export default function BreadShelfScreen({ go = () => {}, phone: isPhone }: Scre
   const shiny = (u: number, l: number) => !!progress().levels[levelKey('op', u, l)]?.shiny;
   // the newest friend (just baked) or the most recently baked one
   const [newKey] = useState(() => (session.clear?.kind === 'op' && session.clear.firstClear ? BREAD_GRID[session.clear.unit][session.clear.level] : null));
+  // 진열장 오른쪽 아래 친구 말풍선 '또 구우러 가자!' (들어오고 잠깐 뒤)
+  useEffect(() => { if (newKey) return; const t = setTimeout(() => numSay('또 구우러 가자!'), 800); return () => clearTimeout(t); }, [newKey]);
   const [sel, setSel] = useState<string | null>(() => {
     if (session.shelfSel) return session.shelfSel;
     let best: [number, string] | null = null;

@@ -21,7 +21,7 @@ class Logic extends DCLogic {
     const first = D.indexOf(0);
     const l = none ? null : st.l == null ? (first < 0 ? 0 : first) : st.l;
     const v = none
-      ? { none: true, picked: false, lvTitle: '', desc: '', say: '어떤 식빵을 구워 볼까?', goLabel: '식빵을 골라 줘!', goStyle: 'opacity: .78; pointer-events: none; filter: saturate(.8);', knob: 0, heat: '0', therm: 0, dialCls: 'off' }
+      ? { none: true, picked: false, lvTitle: '', desc: '', say: '어떤 빵을 구워 볼까?', goLabel: '식빵을 골라 줘!', goStyle: 'opacity: .78; pointer-events: none; filter: saturate(.8);', knob: 0, heat: '0', therm: 0, dialCls: 'off' }
       : { none: false, picked: true, lvTitle: SH[t] + ' · 레벨 ' + (l + 1), desc: DESC[t][l], say: '', goLabel: '레벨 ' + (l + 1) + (D[l] ? ' 다시 굽기' : ' 굽기'), goStyle: '', knob: -144 + l * 72, heat: (0.35 + l * 0.15).toFixed(2), therm: D.filter(Boolean).length * 20, dialCls: '' };
     SH.forEach((_, i) => { v['cls_t' + i] = 'it' + (i === t ? ' on' : ''); v['pick_t' + i] = () => this.setState({ t: i, l: null }); v['in_t' + i] = i === t; v['uc_' + i] = DONE[i].every(Boolean); });
     for (let i = 0; i < 5; i++) {

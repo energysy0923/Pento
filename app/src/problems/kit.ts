@@ -115,7 +115,7 @@ export function drawAnswer(dev: Dev, o: AnswerSpec, st: AnsState) {
   // the friend with a tip where the check button would be
   if (o.helper != null) {
     const pw = pad ? 84 : 40, ph = pw * 170 / 120;
-    const tip = st.res === 'ok' ? '잘했어!' : st.res === 'no' ? '괜찮아, 다시 해 보자!' : o.helper;
+    const tip = st.res === 'ok' ? '딩동댕! 맞았어!' : st.res === 'no' ? '다시 골라 볼까?' : o.helper;
     g += helper(pad, x + (pad ? 28 : 14), y + h - ph - (pad ? 22 : 10), pw, tip, x + w - (pad ? 4 : 2), o.hat !== false, (ph - (pad ? 66 : 38)) / 2, true);
   }
   // feedback banners

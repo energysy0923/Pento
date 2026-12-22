@@ -29,6 +29,7 @@ export type OpProblem = {
   choices: number[];
   pic: Pic;
   hint: string;
+  vq?: string; // 녹음 찾는 문장 (빵 이름 바꾸기 전)
   /** bread friend drawn instead of 식빵 (picked on the shelf); missing = 식빵 */
   bread?: string;
 };

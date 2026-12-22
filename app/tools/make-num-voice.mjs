@@ -44,6 +44,22 @@ for (const L of lines) {
   if (!code.has(k)) code.set(k, L.code); else L.dup = true;
 }
 
+// ---- 추가 녹음: 말/숫자마을_<장소>_추가녹음 (친구 순서대로 대본 줄 수만큼씩: 펜토 지우니 싹둑이 쫀쫀이 재미)
+//   대본: 말/대본/<EXTRA 대본>.txt (친구 반응 줄). 뒤에 붙여 번호를 이어 감(f27…), 기존 줄 번호는 그대로.
+const EXTRA = [{ dir: '숫자마을_빵집_추가녹음', script: '02-1-숫자마을-빵집-추가녹음' }];
+const ORDER = ['펜토', '지우니', '싹둑이', '쫀쫀이', '재미'];
+const extras = [];
+for (const E of EXTRA) {
+  const p = path.join(ROOT, '말/대본', E.script + '.txt');
+  if (!fs.existsSync(p) || !fs.existsSync(path.join(ROOT, '말', E.dir))) continue;
+  const ls = fs.readFileSync(p, 'utf8').split(/\r?\n/).map((l) => l.replace(/^\uFEFF/, '').trim()).filter((l) => l && !l.startsWith('──'))
+    .map((text) => ({ kind: 'f', text, code: 'f' + fi++ }));
+  for (const L of ls) { const k = norm(L.text); if (!code.has(k)) code.set(k, L.code); else L.dup = true; }
+  const files = fs.readdirSync(path.join(ROOT, '말', E.dir)).map((n) => ({ n, m: n.normalize('NFC').match(/^audio_(\d+)_(.*)\.mp3$/) })).filter((x) => x.m)
+    .map((x) => ({ n: x.n, i: Number(x.m[1]), t: x.m[2] })).sort((a, b) => a.i - b.i);
+  extras.push({ E, ls, files });
+}
+
 // ---- 녹음 폴더마다 대본과 맞춰 보기
 let conv = null;
 try {
@@ -67,10 +83,11 @@ const OUT = path.join(APP, 'public/voice/num');
 fs.rmSync(OUT, { recursive: true, force: true }); // 예전 이름 파일이 남지 않게 새로 만듦
 fs.mkdirSync(OUT, { recursive: true });
 const friends = [];
+const extraPut = [];
 let problems = 0;
 for (const d of fs.readdirSync(path.join(ROOT, '말')).filter((x) => x.normalize('NFC').startsWith('숫자마을_'))) {
   const who = d.normalize('NFC').slice('숫자마을_'.length), ch = FRIEND[who];
-  if (!ch) { console.log('모르는 친구 폴더:', d); continue; }
+  if (!ch) { if (!who.endsWith('_추가녹음')) console.log('모르는 친구 폴더:', d); continue; }
   const files = fs.readdirSync(path.join(ROOT, '말', d)).map((n) => ({ n, m: n.normalize('NFC').match(/^audio_(\d+)_(.*)\.mp3$/) })).filter((x) => x.m)
     .map((x) => ({ n: x.n, i: Number(x.m[1]), t: x.m[2] })).sort((a, b) => a.i - b.i);
   // 순서대로 맞추되, 녹음이 빠지거나 남으면 앞뒤 몇 줄 안에서 글자로 찾아 맞춤
@@ -91,8 +108,44 @@ for (const d of fs.readdirSync(path.join(ROOT, '말')).filter((x) => x.normalize
     await put(path.join(ROOT, '말', d, f.n), path.join(OUT, `${ch}-${L.code}.mp3`));
     friendCodes.add(L.code);
   }
+  for (const { E, ls, files } of extras) {
+    const g = ORDER.indexOf(who);
+    ls.forEach((L, x) => {
+      const fl = files[g * ls.length + x];
+      if (!fl || norm(fl.t) !== norm(L.text)) { console.log(`[${who}] 추가 녹음 안 맞음(${E.dir}): ${L.text} ↔ ${fl ? fl.n : '없음'}`); problems++; return; }
+      if (L.dup) return;
+      extraPut.push([path.join(ROOT, '말', E.dir, fl.n), path.join(OUT, `${ch}-${L.code}.mp3`)]);
+      friendCodes.add(L.code);
+    });
+  }
+  for (const [a, b] of extraPut.splice(0)) await put(a, b);
   friends.push([ch, [...friendCodes]]);
   console.log(`[${who}] ${got.size}/${lines.length}줄 맞춤`);
+}
+
+// ---- 빵집 레벨 안내: 말/숫자마을_빵집_레벨 (친구 순서대로 60개씩: 단원 6 × 레벨 5 × [제목 '수 세기 레벨 1', 설명 '10까지 세기'])
+//   → voice/num/<친구>-bl<단원><레벨>a.mp3 (제목), …b.mp3 (설명)
+const LV_SH = ['수 세기', '순서', '더하기 빼기', '모으기 가르기', '10 만들기', '10 넘는 셈'];
+const LV_DESC = [['10까지 세기', '20까지 세기', '거꾸로 세기', '2씩 뛰어 세기', '많고 적음'], ['다음 수', '이전 수', '1 큰 수', '1 작은 수', '빈칸 수 채우기'], ['1 더하기', '1 빼기', '2 더하기', '2 빼기', '섞어서 더하고 빼기'], ['그림으로 모으기 (5까지)', '그림으로 가르기 (5까지)', '그림과 수 (7까지)', '수만 (9까지)', '모으기·가르기 섞기'], ['10칸 쟁반 채우기', '10의 짝꿍 (그림)', '10의 짝꿍 (수만)', '10 만들기', '10 가르기·모으기 섞기'], ['10 + 몇', '10 − 몇', '10 넘는 덧셈 (그림)', '10 넘는 덧셈 (수만)', '10을 지나는 뺄셈']];
+const spoken = (t) => norm(t.replace(/\+/g, '더하기').replace(/−/g, '빼기'));
+const lvHas = [];
+{
+  const d = path.join(ROOT, '말', '숫자마을_빵집_레벨');
+  if (fs.existsSync(d)) {
+    const files = fs.readdirSync(d).map((n) => ({ n, m: n.normalize('NFC').match(/^audio_(\d+)_(.*)\.mp3$/) })).filter((x) => x.m).map((x) => ({ n: x.n, i: Number(x.m[1]), t: x.m[2] })).sort((a, b) => a.i - b.i);
+    for (const [g, who] of ORDER.entries()) {
+      const ch = FRIEND[who]; let okAll = true;
+      for (let t = 0; t < 6; t++) for (let l = 0; l < 5; l++) {
+        const base = g * 60 + t * 10 + l * 2, A = files[base], B = files[base + 1];
+        const wa = spoken(LV_SH[t] + ' 레벨 ' + (l + 1)), wb = spoken(LV_DESC[t][l]);
+        if (!A || !B || norm(A.t) !== wa || norm(B.t) !== wb) { console.log(`[${who}] 빵집 레벨 안 맞음 ${t + 1}-${l + 1}: ${A?.n} / ${B?.n}`); problems++; okAll = false; continue; }
+        await put(path.join(d, A.n), path.join(OUT, `${ch}-bl${t}${l}a.mp3`));
+        await put(path.join(d, B.n), path.join(OUT, `${ch}-bl${t}${l}b.mp3`));
+      }
+      if (okAll) lvHas.push(ch);
+      console.log(`[${who}] 빵집 레벨 안내 ${okAll ? '30/30' : '일부 안 맞음'}`);
+    }
+  }
 }
 
 // ---- 대사 목록
@@ -111,5 +164,7 @@ export const NUM_NARRATOR = '${FRIEND[NARRATOR]}';
 export const NUM_FRIEND_HAS: Record<string, 'all' | string[]> = {
 ${has}
 };
+/** 빵집 레벨 안내 녹음이 있는 친구 (voice/num/<친구>-bl<단원><레벨>a|b.mp3) */
+export const NUM_BAKE_LV: string[] = ${JSON.stringify(lvHas)};
 `);
 console.log(`대사 ${code.size}개, 친구 줄 ${fi}, 해설 ${ni}, 문제 ${problems}`);

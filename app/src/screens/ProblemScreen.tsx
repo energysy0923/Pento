@@ -5,6 +5,7 @@ import type { ScreenProps } from '../dc/runtime';
 import { answerGeo, drawAnswer, type AnswerSpec, type AnsState, type Dev, type Result } from '../problems/kit';
 import { say, SOUND } from '../speech';
 import { numPath, numPreload, numSay, numSeq } from '../voice/num';
+import { playVoiceSeq, preloadPaths } from '../sfx';
 const NO_TXT = '아깝다! 다시 골라 볼까?';
 import { recordSet, type Kind } from '../store';
 import { session } from '../session';
@@ -21,6 +22,7 @@ export type ProblemKit<P> = {
   frame: (dev: Dev, p: P, idx: number, total: number, results: Result[]) => string;
   answer: (p: P) => AnswerSpec;
   say: (p: P) => string;               // the question read aloud
+  voice?: (p: P) => string | null;     // 문제 문장 녹음 (공통 목소리), 있으면 읽고 이어서 친구 힌트
   names: (p: P) => string[];           // each choice in words (for screen readers and tests)
   W: (dev: Dev) => [number, number];
   qRect: (dev: Dev) => number[];       // question card: speaker button lives at its left
@@ -54,17 +56,22 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
   useEffect(() => { const t = setTimeout(() => setEntering(false), ENTER_MS); return () => clearTimeout(t); }, []);
   useEffect(() => { if (!swap) return; const t = setTimeout(() => setSwap(null), SWAP_MS); return () => clearTimeout(t); }, [swap]);
 
+  // 녹음 목소리: 이 세트의 문제 문장(공통 목소리)·힌트·맞음·틀림 말을 미리 받아 두고,
+  // 문제가 뜨면 문제 문장 → 친구 말풍선의 힌트 차례로 읽어 줌 (문제 녹음이 없으면 힌트만)
   useEffect(() => {
+    numPreload([...set.map((q) => kit.answer(q).helper), '딩동댕! 맞았어!', '아깝다! 다시 골라 볼까?']);
+    preloadPaths(set.map((q) => kit.voice?.(q)).filter((x): x is string => !!x));
+  }, [kit, set]);
+  useEffect(() => {
+    const qv = kit.voice?.(p) ?? null;
+    if (qv) {
+      const t = setTimeout(() => { const h = numPath(spec.helper); void playVoiceSeq(h ? [qv, h] : [qv], 400); }, 450);
+      return () => clearTimeout(t);
+    }
     const t = setTimeout(() => say(kit.say(p)), 450);
-    return () => clearTimeout(t);
-  }, [kit, p]);
-  // 녹음 목소리: 이 세트의 힌트·맞음·틀림 말을 미리 받아 두고, 문제가 뜨면 친구 말풍선의 힌트를 읽어 줌
-  useEffect(() => { numPreload([...set.map((q) => kit.answer(q).helper), '딩동댕! 맞았어!', '아깝다! 다시 골라 볼까?']); }, [kit, set]);
-  useEffect(() => {
-    if (spec.helper == null) return;
-    const t = setTimeout(() => numSay(spec.helper), ENTER_MS + 300);
-    return () => clearTimeout(t);
-  }, [spec]);
+    const t2 = spec.helper == null ? 0 : setTimeout(() => numSay(spec.helper), ENTER_MS + 300);
+    return () => { clearTimeout(t); clearTimeout(t2); };
+  }, [kit, p, spec]);
   useEffect(() => () => speechSynthesis?.cancel(), []);
 
   const frame = useMemo(() => kit.frame(dev, p, idx, set.length, results), [kit, dev, p, idx, set.length, results]);

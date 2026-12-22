@@ -66,7 +66,7 @@ expect(await take(), ['맛있게 구워져라!'], '빵 굽기 버튼');
 // 3. 셈 빵집 문제: 힌트 → 틀림(아깝다 + 힌트 다시) → 맞음(딩동댕)
 for (const [route, nm] of [['ProblemOp?u=0&l=0', '셈 빵집 문제'], ['ProblemOp?u=2&l=1', '셈 빵집 더하기 문제'], ['ProblemThink?u=0&l=0', '퍼즐탑 문제']]) {
   await page.goto(BASE + '/#/' + route); await page.reload(); await page.waitForTimeout(300); await take();
-  await page.waitForTimeout(1600);
+  await page.waitForTimeout(route.startsWith('ProblemOp') ? 6000 : 1600); // 빵집은 문제 문장(공통 목소리) 다음에 힌트
   const hint = await page.evaluate(() => [...document.querySelectorAll('.bubw text')].map((t) => t.textContent).pop());
   expect(await take(), [hint], `${nm} 힌트 "${hint}"`);
   const ans = Number(await page.locator('[data-answer]').getAttribute('data-answer'));
@@ -79,7 +79,7 @@ for (const [route, nm] of [['ProblemOp?u=0&l=0', '셈 빵집 문제'], ['Problem
 // 4. 레벨 통과 오븐: 어떤 친구가 나올까 → 오븐을 눌러 봐 → (누르면) 짠 → 레벨 통과 → 식빵 친구가 나왔어 → 와! 새 빵 친구다 → 다음엔 누가 나올까?
 await page.goto(BASE + '/#/BakeClear?u=0&l=0'); await page.reload(); await page.waitForTimeout(200); await take();
 await page.waitForTimeout(3600);
-expect(await take(), ['어떤 친구가 나올까?', '오븐을 눌러 봐!'], '오븐 기다리기');
+expect(await take(), ['어떤 친구가 나올까?', '땡!', '오븐을 눌러 봐!'], '오븐 기다리기');
 await page.locator('[aria-label="오븐 열기"]').click(); await page.waitForTimeout(9000);
 expect(await take(), ['짠!', '레벨 통과!', '식빵 친구가 나왔어!', '와! 새 빵 친구다!', '다음엔 누가 나올까?'], '오븐 열기');
 
