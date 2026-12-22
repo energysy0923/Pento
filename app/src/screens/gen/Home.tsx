@@ -1289,11 +1289,11 @@ export default function HomeScreen(props: ScreenProps) {
                   </g>
                   <g className="varrbub">
                     <g transform="translate(108 -54) scale(1.1)">
-                      <rect x="-70" y="-30" width="140" height="56" rx="28" fill="#FFFFFF" />
+                      <rect x="-100" y="-30" width="200" height="56" rx="28" fill="#FFFFFF" />
                       <path d="M-10 25 L0 40 L10 25" fill="#FFFFFF" />
                       <rect x="-12" y="20" width="24" height="7" fill="#FFFFFF" />
                       <text x="0" y="10" textAnchor="middle" fontSize="34" fill="#E8573A" className="h">
-                        {"도착!"}
+                        {"도착했어!"}
                       </text>
                     </g>
                   </g>
@@ -1753,6 +1753,7 @@ export default function HomeScreen(props: ScreenProps) {
                   <span className="fr">
                     {"한자 마을"}
                   </span>
+                  {" 너랑"}
                   <br />
                   {"함께 가보고 싶어!~"}
                 </span>
@@ -2037,7 +2038,7 @@ export default function HomeScreen(props: ScreenProps) {
                 <div className="trd" style={{"left":"164px","top":"36px","animation":"Home__tj_ko0 2s linear 5.20s both"}}>
                   <svg className="jamo jm0" style={{"--jd":"0.00s"}} width="33" height="40" viewBox="0 0 40 48" overflow="visible">
                     <path d="M8 10 H31 V41" stroke="rgba(160, 110, 60, .28)" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M8 10 H31 V41" stroke="#1E9E7A" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M8 10 H31 V41" stroke="#3A6FE0" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                     <g className="jeye">
                       <circle cx="15" cy="9.5" r="2.3" fill="#2E2A3A" />
                       <circle cx="15.805" cy="8.695" r="0.8049999999999999" fill="#FFFFFF" />
@@ -2253,7 +2254,7 @@ export default function HomeScreen(props: ScreenProps) {
                 <div className="trd" style={{"left":"164px","top":"36px","animation":"Home__tj_en6 2s linear 5.20s both"}}>
                   <svg className="jamo jm0" style={{"--jd":"0.00s"}} width="33" height="40" viewBox="0 0 40 48" overflow="visible">
                     <path d="M7 43 L20 6 L33 43 M12.5 30 H27.5" stroke="rgba(160, 110, 60, .28)" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M7 43 L20 6 L33 43 M12.5 30 H27.5" stroke="#3A6FE0" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M7 43 L20 6 L33 43 M12.5 30 H27.5" stroke="#E8573A" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                     <g className="jeye">
                       <circle cx="17.6" cy="14.5" r="2" fill="#2E2A3A" />
                       <circle cx="18.3" cy="13.8" r="0.7" fill="#FFFFFF" />

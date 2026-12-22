@@ -23,7 +23,7 @@ class Logic extends DCLogic {
       if (ph) return;
       (this._ts || []).forEach(clearTimeout);
       this.setState({ phase: 1 });
-      this._ts = [setTimeout(() => this.setState({ phase: 2 }), 3300), setTimeout(() => this.setState({ phase: 3 }), 7300), setTimeout(() => this.setState({ phase: 4 }), 8700)];
+      this._ts = [setTimeout(() => this.setState({ phase: 2 }), 4800), setTimeout(() => this.setState({ phase: 3 }), 8800), setTimeout(() => this.setState({ phase: 4 }), 10200)];
     };
     Object.keys(info).forEach((k) => {
       v['pick_' + k] = k === sel ? 'pk sel talk' : 'pk talk';
@@ -58,7 +58,7 @@ export default function OnboardingBgScreen(props: ScreenProps) {
               </span>
               {"로"}
               <br />
-              {"떠나볼까~? 고고!"}
+              {"떠나볼까~? 출발!"}
             </span>
           </p>
         </div>

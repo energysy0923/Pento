@@ -1157,11 +1157,11 @@ export default function NumberVillageScreen(props: ScreenProps) {
                 </g>
                 <g className="varrbub">
                   <g transform="translate(108 -54) scale(1.1)">
-                    <rect x="-70" y="-30" width="140" height="56" rx="28" fill="#FFFFFF" />
+                    <rect x="-100" y="-30" width="200" height="56" rx="28" fill="#FFFFFF" />
                     <path d="M-10 25 L0 40 L10 25" fill="#FFFFFF" />
                     <rect x="-12" y="20" width="24" height="7" fill="#FFFFFF" />
                     <text x="0" y="10" textAnchor="middle" fontSize="34" fill="#E8573A" className="h">
-                      {"도착!"}
+                      {"도착했어!"}
                     </text>
                   </g>
                 </g>

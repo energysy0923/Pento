@@ -22,6 +22,13 @@ for (const [m, vp] of [['pad', { width: 1180, height: 820 }], ['phone', { width:
   await page.locator(`[aria-label="지우니 고르기"]`).click(); await page.waitForTimeout(400); await page.evaluate(() => window.__sfx.splice(0));
   const big = await page.locator('.acro:not(.hide)').first().boundingBox();
   await page.mouse.click(big.x + big.width / 2, big.y + big.height / 2); await page.waitForTimeout(500); await log('큰 지우니');
+  await page.locator('[aria-label="싹둑이 고르기"]').click(); await page.waitForTimeout(40); await page.locator('[aria-label="쫀쫀이 고르기"]').click(); await page.waitForTimeout(500); await log('싹둑이→쫀쫀이 빠르게(쫀쫀이만)');
+  await page.locator('#nick, #nick-p').first().click(); await page.waitForTimeout(300); await log('말하는 중 이름 칸 누름(계속 말함)');
+  await page.locator('[aria-label="지우니 고르기"]').click(); await page.waitForTimeout(400); await page.evaluate(() => window.__sfx.splice(0));
+  await page.locator('.go').first().click(); await page.waitForTimeout(500); await log('이름 없이 다 했어요(멈춤)');
+  await page.locator('#nick, #nick-p').first().fill('테스트'); await page.locator('.go').first().click(); await page.waitForTimeout(500); await log('다 했어요');
+  await page.waitForTimeout(3800); await log('착지 뒤 쉬는 중(아직 말 없음)'); await page.waitForTimeout(800); await log('도착 말풍선(지우니 고고)');
+  const bye = await page.evaluate(() => [...document.querySelectorAll('.bye .say')].map((e) => e.textContent).find((t) => t.trim())); console.log(m, '말풍선', bye);
   console.log(m, 'errors', errs.length, errs[0] || '');
   await ctx.close();
 }

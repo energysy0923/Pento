@@ -25,7 +25,7 @@
 @keyframes PhoneHome__tflag{50%{transform:scaleX(.8) skewY(6deg)}}
 .dc-PhoneHome .tbub{position:absolute;background:#FFFFFF;color:#2B3560;border:3px solid transparent;border-radius:999px;box-shadow:0 4px 0 rgba(43, 53, 96, .16);white-space:nowrap;animation:PhoneHome__tbub 2.3s ease both 4.9s;opacity:0}
 .dc-PhoneHome .tgo{position:absolute;background:#FFFFFF;color:#2B3560;border:3px solid transparent;border-radius:999px;box-shadow:0 4px 0 rgba(43, 53, 96, .16);white-space:nowrap;animation:PhoneHome__tgo 2.8s ease both 9.3s;opacity:0}
-.dc-PhoneHome .tgo.tsay{animation:PhoneHome__tgo 3.6s ease both .15s}
+.dc-PhoneHome .tgo.tsay{animation:PhoneHome__tgo 3.6s ease both .9s}
 .dc-PhoneHome .tgo::after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-8px;border:8px solid transparent;border-top:12px solid transparent}
 @keyframes PhoneHome__tgo{0%{opacity:0;transform:translate3d(-50%,12px,0)}8%,88%{opacity:1;transform:translate3d(-50%,0,0)}100%{opacity:0;transform:translate3d(-50%,-8px,0)}}
 .dc-PhoneHome .tbub::after{content:"";position:absolute;right:-12px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:12px solid transparent}

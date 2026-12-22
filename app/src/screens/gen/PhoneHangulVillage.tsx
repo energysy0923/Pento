@@ -614,11 +614,11 @@ export default function PhoneHangulVillageScreen(props: ScreenProps) {
               </g>
               <g className="ab1">
                 <g transform="translate(50 -205) scale(1.0526)">
-                  <rect x="-65" y="-28" width="130" height="52" rx="26" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+                  <rect x="-95" y="-28" width="190" height="52" rx="26" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
                   <path d="M-12 22 L0 38 L12 22" fill="#FFFFFF" stroke="#EADCC8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
                   <rect x="-14" y="18" width="28" height="7" fill="#FFFFFF" />
                   <text x="0" y="9" textAnchor="middle" fontSize="28" fill="#E8573A" className="h">
-                    {"도착!"}
+                    {"도착했어!"}
                   </text>
                 </g>
               </g>

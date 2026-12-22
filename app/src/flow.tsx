@@ -2,13 +2,14 @@
 // saving the profile at first run, "곧 만나요" for subjects that are not open yet, real progress.
 import type { ScreenProps } from './dc/runtime';
 import { useEffect } from 'react';
-import { addProfile, isCleared, lastHanja, lastPlayed, unitCleared, type CharKey } from './store';
+import { addProfile, currentProfile, isCleared, lastHanja, lastPlayed, unitCleared, type CharKey } from './store';
 import { preloadScreen } from './screens/registry';
 import { hunEum } from './hanja/data';
 import { session } from './session';
 import { THINK_READY, THINK_UNITS } from './problems/think';
 import { SHORT as OP_SHORT } from './problems/op';
 import { playMusic } from './music';
+import { loadSfx, playSfx, stopSfx, type Sfx, type VillageSfx } from './sfx';
 import { BREADS, problemBread, subjectBreadInner } from './rewards/breads';
 
 type V = Record<string, any>;
@@ -39,13 +40,17 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
           const name = input?.value.trim() || '';
           if (!name) { input?.focus(); input?.classList.add('need'); setTimeout(() => input?.classList.remove('need'), 700); return; }
           finishing = true;
+          stopSfx(); void playSfx('done'); void playSfx('hop'); // 인사말이 나오던 중이면 멈추고 또로롱! + 콩콩콩 점프(움직임은 1.2s 뒤 시작, 소리 파일 안에서 맞춤)
           const sel = CHARS.find((k) => v['big_' + k] === '') || 'pento';
+          loadSfx((sel + 'Go') as Sfx);
           await addProfile(name, sel);
           ctx.onProfile();
-          v.finish(); // the design's goodbye animation: it fades to blank paper at about 8.3s
+          v.finish(); // the design's goodbye animation: it fades to blank paper at about 9.8s (0.7s pause after the button so the 또로롱 plays first, 0.8s pause after landing before the bubble)
           // switch to the real home screen while the paper is blank and fade it in. The design's own home
           // picture after that differs from the real one, so showing both looked like a second refresh.
-          const ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 600 : 8500;
+          const ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 600 : 10000;
+          // 가운데 도착해 '…떠나볼까~? 출발!' 말풍선이 뜨는 순간(4.8s: 3.8s 착지 뒤 잠깐 쉬고) 고른 친구가 말함
+          if (ms > 600) setTimeout(() => void playSfx((sel + 'Go') as Sfx), 4800);
           setTimeout(() => { finishing = false; (ctx.enter || ctx.go)('Home'); }, ms);
         },
       }),
@@ -65,7 +70,19 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
           : !open ? { tagA: '', tagHi: '곧 만나요', tagB: '', tagC: '출발하면 마을 앞까지 가 볼 수 있어!' }
           : last ? { tagA: '지난번엔 ', tagHi: `${last.kind === 'write' ? '글씨 공방' : (last.kind === 'op' ? OP_SHORT : THINK_UNITS)[last.unit]} 레벨 ${last.level + 1}`, tagB: '까지 했어!', tagC: '오늘도 출발을 눌러 봐!' }
           : { tagA: '오늘도 ', tagHi: v.subName + ' 마을', tagB: ' 가 볼까?', tagC: '출발을 눌러 봐!' };
-        return { ...v, ...memo, memoSnd: () => {} };
+        // 마을을 고르면 내 친구가 그 마을 말풍선('한글 마을로 같이 여행 어때?~' 등)을 읽어 줌
+        const me = currentProfile()?.char || 'pento';
+        const picks: V = {};
+        for (const k of ['ko', 'ma', 'en', 'ha']) {
+          const orig = v['pick_' + k];
+          loadSfx(`v_${me}_${k}` as VillageSfx); // 처음 누를 때 바로 나오게 미리 받아 둠
+          picks['pick_' + k] = () => { orig?.(); void playSfx(`v_${me}_${k}` as VillageSfx); };
+        }
+        for (const k of ['ready', 'go', 'goKo', 'goEn', 'goHa', 'arrive', 'where']) loadSfx(`t_${me}_${k}` as Sfx); // 출발~도착 목소리 미리 받아 둠
+        // 출발: '다 했어요'와 같은 또로롱!
+        const go0 = v.goSnd;
+        const goSnd = () => { if (!v.trip) void playSfx('done'); go0?.(); };
+        return { ...v, ...memo, ...picks, goSnd, memoSnd: () => {} };
       },
       extra: (v: V) => {
         if (VILLAGE_SCREEN[v.subName]) return /\bleave\b/.test(v.paperCls || '') ? <EnterOnce to={VILLAGE_SCREEN[v.subName]} enter={ctx.enter || ctx.go} /> : null;

@@ -9,7 +9,7 @@ import { CharIcon, HAT_DY } from './CharIcon';
 import { CHARS } from './chars';
 import { ProfileSheet } from './ProfileSheet';
 import { playMusic } from './music';
-import { loadSfx, playSfx, stopSfx, type Sfx } from './sfx';
+import { loadSfx, playSfx, stopSfx, type Sfx, type TripSfx } from './sfx';
 
 loadSfx('splash'); // 첫 화면이 뜨기 전에 미리 받아 둠
 loadSfx('hello');
@@ -18,6 +18,27 @@ loadSfx('eraser');
 loadSfx('scissors');
 loadSfx('glue');
 loadSfx('ruler');
+loadSfx('done');
+loadSfx('hop');
+loadSfx('together');
+// 홈 '출발'부터 마을 도착까지: 말풍선이 나타나는 순간(그 말풍선 애니메이션이 시작될 때) 내 친구 목소리.
+// 좋아 준비!(.tsay) · 우리도 같이가!(.tbub, 다른 친구들) · ○○ 마을로 출발~!(.tgo, 숫자·한글·영어·한자) · 도착했어!(.varrbub/.ab1) · 어디로 갈까?(.varrq/.ab2)
+if (typeof document !== 'undefined' && !(window as any).__tripVoice) {
+  (window as any).__tripVoice = true; // 개발 중 코드가 다시 불려도 두 번 등록하지 않게
+  document.addEventListener('animationstart', (e) => {
+    const el = e.target as Element;
+    const n = e.animationName;
+    const me = currentProfile()?.char || 'pento';
+    const say = (k: 'ready' | 'go' | 'goKo' | 'goEn' | 'goHa' | 'arrive' | 'where') => void playSfx(`t_${me}_${k}` as TripSfx);
+    const c = el.classList;
+    if (!c) return;
+    if (c.contains('tsay')) say('ready');
+    else if (c.contains('tbub')) void playSfx('together');
+    else if (c.contains('tgo')) { const t = el.textContent || ''; if (t.includes('숫자 마을')) say('go'); else if (t.includes('한글 마을')) say('goKo'); else if (t.includes('영어 마을')) say('goEn'); else if (t.includes('한자 마을')) say('goHa'); }
+    else if ((c.contains('varrbub') && /__varrbub$/.test(n)) || (c.contains('ab1') && /__bin$/.test(n))) say('arrive');
+    else if ((c.contains('varrq') && /__varrbub$/.test(n)) || (c.contains('ab2') && /__bin$/.test(n))) say('where');
+  }, true);
+}
 
 // "#/Screen?x=1" — the part after ? is for testing only
 const readHash = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('?')[0];
@@ -134,6 +155,7 @@ export default function App() {
     const LABEL: Record<string, string> = { 펜토: 'pento', 지우니: 'eraser', 싹둑이: 'scissors', 쫀쫀이: 'glue', 재미: 'ruler' };
     const VOICE: Record<string, Sfx> = { pento: 'pento', eraser: 'eraser', scissors: 'scissors', glue: 'glue', ruler: 'ruler' };
     const stop = (e: PointerEvent) => {
+      clearTimeout(t); // 첫 인사가 나오기 전에 눌렀으면 첫 인사는 건너뜀
       const el = e.target as Element;
       const card = el?.closest?.('.pk');
       const big = el?.closest?.('.acro');

@@ -119,7 +119,7 @@
 .dc-PhoneOnboardingBg .bgov{transition:opacity 1.6s ease}
 .dc-PhoneOnboardingBg .leaving .bgov{opacity:0}
 .dc-PhoneOnboardingBg .leaving .acro{animation:none}
-.dc-PhoneOnboardingBg .leaving .hero{animation:PhoneOnboardingBg__heroGo 2.6s ease-in-out .5s both}
+.dc-PhoneOnboardingBg .leaving .hero{animation:PhoneOnboardingBg__heroGo 2.6s ease-in-out 1.2s both}
 @keyframes PhoneOnboardingBg__heroGo{0%{transform:translate(0,0)}16%{transform:translate(calc(var(--mx)*.17),calc(var(--j,1)*-70px))}33%{transform:translate(calc(var(--mx)*.33),0)}38%{transform:translate(calc(var(--mx)*.33),0) scale(1.06,.94)}50%{transform:translate(calc(var(--mx)*.5),calc(var(--j,1)*-90px)) rotate(180deg)}66%{transform:translate(calc(var(--mx)*.67),0) rotate(360deg)}71%{transform:translate(calc(var(--mx)*.67),0) rotate(360deg) scale(1.06,.94)}84%{transform:translate(calc(var(--mx)*.84),calc(var(--j,1)*-60px)) rotate(360deg)}100%{transform:translate(var(--mx),0) rotate(360deg)}}
 .dc-PhoneOnboardingBg .bye{opacity:0;pointer-events:none;transition:opacity .7s ease}
 .dc-PhoneOnboardingBg .saying .bye{opacity:1}

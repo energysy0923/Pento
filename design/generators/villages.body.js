@@ -86,7 +86,7 @@ const VEH = { car: () => homeVeh("ko"), plane: () => homeVeh("en"), boat: () => 
 function arrival(W, H, s, o) {
   // o: { kind, ch, c, x, y, k, from:[dx,dy], leave:[dx,dy], says:[a,b] }
   const bub = (cls, txt, col, w) => `<g class="${cls}"><g transform="translate(${o.bubX ?? -40} -${o.bubY || 250}) scale(${r(1 / o.k * s * 1000) / 1000})"><rect x="${-w / 2}" y="-28" width="${w}" height="52" rx="26" fill="#FFFFFF" ${S(4)}/><path d="M-12 22 L0 38 L12 22" fill="#FFFFFF" ${S(4)}/><rect x="-14" y="18" width="28" height="7" fill="#FFFFFF"/><text x="0" y="9" text-anchor="middle" font-size="28" fill="${col}" class="h">${txt}</text></g></g>`;
-  const inner = VEH[o.kind](o.ch, o.c) + bub('ab1', '도착!', '#E8573A', 130) + bub('ab2', '어디로 갈까?', INK, 200) + bub('ab3a', o.says[0], INK, o.says[0].length * 24 + 40) + bub('ab3b', o.says[1], INK, o.says[1].length * 24 + 40);
+  const inner = VEH[o.kind](o.ch, o.c) + bub('ab1', '도착했어!', '#E8573A', 190) + bub('ab2', '어디로 갈까?', INK, 200) + bub('ab3a', o.says[0], INK, o.says[0].length * 24 + 40) + bub('ab3b', o.says[1], INK, o.says[1].length * 24 + 40);
   return `<g class="veh" style="--fx: ${r(o.from[0])}px; --fy: ${r(o.from[1])}px; --lx: ${r(o.leave[0])}px; --ly: ${r(o.leave[1])}px"><g transform="translate(${r(o.x)} ${r(o.y)}) scale(${r(o.k * 1000) / 1000})">${inner}</g></g>`;
 }
 // pointer arrow + "어서 와!" bubble above a place's pill, and its tap area
