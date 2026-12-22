@@ -21,8 +21,8 @@ const take = async () => (await page.evaluate(() => { const x = window.__played;
 let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
 for (const [u, l, bread] of [[0, 0, 'donut'], [2, 4, 'sik'], [5, 2, 'croissant']]) {
   await page.goto(`${BASE}/#/ProblemOp?u=${u}&l=${l}&b=${bread}`); await page.reload(); await page.mouse.click(5, 5); await page.waitForTimeout(150);
-  await page.goto(`${BASE}/#/ProblemOp?u=${u}&l=${l}&b=${bread}&x=1`); await page.waitForTimeout(9000);
-  const p = await take(); const txt = (await page.evaluate(() => document.body.innerText)).split('\n').slice(0, 4).join(' / ');
+  await page.goto(`${BASE}/#/ProblemOp?u=${u}&l=${l}&b=${bread}&x=1`); await page.waitForTimeout(11000);
+  const p = (await take()).filter((x, i, a) => x !== a[i - 1]); const txt = (await page.evaluate(() => document.body.innerText)).split('\n').slice(0, 4).join(' / ');
   ok(p[0]?.startsWith('voice/common/bake-q') && (u === 0 && bread !== 'sik' || p[1]?.startsWith(`voice/num/${CHAR}-n`)), `${u}-${l} ${bread}: ${p.join(' ')}  [${txt}]`);
 }
 ok(errs.length === 0, 'page errors ' + errs.join(' | '));

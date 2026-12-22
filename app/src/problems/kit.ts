@@ -120,7 +120,8 @@ export function drawAnswer(dev: Dev, o: AnswerSpec, st: AnsState) {
   }
   // feedback banners
   const bcx = x + w / 2, bcy = y + h * (pad ? 0.36 : 0.32), bh = pad ? 86 : 50;
-  g += banner(bcx, bcy, pad ? 360 : 220, bh, pad ? 38 : 22, '딩동댕! 맞았어', '#3DBE6B', st.res === 'ok', true);
+  // 딩동댕은 아래쪽(친구 말풍선 자리)에: 위의 ? 칸에 들어간 답을 가리지 않게
+  g += banner(bcx, y + h * (pad ? 0.83 : 0.84), pad ? 360 : 220, bh, pad ? 38 : 22, '딩동댕! 맞았어', '#3DBE6B', st.res === 'ok', true);
   const noTxt = '아깝다! 다시 골라 볼까?';
   let nfs = pad ? 32 : 19;
   const maxBw = w - (pad ? 20 : 10), needW = textW(noTxt, nfs) + bh * 1.5;

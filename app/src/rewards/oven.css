@@ -14,8 +14,8 @@
 
 /* 굽는 중 */
 .ovn.ph-bake .ovglow { animation: ov_glow .9s ease-in-out .4s infinite alternate; }
-.ovn.ph-bake .ovdough { animation: ov_rise 1.8s ease-out .4s both; }
-.ovn.ph-bake .ovhand { animation: ov_tick 1.8s steps(12, end) .4s both; }
+.ovn.ph-bake .ovdough { animation: ov_rise 4.8s ease-out .4s both; }
+.ovn.ph-bake .ovhand { animation: ov_tick 4.8s steps(12, end) .4s both; }
 .ovn.ph-bake .ovbody { animation: ov_bake .5s ease-in-out .4s infinite; }
 .ovn.ph-bake .ovsteam { opacity: 1; transition: opacity .3s .4s; }
 .ovn .ovpf { animation: ov_steam 1.35s ease-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }

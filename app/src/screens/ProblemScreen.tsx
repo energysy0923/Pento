@@ -32,7 +32,7 @@ export type ProblemKit<P> = {
 // opening: the screen fades in (ENTER_MS). next problem: the old one dissolves away on top of the new one
 // while the new choices rise in one after another (SWAP_MS, taps wait until it is over)
 const ENTER_MS = 500, SWAP_MS = 450;
-const AUTO_NEXT_MS = 2200, RETRY_SHOW_MS = 1700, RETRY_FADE_MS = 500;
+const AUTO_NEXT_MS = 3200, RETRY_SHOW_MS = 1700, RETRY_FADE_MS = 500;
 
 export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { kit: ProblemKit<P> }) {
   const dev: Dev = phone ? 'phone' : 'pad';
@@ -65,13 +65,14 @@ export function ProblemScreen<P>({ go = () => {}, phone, kit }: ScreenProps & { 
   useEffect(() => {
     const qv = kit.voice?.(p) ?? null;
     if (qv) {
-      const t = setTimeout(() => { const h = numPath(spec.helper); void playVoiceSeq(h ? [qv, h] : [qv], 400); }, 450);
+      // 화면이 다 밝아지고 조금 쉰 뒤 문제를 읽고(첫 문제 1.4초, 다음 문제 1초), 다 읽고 2초 뒤 친구 힌트
+      const t = setTimeout(() => { const h = numPath(spec.helper); void playVoiceSeq(h ? [qv, h] : [qv], 2000); }, idx === 0 ? 1400 : 1000);
       return () => clearTimeout(t);
     }
     const t = setTimeout(() => say(kit.say(p)), 450);
     const t2 = spec.helper == null ? 0 : setTimeout(() => numSay(spec.helper), ENTER_MS + 300);
     return () => { clearTimeout(t); clearTimeout(t2); };
-  }, [kit, p, spec]);
+  }, [kit, p, spec]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => speechSynthesis?.cancel(), []);
 
   const frame = useMemo(() => kit.frame(dev, p, idx, set.length, results), [kit, dev, p, idx, set.length, results]);

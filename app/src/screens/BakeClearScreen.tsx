@@ -60,21 +60,21 @@ export default function BakeClearScreen({ go = () => {}, phone: isPhone }: Scree
     if (phRef.current !== 'bake') return;
     timers.current.forEach(clearTimeout); timers.current = [];
     setPh('ding'); say('땡!');
-    later(reduce ? 300 : 700, () => { setPh('tap'); say('오븐을 눌러 봐!'); });
+    later(reduce ? 300 : 1800, () => { setPh('tap'); say('오븐을 눌러 봐!'); }); // 땡! 하고 잠깐 쉬었다가
   };
   const open = () => {
     if (phRef.current !== 'ding' && phRef.current !== 'tap') return;
     timers.current.forEach(clearTimeout); timers.current = [];
     setPh('open');
-    // 녹음 목소리: (짠!) → 친구 '레벨 통과!' → 해설 '○○ 친구가 나왔어!' → 친구 '와! 새 빵 친구다!' 등 → 다음 빵 안내
+    // 녹음 목소리: (짠!) → 해설 '○○ 친구가 나왔어!' → 친구 '와! 새 빵 친구다!' 등 → 다음 빵 안내
     later(reduce ? 300 : 450, () => { if (!numSeq(voiceLines)) say(`${info.title} ${BREADS[info.newKey].name} 친구가 나왔어!`); });
     later(reduce ? 450 : 1000, () => setBtnOn(true));
   };
-  const voiceLines = useMemo(() => [info.shiny ? null : '짠!', '레벨 통과!', `${BREADS[info.newKey].name} 친구가 나왔어!`, info.say,
+  const voiceLines = useMemo(() => [info.shiny ? null : '짠!', `${BREADS[info.newKey].name} 친구가 나왔어!`, info.say,
     info.nextKey ? '다음엔 누가 나올까?' : '빵 친구를 다 모았어요!', info.nextKey ? null : info.nextText], [info]);
-  useEffect(() => { numPreload(['어떤 친구가 나올까?', '오븐을 눌러 봐!', ...voiceLines]); }, [voiceLines]);
+  useEffect(() => { numPreload(['레벨 통과!', '어떤 친구가 나올까?', '땡!', '오븐을 눌러 봐!', ...voiceLines]); }, [voiceLines]);
   useEffect(() => {
-    if (!frozen) { later(400, () => say('어떤 친구가 나올까?')); later(reduce ? 1200 : 2200, ding); }
+    if (!frozen) { later(400, () => { if (!numSeq(['레벨 통과!', '어떤 친구가 나올까?'], 500)) say('어떤 친구가 나올까?'); }); later(reduce ? 1200 : 5200, ding); } // 화면이 뜨면 친구 '레벨 통과!' → '어떤 친구가 나올까?', 조금 더 굽다가 땡! (oven.css 반죽·시계 4.8s와 같이)
     return () => { timers.current.forEach(clearTimeout); timers.current = []; speechSynthesis?.cancel(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

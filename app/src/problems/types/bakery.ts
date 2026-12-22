@@ -9,7 +9,7 @@ const WIN = { lo: '(max(a, r) > 10) * min(max(0, min(a, r) - 3), 10)' };
 export const BAKERY: LevelDef[] = [
   // ================================================================ 1. 수 세기 (씨앗)
   { id: 'seed.count.L1', stage: 'seed', unit: 0, level: 0, title: '10까지 세기', range: [1, 10], noRepeat: ['n'],
-    skill: 'count-plate', answer: 'n', prompt: '식빵은 모두 몇 개일까요?', lead: '식빵 =', hint: '식빵을 하나씩 세어 봐!',
+    skill: 'count-plate', answer: 'n', prompt: '식빵은 모두 몇 개일까요?', lead: '식빵 =', hint: '빵을 하나씩 세어 봐!',
     variants: [
       { vars: { n: [1, 5] }, pic: { t: 'plates', groups: ['=n'] }, weight: 1 },
       { vars: { n: [6, 10] }, let: { a: '(n + n % 2) / 2' }, pic: { t: 'plates', groups: ['=a', '=n - a'] }, weight: 1 },
