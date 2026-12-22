@@ -195,27 +195,27 @@ export default function PhoneEnglishVillageScreen(props: ScreenProps) {
           </g>
           <g className="pb">
             <g transform="translate(303.2 147.9) scale(0.4756)">
-              <rect x="-68.5" y="-19" width="141" height="46" rx="23" fill="#2E2A3A" />
-              <rect x="-70.5" y="-23" width="141" height="46" rx="23" fill="#FF8FA3" />
-              <circle cx="-45.5" cy="0" r="16" fill="#FFFFFF" />
-              <text x="-45.5" y="7" textAnchor="middle" fontSize="19" className="h" fill="#2B3560">
+              <rect x="-105.5" y="-19" width="215" height="46" rx="23" fill="#2E2A3A" />
+              <rect x="-107.5" y="-23" width="215" height="46" rx="23" fill="#FF8FA3" />
+              <circle cx="-82.5" cy="0" r="16" fill="#FFFFFF" />
+              <text x="-82.5" y="7" textAnchor="middle" fontSize="19" className="h" fill="#2B3560">
                 {"A"}
               </text>
-              <text x="-20.5" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="2.6" paintOrder="stroke">
-                {"알파벳"}
+              <text x="-57.5" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="2.6" paintOrder="stroke">
+                {"알파벳 열기구"}
               </text>
             </g>
           </g>
           <g className="pb pb2">
-            <g transform="translate(543.3 159) scale(0.4756)">
-              <rect x="-56" y="-19" width="116" height="46" rx="23" fill="#2E2A3A" />
-              <rect x="-58" y="-23" width="116" height="46" rx="23" fill="#9C7FE0" />
-              <circle cx="-33" cy="0" r="16" fill="#FFFFFF" />
-              <text x="-33" y="7" textAnchor="middle" fontSize="19" className="h" fill="#2B3560">
+            <g transform="translate(533 159) scale(0.4756)">
+              <rect x="-109" y="-19" width="222" height="46" rx="23" fill="#2E2A3A" />
+              <rect x="-111" y="-23" width="222" height="46" rx="23" fill="#9C7FE0" />
+              <circle cx="-86" cy="0" r="16" fill="#FFFFFF" />
+              <text x="-86" y="7" textAnchor="middle" fontSize="19" className="h" fill="#2B3560">
                 {"✿"}
               </text>
-              <text x="-8" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="2.6" paintOrder="stroke">
-                {"단어"}
+              <text x="-61" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="2.6" paintOrder="stroke">
+                {"단어 풍선 가게"}
               </text>
             </g>
           </g>

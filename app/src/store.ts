@@ -40,10 +40,12 @@ export async function selectProfile(id: string) {
 export type LevelRec = { clears: number; best: number; shiny: boolean; at: number };
 /** bread: the bread friend picked on the shelf for 셈 빵집 problems (none = 식빵)
  *  met: 글씨 공방 숫자 친구 — digit → level where it was first written; pen: 고른 펜 (0 크레용, 1 반짝이, 2 무지개) */
-export type Progress = { levels: Record<string, LevelRec>; days: string[]; bread?: string | null; met?: Record<number, number>; pen?: number; hanja?: HanjaProg };
+export type Progress = { levels: Record<string, LevelRec>; days: string[]; bread?: string | null; met?: Record<number, number>; pen?: number; hanja?: HanjaProg; hangul?: HangulProg };
 /** 한자 마을: learned = 익힌 한자 (처음 익힌 날, 마지막으로 익힌 때, 익힌 횟수), reviewDay = 복습을 마친 날, shop = 만두 가게에서 빚은 횟수 */
 export type HanjaRec = { day: string; at: number; n: number };
 export type HanjaProg = { learned: Record<string, HanjaRec>; reviewDay?: string; shop?: number };
+/** 한글 마을: cons = 익힌 자음, seen = 준비 운동에서 본 낱말(처음 본 날), stamps = 모은 낱말 우표, syl = 가나다라 밭에서 거둔 글자, warmDay = 준비 운동을 마친 날 */
+export type HangulProg = { cons: Record<string, HanjaRec>; seen: Record<string, string>; stamps: Record<string, string>; syl: Record<string, string>; warmDay?: string };
 export type Kind = 'op' | 'think' | 'write';
 const PKEY = (id: string) => 'ssukssuk/progress/' + id;
 const prog = new Map<string, Progress>();
@@ -119,6 +121,47 @@ export async function learnHanja(ch: string): Promise<boolean> {
 }
 export async function setReviewDay(day = dayKey()) { await saveHanja({ ...hanjaProg(), reviewDay: day }); }
 export async function shopMade() { const h = hanjaProg(); await saveHanja({ ...h, shop: (h.shop || 0) + 1 }); }
+/** 한글 마을 */
+export const hangulProg = (): HangulProg => ({ cons: {}, seen: {}, stamps: {}, syl: {}, ...(progress().hangul || {}) });
+async function saveHangul(h: HangulProg) {
+  const p = currentProfile();
+  const cur = progress();
+  const today = dayKey();
+  const next: Progress = { ...cur, hangul: h, days: cur.days.includes(today) ? cur.days : [...cur.days, today].slice(-400) };
+  if (p) { prog.set(p.id, next); await set(PKEY(p.id), next); }
+}
+/** 자음 하나를 다 익힘 (열매 쏙): 처음이면 true */
+export async function learnCons(ch: string): Promise<boolean> {
+  const h = hangulProg(), old = h.cons[ch];
+  await saveHangul({ ...h, cons: { ...h.cons, [ch]: { day: old?.day || dayKey(), at: Date.now(), n: (old?.n || 0) + 1 } } });
+  return !old;
+}
+/** 준비 운동을 끝까지 봄: 본 낱말 기록 */
+export async function warmSeen(words: string[]) {
+  const h = hangulProg(), seen = { ...h.seen };
+  for (const w of words) seen[w] ??= dayKey();
+  await saveHangul({ ...h, seen, warmDay: dayKey() });
+}
+/** 낱말 우표 받기: 새로 받은 낱말 목록 */
+export async function addStamps(words: string[]): Promise<string[]> {
+  const h = hangulProg(), stamps = { ...h.stamps }, fresh: string[] = [];
+  for (const w of words) if (!stamps[w]) { stamps[w] = dayKey(); fresh.push(w); }
+  await saveHangul({ ...h, stamps });
+  return fresh;
+}
+/** 가나다라 밭에서 거둔 글자 */
+export async function addSyl(list: string[]) {
+  const h = hangulProg(), syl = { ...h.syl };
+  for (const c of list) syl[c] ??= dayKey();
+  await saveHangul({ ...h, syl });
+}
+
+/** 가장 최근에 익힌 자음 */
+export function lastCons(): string | null {
+  let best: [number, string] | null = null;
+  for (const [ch, r] of Object.entries(hangulProg().cons)) if (!best || r.at > best[0]) best = [r.at, ch];
+  return best ? best[1] : null;
+}
 /** 가장 최근에 익힌 한자 */
 export function lastHanja(): string | null {
   let best: [number, string] | null = null;

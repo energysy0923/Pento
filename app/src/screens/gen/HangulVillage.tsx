@@ -217,14 +217,14 @@ export default function HangulVillageScreen(props: ScreenProps) {
           </g>
           <g className="pb">
             <g transform="translate(374.3 380.5) scale(1)">
-              <rect x="-56" y="-19" width="116" height="46" rx="23" fill="#2E2A3A" />
-              <rect x="-58" y="-23" width="116" height="46" rx="23" fill="#5CC08A" />
-              <circle cx="-33" cy="0" r="16" fill="#FFFFFF" />
-              <text x="-33" y="7" textAnchor="middle" fontSize="19" className="h" fill="#2B3560">
+              <rect x="-82" y="-19" width="168" height="46" rx="23" fill="#2E2A3A" />
+              <rect x="-84" y="-23" width="168" height="46" rx="23" fill="#5CC08A" />
+              <circle cx="-59" cy="0" r="16" fill="#FFFFFF" />
+              <text x="-59" y="7" textAnchor="middle" fontSize="19" className="h" fill="#2B3560">
                 {"가"}
               </text>
-              <text x="-8" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="2.6" paintOrder="stroke">
-                {"글자"}
+              <text x="-34" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="2.6" paintOrder="stroke">
+                {"글자 텃밭"}
               </text>
             </g>
           </g>
@@ -269,14 +269,14 @@ export default function HangulVillageScreen(props: ScreenProps) {
           </g>
           <g className="pb pb2">
             <g transform="translate(785.8 346.1) scale(1)">
-              <rect x="-56" y="-19" width="116" height="46" rx="23" fill="#2E2A3A" />
-              <rect x="-58" y="-23" width="116" height="46" rx="23" fill="#FF8A6B" />
-              <circle cx="-33" cy="0" r="16" fill="#FFFFFF" />
-              <text x="-33" y="7" textAnchor="middle" fontSize="19" className="h" fill="#2B3560">
+              <rect x="-93.5" y="-19" width="191" height="46" rx="23" fill="#2E2A3A" />
+              <rect x="-95.5" y="-23" width="191" height="46" rx="23" fill="#FF8A6B" />
+              <circle cx="-70.5" cy="0" r="16" fill="#FFFFFF" />
+              <text x="-70.5" y="7" textAnchor="middle" fontSize="19" className="h" fill="#2B3560">
                 {"✉"}
               </text>
-              <text x="-8" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="2.6" paintOrder="stroke">
-                {"단어"}
+              <text x="-45.5" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="2.6" paintOrder="stroke">
+                {"낱말 우체국"}
               </text>
             </g>
           </g>

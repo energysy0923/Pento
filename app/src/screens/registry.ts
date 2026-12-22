@@ -42,6 +42,16 @@ const CUSTOM: Record<string, () => Promise<{ default: ComponentType<ScreenProps>
   HanjaShop: () => import('./HanjaShopScreen'),
   HanjaWord: () => import('./HanjaWordScreen'),
   HanjaMerge: () => import('./HanjaMergeScreen'),
+  // 한글 마을 (2026-12-22): 한 파일에 여러 화면 → 이름으로 골라 씀
+  HangulPost: () => import('./HangulPostScreen').then((m) => ({ default: m.HangulPost })),
+  HangulWarmup: () => import('./HangulPostScreen').then((m) => ({ default: m.HangulWarmup })),
+  HangulWarmupCheck: () => import('./HangulPostScreen').then((m) => ({ default: m.HangulWarmupCheck })),
+  HangulWordFill: () => import('./HangulPostScreen').then((m) => ({ default: m.HangulWordFill })),
+  HangulStampBook: () => import('./HangulPostScreen').then((m) => ({ default: m.HangulStampBook })),
+  HangulGarden: () => import('./HangulGardenScreen').then((m) => ({ default: m.HangulGarden })),
+  HangulLesson: () => import('./HangulGardenScreen').then((m) => ({ default: m.HangulLesson })),
+  HangulCombine: () => import('./HangulGardenScreen').then((m) => ({ default: m.HangulCombine })),
+  HangulBasket: () => import('./HangulGardenScreen').then((m) => ({ default: m.HangulBasket })),
   HanjaWordsIcons: () => import('./HanjaWordsIconsScreen'), // 시안용: ③ 낱말 친구 그림 모음 (?u=단원)
 };
 
@@ -64,7 +74,8 @@ export function preloadScreen(name: string, phone: boolean): Promise<unknown> {
 // the number village's screens: loaded early, while the old code (if any) can still be found and before
 // the child taps, so the trip into the bakery, the tower or the writing workshop never waits on the network
 const VILLAGE = ['Home', 'Subject', 'SubjectThink', 'ProblemOp', 'ProblemThink', 'BakeClear', 'BreadShelf', 'PuzzleClear', 'WritingSubject', 'WritingProblem', 'WritingClear', 'WritingBook',
-  'HanjaVillage', 'HanjaPond', 'HanjaLesson', 'HanjaStamp', 'HanjaStampBook', 'HanjaReview', 'HanjaShop', 'HanjaWord', 'HanjaMerge'];
+  'HanjaVillage', 'HanjaPond', 'HanjaLesson', 'HanjaStamp', 'HanjaStampBook', 'HanjaReview', 'HanjaShop', 'HanjaWord', 'HanjaMerge',
+  'HangulVillage', 'HangulPost', 'HangulWarmup', 'HangulWarmupCheck', 'HangulWordFill', 'HangulStampBook', 'HangulGarden', 'HangulLesson', 'HangulCombine', 'HangulBasket'];
 export function preloadVillage(phone: boolean) {
   for (const n of VILLAGE) preloadScreen(n, phone).catch(() => {});
 }

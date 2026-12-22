@@ -1,0 +1,17 @@
+/* 한글 마을 화면 공통 (루트 .hgr — 한자 마을 .hjr 움직임을 같이 씀) */
+/* 준비 운동: 자동 넘김 시간 막대, 카드 휙 */
+.hgr .htimer { animation: hg-timer linear both }
+@keyframes hg-timer { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.hgr .hwin { animation: hg-win .35s cubic-bezier(.3,1.4,.5,1) both }
+@keyframes hg-win { from { opacity: 0; transform: translateX(120px) rotate(6deg) } to { opacity: 1; transform: none } }
+/* 가나다라: 새싹이 자라 열매, 물방울 */
+.hgr .hgrow { transform-box: fill-box; transform-origin: 50% 100%; animation: hg-grow .9s cubic-bezier(.3,1.4,.5,1) both }
+@keyframes hg-grow { from { transform: scale(.4); opacity: 0 } to { transform: none; opacity: 1 } }
+.hgr .hdrop { animation: hg-drop 1.2s ease-in infinite }
+@keyframes hg-drop { 0% { opacity: 0; transform: translateY(-6px) } 30% { opacity: 1 } 100% { opacity: 0; transform: translateY(40px) } }
+.hgr .hglowc { animation: hg-glowc 1.6s ease-in-out infinite }
+@keyframes hg-glowc { 50% { transform: translateY(-6px) } }
+@media (prefers-reduced-motion: reduce) {
+  .hgr .htimer, .hgr .hwin, .hgr .hgrow, .hgr .hdrop, .hgr .hglowc { animation: none !important }
+  .hgr .hdrop { opacity: .8 }
+}

@@ -287,14 +287,14 @@ export default function PhoneHanjaVillageScreen(props: ScreenProps) {
           </g>
           <g className="pb">
             <g transform="translate(244.7 171.2) scale(0.4756)">
-              <rect x="-56" y="-19" width="116" height="46" rx="23" fill="#2E2A3A" />
-              <rect x="-58" y="-23" width="116" height="46" rx="23" fill="#3FA796" />
-              <circle cx="-33" cy="0" r="16" fill="#FFFFFF" />
-              <text x="-33" y="7" textAnchor="middle" fontSize="19" className="h" fill="#2B3560">
+              <rect x="-82" y="-19" width="168" height="46" rx="23" fill="#2E2A3A" />
+              <rect x="-84" y="-23" width="168" height="46" rx="23" fill="#3FA796" />
+              <circle cx="-59" cy="0" r="16" fill="#FFFFFF" />
+              <text x="-59" y="7" textAnchor="middle" fontSize="19" className="h" fill="#2B3560">
                 {"日"}
               </text>
-              <text x="-8" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="2.6" paintOrder="stroke">
-                {"한자"}
+              <text x="-34" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="2.6" paintOrder="stroke">
+                {"한자 연못"}
               </text>
             </g>
           </g>
@@ -370,14 +370,14 @@ export default function PhoneHanjaVillageScreen(props: ScreenProps) {
             </g>
           </g>
           <g className="pb pb2">
-            <g transform="translate(571.8 171.2) scale(0.4756)">
-              <rect x="-56" y="-19" width="116" height="46" rx="23" fill="#2E2A3A" />
-              <rect x="-58" y="-23" width="116" height="46" rx="23" fill="#B5473A" />
-              <circle cx="-33" cy="0" r="16" fill="#FFFFFF" />
-              <text x="-33" y="7" textAnchor="middle" fontSize="19" className="h" fill="#2B3560">
+            <g transform="translate(556 171.2) scale(0.4756)">
+              <rect x="-53" y="-19" width="110" height="46" rx="23" fill="#2E2A3A" />
+              <rect x="-55" y="-23" width="110" height="46" rx="23" fill="#B5473A" />
+              <circle cx="-30" cy="0" r="16" fill="#FFFFFF" />
+              <text x="-30" y="7" textAnchor="middle" fontSize="19" className="h" fill="#2B3560">
                 {"口"}
               </text>
-              <text x="-8" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="2.6" paintOrder="stroke">
+              <text x="-5" y="8" fontSize="24" className="h" fill="#FFFFFF" stroke="rgba(120, 60, 20, .22)" strokeWidth="2.6" paintOrder="stroke">
                 {"단어"}
               </text>
             </g>

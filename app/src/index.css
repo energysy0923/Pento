@@ -79,3 +79,12 @@ input.need { animation: need .5s; }
 @keyframes pin-fade { from { opacity: 0; } to { opacity: 1; } }
 /* the outgoing copy keeps its last look: its pop-in animations must not play again */
 .pswap * { animation-delay: -30s !important; animation-play-state: paused !important; transition: none !important; }
+
+/* 마을로 돌아왔을 때(빵집·연못 등에서 뒤로): 배·기차는 이미 서 있고, '도착했어!'는 건너뛰고 바로 '어디로 갈까?' (App.tsx vback) */
+.vback .arrive .varr, .vback .arr .veh { animation: none !important; transform: none !important; }
+.vback .arrive .varrbub, .vback .arr .ab1 { animation: none !important; opacity: 0 !important; }
+.vback .arrive .varrq, .vback .arr .ab2 { animation-delay: .6s !important; }
+.vback .arrive .vbob, .vback .arrive .vptr, .vback .arr .ptr, .vback .arr .pb { animation-delay: .9s !important; }
+.vback .arrive .vp2 .vbob, .vback .arr .pb2 { animation-delay: 2.1s !important; }
+.vback .arrive .vp-wr .vbob { animation-delay: 1.5s !important; }
+.vback .arrive .vhand { animation-delay: 5s !important; }

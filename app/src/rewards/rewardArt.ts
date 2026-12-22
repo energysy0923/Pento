@@ -118,7 +118,6 @@ function drawBakeClear0(dev: Dev, o: ClearInfo) {
 // ------------------------------------------------------------------ shelf
 export const UNIT_LABEL = ['① 수 세기', '② 순서', '③ 더하기 빼기', '④ 모으기 가르기', '⑤ 10 만들기', '⑥ 10 넘는 셈'];
 export type ShelfInfo = {
-  page: 0 | 1;                       // units 0-2 or 3-5
   owned: (u: number, l: number) => boolean;
   shiny: (u: number, l: number) => boolean;
   newKey: string | null;
@@ -128,53 +127,67 @@ export type ShelfInfo = {
 };
 export function shelfGeo(dev: Dev) {
   const pad = dev === 'pad';
-  return pad ? { W: 1180, H: 820, aw: 60, back: [28, 74, 60], sign: [104, 72, 290, 64, 30], tabs: [420, 84, 440, 52], chip: [896, 80, 250, 56], cab: [36, 156, 836, 632], card: [896, 156, 250, 458], pento: [904, 628, 74], bub: [994, 640, 152, 48, 19], go: [896, 712, 250, 76, 28] }
-    : { W: 844, H: 390, aw: 34, back: [14, 40, 40], sign: [62, 36, 196, 44, 20], tabs: [272, 44, 318, 34], chip: [604, 42, 226, 40], cab: [14, 92, 552, 290], card: [578, 92, 252, 214], pento: null, bub: null, go: [578, 318, 252, 56, 20] };
+  return pad ? { W: 1180, H: 820, aw: 60, back: [28, 74, 60], sign: [104, 72, 290, 64, 30], chip: [896, 80, 250, 56], cab: [36, 156, 836, 632], card: [896, 156, 250, 458], pento: [904, 628, 74], bub: [994, 640, 152, 48, 19], go: [896, 712, 250, 76, 28] }
+    : { W: 844, H: 390, aw: 34, back: [14, 40, 40], sign: [62, 36, 196, 44, 20], chip: [604, 42, 226, 40], cab: [14, 92, 552, 290], card: [578, 92, 252, 214], pento: null, bub: null, go: [578, 318, 252, 56, 20] };
 }
-/** slot rectangles for tapping (in screen px) */
-export function shelfSlots(dev: Dev, page: number) {
-  const pad = dev === 'pad', L = shelfGeo(dev), [cx0, cy0, cw, ch] = L.cab, fr = pad ? 18 : 10, ix = cx0 + fr, iy = cy0 + fr + (pad ? 10 : 4), iw = cw - fr * 2, ih = ch - fr * 2 - (pad ? 10 : 4), rh = ih / 3, sw = iw / 5;
+/** one cabinet with all 30 friends.
+ *  pad: 6 shelves, the unit tag in a column on the left.
+ *  phone: two columns of 3 shelves (①②③ | ④⑤⑥), the unit tag above each shelf. */
+export function shelfSlots(dev: Dev) {
+  const pad = dev === 'pad', L = shelfGeo(dev), [cx0, cy0, cw, ch] = L.cab, fr = pad ? 18 : 10, ix = cx0 + fr, iy = cy0 + fr + (pad ? 10 : 4), iw = cw - fr * 2, ih = ch - fr * 2 - (pad ? 10 : 4);
+  const cols = pad ? 1 : 2, per = 6 / cols, post = pad ? 0 : 10, colW = (iw - post * (cols - 1)) / cols, rh = ih / per, tagW = pad ? 128 : 0, sw = (colW - tagW) / 5;
+  const rows: { u: number; x: number; y: number; w: number; h: number; sx0: number }[] = [];
   const out: { u: number; l: number; x: number; y: number; w: number; h: number }[] = [];
-  for (let ri = 0; ri < 3; ri++) for (let l = 0; l < 5; l++) out.push({ u: page * 3 + ri, l, x: ix + sw * l, y: iy + ri * rh + (pad ? 40 : 22), w: sw, h: rh - (pad ? 40 : 22) });
-  return { out, ix, iy, iw, ih, rh, sw };
+  for (let u = 0; u < 6; u++) {
+    const c = Math.floor(u / per), ri = u % per, x = ix + c * (colW + post), y = iy + ri * rh, sx0 = x + tagW;
+    rows.push({ u, x, y, w: colW, h: rh, sx0 });
+    const top = pad ? 4 : 22;
+    for (let l = 0; l < 5; l++) out.push({ u, l, x: sx0 + sw * l, y: y + top, w: sw, h: rh - top });
+  }
+  return { out, rows, ix, iy, iw, ih, rh, sw, colW, post, tagW };
 }
 export function drawShelf(dev: Dev, o: ShelfInfo) { return glossify(drawShelf0(dev, o)); }
 function drawShelf0(dev: Dev, o: ShelfInfo) {
   const pad = dev === 'pad', L = shelfGeo(dev), W = L.W, H = L.H;
   let g = GOLD + awningBg(W, H, L.aw, pad);
   g += sign(L.sign[0], L.sign[1], L.sign[2], L.sign[3], L.sign[4], '빵 친구 진열장');
-  // page tabs
-  { const [tx, ty, tw, th] = L.tabs, half = tw / 2 - 4;
-    ['수 세기·순서·더하기', '모으기 가르기·10'].forEach((t, i) => { const on = o.page === i, x = tx + i * (half + 8), fs = Math.min(th * 0.42, (th * 0.42 * (half - 16)) / textW(t, th * 0.42));
-      g += `<rect x="${x}" y="${ty + (on ? 0 : 3)}" width="${half}" height="${th}" rx="${th * 0.4}" fill="${on ? '#FF8FA3' : '#FFFFFF'}" ${S(pad ? 3 : 2.2)}/><text x="${x + half / 2}" y="${r(ty + (on ? 0 : 3) + th / 2 + fs * 0.36)}" text-anchor="middle" font-size="${r(fs)}" class="h" fill="${on ? '#FFFFFF' : INK}"${on ? ` stroke="${INK}" stroke-width="${r(fs * 0.08)}" paint-order="stroke"` : ''}>${t}</text>`; }); }
   { const [x, y, w, h] = L.chip; g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="#FFFFFF" ${S(pad ? 3 : 2.4)}/><g transform="translate(${x + h * 0.55} ${y + h * 0.86}) scale(${h / 150})">${TO.slice(0, 0, 1)}</g><text x="${x + h * 1.2}" y="${y + h * 0.66}" font-size="${h * 0.42}" class="h" fill="${DARK}"><tspan fill="#E8573A">${o.count}</tspan> / 30 모았어요</text>`; }
-  const [cx0, cy0, cw, ch] = L.cab, fr = pad ? 18 : 10;
-  const { ix, iy, iw, ih, rh, sw } = shelfSlots(dev, o.page);
+  const [cx0, cy0, cw, ch] = L.cab;
+  const { rows, ix, iy, iw, ih, rh, sw, colW, post } = shelfSlots(dev);
   g += `<rect x="${cx0 + 3}" y="${cy0 + 6}" width="${cw}" height="${ch}" rx="${pad ? 24 : 14}" fill="${INK}" opacity=".18"/><rect x="${cx0}" y="${cy0}" width="${cw}" height="${ch}" rx="${pad ? 24 : 14}" fill="#C98B5A" ${S(pad ? 4 : 3)}/><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="${pad ? 12 : 8}" fill="#FFF7E8" ${S(pad ? 3 : 2.2)}/>`;
-  void fr;
-  const ks = pad ? 0.92 : 0.44, plank = pad ? 34 : 18;
-  for (let ri = 0; ri < 3; ri++) {
-    const u = o.page * 3 + ri, ry = iy + ri * rh, by = ry + rh - plank;
-    g += `<rect x="${ix}" y="${by}" width="${iw}" height="${plank}" fill="#E2AA74" ${S(pad ? 3 : 2.2)}/>`;
-    const lh = pad ? 30 : 18, lw = Math.max(pad ? 118 : 70, r(textW(UNIT_LABEL[u], lh * 0.62) + lh));
-    g += `<rect x="${ix + (pad ? 10 : 6)}" y="${ry + (pad ? 10 : 5)}" width="${lw}" height="${lh}" rx="${lh / 2}" fill="#FF8FA3" ${S(pad ? 2.5 : 2)}/><text x="${ix + (pad ? 10 : 6) + lw / 2}" y="${ry + (pad ? 10 : 5) + lh * 0.72}" text-anchor="middle" font-size="${lh * 0.62}" class="h" fill="#FFFFFF" stroke="${INK}" stroke-width="${lh * 0.06}" paint-order="stroke">${UNIT_LABEL[u]}</text>`;
+  const ks = pad ? 0.7 : 0.42, plank = pad ? 24 : 18, avail = rh - plank, nfs = pad ? 16 : 10;
+  for (const row of rows) {
+    const { u, x, y: ry, w: rw, sx0 } = row, by = ry + rh - plank;
+    g += `<rect x="${x}" y="${by}" width="${rw}" height="${plank}" fill="#E2AA74" ${S(pad ? 3 : 2.2)}/>`;
+    const lab = UNIT_LABEL[u];
+    if (pad) {
+      // unit tag standing on the shelf, left column: big number over the name
+      const tw = 110, th = 60, tx = x + 9, ty = ry + (avail - th) / 2 + 2, name = lab.slice(2), fs = Math.min(17, (17 * (tw - 14)) / textW(name, 17));
+      g += `<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="16" fill="#FF8FA3" ${S(2.5)}/><text x="${tx + tw / 2}" y="${ty + 25}" text-anchor="middle" font-size="22" class="h" fill="#FFFFFF" stroke="${INK}" stroke-width="1.6" paint-order="stroke">${lab[0]}</text><text x="${tx + tw / 2}" y="${ty + 49}" text-anchor="middle" font-size="${r(fs)}" class="h" fill="#FFFFFF" stroke="${INK}" stroke-width="${r(fs * 0.09)}" paint-order="stroke">${name}</text>`;
+    } else {
+      const lh = 16, lw = Math.max(64, r(textW(lab, lh * 0.62) + lh));
+      g += `<rect x="${x + 6}" y="${ry + 4}" width="${lw}" height="${lh}" rx="${lh / 2}" fill="#FF8FA3" ${S(1.8)}/><text x="${x + 6 + lw / 2}" y="${ry + 4 + lh * 0.72}" text-anchor="middle" font-size="${lh * 0.62}" class="h" fill="#FFFFFF" stroke="${INK}" stroke-width="${lh * 0.06}" paint-order="stroke">${lab}</text>`;
+    }
     const firstMissing = [0, 1, 2, 3, 4].find((l) => !o.owned(u, l));
     for (let l = 0; l < 5; l++) {
-      const key = BREAD_GRID[u][l], sx = ix + sw * l + sw / 2, own = o.owned(u, l);
+      const key = BREAD_GRID[u][l], sx = sx0 + sw * l + sw / 2, own = o.owned(u, l);
+      const label = own ? BREADS[key].name + (o.shiny(u, l) ? ' ★' : '') : '???', lfs = r(Math.min(nfs, (nfs * (sw - (pad ? 10 : 4))) / textW(label, nfs)));
       if (own) {
         if (o.shiny(u, l)) g += shinyHalo(sx, by - 46 * ks, 64 * ks, pad);
-        if (o.sel === key) g += `<ellipse cx="${sx}" cy="${by - 2}" rx="${sw * 0.42}" ry="${pad ? 12 : 7}" fill="#FFE14D"/>`;
+        if (o.sel === key) g += `<ellipse cx="${sx}" cy="${by - 2}" rx="${sw * 0.42}" ry="${pad ? 9 : 6}" fill="#FFE14D"/>`;
         g += key === o.newKey ? `<g class="newh">${breadAt(sx, by - 1, ks, key)}</g>` : breadAt(sx, by - 1, ks, key);
-        if (key === o.newKey) { let d = ''; for (let j = 0; j < 16; j++) { const a = j * Math.PI / 8, rr = j % 2 ? (pad ? 17 : 10) : (pad ? 25 : 14); d += (j ? 'L' : 'M') + r(sx + sw * 0.3 + rr * Math.cos(a)) + ' ' + r(ry + (pad ? 34 : 18) + rr * Math.sin(a)) + ' '; } g += `<g class="badge"><path d="${d}Z" fill="#FFE14D" ${S(pad ? 2.5 : 1.8)}/><text x="${sx + sw * 0.3}" y="${ry + (pad ? 39 : 21)}" text-anchor="middle" font-size="${pad ? 14 : 8}" class="h" fill="#E8573A">NEW</text></g>`; }
-        g += `<text x="${sx}" y="${by + plank * 0.72}" text-anchor="middle" font-size="${pad ? 19 : 10}" class="h" fill="${DARK}">${BREADS[key].name}${o.shiny(u, l) ? ' ★' : ''}</text>`;
+        if (key === o.newKey) { const bx = sx + sw * 0.3, bc = ry + (pad ? 16 : 30), ro = pad ? 19 : 13, ri2 = pad ? 13 : 9; let d = ''; for (let j = 0; j < 16; j++) { const a = j * Math.PI / 8, rr = j % 2 ? ri2 : ro; d += (j ? 'L' : 'M') + r(bx + rr * Math.cos(a)) + ' ' + r(bc + rr * Math.sin(a)) + ' '; } g += `<g class="badge"><path d="${d}Z" fill="#FFE14D" ${S(pad ? 2.2 : 1.6)}/><text x="${bx}" y="${bc + (pad ? 4 : 3)}" text-anchor="middle" font-size="${pad ? 11 : 8}" class="h" fill="#E8573A">NEW</text></g>`; }
+        g += `<text x="${sx}" y="${by + plank * 0.74}" text-anchor="middle" font-size="${lfs}" class="h" fill="${DARK}">${label}</text>`;
       } else {
-        const next = l === firstMissing;
+        const next = l === firstMissing, bw = Math.min(sw * 0.62, pad ? 80 : 36);
         if (next) g += breadShadow(sx, by - 1, ks, key);
-        else g += `<rect x="${sx - sw * 0.3}" y="${by - rh * 0.56}" width="${sw * 0.6}" height="${rh * 0.5}" rx="${pad ? 14 : 8}" fill="none" stroke="#D9C2A2" stroke-width="${pad ? 3 : 2}" stroke-dasharray="${pad ? '8 6' : '5 4'}"/>`;
-        g += `<text x="${sx}" y="${by - rh * (next ? 0.24 : 0.22)}" text-anchor="middle" font-size="${pad ? 40 : 20}" class="h" fill="#C9A27A">?</text><text x="${sx}" y="${by + plank * 0.72}" text-anchor="middle" font-size="${pad ? 19 : 10}" class="h" fill="#B9A58C">???</text>`;
+        else g += `<rect x="${r(sx - bw / 2)}" y="${r(by - avail * 0.84)}" width="${r(bw)}" height="${r(avail * 0.76)}" rx="${pad ? 12 : 7}" fill="none" stroke="#D9C2A2" stroke-width="${pad ? 2.6 : 1.8}" stroke-dasharray="${pad ? '7 5' : '5 4'}"/>`;
+        g += `<text x="${sx}" y="${r(by - avail * 0.32)}" text-anchor="middle" font-size="${pad ? 30 : 20}" class="h" fill="#C9A27A">?</text><text x="${sx}" y="${by + plank * 0.74}" text-anchor="middle" font-size="${lfs}" class="h" fill="#B9A58C">???</text>`;
       }
     }
   }
+  // phone: a wooden post between the two columns
+  if (post) g += `<rect x="${ix + colW}" y="${iy}" width="${post}" height="${ih}" fill="#C98B5A" ${S(2.2)}/>`;
   g += `<path d="M${ix + iw * 0.08} ${iy} L${ix + iw * 0.02} ${iy + ih} M${ix + iw * 0.56} ${iy} L${ix + iw * 0.5} ${iy + ih}" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="${pad ? 10 : 6}"/>`;
   // detail card
   { const [x, y, w, h] = L.card, fk = pad ? 1.45 : 0.9, fy = y + (pad ? 216 : 110);

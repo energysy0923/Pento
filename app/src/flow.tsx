@@ -2,7 +2,7 @@
 // saving the profile at first run, "곧 만나요" for subjects that are not open yet, real progress.
 import type { ScreenProps } from './dc/runtime';
 import { useEffect } from 'react';
-import { addProfile, currentProfile, isCleared, lastHanja, lastPlayed, unitCleared, type CharKey } from './store';
+import { addProfile, currentProfile, isCleared, lastCons, lastHanja, lastPlayed, unitCleared, type CharKey } from './store';
 import { preloadScreen } from './screens/registry';
 import { hunEum } from './hanja/data';
 import { session } from './session';
@@ -13,16 +13,19 @@ import { loadSfx, playSfx, stopSfx, type Sfx, type VillageSfx } from './sfx';
 import { BREADS, problemBread, subjectBreadInner } from './rewards/breads';
 
 type V = Record<string, any>;
-type Ctx = { go: (s: string) => void; enter?: (s: string) => void; onProfile: () => void };
+type Ctx = { go: (s: string) => void; enter?: (s: string, slow?: boolean) => void; onProfile: () => void };
 export type RouteHooks = Pick<ScreenProps, 'patch' | 'extra' | 'init'>;
 
 const CHARS: CharKey[] = ['pento', 'eraser', 'scissors', 'glue', 'ruler'];
-const OPEN_SUBJECTS = ['숫자', '한자']; // 숫자 마을, 한자 마을 (2026-12-21) 열림
+const OPEN_SUBJECTS = ['숫자', '한자', '한글']; // 숫자 마을, 한자 마을 (2026-12-21), 한글 마을 (2026-12-22) 열림
 /** 마을이 따로 화면으로 있는 과목: 출발하면 홈 안이 아니라 그 화면으로 감 */
-const VILLAGE_SCREEN: Record<string, string> = { 한자: 'HanjaVillage' };
+const VILLAGE_SCREEN: Record<string, string> = { 한자: 'HanjaVillage', 한글: 'HangulVillage' };
+/** 마을 지도에서 고른 곳 → 들어갈 화면 (pick_a 왼쪽, pick_b 오른쪽) */
+const VILLAGE_PICKS: Record<string, [string, string]> = { HanjaVillage: ['HanjaPond', 'HanjaShop'], HangulVillage: ['HangulGarden', 'HangulPost'] };
 /** 홈 여행이 하얗게 사라질 때(leave) 그 마을 화면으로 넘어감 (arrive 전에) */
-function EnterOnce({ to, enter }: { to: string; enter: (s: string) => void }) {
-  useEffect(() => { preloadScreen(to, false).catch(() => {}); const t = setTimeout(() => enter(to), 900); return () => clearTimeout(t); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+function EnterOnce({ to, enter }: { to: string; enter: (s: string, slow?: boolean) => void }) {
+  // 숫자 마을처럼: 하얗게 사라지고 방 사진이 또렷해질 때까지(1.5s) 기다린 뒤 천천히 넘어감
+  useEffect(() => { preloadScreen(to, false).catch(() => {}); const t = setTimeout(() => enter(to, true), 1500); return () => clearTimeout(t); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
 }
 const SOON_NAME: Record<string, string> = { 한글: '한글 마을', 영어: '영어 마을', 한자: '한자 마을' };
@@ -66,7 +69,9 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
         // the memo only tells where the child got to; the one way in is the 출발 button
         const last = open && v.subName === '숫자' ? lastPlayed() : null;
         const lastHj = v.subName === '한자' ? lastHanja() : null;
-        const memo = lastHj ? { tagA: '지난번엔 ', tagHi: `${lastHj}(${hunEum(lastHj)})`, tagB: '까지 했어!', tagC: '오늘도 출발을 눌러 봐!' }
+        const lastHg = v.subName === '한글' ? lastCons() : null;
+        const memo = lastHg ? { tagA: '지난번엔 ', tagHi: `자음 ${lastHg}`, tagB: '까지 했어!', tagC: '오늘도 출발을 눌러 봐!' }
+          : lastHj ?{ tagA: '지난번엔 ', tagHi: `${lastHj}(${hunEum(lastHj)})`, tagB: '까지 했어!', tagC: '오늘도 출발을 눌러 봐!' }
           : !open ? { tagA: '', tagHi: '곧 만나요', tagB: '', tagC: '출발하면 마을 앞까지 가 볼 수 있어!' }
           : last ? { tagA: '지난번엔 ', tagHi: `${last.kind === 'write' ? '글씨 공방' : (last.kind === 'op' ? OP_SHORT : THINK_UNITS)[last.unit]} 레벨 ${last.level + 1}`, tagB: '까지 했어!', tagC: '오늘도 출발을 눌러 봐!' }
           : { tagA: '오늘도 ', tagHi: v.subName + ' 마을', tagB: ' 가 볼까?', tagC: '출발을 눌러 봐!' };
@@ -109,8 +114,8 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
       },
     };
   }
-  if (route === 'HanjaVillage') {
-    // 한자 마을 지도: 연못(왼쪽) → 한자 연못, 가게(오른쪽) → 만두 가게. 배에서 내려 길을 따라 걸어 들어가고 하얗게 바뀌는 연출(약 6.6s)이 끝날 때 넘어감
+  if (VILLAGE_PICKS[route]) {
+    // 한자 마을 지도: 연못(왼쪽) → 한자 연못, 가게(오른쪽) → 만두 가게. 한글 마을: 텃밭(왼쪽) → 글자 텃밭, 우체국(오른쪽) → 낱말 우체국. 배에서 내려 길을 따라 걸어 들어가고 하얗게 바뀌는 연출(약 6.6s)이 끝날 때 넘어감
     let leaving = false;
     // 하얗게 바뀌는 애니메이션(vfadego*)이 끝나면 바로 넘어감. 패드 약 5.3~5.9s, 휴대폰 약 6.6~7.3s. 혹시 끝 신호가 없으면 8s 뒤
     const trip = (f: () => void, to: string) => () => {
@@ -121,10 +126,10 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
       setTimeout(fin, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1200 : 8000);
     };
     return {
-      patch: (v: V) => ({ ...v, pick_a: trip(v.pick_a, 'HanjaPond'), pick_b: trip(v.pick_b, 'HanjaShop') }),
+      patch: (v: V) => ({ ...v, pick_a: trip(v.pick_a, VILLAGE_PICKS[route][0]), pick_b: trip(v.pick_b, VILLAGE_PICKS[route][1]) }),
       extra: () => (
         <button className="press vhome" aria-label="홈으로" onClick={() => ctx.go('Home')}>
-          <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 L12 3 L21 11 M6 9 V20 H18 V9" fill="none" stroke="#2F8A7B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 L12 3 L21 11 M6 9 V20 H18 V9" fill="none" stroke={route === 'HangulVillage' ? '#C9573A' : '#2F8A7B'} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
       ),
     };

@@ -94,3 +94,14 @@ export async function playSfx(name: Sfx) {
   live.add(me);
   src.start();
 }
+
+// ---- 한글 마을 녹음 (사용자가 나중에 넣음): public/voice/hangul/
+//   word-<낱말>.mp3 (예: word-나비.mp3) · name-<자음>.mp3 (기역) · sound-<자음>.mp3 (그) · syl-<글자>.mp3 (가)
+//   파일이 없으면 조용히 넘어감 (loadSfx가 null로 둠)
+export function playPath(path: string) {
+  (SRC as Record<string, string>)[path] ??= path;
+  return playSfx(path as Sfx);
+}
+export function preloadPaths(paths: string[]) {
+  for (const p of paths) { (SRC as Record<string, string>)[p] ??= p; loadSfx(p as Sfx); }
+}

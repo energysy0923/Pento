@@ -311,8 +311,8 @@
 @keyframes PhoneHome__vptr{0%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(-14px)}}
 @keyframes PhoneHome__vptr2{0%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(14px)}}
 .dc-PhoneHome .vhand{opacity:0;pointer-events:none}
-.dc-PhoneHome .arrive .vhand{animation:PhoneHome__vhand 5s ease-in-out 12s infinite}
-@keyframes PhoneHome__vhand{0%{opacity:0;transform:translate(330px,480px)}8%{opacity:1;transform:translate(330px,480px)}14%{transform:translate(322px,472px)}20%{transform:translate(330px,480px)}26%{transform:translate(322px,472px)}34%{opacity:1;transform:translate(330px,480px)}58%{opacity:1;transform:translate(1022px,520px)}66%{transform:translate(1014px,512px)}72%{transform:translate(1022px,520px)}78%{transform:translate(1014px,512px)}90%{opacity:1;transform:translate(1022px,520px)}100%{opacity:0;transform:translate(1022px,520px)}}
+.dc-PhoneHome .arrive .vhand{animation:PhoneHome__vhand 7s ease-in-out 12s infinite}
+@keyframes PhoneHome__vhand{0%{opacity:0;transform:translate(330px,480px)}5%{opacity:1;transform:translate(330px,480px)}9%{transform:translate(322px,472px)}13%{transform:translate(330px,480px)}17%{transform:translate(322px,472px)}22%{opacity:1;transform:translate(330px,480px)}36%{opacity:1;transform:translate(625px,525px)}40%{transform:translate(617px,517px)}44%{transform:translate(625px,525px)}48%{transform:translate(617px,517px)}54%{opacity:1;transform:translate(625px,525px)}68%{opacity:1;transform:translate(1022px,520px)}72%{transform:translate(1014px,512px)}76%{transform:translate(1022px,520px)}80%{transform:translate(1014px,512px)}90%{opacity:1;transform:translate(1022px,520px)}100%{opacity:0;transform:translate(1022px,520px)}}
 .dc-PhoneHome .vdrop{opacity:0}
 .dc-PhoneHome .vd1{animation:PhoneHome__vd1 5s ease-out infinite}
 .dc-PhoneHome .vd2{animation:PhoneHome__vd2 5s ease-out infinite}

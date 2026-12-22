@@ -18,7 +18,7 @@ class Logic extends DCLogic {
       subColor: cur.c, subName: cur.name, n1: cur.name[0], n2: cur.name.slice(1), subDesc: cur.desc,
       tagA: cur.open ? '지난번엔 ' : '지금 열심히 ', tagHi: cur.open ? cur.hi : '준비 중', tagB: cur.open ? '까지 했어!' : '이야!', tagC: cur.open ? '이어하려면 메모를 눌러 봐!' : '조금만 기다려 줘!', memoHref: cur.open ? 'Subject.dc.html' : '#',
       open: cur.open, locked: !cur.open,
-      trip: !!(this.state || {}).trip, tripSay: (this.state || {}).tripFrom === 'memo' ? '이어하기 준비!' : '좋아 준비!', paperCls: 'paper nogrid' + ((this.state || {}).trip ? ' trip' : '') + ((this.state || {}).leave ? ' leave' : '') + ((this.state || {}).arrive ? ' arrive' : ''),
+      /* 우리도 같이가! 말풍선: 고른 마을 카드 바로 왼쪽 */ tbubTop: ({"ko":"78px","ma":"141px","en":"205px","ha":"268px"})[sel], trip: !!(this.state || {}).trip, tripSay: (this.state || {}).tripFrom === 'memo' ? '이어하기 준비!' : '좋아 준비!', paperCls: 'paper nogrid' + ((this.state || {}).trip ? ' trip' : '') + ((this.state || {}).leave ? ' leave' : '') + ((this.state || {}).arrive ? ' arrive' : ''),
     };
     S.forEach((x) => {
       v['sel_' + x.k] = x.k === sel ? 'subj on' : 'subj';
@@ -554,35 +554,35 @@ export default function PhoneHomeScreen(props: ScreenProps) {
               <ellipse cx="720" cy="626" rx="4" ry="2.5" fill="#EFD39A" />
               <ellipse cx="830" cy="620" rx="4" ry="2.5" fill="#EFD39A" />
               <ellipse cx="940" cy="600" rx="4" ry="2.5" fill="#EFD39A" />
-              <g transform="translate(442 289)">
+              <g transform="translate(456 289)">
                 <g className="vboing">
-                  <rect x="-54" y="-17" width="108" height="42" rx="21" fill="#D17586" />
-                  <rect x="-54" y="-21" width="108" height="42" rx="21" fill="#FF8FA3" />
-                  <rect x="-48" y="-15" width="96" height="8" rx="4" fill="#FFFFFF" opacity=".35" />
-                  <g transform="translate(-32 0)">
+                  <rect x="-82.5" y="-17" width="165" height="42" rx="21" fill="#D17586" />
+                  <rect x="-82.5" y="-21" width="165" height="42" rx="21" fill="#FF8FA3" />
+                  <rect x="-76.5" y="-15" width="153" height="8" rx="4" fill="#FFFFFF" opacity=".35" />
+                  <g transform="translate(-60.5 0)">
                     <g>
                       <circle r="14" fill="#FFFFFF" />
                       <path d="M-7 0 H7 M0 -7 V7" stroke="#E8573A" strokeWidth="4" strokeLinecap="round" />
                     </g>
                   </g>
-                  <text x="14" y="9" textAnchor="middle" fontSize="25" fill="#FFFFFF" className="h">
-                    {"연산"}
+                  <text x="14.5" y="9" textAnchor="middle" fontSize="25" fill="#FFFFFF" className="h">
+                    {"연산 빵집"}
                   </text>
                 </g>
               </g>
-              <g transform="translate(874 400)">
+              <g transform="translate(812 388)">
                 <g className="vboing vb2">
-                  <rect x="-55" y="-17" width="110" height="42" rx="21" fill="#7466C5" />
-                  <rect x="-55" y="-21" width="110" height="42" rx="21" fill="#8E7CF0" />
-                  <rect x="-49" y="-15" width="98" height="8" rx="4" fill="#FFFFFF" opacity=".35" />
-                  <g transform="translate(-33 0)">
+                  <rect x="-107" y="-17" width="214" height="42" rx="21" fill="#7466C5" />
+                  <rect x="-107" y="-21" width="214" height="42" rx="21" fill="#8E7CF0" />
+                  <rect x="-101" y="-15" width="202" height="8" rx="4" fill="#FFFFFF" opacity=".35" />
+                  <g transform="translate(-85 0)">
                     <g>
                       <circle r="14" fill="#FFFFFF" />
                       <path transform="scale(.55)" d="M-11 -11 H-4 a4.5 4.5 0 0 1 8 0 H11 V-4 a4.5 4.5 0 0 1 0 8 V11 H-11 Z" fill="#8E57C8" />
                     </g>
                   </g>
-                  <text x="14" y="9" textAnchor="middle" fontSize="25" fill="#FFFFFF" className="h">
-                    {"사고력"}
+                  <text x="14.5" y="9" textAnchor="middle" fontSize="25" fill="#FFFFFF" className="h">
+                    {"사고력 퍼즐탑"}
                   </text>
                 </g>
               </g>
@@ -727,12 +727,12 @@ export default function PhoneHomeScreen(props: ScreenProps) {
               </g>
               <path className="vtw" style={{"animationDelay":"0.5s"}} d="M510 382 Q512 390 520 392 Q512 394 510 402 Q508 394 500 392 Q508 390 510 382 Z" fill="#FFE14D" />
               <path className="vtw" style={{"animationDelay":"1.4s"}} d="M670 366 Q672 374 680 376 Q672 378 670 386 Q668 378 660 376 Q668 374 670 366 Z" fill="#FFE14D" />
-              <g transform="translate(710 432)">
+              <g transform="translate(726 432)">
                 <g className="vboing">
-                  <rect x="-52" y="-17" width="104" height="42" rx="21" fill="#3F8FD6" />
-                  <rect x="-52" y="-21" width="104" height="42" rx="21" fill="#5AAEF0" />
-                  <rect x="-46" y="-15" width="92" height="8" rx="4" fill="#FFFFFF" opacity=".35" />
-                  <g transform="translate(-30 0)">
+                  <rect x="-82.5" y="-17" width="165" height="42" rx="21" fill="#3F8FD6" />
+                  <rect x="-82.5" y="-21" width="165" height="42" rx="21" fill="#5AAEF0" />
+                  <rect x="-76.5" y="-15" width="153" height="8" rx="4" fill="#FFFFFF" opacity=".35" />
+                  <g transform="translate(-60.5 0)">
                     <circle r="14" fill="#FFFFFF" />
                     <g transform="scale(0.62) rotate(40)">
                       <rect x="-5" y="-16" width="10" height="22" rx="2" fill="#FFC845" />
@@ -742,8 +742,8 @@ export default function PhoneHomeScreen(props: ScreenProps) {
                       <rect x="-5" y="-20" width="10" height="5" rx="2" fill="#F7A9A2" />
                     </g>
                   </g>
-                  <text x="14" y="9" textAnchor="middle" fontSize="25" fill="#FFFFFF" className="h">
-                    {"쓰기"}
+                  <text x="14.5" y="9" textAnchor="middle" fontSize="25" fill="#FFFFFF" className="h">
+                    {"쓰기 공방"}
                   </text>
                 </g>
               </g>
@@ -1726,7 +1726,7 @@ export default function PhoneHomeScreen(props: ScreenProps) {
                 <span className="jamos" aria-hidden="true" style={{"display":"flex","alignItems":"flex-end","gap":"10px"}}>
                   <svg className="jamo jm0" style={{"--jd":"0.00s"}} width="23" height="28" viewBox="0 0 40 48" overflow="visible">
                     <path d="M8 10 H31 V41" stroke="rgba(160, 110, 60, .28)" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M8 10 H31 V41" stroke="#1E9E7A" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M8 10 H31 V41" stroke="#3A6FE0" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                     <g className="jeye">
                       <circle cx="15" cy="9.5" r="2.3" fill="#2E2A3A" />
                       <circle cx="15.805" cy="8.695" r="0.8049999999999999" fill="#FFFFFF" />
@@ -1837,7 +1837,7 @@ export default function PhoneHomeScreen(props: ScreenProps) {
                 <span className="jamos" aria-hidden="true" style={{"display":"flex","alignItems":"flex-end","gap":"10px"}}>
                   <svg className="jamo jm0" style={{"--jd":"0.00s"}} width="23" height="28" viewBox="0 0 40 48" overflow="visible">
                     <path d="M7 43 L20 6 L33 43 M12.5 30 H27.5" stroke="rgba(160, 110, 60, .28)" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M7 43 L20 6 L33 43 M12.5 30 H27.5" stroke="#3A6FE0" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M7 43 L20 6 L33 43 M12.5 30 H27.5" stroke="#E8573A" strokeWidth="11.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                     <g className="jeye">
                       <circle cx="17.6" cy="14.5" r="2" fill="#2E2A3A" />
                       <circle cx="18.3" cy="13.8" r="0.7" fill="#FFFFFF" />
@@ -1964,7 +1964,7 @@ export default function PhoneHomeScreen(props: ScreenProps) {
             <div className="tgo tsay h" style={{"left":"485px","top":"128.5px","fontSize":"15px","padding":"7px 12px"}}>
               {v.tripSay}
             </div>
-            <div className="tbub h" style={{"left":"470px","top":"96px","fontSize":"15px","padding":"7px 12px"}}>
+            <div className="tbub h" style={{"left":"436px","top":v.tbubTop,"fontSize":"15px","padding":"7px 12px"}}>
               {"우리도 같이가!"}
             </div>
             {v.trip_ko ? (<>

@@ -32,6 +32,9 @@ if (typeof document !== 'undefined' && !(window as any).__tripVoice) {
     const say = (k: 'ready' | 'go' | 'goKo' | 'goEn' | 'goHa' | 'arrive' | 'where') => void playSfx(`t_${me}_${k}` as TripSfx);
     const c = el.classList;
     if (!c) return;
+    // 화면에 안 보이는 말풍선(예: 빵집에서 마을로 돌아올 때 다시 그려지는 홈 여행 말풍선은 가려져 있음)은 말하지 않음
+    for (let p = el.parentElement; p; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.opacity === '0' || cs.visibility === 'hidden' || cs.display === 'none') return; }
+    if (document.visibilityState === 'hidden') return;
     if (c.contains('tsay')) say('ready');
     else if (c.contains('tbub')) void playSfx('together');
     else if (c.contains('tgo')) { const t = el.textContent || ''; if (t.includes('숫자 마을')) say('go'); else if (t.includes('한글 마을')) say('goKo'); else if (t.includes('영어 마을')) say('goEn'); else if (t.includes('한자 마을')) say('goHa'); }
@@ -61,6 +64,7 @@ export default function App() {
   const leaving = useRef(false);
   const [shown, setShown] = useState(true); // false while the screen is faded out
   const [fadeMs, setFadeMs] = useState(FADE_MS);
+  const tripIn = useRef('');
 
   // start screen -> fade out, switch, fade in
   const leaveSplash = useCallback(() => {
@@ -78,12 +82,17 @@ export default function App() {
 
   // the current screen is already blank (the first run's goodbye fades to paper):
   // hide the stage at once, switch to the real screen, then fade it in, so it shows up only once
-  const enterFromBlank = useCallback((s: string) => {
-    setFadeMs(0);
+  // slow: 홈 여행 끝에 한자 마을 등으로 넘어갈 때. 숫자 마을(홈 안에서 1.6s 동안 방 사진 → 마을)처럼 천천히:
+  // 방 사진을 0.7s에 걸쳐 흐리게 지우고, 바꾼 뒤 1.6s에 걸쳐 마을이 나타남
+  const enterFromBlank = useCallback((s: string, slow?: boolean) => {
+    if (slow) tripIn.current = s; // 홈 여행으로 막 도착한 마을 (도착 장면을 보여 줌)
+    setFadeMs(slow ? 700 : 0);
     setShown(false);
-    preloadScreen(s, phoneRef.current).catch(() => {}).then(() => {
+    const ready = preloadScreen(s, phoneRef.current).catch(() => {});
+    const wait = new Promise((ok) => setTimeout(ok, slow ? 700 : 0));
+    Promise.all([ready, wait]).then(() => {
       location.hash = '/' + s;
-      setTimeout(() => { setFadeMs(FADE_MS); setShown(true); }, 150);
+      setTimeout(() => { setFadeMs(slow ? 1600 : FADE_MS); setShown(true); }, 150);
     });
   }, []);
 
@@ -199,12 +208,15 @@ export default function App() {
   const hooks = useMemo(() => hooksFor(isVillage ? 'Home' : route, { go, enter: enterFromBlank, onProfile: () => setRev((r) => r + 1) }), [route, isVillage, go, enterFromBlank, ready]); // ready: saved progress is loaded
   const Screen = ready ? screenFor(isVillage ? 'Home' : route, phone) : null;
   const init = isVillage ? { sub: 'ma', trip: true, leave: true, arrive: true } : undefined;
+  // 마을로 '돌아온' 경우(빵집·연못 등에서 뒤로): 배·기차 도착 장면과 '도착했어!'는 빼고 바로 '어디로 갈까?' (index.css .vback)
+  const vback = isVillage || (/Village$/.test(route) && tripIn.current !== route);
+  useEffect(() => { if (route !== tripIn.current) tripIn.current = ''; }, [route]); // 마을에서 다른 곳으로 가면 다음엔 '돌아온' 것
   const routeGo = (s: string) => go(s === 'Home' && /^Subject/.test(route) ? 'Village' : s);
 
   return (
     <AppVals.Provider value={vals}>
       <Stage scale={scale} d={d} phone={phone}>
-        <div style={{ opacity: shown ? 1 : 0, transition: `opacity ${fadeMs}ms ease` }}>
+        <div className={vback ? 'vback' : undefined} style={{ opacity: shown ? 1 : 0, transition: `opacity ${fadeMs}ms ease` }}>
         <Suspense fallback={null}>
           {Screen ? <Screen key={route + String(phone) + nonce + (route === 'Home' ? p?.id : '')} go={routeGo} init={init} phone={phone} {...hooks} /> : null}
         </Suspense>

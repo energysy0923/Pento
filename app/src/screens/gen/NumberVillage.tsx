@@ -445,35 +445,35 @@ export default function NumberVillageScreen(props: ScreenProps) {
             <ellipse cx="720" cy="626" rx="4" ry="2.5" fill="#EFD39A" />
             <ellipse cx="830" cy="620" rx="4" ry="2.5" fill="#EFD39A" />
             <ellipse cx="940" cy="600" rx="4" ry="2.5" fill="#EFD39A" />
-            <g transform="translate(442 239)">
+            <g transform="translate(456 239)">
               <g className="vboing">
-                <rect x="-54" y="-17" width="108" height="42" rx="21" fill="#D17586" />
-                <rect x="-54" y="-21" width="108" height="42" rx="21" fill="#FF8FA3" />
-                <rect x="-48" y="-15" width="96" height="8" rx="4" fill="#FFFFFF" opacity=".35" />
-                <g transform="translate(-32 0)">
+                <rect x="-82.5" y="-17" width="165" height="42" rx="21" fill="#D17586" />
+                <rect x="-82.5" y="-21" width="165" height="42" rx="21" fill="#FF8FA3" />
+                <rect x="-76.5" y="-15" width="153" height="8" rx="4" fill="#FFFFFF" opacity=".35" />
+                <g transform="translate(-60.5 0)">
                   <g>
                     <circle r="14" fill="#FFFFFF" />
                     <path d="M-7 0 H7 M0 -7 V7" stroke="#E8573A" strokeWidth="4" strokeLinecap="round" />
                   </g>
                 </g>
-                <text x="14" y="9" textAnchor="middle" fontSize="25" fill="#FFFFFF" className="h">
-                  {"연산"}
+                <text x="14.5" y="9" textAnchor="middle" fontSize="25" fill="#FFFFFF" className="h">
+                  {"연산 빵집"}
                 </text>
               </g>
             </g>
-            <g transform="translate(874 350)">
+            <g transform="translate(810 350)">
               <g className="vboing vb2">
-                <rect x="-55" y="-17" width="110" height="42" rx="21" fill="#7466C5" />
-                <rect x="-55" y="-21" width="110" height="42" rx="21" fill="#8E7CF0" />
-                <rect x="-49" y="-15" width="98" height="8" rx="4" fill="#FFFFFF" opacity=".35" />
-                <g transform="translate(-33 0)">
+                <rect x="-107" y="-17" width="214" height="42" rx="21" fill="#7466C5" />
+                <rect x="-107" y="-21" width="214" height="42" rx="21" fill="#8E7CF0" />
+                <rect x="-101" y="-15" width="202" height="8" rx="4" fill="#FFFFFF" opacity=".35" />
+                <g transform="translate(-85 0)">
                   <g>
                     <circle r="14" fill="#FFFFFF" />
                     <path transform="scale(.55)" d="M-11 -11 H-4 a4.5 4.5 0 0 1 8 0 H11 V-4 a4.5 4.5 0 0 1 0 8 V11 H-11 Z" fill="#8E57C8" />
                   </g>
                 </g>
-                <text x="14" y="9" textAnchor="middle" fontSize="25" fill="#FFFFFF" className="h">
-                  {"사고력"}
+                <text x="14.5" y="9" textAnchor="middle" fontSize="25" fill="#FFFFFF" className="h">
+                  {"사고력 퍼즐탑"}
                 </text>
               </g>
             </g>
