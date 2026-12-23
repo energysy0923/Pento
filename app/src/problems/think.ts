@@ -10,6 +10,8 @@ export type ShapeKey = 'circ' | 'tri' | 'sq' | 'star' | 'heart';
 export type ColorKey = 'pink' | 'blue' | 'yellow' | 'green' | 'purple' | 'orange';
 export const SHAPE_NAME: Record<ShapeKey, string> = { circ: '동그라미', tri: '세모', sq: '네모', star: '별', heart: '하트' };
 export const COLOR_NAME: Record<ColorKey, string> = { pink: '분홍', blue: '파랑', yellow: '노랑', green: '초록', purple: '보라', orange: '주황' };
+/** 문장에 쓰는 색 이름 ('노랑색·파랑색'은 틀린 말 → 노란색·파란색) */
+export const COLOR_WORD: Record<ColorKey, string> = { pink: '분홍색', blue: '파란색', yellow: '노란색', green: '초록색', purple: '보라색', orange: '주황색' };
 const SHAPES: ShapeKey[] = ['circ', 'tri', 'sq', 'star', 'heart'];
 const COLORS: ColorKey[] = ['pink', 'blue', 'yellow', 'green', 'purple', 'orange'];
 
@@ -185,7 +187,7 @@ function compare(level: number): Gen {
     if (!items.some((t) => t.k === 'shape' && t.s === ts && t.c === tc)) items[0] = sh(ts, tc);
     const ans = items.filter((t) => t.k === 'shape' && t.s === ts && t.c === tc).length;
     const nums = makeChoices(ans).filter((x) => x !== ans).slice(0, 3);
-    return { q: [`${COLOR_NAME[tc]}색 ${SHAPE_NAME[ts]}${josa(SHAPE_NAME[ts], '은', '는')} 몇 개일까요?`], pic: { t: 'scatter', items: shuffle(items) },
+    return { q: [`${COLOR_WORD[tc]} ${SHAPE_NAME[ts]}${josa(SHAPE_NAME[ts], '은', '는')} 몇 개일까요?`], pic: { t: 'scatter', items: shuffle(items) },
       ...withAnswer({ k: 'num', n: ans }, nums.map((n) => ({ k: 'num', n }) as Thing)), hint: '색과 모양이 둘 다 맞아야 해!' };
   }
   // level 5: sort by shape and compare the counts
@@ -405,7 +407,7 @@ function logic(level: number): Gen {
       if (!same(o, ans) && !others.some((x) => same(x, o)) && (!notMode || (o.k === 'shape' && (o.s === X || o.c === Y)))) others.push(o);
     }
     const items = shuffle([ans, ...others]);
-    const q = notMode ? `${SHAPE_NAME[X]}${josa(SHAPE_NAME[X], '이', '가')} 아니고, ${COLOR_NAME[Y]}색도 아닌 친구는 어느 것일까요?` : `${COLOR_NAME[ans.c]}색이면서 ${SHAPE_NAME[ans.s]}인 친구는 어느 것일까요?`;
+    const q = notMode ? `${SHAPE_NAME[X]}${josa(SHAPE_NAME[X], '이', '가')} 아니고, ${COLOR_WORD[Y]}도 아닌 친구는 어느 것일까요?` : `${COLOR_WORD[ans.c]}이면서 ${SHAPE_NAME[ans.s]}인 친구는 어느 것일까요?`;
     return { q: [q], pic: { t: 'lineup', items }, choices: items, answer: items.findIndex((t) => same(t, ans)), hint: notMode ? '아닌 친구를 하나씩 지워 봐!' : '색과 모양을 둘 다 봐!' };
   }
   // level 3: follow the arrows on a 4 x 4 map
