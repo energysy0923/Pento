@@ -3,7 +3,7 @@
 // 이미 넣었으면(id="vpWr") 건너뜀. 그다음: node tools/dc2tsx.mjs Home PhoneHome
 const fs = require('fs');
 const path = require('path');
-const { workshop, wsLabel } = require('./writing.js');
+const { workshop, wsLabel, move8 } = require('./writing.js');
 const OUT = path.join(__dirname, '..', 'screens');
 
 function closeG(s, b) { const re = /<(\/?)g\b[^>]*>/g; re.lastIndex = b; let d = 0, m; while ((m = re.exec(s))) { d += m[1] ? -1 : 1; if (d === 0) return m.index + m[0].length; } return -1; }
@@ -22,7 +22,7 @@ function patch(file, phone) {
   const firstFill = s.indexOf('stroke="#FCEBC4"', firstOut + 200), fillStart = s.lastIndexOf('<path', firstFill);
   s = s.slice(0, fillStart) + road('#FCEBC4', 24) + s.slice(fillStart);
   // 8·9·10 친구들(두 번째 vplay)
-  { const a = s.indexOf('<g class="vplay">', v0), b = s.indexOf('<g class="vplay">', a + 5); if (b > 0) { const e = closeG(s, b); s = s.slice(0, b) + '<g transform="translate(-48 46)">' + s.slice(b, e) + '</g>' + s.slice(e); } }
+  { const a = s.indexOf('<g class="vplay">', v0), b = s.indexOf('<g class="vplay">', a + 5); if (b > 0) { const e = closeG(s, b); s = s.slice(0, b) + '<g transform="translate(-48 46)">' + move8(s.slice(b, e)) + '</g>' + s.slice(e); } }
   // 공방 (누르는 건물) + 반짝이 + 이름표
   const tw = (x, y, dl) => `<path class="vtw" style="animation-delay: ${dl}s" d="M${x} ${y - 10} Q${x + 2} ${y - 2} ${x + 10} ${y} Q${x + 2} ${y + 2} ${x} ${y + 10} Q${x - 2} ${y + 2} ${x - 10} ${y} Q${x - 2} ${y - 2} ${x} ${y - 10} Z" fill="#FFE14D"/>`;
   const ws = workshop().replace('<path d="M12 0 V-38', '<path class="vdoor" d="M12 0 V-38');

@@ -844,8 +844,8 @@ export default function HomeScreen(props: ScreenProps) {
               </g>
               <g transform="translate(-48 46)">
                 <g className="vplay">
-                  <ellipse cx="452" cy="521" rx="15.5" ry="3.5" fill="#2E2A3A" opacity=".12" />
-                  <g transform="translate(434.5 478)">
+                  <ellipse cx="959" cy="497" rx="15.5" ry="3.5" fill="#2E2A3A" opacity=".12" />
+                  <g transform="translate(941.5 454)">
                     <g>
                       <animateTransform attributeName="transform" type="translate" values="0 0;0 -16;0 0;0 0" keyTimes="0;.18;.36;1" calcMode="spline" keySplines=".3 0 .6 1;.4 0 .7 1;0 0 1 1" dur="1.6s" repeatCount="indefinite" additive="sum" />
                       <svg width="35" height="42" viewBox="0 0 40 48" overflow="visible">

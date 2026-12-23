@@ -44,8 +44,8 @@ for (const [m, vp] of [['tablet', { width: 1180, height: 820 }], ['phone', { wid
   // 3) 굽는 중에 누르면 땡!까지만 건너뜀
   await page.goto(BASE + '/#/BakeClear'); await page.reload(); await page.waitForSelector('.ovn'); await page.waitForTimeout(500);
   await page.mouse.click(vp.width / 2, vp.height / 2);
-  await page.waitForTimeout(150); ok((await phase()) === 'ding', `${m}: a tap while baking skips to 땡!`);
-  await page.waitForTimeout(1200); ok((await phase()) === 'tap', `${m}: ...and still waits for the oven tap`);
+  await page.waitForTimeout(450); ok((await phase()) === 'ding', `${m}: a tap while baking skips to 땡!`);
+  await page.waitForTimeout(2000); ok((await phase()) === 'tap', `${m}: ...and still waits for the oven tap`);
   ok(!errs.length, `${m}: no page errors ${errs.join(' | ')}`);
   await page.context().close();
 }

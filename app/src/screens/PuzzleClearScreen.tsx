@@ -4,7 +4,6 @@ import type { ScreenProps } from '../dc/runtime';
 import { type Dev } from '../problems/kit';
 import { gbtn } from './gbtn';
 import '../problems/gloss.css';
-import { jo } from '../problems/op';
 import { THINK_READY, THINK_UNITS } from '../problems/think';
 import { COLS, drawPuzzleClear, puzzleGeo, ROWS, type PuzzleInfo } from '../rewards/puzzleArt';
 import { session } from '../session';
@@ -27,7 +26,7 @@ function nextPiece(u: number, l: number): PuzzleInfo['next'] {
   const order = [u, ...THINK_READY.filter((x) => x !== u)].filter((x) => THINK_READY.includes(x));
   for (const a of order) for (let b = 0; b < COLS; b++) {
     if (a === u && b === l) continue;
-    if (!isCleared('think', a, b)) return { row: a, col: b, text: `${THINK_UNITS[a]} 레벨 ${b + 1}${jo(b + 1, '을', '를')} 깨면 만나요` };
+    if (!isCleared('think', a, b)) return { row: a, col: b, text: '다른 레벨을 깨면 만나요' };
   }
   return null;
 }

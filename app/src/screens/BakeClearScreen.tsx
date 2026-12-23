@@ -4,10 +4,11 @@ import type { ScreenProps } from '../dc/runtime';
 import { type Dev } from '../problems/kit';
 import { gbtn } from './gbtn';
 import '../problems/gloss.css';
-import { jo, SHORT } from '../problems/op';
+import { SHORT } from '../problems/op';
 import { BREADS, BREAD_GRID } from '../rewards/breads';
 import { clearGeo, drawBakeClear, type ClearInfo } from '../rewards/rewardArt';
 import { session } from '../session';
+import { loadSfx, playSfx, stopVoice } from '../sfx';
 import { say } from '../speech';
 import { numPreload, numSeq } from '../voice/num';
 import { isCleared } from '../store';
@@ -23,7 +24,7 @@ function nextBread(u: number, l: number): { key: string; text: string } | null {
   const order = [u, ...[0, 1, 2, 3, 4, 5].filter((x) => x !== u)];
   for (const a of order) for (let b = 0; b < 5; b++) {
     if (a === u && b === l) continue;
-    if (!isCleared('op', a, b)) return { key: BREAD_GRID[a][b], text: `${OP_SHORT[a]} 레벨 ${b + 1}${jo(b + 1, '을', '를')} 깨면 만나요` };
+    if (!isCleared('op', a, b)) return { key: BREAD_GRID[a][b], text: '다른 레벨을 깨면 만나요' };
   }
   return null;
 }
@@ -39,6 +40,9 @@ export function bakeInfo(): { u: number; l: number; info: ClearInfo } {
     nextKey: nx?.key || null, nextText: nx?.text || '30개 모두 모았어요. 최고야!',
   } };
 }
+
+/** 효과음(또로롱 땡!)에서 '땡'이 울리는 때: 화면의 땡! 글자도 이때 뜸 */
+const OVEN_DING_MS = 300;
 
 type Phase = 'bake' | 'ding' | 'tap' | 'open';
 const PHASES: Phase[] = ['bake', 'ding', 'tap', 'open'];
@@ -56,11 +60,14 @@ export default function BakeClearScreen({ go = () => {}, phone: isPhone }: Scree
   const timers = useRef<number[]>([]);
   const later = (ms: number, f: () => void) => { timers.current.push(window.setTimeout(f, ms)); };
   const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dinging = useRef(false);
   const ding = () => {
-    if (phRef.current !== 'bake') return;
+    if (phRef.current !== 'bake' || dinging.current) return;
+    dinging.current = true;
     timers.current.forEach(clearTimeout); timers.current = [];
-    setPh('ding'); say('땡!');
-    later(reduce ? 300 : 1800, () => { setPh('tap'); say('오븐을 눌러 봐!'); }); // 땡! 하고 잠깐 쉬었다가
+    stopVoice(); void playSfx('oven');
+    later(OVEN_DING_MS, () => setPh('ding'));
+    later(OVEN_DING_MS + 1800, () => { setPh('tap'); say('오븐을 눌러 봐!'); }); // 땡! 하고 잠깐 쉬었다가
   };
   const open = () => {
     if (phRef.current !== 'ding' && phRef.current !== 'tap') return;
@@ -72,10 +79,10 @@ export default function BakeClearScreen({ go = () => {}, phone: isPhone }: Scree
   };
   const voiceLines = useMemo(() => [info.shiny ? null : '짠!', `${BREADS[info.newKey].name} 친구가 나왔어!`, info.say,
     info.nextKey ? '다음엔 누가 나올까?' : '빵 친구를 다 모았어요!', info.nextKey ? null : info.nextText], [info]);
-  useEffect(() => { numPreload(['레벨 통과!', '어떤 친구가 나올까?', '땡!', '오븐을 눌러 봐!', ...voiceLines]); }, [voiceLines]);
+  useEffect(() => { numPreload(['레벨 통과!', '어떤 친구가 나올까?', '오븐을 눌러 봐!', ...voiceLines]); loadSfx('oven'); }, [voiceLines]);
   useEffect(() => {
     if (!frozen) { later(400, () => { if (!numSeq(['레벨 통과!', '어떤 친구가 나올까?'], 500)) say('어떤 친구가 나올까?'); }); later(reduce ? 1200 : 5200, ding); } // 화면이 뜨면 친구 '레벨 통과!' → '어떤 친구가 나올까?', 조금 더 굽다가 땡! (oven.css 반죽·시계 4.8s와 같이)
-    return () => { timers.current.forEach(clearTimeout); timers.current = []; speechSynthesis?.cancel(); };
+    return () => { timers.current.forEach(clearTimeout); timers.current = []; dinging.current = false; speechSynthesis?.cancel(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const last = l === 4;

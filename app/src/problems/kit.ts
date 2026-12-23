@@ -120,8 +120,8 @@ export function drawAnswer(dev: Dev, o: AnswerSpec, st: AnsState) {
   }
   // feedback banners
   const bcx = x + w / 2, bcy = y + h * (pad ? 0.36 : 0.32), bh = pad ? 86 : 50;
-  // 딩동댕은 아래쪽(친구 말풍선 자리)에: 위의 ? 칸에 들어간 답을 가리지 않게
-  g += banner(bcx, y + h * (pad ? 0.83 : 0.84), pad ? 360 : 220, bh, pad ? 38 : 22, '딩동댕! 맞았어', '#3DBE6B', st.res === 'ok', true);
+  // 정답! 표시는 보기 칸 줄 위에 작게 (친구 말풍선이 '딩동댕! 맞았어!'라 같은 말을 두 번 쓰지 않음): 아래 친구·말풍선도, 위의 ? 칸에 들어간 답도 가리지 않게
+  g += banner(bcx, r(A.tiles[0].y + A.tiles[0].s / 2), pad ? 200 : 118, bh, pad ? 42 : 24, '정답!', '#3DBE6B', st.res === 'ok', true);
   const noTxt = '아깝다! 다시 골라 볼까?';
   let nfs = pad ? 32 : 19;
   const maxBw = w - (pad ? 20 : 10), needW = textW(noTxt, nfs) + bh * 1.5;
@@ -134,7 +134,7 @@ function banner(cx: number, cy: number, w: number, h: number, fs: number, txt: s
   const [a, d] = good ? ['#5CCB5F', '#36A23A'] : [color, '#E07A1C'];
   let g = `<g class="okw${show ? ' show' : ''}"><g class="okc"><rect x="${cx - w / 2}" y="${cy - h / 2 + h * 0.1}" width="${w}" height="${h}" rx="${h / 2}" fill="${d}"/><rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${a}"/><rect x="${cx - w / 2 + h * 0.3}" y="${cy - h / 2 + h * 0.1}" width="${w - h * 0.6}" height="${h * 0.34}" rx="${h * 0.17}" fill="#FFFFFF" opacity=".3"/>`;
   g += `<text x="${cx}" y="${cy + fs * 0.36}" text-anchor="middle" font-size="${fs}" class="h" fill="#FFFFFF">${esc(txt)}</text></g>`;
-  if (good) ([[-0.5, -0.9, 0], [0.48, -0.8, 0.15], [-0.56, 0.8, 0.3], [0.52, 0.86, 0.45], [0, -1.05, 0.6]] as const).forEach(([a2, b, dl]) => { g += spark(cx + w * a2, cy + h * b, h * 0.2, dl, 'pop', 0, '#FFE066'); });
+  if (good) ([[-0.5, -0.9, 0], [0.48, -0.8, 0.15], [-0.58, 0.35, 0.3], [0.52, 0.86, 0.45], [0, -1.05, 0.6]] as const).forEach(([a2, b, dl]) => { g += spark(cx + w * a2, cy + h * b, h * 0.2, dl, 'pop', 0, '#FFE066'); });
   return g + '</g>';
 }
 

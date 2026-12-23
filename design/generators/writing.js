@@ -645,7 +645,7 @@ function villageWith(src, dst, title, dy) {
   s = s.slice(0, fillStart) + road('#FCEBC4', 24) + s.slice(fillStart);
   // 건물 + 이름표 + 반짝이: 기찻길 바로 앞(앞 언덕·길 위)에 넣는다 → 숫자 친구들(vplay) 앞에
   // 8·9·10 친구들(두 번째 vplay 묶음)을 왼쪽 아래로 조금
-  { const a = s.indexOf('<g class="vplay">'), b = s.indexOf('<g class="vplay">', a + 5); const re = /<(\/?)g\b[^>]*>/g; re.lastIndex = b; let d = 0, m, e = -1; while ((m = re.exec(s))) { d += m[1] ? -1 : 1; if (d === 0) { e = m.index + m[0].length; break; } } s = s.slice(0, b) + '<g transform="translate(-48 46)">' + s.slice(b, e) + '</g>' + s.slice(e); }
+  { const a = s.indexOf('<g class="vplay">'), b = s.indexOf('<g class="vplay">', a + 5); const re = /<(\/?)g\b[^>]*>/g; re.lastIndex = b; let d = 0, m, e = -1; while ((m = re.exec(s))) { d += m[1] ? -1 : 1; if (d === 0) { e = m.index + m[0].length; break; } } s = s.slice(0, b) + '<g transform="translate(-48 46)">' + move8(s.slice(b, e)) + '</g>' + s.slice(e); }
   const at1 = s.indexOf('<g class="vplay">');
   const tw = (x, y, dl) => `<path class="vtw" style="animation-delay: ${dl}s" d="M${x} ${y - 10} Q${x + 2} ${y - 2} ${x + 10} ${y} Q${x + 2} ${y + 2} ${x} ${y + 10} Q${x - 2} ${y + 2} ${x - 10} ${y} Q${x - 2} ${y - 2} ${x} ${y - 10} Z" fill="#FFE14D"/>`;
   const add = `<g transform="translate(${gx} ${gy})" aria-label="글씨 공방">${workshop()}</g>` + tw(gx - 78, gy - 120, 0.5) + tw(gx + 82, gy - 136, 1.4)
@@ -661,7 +661,12 @@ function villageWith(src, dst, title, dy) {
 }
 
 // ---------- 만들기 ----------
-module.exports = { workshop, wsLabel };
+// 8은 왼쪽 길을 밟지 않게 7 오른쪽 풀밭으로 (2026-12-23). 8·9·10 묶음이 (-48 46) 옮겨진 안쪽 좌표: 패드 그림자 959,497 / 휴대폰 959,524
+function move8(g) {
+  return g.replace('cx="452" cy="521"', 'cx="959" cy="497"').replace('translate(434.5 478)', 'translate(941.5 454)')
+    .replace('cx="452" cy="533"', 'cx="959" cy="524"').replace('translate(434.5 490)', 'translate(941.5 481)');
+}
+module.exports = { workshop, wsLabel, move8 };
 if (require.main === module) {
 villageWith('NumberVillage.dc.html', 'WritingVillage', '숫자 마을 · 글씨 공방 추가', 0);
 villageWith('PhoneNumberVillage.dc.html', 'PhoneWritingVillage', '숫자 마을 · 글씨 공방 추가 (휴대폰)', 50);

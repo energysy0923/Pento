@@ -168,7 +168,6 @@ function drawShelf0(dev: Dev, o: ShelfInfo) {
       const lh = 16, lw = Math.max(64, r(textW(lab, lh * 0.62) + lh));
       g += `<rect x="${x + 6}" y="${ry + 4}" width="${lw}" height="${lh}" rx="${lh / 2}" fill="#FF8FA3" ${S(1.8)}/><text x="${x + 6 + lw / 2}" y="${ry + 4 + lh * 0.72}" text-anchor="middle" font-size="${lh * 0.62}" class="h" fill="#FFFFFF" stroke="${INK}" stroke-width="${lh * 0.06}" paint-order="stroke">${lab}</text>`;
     }
-    const firstMissing = [0, 1, 2, 3, 4].find((l) => !o.owned(u, l));
     for (let l = 0; l < 5; l++) {
       const key = BREAD_GRID[u][l], sx = sx0 + sw * l + sw / 2, own = o.owned(u, l);
       const label = own ? BREADS[key].name + (o.shiny(u, l) ? ' ★' : '') : '???', lfs = r(Math.min(nfs, (nfs * (sw - (pad ? 10 : 4))) / textW(label, nfs)));
@@ -179,9 +178,7 @@ function drawShelf0(dev: Dev, o: ShelfInfo) {
         if (key === o.newKey) { const bx = sx + sw * 0.3, bc = ry + (pad ? 16 : 30), ro = pad ? 19 : 13, ri2 = pad ? 13 : 9; let d = ''; for (let j = 0; j < 16; j++) { const a = j * Math.PI / 8, rr = j % 2 ? ri2 : ro; d += (j ? 'L' : 'M') + r(bx + rr * Math.cos(a)) + ' ' + r(bc + rr * Math.sin(a)) + ' '; } g += `<g class="badge"><path d="${d}Z" fill="#FFE14D" ${S(pad ? 2.2 : 1.6)}/><text x="${bx}" y="${bc + (pad ? 4 : 3)}" text-anchor="middle" font-size="${pad ? 11 : 8}" class="h" fill="#E8573A">NEW</text></g>`; }
         g += `<text x="${sx}" y="${by + plank * 0.74}" text-anchor="middle" font-size="${lfs}" class="h" fill="${DARK}">${label}</text>`;
       } else {
-        const next = l === firstMissing, bw = Math.min(sw * 0.62, pad ? 80 : 36);
-        if (next) g += breadShadow(sx, by - 1, ks, key);
-        else g += `<rect x="${r(sx - bw / 2)}" y="${r(by - avail * 0.84)}" width="${r(bw)}" height="${r(avail * 0.76)}" rx="${pad ? 12 : 7}" fill="none" stroke="#D9C2A2" stroke-width="${pad ? 2.6 : 1.8}" stroke-dasharray="${pad ? '7 5' : '5 4'}"/>`;
+        g += breadShadow(sx, by - 1, ks, key); // 아직 못 모은 빵은 모두 그림자 + ?
         g += `<text x="${sx}" y="${r(by - avail * 0.32)}" text-anchor="middle" font-size="${pad ? 30 : 20}" class="h" fill="#C9A27A">?</text><text x="${sx}" y="${by + plank * 0.74}" text-anchor="middle" font-size="${lfs}" class="h" fill="#B9A58C">???</text>`;
       }
     }

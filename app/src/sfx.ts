@@ -4,10 +4,11 @@
 
 // done: 친구 고르기 '다 했어요'(이름 쓰고 누르면) 또로롱! 유리 종 세 음 (tools/make-done-sfx.mjs j)
 // hop: '다 했어요' 뒤 캐릭터가 가운데로 콩·콩(공중제비)·콩 뛰어가는 소리, 누른 순간부터 heroGo 움직임과 맞춤 (tools/make-hop-sfx.mjs)
+// oven: 레벨 통과 오븐에서 빵이 다 구워진 순간 또로롱 땡! (tools/make-oven-sfx.mjs)
 // <친구>Go: 가운데 도착해 말풍선 '이제 나와 함께 쑥쑥나라로 떠나볼까~? 출발!'이 뜰 때 고른 친구 목소리 (사용자 녹음 '<이름>고고', 말/ 폴더 원본)
 // hello: 친구 고르기 화면 첫 말풍선 '안녕! 함께할 친구를 골라 줘!' 펜토 목소리 (사용자 녹음, 말/ 폴더 원본)
 // 친구 자기소개(친구를 누르면): pento '나는 펜토! 연필이야…', eraser '나는 지우니! 지우개지…', scissors '나는 가위 싹둑이야!…', glue '나는 쫀쫀이! 풀이지…', ruler '내 이름은 재미라고 해!…' (사용자 녹음, 말/ 폴더 원본)
-const BASE = { splash: 'sfx/splash.wav', done: 'sfx/done.wav', hop: 'sfx/hop.wav', hello: 'voice/hello-pick.mp3', pento: 'voice/pento-intro.mp3', eraser: 'voice/eraser-intro.mp3', scissors: 'voice/scissors-intro.mp3', glue: 'voice/glue-intro.mp3', ruler: 'voice/ruler-intro.mp3', pentoGo: 'voice/pento-go.mp3', eraserGo: 'voice/eraser-go.mp3', scissorsGo: 'voice/scissors-go.mp3', glueGo: 'voice/glue-go.mp3', rulerGo: 'voice/ruler-go.mp3' } as const;
+const BASE = { splash: 'sfx/splash.wav', done: 'sfx/done.wav', hop: 'sfx/hop.wav', oven: 'sfx/oven.wav', hello: 'voice/hello-pick.mp3', pento: 'voice/pento-intro.mp3', eraser: 'voice/eraser-intro.mp3', scissors: 'voice/scissors-intro.mp3', glue: 'voice/glue-intro.mp3', ruler: 'voice/ruler-intro.mp3', pentoGo: 'voice/pento-go.mp3', eraserGo: 'voice/eraser-go.mp3', scissorsGo: 'voice/scissors-go.mp3', glueGo: 'voice/glue-go.mp3', rulerGo: 'voice/ruler-go.mp3' } as const;
 // 홈에서 마을을 고르면 내 친구가 그 마을 말풍선을 읽어 줌: village-<친구>-<ko 한글|ma 숫자|en 영어|ha 한자>.mp3 (사용자 녹음, 말/마을선택 원본)
 const VCH = ['pento', 'eraser', 'scissors', 'glue', 'ruler'] as const;
 const VSUB = ['ko', 'ma', 'en', 'ha'] as const;
