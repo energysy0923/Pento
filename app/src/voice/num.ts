@@ -4,7 +4,7 @@
 // - 고른 친구 녹음이 아직 없으면 해설 줄(힌트 등)·숫자 친구 한 마디만 펜토 목소리로 대신, 친구 반응 줄(딩동댕! 등)은 조용히 (파일을 찾으러 가지도 않음).
 import { playPath, playVoiceSeq, preloadPaths } from '../sfx';
 import { currentProfile } from '../store';
-import { NUM_BAKE_LV, NUM_FRIEND_HAS, NUM_LINES, NUM_NARRATOR } from './numLines';
+import { NUM_WRITE_LV, NUM_BAKE_LV, NUM_FRIEND_HAS, NUM_LINES, NUM_NARRATOR } from './numLines';
 
 const key = (s: string) => s.normalize('NFC').replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ]/g, '');
 
@@ -54,4 +54,15 @@ export function numBakeLevelPaths(t: number, l: number): string[] {
 export function numBakeLevel(t: number, l: number) {
   const ps = numBakeLevelPaths(t, l);
   if (ps.length) void playVoiceSeq(ps, 250);
+}
+
+/** 글씨 공방 레벨 안내 ('레벨 1' + '점선 따라쓰기'): 고른 친구 목소리, 없으면 펜토 */
+export function numWriteLevelPaths(l: number): string[] {
+  const ch = currentProfile()?.char || 'pento';
+  const who = NUM_WRITE_LV.includes(ch) ? ch : NUM_WRITE_LV.includes(NUM_NARRATOR) ? NUM_NARRATOR : null;
+  return who ? [`voice/num/${who}-wl${l}a.mp3`, `voice/num/${who}-wl${l}b.mp3`] : [];
+}
+export function numWriteLevel(l: number) {
+  const ps = numWriteLevelPaths(l);
+  if (ps.length) void playVoiceSeq(ps, 200);
 }

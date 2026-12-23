@@ -3,11 +3,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ScreenProps } from '../dc/runtime';
 import { isCleared, lastPlayed, metFriends } from '../store';
 import { session } from '../session';
-import { numPreload, numSay } from '../voice/num';
+import { numPreload, numSay, numWriteLevel, numWriteLevelPaths } from '../voice/num';
+import { preloadPaths, voiceBusy } from '../sfx';
 import { closeAt, START_TXT, subjectArt, subjectHits, WH, LV } from '../writing/art';
 import '../writing/writing.css';
 
 const SAY: string[][] = [['오늘은 어떤 숫자를', '써 볼까?'], ['화살표만 보고', '써 볼 수 있지?'], ['이번엔 혼자서!', '잠깐 보고 써 봐'], ['빵을 세어 보고', '숫자로 써 볼까?'], ['수 기차가 왔어!', '빈칸을 채워 줘']];
+
+const ASK = '왼쪽에서 레벨을 골라 볼까?';
 
 export default function WritingSubjectScreen({ go = () => {}, phone }: ScreenProps) {
   const P = !phone;
@@ -29,12 +32,21 @@ export default function WritingSubjectScreen({ go = () => {}, phone }: ScreenPro
   const hit = subjectHits(P);
   const [cx, cy, cr] = closeAt(P);
   const nav = useRef<number | undefined>(undefined);
-  useEffect(() => { numPreload([START_TXT, '야호!']); return () => clearTimeout(nav.current); }, []);
+  const picked = useRef(false);
+  useEffect(() => {
+    numPreload([ASK, START_TXT]); preloadPaths([0, 1, 2, 3, 4].flatMap(numWriteLevelPaths));
+    // 들어오면 '왼쪽에서 레벨을 골라 볼까?' (마을에서 '쓰기 공방으로 가자!'가 아직 나오는 중이면 끝난 뒤에, 그새 골랐으면 안 함)
+    let tries = 0, t = 0;
+    const ask = () => { if (picked.current || frozen) return; if (voiceBusy() && tries++ < 25) { t = window.setTimeout(ask, 200); return; } numSay(ASK); };
+    t = window.setTimeout(ask, 900);
+    return () => { clearTimeout(t); clearTimeout(nav.current); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const start = () => {
     if (going) return;
+    picked.current = true;
     session.write = { unit: 0, level: sel };
     setGoing(true);
-    if (!numSay(START_TXT)) numSay('야호!'); // START_TXT를 녹음해 붙이면 그 목소리로 바뀜
+    numSay(START_TXT);
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     nav.current = window.setTimeout(() => go('WritingProblem'), reduce ? 300 : 2900);
   };
@@ -44,7 +56,7 @@ export default function WritingSubjectScreen({ go = () => {}, phone }: ScreenPro
       <div className="wfade" style={{ position: 'relative', width: W, height: H, overflow: 'hidden' }}>
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', left: 0, top: 0 }} dangerouslySetInnerHTML={{ __html: svg }} />
         {hit.cards.map((b, i) => (
-          <div key={i} role="button" aria-label={`레벨 ${i + 1} ${LV[i].name}`} data-level={i} className="whit" aria-pressed={i === sel} onClick={() => { setSel(i); setTouched(true); }} style={box(b)} />
+          <div key={i} role="button" aria-label={`레벨 ${i + 1} ${LV[i].name}`} data-level={i} className="whit" aria-pressed={i === sel} onClick={() => { picked.current = true; setSel(i); setTouched(true); numWriteLevel(i); }} style={box(b)} />
         ))}
         <div role="button" aria-label="숫자 친구 도감" data-book="1" className="whit" onClick={() => go('WritingBook')} style={box(hit.book)} />
         <div role="button" aria-label={`레벨 ${sel + 1} 시작`} data-start="1" className="whit" onClick={start} style={box(hit.go)} />

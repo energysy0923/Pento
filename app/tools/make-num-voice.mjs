@@ -67,9 +67,9 @@ try {
   const req = (m) => import(pathToFileURL(path.join(dir, 'node_modules', m, m.includes('lamejs') ? 'dist/lamejs.js' : 'index.js')).href);
   const [{ MPEGDecoder }, { Mp3Encoder }] = await Promise.all([req('mpg123-decoder'), req('@breezystack/lamejs')]);
   conv = async (src, dst) => {
-    const dec = new MPEGDecoder(); await dec.ready;
-    const r = dec.decode(new Uint8Array(fs.readFileSync(src))); dec.free();
-    const sr = r.sampleRate, x = r.channelData[0];
+    const parts = []; let sr = 0; // src가 여럿이면 차례로 이어 붙임
+    for (const s of [src].flat()) { const dec = new MPEGDecoder(); await dec.ready; const r = dec.decode(new Uint8Array(fs.readFileSync(s))); dec.free(); if (sr && sr !== r.sampleRate) throw new Error('샘플레이트가 다름: ' + s); sr = r.sampleRate; parts.push(r.channelData[0]); }
+    const x = parts.length > 1 ? Float32Array.from(parts.flatMap((p) => [...p])) : parts[0];
     const pcm = new Int16Array(x.length); for (let i = 0; i < x.length; i++) pcm[i] = Math.max(-32768, Math.min(32767, Math.round(x[i] * 32767)));
     const enc = new Mp3Encoder(1, sr, 64), out = [];
     for (let i = 0; i < pcm.length; i += 1152) { const m = enc.encodeBuffer(pcm.subarray(i, i + 1152)); if (m.length) out.push(Buffer.from(m)); }
@@ -77,10 +77,12 @@ try {
     fs.writeFileSync(dst, Buffer.concat(out));
   };
 } catch { console.log('(압축 도구 없음: 그대로 복사)'); }
-const put = async (src, dst) => (conv ? conv(src, dst) : fs.copyFileSync(src, dst));
+// KEEP=1: 이미 만든 파일은 두고 새 줄만 만듦 (뒤에 붙는 추가 녹음을 넣을 때 빠름. 기존 녹음을 바꿨으면 KEEP 없이)
+const KEEP = !!process.env.KEEP;
+const put = async (src, dst) => (KEEP && fs.existsSync(dst) ? undefined : conv ? conv(src, dst) : fs.copyFileSync(src, dst));
 
 const OUT = path.join(APP, 'public/voice/num');
-fs.rmSync(OUT, { recursive: true, force: true }); // 예전 이름 파일이 남지 않게 새로 만듦
+if (!KEEP) fs.rmSync(OUT, { recursive: true, force: true }); // 예전 이름 파일이 남지 않게 새로 만듦
 fs.mkdirSync(OUT, { recursive: true });
 const friends = [];
 const extraPut = [];
@@ -148,6 +150,35 @@ const lvHas = [];
   }
 }
 
+// ---- 글씨 공방 추가 녹음: 말/숫자마을글씨공방추가녹음 (친구 순서대로, 대본 04-2). 친구마다 말 7줄 + 레벨 안내 5개 × ['레벨 1', '점선 따라쓰기']
+//   말 → 친구 반응 줄(f31…), 레벨 안내 → voice/num/<친구>-wl<레벨>a|b.mp3. '야호!'와 '멋지게 써보자'가 두 파일로 나뉜 친구는 이어 붙임.
+const WR_SAY = ['야호! 멋지게 써 보자!', '다시 써 볼까?', '여기서 다시 출발!', '다시 세어 볼까?', '초록 점에서 출발해 볼까?', '좋아! 이제 옆 칸이야!', '왼쪽에서 레벨을 골라 볼까?'];
+const WR_LV = ['점선 따라쓰기', '화살표 보고 쓰기', '혼자 쓰기', '세고 쓰기', '두 자리 수'];
+const wrHas = [];
+{
+  const d = path.join(ROOT, '말', '숫자마을글씨공방추가녹음');
+  if (fs.existsSync(d)) {
+    const files = fs.readdirSync(d).map((n) => ({ n, m: n.normalize('NFC').match(/^audio_(\d+)_(.*)\.mp3$/) })).filter((x) => x.m).map((x) => ({ n: x.n, i: Number(x.m[1]), t: x.m[2] })).sort((a, b) => a.i - b.i);
+    const say = WR_SAY.map((text) => { const c = 'f' + fi++; code.set(norm(text), c); return [norm(text), c]; });
+    const want = [...say, ...WR_LV.flatMap((t, l) => [[norm('레벨 ' + (l + 1)), `wl${l}a`], [norm(t), `wl${l}b`]])];
+    let j = 0;
+    for (const who of ORDER) {
+      const ch = FRIEND[who], mine = friends.find((x) => x[0] === ch); let okAll = true;
+      for (const [w, c] of want) {
+        const src = []; let t = '';
+        while (j < files.length && t !== w && w.startsWith(t + norm(files[j].t))) { t += norm(files[j].t); src.push(path.join(d, files[j].n)); j++; }
+        if (t !== w) { console.log(`[${who}] 글씨 공방 안 맞음: ${w} ↔ ${files[j]?.n || '없음'}`); problems++; okAll = false; break; }
+        if (src.length > 1 && !conv) { console.log(`[${who}] 이어 붙이려면 압축 도구가 필요함: ${w}`); problems++; okAll = false; continue; }
+        await put(src.length > 1 ? src : src[0], path.join(OUT, `${ch}-${c}.mp3`));
+        if (c[0] === 'f') mine?.[1].push(c);
+      }
+      if (!okAll) break; // 어긋나면 뒤 친구 목소리가 섞일 수 있어 멈춤
+      wrHas.push(ch); console.log(`[${who}] 글씨 공방 추가 녹음 ${want.length}/${want.length}`);
+    }
+    if (j < files.length) { console.log(`글씨 공방: 남은 녹음 ${files.length - j}개`); problems++; }
+  }
+}
+
 // ---- 대사 목록
 const entries = [...code].map(([k, c]) => `  ${JSON.stringify(k)}: '${c}',`).join('\n');
 const all = new Set(code.values()).size;
@@ -166,5 +197,7 @@ ${has}
 };
 /** 빵집 레벨 안내 녹음이 있는 친구 (voice/num/<친구>-bl<단원><레벨>a|b.mp3) */
 export const NUM_BAKE_LV: string[] = ${JSON.stringify(lvHas)};
+/** 글씨 공방 레벨 안내 녹음이 있는 친구 (voice/num/<친구>-wl<레벨>a|b.mp3) */
+export const NUM_WRITE_LV: string[] = ${JSON.stringify(wrHas)};
 `);
 console.log(`대사 ${code.size}개, 친구 줄 ${fi}, 해설 ${ni}, 문제 ${problems}`);

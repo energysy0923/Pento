@@ -6,6 +6,7 @@ import type { ScreenProps } from '../dc/runtime';
 import { jo } from '../problems/op';
 import { say } from '../speech';
 import { numPreload, numSay } from '../voice/num';
+import { voiceBusy } from '../sfx';
 import { chosenPen, choosePen, meetFriend, metFriends, recordSet } from '../store';
 import { session } from '../session';
 import {
@@ -103,6 +104,7 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
 
   useEffect(() => { const t = setTimeout(() => say(question(p).replace(/<[^>]+>/g, '')), 450); return () => clearTimeout(t); }, [p]);
   // 녹음 목소리: 이 세트의 문제 말('숫자 3을 따라 써 봐!')과 다 쓴 칭찬('와! 3을 다 썼어!')을 미리 받아 둠
+  useEffect(() => { numPreload(level < 2 ? ['여기서 다시 출발!', '초록 점에서 출발해 볼까?'] : level === 3 ? ['다시 세어 볼까?'] : level === 4 ? ['다시 써 볼까?', '좋아! 이제 옆 칸이야!'] : ['다시 써 볼까?']); }, [level]);
   useEffect(() => { numPreload(set.flatMap((q) => { const n = Number(q.digits.join('')); return [question(q).replace(/<[^>]+>/g, ''), `와! ${n}${jo(n, '을', '를')} 다 썼어!`]; })); }, [set]);
 
   const resetInk = () => { setDone([]); setPend([]); setLive([]); setCur(0); fol.current = { reach: 0, started: false }; active.current = null; clearTimeout(idle.current); };
@@ -134,6 +136,7 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
       setSlotsDone((s) => [...s, slot]);
       resetInk(); setOff(null); setSlot(slot + 1); setHint(false);
       setTalk({ say: ['좋아!', '이제 옆 칸이야'], mood: 'x-happy' });
+      numSay('좋아! 이제 옆 칸이야!');
       return;
     }
     setSlotsDone((s) => [...s, slot]);
@@ -161,7 +164,7 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
     if (p.level === 2) setPeek((k) => k + 1);
     setTalk(free ? (p.level === 3 ? { say: ['다시 세어 볼까?', '천천히 하나씩!'], mood: 'x-oops' } : { say: ['음, 조금 달라!', '다시 써 볼까?'], mood: 'x-oops' })
       : { say: ['길에서 벗어났어!', '여기서 다시 출발!'], mood: 'x-oops' });
-    say('다시 써 볼까?');
+    say(!free ? '여기서 다시 출발!' : p.level === 3 ? '다시 세어 볼까?' : '다시 써 볼까?');
     later(() => { setPhase((ph) => (ph === 'oops' ? 'write' : ph)); setOff(null); }, OOPS_MS);
   };
 
@@ -188,6 +191,7 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
       if (!canStart(strokes[cur], fol.current, p0, tol)) {
         setHint(true);
         setTalk({ say: fol.current.reach ? ['멈춘 곳에서', '이어서 써 볼까?'] : ['초록 점에서', '출발해 볼까?'], mood: 'talk' });
+        if (!fol.current.reach && !voiceBusy()) numSay('초록 점에서 출발해 볼까?'); // 자꾸 눌러도 하던 말은 끊지 않음
         return;
       }
       setHint(false);
