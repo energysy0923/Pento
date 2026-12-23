@@ -4,9 +4,10 @@
 //
 // 읽는 곳 (git에 안 올라가는 말/ 폴더):
 //   말/대본/공통/목록.csv                     id, 화면 문장, 녹음용 문장 (node 말/대본/공통/_make.mts 가 만듦)
+//   말/퍼즐탑문제/audio_<번호>_<문장>.mp3     목록.csv의 퍼즐 탑 문제(common-num-puzzle-q-NNN) 순서대로 녹음
 //   말/숫자마을-빵집-문제/audio_<번호>_<문장>.mp3  목록.csv의 빵집 문제(common-num-bake-q-NNN) 순서대로 녹음
 // 만드는 것:
-//   public/voice/common/bake-q<NNN>.mp3
+//   public/voice/common/bake-q<NNN>.mp3, puzzle-q<NNN>.mp3
 //   src/voice/commonLines.ts   화면 문장(공백·문장부호 뺌, 빵 이름은 '빵'으로) → 파일
 // 파일 이름의 문장과 녹음용 문장을 글자로 맞춰 보고, 어긋나면 알려 줌.
 import fs from 'node:fs';
@@ -15,7 +16,11 @@ import { pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const APP = path.join(ROOT, 'app');
-const SETS = [{ dir: '숫자마을-빵집-문제', id: 'common-num-bake-q', out: 'bake-q', name: 'COMMON_BAKE_Q' }];
+const SETS = [{ dir: '숫자마을-빵집-문제', id: 'common-num-bake-q', out: 'bake-q', name: 'COMMON_BAKE_Q' },
+  // 퍼즐 탑은 화면의 '?'를 '물음표'로 읽으므로(think.ts thinkSay) 녹음용 문장으로 찾음
+  { dir: '퍼즐탑문제', id: 'common-num-puzzle-q', out: 'puzzle-q', name: 'COMMON_PUZZLE_Q', byRead: true }];
+// KEEP=1: 이미 만든 파일은 두고 새 파일만 만듦 (기존 녹음을 바꿨으면 KEEP 없이)
+const KEEP = !!process.env.KEEP;
 const norm = (s) => s.normalize('NFC').replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ]/g, '');
 /** 화면 문장 → 찾는 글자: 고른 빵 이름은 '빵'으로 (앱 voice/common.ts 와 같게) */
 const keyOf = (s) => norm(s.replace(/식빵/g, '빵'));
@@ -54,7 +59,7 @@ try {
 } catch { console.log('(압축 도구 없음: 그대로 복사)'); }
 
 const OUT = path.join(APP, 'public/voice/common');
-fs.rmSync(OUT, { recursive: true, force: true });
+if (!KEEP) fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 let problems = 0;
 const tables = [];
@@ -70,8 +75,8 @@ for (const S of SETS) {
       const f = files[i];
       if (!f || norm(f.t) !== norm(r.read)) { console.log(`[${S.dir}] 안 맞음 ${r.id}: ${r.read} ↔ ${f ? f.n : '없음'}`); problems++; continue; }
       const name = `${S.out}${String(i + 1).padStart(3, '0')}.mp3`;
-      await (conv ? conv(path.join(d, f.n), path.join(OUT, name)) : fs.copyFileSync(path.join(d, f.n), path.join(OUT, name)));
-      map[keyOf(r.screen)] = name;
+      if (!KEEP || !fs.existsSync(path.join(OUT, name))) await (conv ? conv(path.join(d, f.n), path.join(OUT, name)) : fs.copyFileSync(path.join(d, f.n), path.join(OUT, name)));
+      map[S.byRead ? norm(r.read) : keyOf(r.screen)] = name;
     }
     console.log(`[${S.dir}] ${Object.keys(map).length}/${want.length}줄 맞춤`);
   }

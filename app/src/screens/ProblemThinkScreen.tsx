@@ -7,6 +7,7 @@ import { glossify, type AnswerSpec } from '../problems/kit';
 // the 사고력 pictures were drawn with ink outlines: soften them into the glossy style
 const glossyAnswer = (p: ThinkProblem): AnswerSpec => { const a = thinkAnswer(p); return { ...a, choices: a.choices.map((d) => (x: number, y: number, b: number) => glossify(d(x, y, b))) }; };
 import { session } from '../session';
+import { puzzleQPath } from '../voice/common';
 import { hashPick, ProblemScreen, type ProblemKit } from './ProblemScreen';
 import pad from './gen/ProblemThink.css?inline';
 import phone from './gen/PhoneProblemThink.css?inline';
@@ -19,6 +20,7 @@ const kit: ProblemKit<ThinkProblem> = {
   frame: (...a) => glossify(drawThinkFrame(...a)),
   answer: glossyAnswer,
   say: thinkSay,
+  voice: (p) => puzzleQPath(thinkSay(p)),
   names: (p) => p.choices.map(thingName),
   W: (dev) => [thinkGeo(dev).W, thinkGeo(dev).H],
   qRect: (dev) => thinkGeo(dev).q,
