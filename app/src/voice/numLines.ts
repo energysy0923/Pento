@@ -437,6 +437,7 @@ export const NUM_LINES: Record<string, string> = {
   "어떤빵을구워볼까": 'f27',
   "땡": 'f28',
   "또구우러가자": 'f29',
+  "빵을하나씩세어봐": 'f30',
 };
 /** 고른 친구 녹음이 없을 때 해설·숫자 친구 줄을 대신 읽는 친구 */
 export const NUM_NARRATOR = 'pento';
