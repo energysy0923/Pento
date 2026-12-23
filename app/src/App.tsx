@@ -49,7 +49,7 @@ const readHash = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')).sp
 const SPLASH_MS = 4500, FADE_MS = 1000;
 const W = ['일', '월', '화', '수', '목', '금', '토'];
 // screens in the number village: math.mp3 keeps going through all of them
-const MATH_ROUTES = /^(Village|Subject|SubjectThink|ProblemOp|ProblemThink|BakeClear|BreadShelf|PuzzleClear|WritingSubject|WritingProblem|WritingClear|WritingBook|HanjaVillage|HanjaPond|HanjaLesson|HanjaStamp|HanjaStampBook|HanjaReview|HanjaShop|HanjaWord|HanjaMerge)$/;
+const MATH_ROUTES = /^(Village|Subject|SubjectThink|ProblemOp|ProblemThink|BakeClear|BreadShelf|PuzzleClear|PuzzleBook|WritingSubject|WritingProblem|WritingClear|WritingBook|HanjaVillage|HanjaPond|HanjaLesson|HanjaStamp|HanjaStampBook|HanjaReview|HanjaShop|HanjaWord|HanjaMerge)$/;
 
 export default function App() {
   const { phone, portrait, scale, d } = useLayout();

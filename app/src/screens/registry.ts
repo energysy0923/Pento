@@ -28,6 +28,7 @@ const CUSTOM: Record<string, () => Promise<{ default: ComponentType<ScreenProps>
   BakeClear: () => import('./BakeClearScreen'),
   BreadShelf: () => import('./BreadShelfScreen'),
   PuzzleClear: () => import('./PuzzleClearScreen'),
+  PuzzleBook: () => import('./PuzzleBookScreen'),
   // 글씨 공방 (2026-12-21)
   WritingSubject: () => import('./WritingSubjectScreen'),
   WritingProblem: () => import('./WritingProblemScreen'),
@@ -73,7 +74,7 @@ export function preloadScreen(name: string, phone: boolean): Promise<unknown> {
 
 // the number village's screens: loaded early, while the old code (if any) can still be found and before
 // the child taps, so the trip into the bakery, the tower or the writing workshop never waits on the network
-const VILLAGE = ['Home', 'Subject', 'SubjectThink', 'ProblemOp', 'ProblemThink', 'BakeClear', 'BreadShelf', 'PuzzleClear', 'WritingSubject', 'WritingProblem', 'WritingClear', 'WritingBook',
+const VILLAGE = ['Home', 'Subject', 'SubjectThink', 'ProblemOp', 'ProblemThink', 'BakeClear', 'BreadShelf', 'PuzzleClear', 'PuzzleBook', 'WritingSubject', 'WritingProblem', 'WritingClear', 'WritingBook',
   'HanjaVillage', 'HanjaPond', 'HanjaLesson', 'HanjaStamp', 'HanjaStampBook', 'HanjaReview', 'HanjaShop', 'HanjaWord', 'HanjaMerge',
   'HangulVillage', 'HangulPost', 'HangulWarmup', 'HangulWarmupCheck', 'HangulWordFill', 'HangulStampBook', 'HangulGarden', 'HangulLesson', 'HangulCombine', 'HangulBasket'];
 export function preloadVillage(phone: boolean) {

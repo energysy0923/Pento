@@ -2,7 +2,7 @@
 import { chromium } from 'playwright-core';
 const mode = process.argv[2] || 'tablet';
 const vp = mode === 'phone' ? { width: 844, height: 390 } : { width: 1180, height: 820 };
-const routes = ['OnboardingBg', 'Home', 'Subject', 'SubjectThink', 'ProblemOp', 'ProblemThink', 'BakeClear', 'BreadShelf'];
+const routes = ['OnboardingBg', 'Home', 'Subject', 'SubjectThink', 'ProblemOp', 'ProblemThink', 'BakeClear', 'BreadShelf', 'PuzzleBook'];
 const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
 const ctx = await b.newContext({ viewport: vp });
 const page = await ctx.newPage();

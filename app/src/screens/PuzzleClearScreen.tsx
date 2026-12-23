@@ -6,10 +6,11 @@ import { gbtn } from './gbtn';
 import '../problems/gloss.css';
 import { THINK_READY, THINK_UNITS } from '../problems/think';
 import { COLS, drawPuzzleClear, puzzleGeo, ROWS, type PuzzleInfo } from '../rewards/puzzleArt';
+import { pieceCount, pieceOwned, pieceShiny } from '../rewards/puzzleProgress';
 import { session } from '../session';
 import { say } from '../speech';
 import { numPreload, numSeq } from '../voice/num';
-import { isCleared, levelKey, progress } from '../store';
+import { isCleared } from '../store';
 import { hashPick } from './ProblemScreen';
 // the bakery reward screen's animations (confetti, sparkles, cheering friend), renamed for this screen
 import bakePad from './gen/BakeClear.css?inline';
@@ -35,9 +36,9 @@ function puzzleInfo(): { u: number; l: number; info: PuzzleInfo } {
   const c = session.clear?.kind === 'think' ? session.clear : null;
   const p = c ? { unit: c.unit, level: c.level } : hashPick({ unit: 0, level: 0 });
   const u = p.unit, l = p.level;
-  const owned = (row: number, col: number) => (row === u && col === l) || isCleared('think', row, col);
-  const shiny = (row: number, col: number) => !!progress().levels[levelKey('think', row, col)]?.shiny || (row === u && col === l && !!c?.shiny);
-  let count = 0; for (let a = 0; a < ROWS; a++) for (let b = 0; b < COLS; b++) if (owned(a, b)) count++;
+  const owned = (row: number, col: number) => (row === u && col === l) || pieceOwned(row, col);
+  const shiny = (row: number, col: number) => pieceShiny(row, col) || (row === u && col === l && !!c?.shiny);
+  const count = pieceCount(owned);
   const rowDone = [0, 1, 2, 3, 4].every((b) => owned(u, b));
   const sayText = c?.newShiny ? '반짝반짝 조각이다!' : c && !c.firstClear ? '또 해냈다!' : count >= ROWS * COLS ? '그림 완성이야!' : rowDone ? '한 줄 완성이야!' : '퍼즐 조각 쏙!';
   return { u, l, info: { title: `${THINK_UNITS[u]} 레벨 ${l + 1} 통과!`, row: u, col: l, owned, shiny, newShiny: !!c?.newShiny, say: sayText, count, next: nextPiece(u, l) } };
@@ -71,6 +72,7 @@ export default function PuzzleClearScreen({ go = () => {}, phone: isPhone }: Scr
           if (last) { leave(); return; }
           session.think = { unit: u, level: l + 1 }; session.clear = null; go('ProblemThink');
         })}
+        {button(L.b0, '#3FBF98', '#FFFFFF', '퍼즐 도감 보기', () => { session.puzzleSel = { row: u, col: l }; go('PuzzleBook'); })}
         {button(L.b2, '#8E7CF0', '#FFFFFF', '퍼즐 탑으로', leave, 'go')}
       </div>
     </div>

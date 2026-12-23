@@ -60,7 +60,10 @@ for (const [m, vp] of [['tablet', { width: 1180, height: 820 }], ['phone', { wid
   await page.click('[data-level="2"]'); await page.waitForTimeout(300);
   ok(await page.locator('[aria-label="레벨 3 시작"]').count() === 1, m + ' picking level 3 changes the start button');
   ok(await page.locator('.wnudge').count() === 0 && await page.locator('[data-level="2"][aria-pressed="true"]').count() === 1 && await page.locator('text=골랐어!').count() === 1, m + ' only level 3 is marked 골랐어!, cards stop nudging');
-  await page.click('[data-level="0"]'); await page.click('[data-start]'); await page.waitForTimeout(1500);
+  await page.click('[data-level="0"]'); await page.click('[data-start]'); await page.waitForTimeout(1300);
+  ok(await page.locator('text=멋지게 써 보자!').count() === 1 && /WritingSubject/.test(page.url()), m + ' start: 멋지게 써 보자! scene first');
+  await page.screenshot({ path: `${out}/app-go-${m}.png` });
+  await page.waitForTimeout(3000);
   ok(/WritingProblem/.test(page.url()), m + ' start opens the problem');
 
   // 3. 레벨 1: 0~9 차례로 따라 쓰기. 4번째 문제(3)에서 일부러 길을 벗어남, 5번째(4)는 두 획

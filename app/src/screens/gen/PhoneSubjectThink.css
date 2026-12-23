@@ -140,3 +140,4 @@
 .dc-PhoneSubjectThink .cone{animation:PhoneSubjectThink__glowp 2s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.dc-PhoneSubjectThink .fly,.dc-PhoneSubjectThink .ph,.dc-PhoneSubjectThink .pz.on .pzb,.dc-PhoneSubjectThink .flagw,.dc-PhoneSubjectThink .cone,.dc-PhoneSubjectThink .bubw,.dc-PhoneSubjectThink .chefw,.dc-PhoneSubjectThink .chef,.dc-PhoneSubjectThink .go,.dc-PhoneSubjectThink .it.on .lift,.dc-PhoneSubjectThink .it.on .glow,.dc-PhoneSubjectThink .lv.on .lvb,.dc-PhoneSubjectThink .steam,.dc-PhoneSubjectThink .qf,.dc-PhoneSubjectThink .body,.dc-PhoneSubjectThink .e-open,.dc-PhoneSubjectThink .leaf{animation:none}
 }
+.dc-PhoneSubjectThink .bkb::after{content:'';position:absolute;inset:-4px -2px}

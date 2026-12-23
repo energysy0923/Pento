@@ -49,8 +49,11 @@ const LIST = [
   ['PhoneProblemOpBreadCroissant', 'ProblemOp?u=5&l=1&b=croissant', 'PhoneProblemOp', 4200, 'pick'],
   ['PuzzleClear', 'PuzzleClear', 'BakeClear', 4800],
   ['PhonePuzzleClear', 'PuzzleClear', 'PhoneBakeClear', 4800],
+  // 퍼즐 도감 (2026-12-23)
+  ['PuzzleBook', 'PuzzleBook', 'BreadShelf', 1800],
+  ['PhonePuzzleBook', 'PuzzleBook', 'PhoneBreadShelf', 1800],
   // 글씨 공방 (2026-12-21): 앱 화면 그대로 (?l= 레벨, d= 숫자, ph= draw|oops|done 상태 고정)
-  ...[['WritingSubject', 'WritingSubject'], ['WritingTrace', 'WritingProblem?l=0&d=2'], ['WritingDraw', 'WritingProblem?l=0&d=3&ph=draw'], ['WritingOops', 'WritingProblem?l=0&d=4&ph=oops'],
+  ...[['WritingSubject', 'WritingSubject'], ['WritingGo', 'WritingSubject?l=0&go=1'], ['WritingTrace', 'WritingProblem?l=0&d=2'], ['WritingDraw', 'WritingProblem?l=0&d=3&ph=draw'], ['WritingOops', 'WritingProblem?l=0&d=4&ph=oops'],
     ['WritingDone', 'WritingProblem?l=0&d=2&ph=done'], ['WritingArrow', 'WritingProblem?l=1&d=7'], ['WritingAlone', 'WritingProblem?l=2&d=6'], ['WritingCount', 'WritingProblem?l=3&d=5'], ['WritingTwo', 'WritingProblem?l=4&d=14'],
     ['WritingClear', 'WritingClear'], ['WritingBook', 'WritingBook?d=2']].flatMap(([n, r]) => [[n, r, 'WritingBook', 1800], ['Phone' + n, r, 'PhoneWritingBook', 1800]]),
   // 한자 마을 (2026-12-21): 스타일은 같은 이름의 처음 시안에서 (Jua·Noto Sans KR 글꼴 링크)

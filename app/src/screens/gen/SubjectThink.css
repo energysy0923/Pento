@@ -140,3 +140,4 @@
 .dc-SubjectThink .cone{animation:SubjectThink__glowp 2s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.dc-SubjectThink .fly,.dc-SubjectThink .ph,.dc-SubjectThink .pz.on .pzb,.dc-SubjectThink .flagw,.dc-SubjectThink .cone,.dc-SubjectThink .bubw,.dc-SubjectThink .chefw,.dc-SubjectThink .chef,.dc-SubjectThink .go,.dc-SubjectThink .it.on .lift,.dc-SubjectThink .it.on .glow,.dc-SubjectThink .lv.on .lvb,.dc-SubjectThink .steam,.dc-SubjectThink .qf,.dc-SubjectThink .body,.dc-SubjectThink .e-open,.dc-SubjectThink .leaf{animation:none}
 }
+.dc-SubjectThink .bkb::after{content:'';position:absolute;inset:0}

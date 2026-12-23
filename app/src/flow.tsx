@@ -7,6 +7,7 @@ import { preloadScreen } from './screens/registry';
 import { hunEum } from './hanja/data';
 import { session } from './session';
 import { THINK_READY, THINK_UNITS } from './problems/think';
+import { pieceCount } from './rewards/puzzleProgress';
 import { SHORT as OP_SHORT } from './problems/op';
 import { playMusic } from './music';
 import { loadSfx, playSfx, stopSfx, voiceBusy, type Sfx, type VillageSfx } from './sfx';
@@ -200,6 +201,7 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
         if (route === 'Subject' && typeof v.bake === 'function') o.bake = () => { if (state?.t != null) session.op = { unit: state.t, level: state.l ?? 0 }; numSay('맛있게 구워져라!'); v.bake(); };
         if (t != null) o.therm = [0, 1, 2, 3, 4].filter((i) => isCleared(kind, t, i)).length * 20;
         if (t != null) o.goLabel = `레벨 ${l + 1} ` + (isCleared(kind, t, l) ? '다시 ' : '') + (kind === 'op' ? '굽기' : '시작');
+        if (route === 'SubjectThink') o.pzCount = pieceCount();
         if (route === 'SubjectThink' && typeof v.bake === 'function') {
           if (state?.t != null && !THINK_READY.includes(state.t)) { o.goLabel = '곧 만나요!'; o.goStyle = 'opacity: .5; pointer-events: none;'; }
           else o.bake = () => { if (state?.t != null) session.think = { unit: state.t, level: state.l ?? 0 }; numSay('야호!'); v.bake(); };

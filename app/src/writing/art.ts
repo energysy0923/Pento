@@ -290,11 +290,9 @@ export function countTop(P: boolean, n: number) {
   }
   return g;
 }
-/** 수 기차: 왼쪽을 보는 기관차(얼굴·굴뚝 연기·바퀴) + 숫자 객차, 레일·침목. 원점 = 레일 왼쪽 위, 길이 ~392 */
-export function train(nums: string[], qmark = '?') {
+/** 왼쪽을 보는 기관차(얼굴·굴뚝 연기·바퀴), 원점 = 레일 왼쪽 위, 너비 104 */
+function trainEngine() {
   let g = '';
-  for (let x = -6; x < 396; x += 22) g += `<rect x="${x}" y="4" width="12" height="9" rx="2" fill="#C99566"/>`;
-  g += `<path d="M-10 6 H400" stroke="#9AA7B8" stroke-width="4" stroke-linecap="round"/><path d="M-10 5 H400" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.4"/>`;
   g += `<g class="wbob"><circle cx="8" cy="-84" r="9" fill="#FFFFFF"/><circle cx="-4" cy="-96" r="7" fill="#FFFFFF" opacity=".9"/><circle cx="-14" cy="-106" r="5" fill="#FFFFFF" opacity=".75"/></g>`;
   g += `<rect x="12" y="-72" width="14" height="22" rx="3" fill="#3A4358"/><rect x="8" y="-76" width="22" height="7" rx="3" fill="#2B3245"/>`
     + `<rect x="56" y="-80" width="48" height="8" rx="4" fill="#3F8FD6"/><rect x="60" y="-74" width="40" height="58" rx="8" fill="#5AAEF0"/><rect x="88" y="-74" width="12" height="58" rx="6" fill="#3F8FD6"/><rect x="67" y="-66" width="24" height="18" rx="6" fill="#E8F6FF"/>`
@@ -302,6 +300,14 @@ export function train(nums: string[], qmark = '?') {
     + friendFace(22, -38, 0.95)
     + `<path d="M-10 -6 L0 -20 L0 -6 Z" fill="#FFC845"/><rect x="0" y="-18" width="104" height="10" rx="4" fill="#3A4358"/>`;
   for (const wx of [18, 48, 84]) g += `<circle cx="${wx}" cy="-6" r="10" fill="#3A4358"/><circle cx="${wx}" cy="-6" r="4" fill="#F6F3EA"/>`;
+  return g;
+}
+/** 수 기차: 왼쪽을 보는 기관차(얼굴·굴뚝 연기·바퀴) + 숫자 객차, 레일·침목. 원점 = 레일 왼쪽 위, 길이 ~392 */
+export function train(nums: string[], qmark = '?') {
+  let g = '';
+  for (let x = -6; x < 396; x += 22) g += `<rect x="${x}" y="4" width="12" height="9" rx="2" fill="#C99566"/>`;
+  g += `<path d="M-10 6 H400" stroke="#9AA7B8" stroke-width="4" stroke-linecap="round"/><path d="M-10 5 H400" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.4"/>`;
+  g += trainEngine();
   const cc = ['#FFC845', '#7FD6C2', '#FFF1C2', '#B79CF0'], cs = ['#E9AE2A', '#5DBBA6', '#F3C35A', '#987CD8'];
   nums.forEach((n, i) => {
     const x = 116 + i * 70, q = n === qmark;
@@ -369,10 +375,19 @@ function lvArt(i: number, cx: number, cy: number, s: number) {
   if (i === 1) return kkBox(cx, cy, s) + inBox(cx, cy, s, guide(2, { mode: 'arrow', cur: 0 }));
   if (i === 2) return kkBox(cx, cy, s) + inBox(cx, cy, s, `<path d="${DIG[3][0]}" stroke="#D6E6F4" stroke-width="10" fill="none" stroke-linecap="round"/>` + inkAlong(DIG[3][0], 0.45, 0).replace('#FF7A59', '#4DABF7')) + `<g transform="translate(${cx + s * 0.4} ${cy + s * 0.34})">${pencilIcon('#4DABF7', s / 70)}</g>`;
   if (i === 3) return [0, 1, 2].map((k) => breadPic(cx - s * 0.42 + k * s * 0.3, cy - s * 0.12 + s * 0.2, s / 300)).join('') + `<g transform="translate(${cx + s * 0.06} ${cy + s * 0.2})">${kkBox(s * 0.3, 0, s * 0.48)}${inBox(s * 0.3, 0, s * 0.48, inkAlong(DIG[3][0], 1, 0))}</g>`;
-  return kkBox(cx - s * 0.27, cy, s * 0.52) + inBox(cx - s * 0.27, cy, s * 0.52, inkAlong(DIG[1][0], 1, 0).replace('#FF7A59', '#51CF66')) + kkBox(cx + s * 0.27, cy, s * 0.52) + inBox(cx + s * 0.27, cy, s * 0.52, inkAlong(DIG[2][0], 1, 0).replace('#FF7A59', '#9775FA'));
+  // 두 자리 수 = 수 기차: 기관차가 숫자 칸 두 개(1·2)를 싣고 감 (2026-12-23)
+  const k = s > 100 ? 0.71 : 0.345, num = (x: number, d: number, c: string) => kkBox(x, -52, 56) + inBox(x, -52, 56, inkAlong(DIG[d][0], 1, 0).replace('#FF7A59', c));
+  let g = '';
+  for (let x = -6; x < 214; x += 22) g += `<rect x="${x}" y="4" width="12" height="9" rx="2" fill="#C99566"/>`;
+  g += `<path d="M-8 5 H220" stroke="#9AA7B8" stroke-width="5" stroke-linecap="round"/><g transform="scale(.78)">${trainEngine()}</g><rect x="76" y="-20" width="14" height="7" rx="2" fill="#3A4358"/>`
+    + `<rect x="86" y="-88" width="130" height="76" rx="13" fill="#E9AE2A"/><rect x="86" y="-88" width="130" height="68" rx="13" fill="${YEL}"/>` + num(119, 1, '#51CF66') + num(183, 2, '#9775FA');
+  for (const wx of [112, 190]) g += `<circle cx="${wx}" cy="-7" r="11" fill="#3A4358"/><circle cx="${wx}" cy="-7" r="4" fill="#F6F3EA"/>`;
+  return `<g transform="translate(${r(cx - 105 * k)} ${r(cy + 42 * k)}) scale(${k})">${g}</g>`;
 }
-/** 입구 화면 그림 — sel: 고른 레벨, cleared: 통과한 레벨, met: 만난 친구, nudge: 아직 안 골라 봤으면 다른 레벨 카드들이 차례로 들썩 */
-export function subjectArt(P: boolean, sel: number, cleared: boolean[], met: number[], say: string[], nudge = false) {
+/** 시작을 누르면 단추 바로 위에 톡 튀어나오는 말 (빵집 '맛있게 구워져라!'처럼) */
+export const START_TXT = '야호! 멋지게 써 보자!';
+/** 입구 화면 그림 — going: 시작을 누른 뒤(펜토 폴짝, 고른 카드 들썩, START_TXT), sel: 고른 레벨, cleared: 통과한 레벨, met: 만난 친구, nudge: 아직 안 골라 봤으면 다른 레벨 카드들이 차례로 들썩 */
+export function subjectArt(P: boolean, sel: number, cleared: boolean[], met: number[], say: string[], nudge = false, going = false) {
   const [W, H] = WH(P); let g = DEFS + bg(W, H, P);
   const L = LV[sel], label = `레벨 ${sel + 1} ` + (cleared[sel] ? '다시 하기' : '시작');
   const chk = (x: number, y: number, R: number) => `<circle cx="${x}" cy="${y}" r="${R}" fill="${GREEN}"/><path d="M${x - R * 0.5} ${y} l${R * 0.32} ${R * 0.32} l${R * 0.62} ${R * 0.62 * -1}" stroke="#FFFFFF" stroke-width="${R * 0.25}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -382,7 +397,7 @@ export function subjectArt(P: boolean, sel: number, cleared: boolean[], met: num
     return `<rect x="${x}" y="${y + dp}" width="${w}" height="${h}" rx="${rx}" fill="${on ? '#E66A1F' : '#7DBBEB'}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${on ? '#FFF0BF' : '#EAF6FF'}" stroke="${on ? '#FF8A3D' : '#8CC8F5'}" stroke-width="${sw}"/>`;
   };
   const picked = (cx: number, cy: number) => { const w = P ? 116 : 58, h = P ? 34 : 19; return `<g class="wpick"><rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="#FF8A3D" stroke="#FFFFFF" stroke-width="${P ? 3 : 2}"/><text x="${cx}" y="${cy + (P ? 8 : 4.6)}" text-anchor="middle" font-size="${P ? 21 : 12.5}" fill="#FFFFFF" class="h">골랐어!</text></g>`; };
-  const lvWrap = (i: number, body: string) => `<g${nudge && i !== sel ? ` class="wnudge" style="animation-delay:${(i * 0.22).toFixed(2)}s"` : ''}>${body}</g>`;
+  const lvWrap = (i: number, body: string) => `<g${going ? (i === sel ? ' class="wcheer"' : '') : nudge && i !== sel ? ` class="wnudge" style="animation-delay:${(i * 0.22).toFixed(2)}s"` : ''}>${body}</g>`;
   const pickSign = P ? pill(238, 146, 260, 50, '#FF8A3D', '#E66A1F', `<text x="368" y="180" text-anchor="middle" font-size="28" fill="#FFFFFF" class="h">레벨을 골라 봐!</text>`)
     : pill(190, 71, 160, 29, '#FF8A3D', '#E66A1F', `<text x="270" y="91" text-anchor="middle" font-size="17" fill="#FFFFFF" class="h">레벨을 골라 봐!</text>`);
   if (P) {
@@ -403,7 +418,7 @@ export function subjectArt(P: boolean, sel: number, cleared: boolean[], met: num
       if (on) g += picked(cx, cy - 104);
       g = g0 + lvWrap(i, g);
     });
-    g += pento(748, 150, 92, 'talk') + bubble(864, 168, 282, 86, say, 24);
+    g += pento(748, 150, 92, going ? 'x-happy' : 'talk') + bubble(864, 168, 282, 86, say, 24);
     g += card(724, 290, 422, 316, '#FFFFFF', 28) + `<rect x="740" y="306" width="390" height="284" rx="20" fill="url(#wgrid)"/>`;
     g += pill(756, 312, 176, 44, BLUE, BLUE_SH, `<text x="844" y="341" text-anchor="middle" font-size="22" fill="#FFFFFF" class="h">레벨 ${sel + 1}</text>`);
     g += `<text x="756" y="400" font-size="30" fill="${INK}" class="h">${L.name}</text><text x="756" y="434" font-size="19" fill="#7A8AA8" class="h">${L.desc}</text>`;
@@ -411,7 +426,7 @@ export function subjectArt(P: boolean, sel: number, cleared: boolean[], met: num
       const x = 774 + (d % 5) * 74, y = 478 + Math.floor(d / 5) * 70, on = met.includes(d);
       g += `<circle cx="${x}" cy="${y + 3}" r="27" fill="${on ? FR[d].sh : '#DCE6EF'}"/><circle cx="${x}" cy="${y}" r="27" fill="${on ? FR[d].c : '#EEF3F8'}"/><text x="${x}" y="${y + 11}" text-anchor="middle" font-size="30" fill="${on ? '#FFFFFF' : '#B5C3D2'}" class="h">${d}</text>`;
     }
-    g += `<text x="756" y="599" font-size="16" fill="#5E7FA8" class="h">두 번에 나눠 쓰는 숫자: 4 · 5 · 7</text>`;
+    if (!going) g += `<text x="756" y="599" font-size="16" fill="#5E7FA8" class="h">두 번에 나눠 쓰는 숫자: 4 · 5 · 7</text>`;
     g += pill(744, 628, 382, 84, GREEN, GREEN_SH, `<path d="M${960 - textW(label, 38) / 2 - 34} 656 L${960 - textW(label, 38) / 2 - 34} 684 L${960 - textW(label, 38) / 2 - 10} 670 Z" fill="#FFFFFF"/><text x="${960 + 12}" y="684" text-anchor="middle" font-size="38" fill="#FFFFFF" class="h">${label}</text>`);
   } else {
     g += closeBtn(34, 42, 20, true);
@@ -433,7 +448,7 @@ export function subjectArt(P: boolean, sel: number, cleared: boolean[], met: num
       if (on) g += picked(cleared[i] ? cx - 11 : cx, cy - 117);
       g = g0 + lvWrap(i, g);
     });
-    g += pento(546, 74, 58, 'talk') + bubble(620, 84, 210, 58, say, 15);
+    g += pento(546, 74, 58, going ? 'x-happy' : 'talk') + bubble(620, 84, 210, 58, say, 15);
     g += card(538, 156, 292, 138, '#FFFFFF', 18) + pill(552, 166, 104, 30, BLUE, BLUE_SH, `<text x="604" y="187" text-anchor="middle" font-size="15" fill="#FFFFFF" class="h">레벨 ${sel + 1}</text>`);
     g += `<text x="668" y="188" font-size="${L.name.length > 6 ? 15 : 18}" fill="${INK}" class="h">${L.name}</text>`;
     for (let d = 0; d < 10; d++) {
@@ -442,6 +457,7 @@ export function subjectArt(P: boolean, sel: number, cleared: boolean[], met: num
     }
     g += pill(538, 310, 292, 56, GREEN, GREEN_SH, `<path d="M${700 - textW(label, 26) / 2 - 26} 328 L${700 - textW(label, 26) / 2 - 26} 348 L${700 - textW(label, 26) / 2 - 9} 338 Z" fill="#FFFFFF"/><text x="${700 + 9}" y="347" text-anchor="middle" font-size="26" fill="#FFFFFF" class="h">${label}</text>`);
   }
+  if (going) g += `<g class="wgotxt"><text x="${P ? 935 : 684}" y="${P ? 612 : 303}" text-anchor="middle" font-size="${P ? 40 : 26}" fill="#2F9A4E" stroke="#FFFFFF" stroke-width="${P ? 9 : 6}" stroke-linejoin="round" paint-order="stroke" class="h">${START_TXT}</text></g>`;
   return g;
 }
 export const SUBJ_POS = [[156, 330], [368, 330], [580, 330], [262, 560], [474, 560]];

@@ -29,6 +29,7 @@ class Logic extends DCLogic {
     const v = none
       ? { none: true, picked: false, lvTitle: '', desc: '', say: '어떤 퍼즐을 풀어 볼까?', goLabel: '퍼즐을 골라 줘!', goStyle: 'opacity: .5; pointer-events: none;' }
       : { none: false, picked: true, lvTitle: T[t][0] + ' · 레벨 ' + (l + 1), desc: DESC[t][l], say: '', goLabel: '레벨 ' + (l + 1) + (D[l] ? ' 다시 시작' : ' 시작'), goStyle: '' };
+    v.pzCount = T.reduce((n, u) => n + u[1].filter(Boolean).length, 0);   // 모은 퍼즐 조각 = 통과한 레벨 수
     T.forEach((_, i) => { v['cls_t' + i] = 'it fl' + (i === t ? ' on' : ''); v['pick_t' + i] = () => this.setState({ t: i, l: null }); v['in_t' + i] = i === t; });
     for (let i = 0; i < 5; i++) {
       v['cls_l' + i] = 'pz' + (i === l ? ' on' : '') + (D[i] ? ' done' : '') + (none ? ' idle' : '');
@@ -1047,6 +1048,17 @@ export default function PhoneSubjectThinkScreen(props: ScreenProps) {
             </g>
           </g>
         </svg>
+        <a href="#" onClick={(e) => { e.preventDefault(); go("PuzzleBook"); }} aria-label="퍼즐 도감" className="press bkb" style={{"position":"absolute","left":"262px","top":"39px","width":"150px","height":"38px","boxSizing":"border-box","paddingLeft":"45px","display":"flex","flexDirection":"column","justifyContent":"center","textDecoration":"none","cursor":"pointer","border":"none","borderRadius":"19px","background":"linear-gradient(180deg, #8FE6CB, #3FBF98)","boxShadow":"0 5px 0 #2E9C7A, 0 8px 12px rgba(70, 50, 120, .22)","color":"#FFFFFF","textShadow":"0 2px 0 #2E9C7A"}}>
+          <svg viewBox="-4 -26 130 130" width="25" height="25" aria-hidden="true" style={{"position":"absolute","left":"11px","top":"5px","overflow":"visible"}}>
+            <path d="M0 0 H38 A12 12 0 1 1 62 0 H100 V38 A12 12 0 1 1 100 62 V100 H0 Z" fill="#FFC845" stroke="#FFFFFF" strokeWidth="7" strokeLinejoin="round" paintOrder="stroke" />
+          </svg>
+          <span style={{"position":"relative","font":"16px/1 'Jua', sans-serif","color":"#FFFFFF"}}>
+            {"퍼즐 도감"}
+          </span>
+          <span style={{"position":"relative","marginTop":"3px","font":"10.5px/1 'Jua', sans-serif","color":"#E9FFF7","textShadow":"none"}}>
+            {`모은 조각 ${v.pzCount} / 30`}
+          </span>
+        </a>
         <a href="#" onClick={(e) => { e.preventDefault(); go("Home"); }} aria-label="숫자 마을로" className="press" style={{"position":"absolute","left":"14px","top":"40px","width":"40px","height":"40px","boxSizing":"border-box","display":"flex","alignItems":"center","justifyContent":"center","background":"#FFFFFF","border":"3px solid transparent","borderRadius":"12.8px","boxShadow":"0 4px 0 rgba(43, 53, 96, .16)"}}>
           <svg width="18.400000000000002" height="18.400000000000002" viewBox="0 0 24 24" fill="none" stroke="#3B2A1E" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M15 5l-7 7 7 7" />

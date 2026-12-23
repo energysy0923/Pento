@@ -40,7 +40,7 @@ export function numPreload(texts: (string | null | undefined)[]) {
 }
 
 /** 숫자 마을 화면인가 (다른 마을의 같은 말 '딩동댕!' 등에는 이 녹음을 쓰지 않음) */
-export const numRoute = () => /^#?\/?(Home|Village|Subject|SubjectThink|ProblemOp|ProblemThink|BakeClear|BreadShelf|PuzzleClear|Writing[A-Za-z]*)(\?|$)/.test(location.hash.replace(/^#\/?/, ''));
+export const numRoute = () => /^#?\/?(Home|Village|Subject|SubjectThink|ProblemOp|ProblemThink|BakeClear|BreadShelf|PuzzleClear|PuzzleBook|Writing[A-Za-z]*)(\?|$)/.test(location.hash.replace(/^#\/?/, ''));
 
 /** 1~10 → 한, 두, 세 … 열 (새 친구를 세 명 만났어!) */
 export const KO_COUNT = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
