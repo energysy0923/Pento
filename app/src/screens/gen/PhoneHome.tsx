@@ -802,8 +802,8 @@ export default function PhoneHomeScreen(props: ScreenProps) {
                     </svg>
                   </g>
                 </g>
-                <ellipse cx="864" cy="591" rx="13" ry="3.5" fill="#2E2A3A" opacity=".12" />
-                <g transform="translate(846.5 548)">
+                <ellipse cx="864" cy="581" rx="13" ry="3.5" fill="#2E2A3A" opacity=".12" />
+                <g transform="translate(846.5 538)">
                   <g>
                     <animateTransform attributeName="transform" type="rotate" values="0 17.5 42;12 17.5 42;0 17.5 42;-6 17.5 42;0 17.5 42" dur="1.8s" repeatCount="indefinite" additive="sum" />
                     <svg width="35" height="42" viewBox="0 0 40 48" overflow="visible">

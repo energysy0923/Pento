@@ -8,7 +8,7 @@ import { BREADS, BREAD_GRID, hasBatchim, problemBread } from '../rewards/breads'
 import { drawShelf, shelfGeo, shelfSlots } from '../rewards/rewardArt';
 import { session } from '../session';
 import { say } from '../speech';
-import { numSay } from '../voice/num';
+import { numPreload, numSay } from '../voice/num';
 import { chooseBread, progress, isCleared, levelKey } from '../store';
 import { OP_SHORT } from './BakeClearScreen';
 import pad from './gen/BreadShelf.css?inline';
@@ -41,12 +41,15 @@ export default function BreadShelfScreen({ go = () => {}, phone: isPhone }: Scre
   const [picked, setPicked] = useState(problemBread);
   const isPicked = sel != null && picked === sel;
   const selName = sel ? BREADS[sel].name : '', ga = selName && hasBatchim(selName) ? '이' : '가';
+  const pickLine = `이제 문제에 ${selName}${ga} 나와!`;
+  // 누르면 바로 말하게 미리 받아 둠
+  useEffect(() => { numPreload(['또 구우러 가자!', '다시 식빵이 나와!', sel ? pickLine : null]); }, [sel, pickLine]);
   const pickIt = () => {
     if (!sel) return;
     const next = isPicked ? null : sel;
     chooseBread(next);
     setPicked(next ?? 'sik');
-    say(next ? `이제 문제에 ${selName}${ga} 나와!` : '다시 식빵이 나와!');
+    say(next ? pickLine : '다시 식빵이 나와!');
   };
   const isShiny = sel != null && shiny(...where(sel));
   // pad: under "…에서 구웠어요" (a bit lower when the 반짝반짝 line is there); phone: one row under the name

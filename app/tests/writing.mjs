@@ -5,6 +5,7 @@ const BASE = process.env.BASE || 'http://localhost:5173';
 const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
 let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
 const only = process.env.ONLY || '';
+const part = process.env.PART || ''; // 1 = 마을~도감, 2 = 레벨 3~5·자동 지우기·펜 (나눠서 나란히 돌리기)
 
 /** 지금 쓰는 칸의 획들을 화면 좌표 점으로 (k: 획 번호, from~to: 길 비율) */
 const strokePts = (page, k, from = 0, to = 1) => page.evaluate(([k, from, to]) => {
@@ -41,6 +42,7 @@ for (const [m, vp] of [['tablet', { width: 1180, height: 820 }], ['phone', { wid
   const errs = []; page.on('pageerror', (e) => errs.push(String(e)));
   await seed(page, { levels: {}, days: [] });
 
+  if (part !== '2') {
   // 1. 마을: 공방을 누르면 친구들이 걸어가고 입구로
   await open(page, 'Village');
   await page.waitForTimeout(8000);
@@ -99,6 +101,8 @@ for (const [m, vp] of [['tablet', { width: 1180, height: 820 }], ['phone', { wid
   ok(/WritingSubject/.test(page.url()), m + ' book → 입구');
   ok(await page.locator('[aria-label="레벨 2 시작"]').count() === 1, m + ' after clearing level 1 the entrance picks level 2');
 
+  }
+  if (part !== '1') {
   // 5. 레벨 3 혼자 쓰기: 막 긋기 → 다시, 바르게 → 딩동댕
   await open(page, 'WritingProblem?l=2&d=8');
   await page.screenshot({ path: `${out}/app-alone-${m}.png` });
@@ -108,6 +112,20 @@ for (const [m, vp] of [['tablet', { width: 1180, height: 820 }], ['phone', { wid
   await drawDigit(page); await page.waitForTimeout(250);
   ok(await phase(page) === 'done', m + ' L3: a real 8 → done');
 
+  // 5-2. 숫자로 안 보이는 글씨·쓰다 멈춘 획은 저절로 지워짐 (다시 쓰기 단추 없음)
+  const inks = () => page.evaluate(() => [...document.querySelectorAll('[data-wrbox] > g')].at(-1).childElementCount);
+  ok(await page.locator('[data-again]').count() === 0, m + ' no 다시 쓰기 button');
+  await open(page, 'WritingProblem?l=2&d=8');
+  await drawPts(page, await toScreen(page, [[20, 20], [50, 20]])); await page.waitForTimeout(300);
+  ok(await inks() > 0, m + ' L3: a short line stays for a moment');
+  await page.waitForTimeout(4900); ok(await inks() === 0 && await phase(page) === 'write', m + ' L3: ...then is erased by itself');
+  await drawDigit(page); await page.waitForTimeout(250); ok(await phase(page) === 'done', m + ' L3: and 8 can be written again');
+  await open(page, 'WritingProblem?l=0&d=1');
+  await drawPts(page, await strokePts(page, 0, 0, 0.5)); await page.waitForTimeout(300);
+  ok(await inks() > 0, m + ' L1: half a stroke stays for a moment');
+  await page.waitForTimeout(4900); ok(await inks() === 0, m + ' L1: ...then is erased by itself');
+  await drawDigit(page); await page.waitForTimeout(250); ok(await phase(page) === 'done', m + ' L1: and 1 can be written again');
+
   // 6. 레벨 4 세고 쓰기
   await open(page, 'WritingProblem?l=3&d=5');
   await page.screenshot({ path: `${out}/app-count-${m}.png` });
@@ -116,6 +134,7 @@ for (const [m, vp] of [['tablet', { width: 1180, height: 820 }], ['phone', { wid
 
   // 7. 레벨 5 두 자리 수: 한 칸씩
   await open(page, 'WritingProblem?l=4&d=14');
+  await page.waitForTimeout(400);
   await page.screenshot({ path: `${out}/app-two-${m}.png` });
   ok(await page.evaluate(() => document.querySelector('[data-wrbox]').dataset.digit) === '1', m + ' L5: first box is 1');
   await drawDigit(page); await page.waitForTimeout(300);
@@ -126,10 +145,12 @@ for (const [m, vp] of [['tablet', { width: 1180, height: 820 }], ['phone', { wid
 
   // 8. 펜 고르기 기억
   await page.waitForTimeout(3000);
-  await page.click('[data-pen="0"]'); await page.waitForTimeout(200); await page.click('[aria-label="무지개 펜 고르기"]'); await page.waitForTimeout(500);
+  await page.click('[aria-label="무지개 펜"]'); // 한 번만 눌러도 골라짐
+  await page.waitForTimeout(500);
   await open(page, 'WritingProblem?l=0&d=1');
   await drawPts(page, await strokePts(page, 0, 0, 0.6)); await page.waitForTimeout(150);
   ok(await page.locator('[data-wrbox] path[stroke="url(#wrb)"]').count() > 0, m + ' the rainbow pen is remembered');
+  }
   ok(errs.length === 0, m + ' no page errors ' + errs.join(' | '));
   await page.context().close();
 }

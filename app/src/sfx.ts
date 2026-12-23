@@ -74,6 +74,10 @@ if (typeof window !== 'undefined') {
   }, true);
 }
 
+// 파일을 기다려 주는 시간. 효과음은 화면 움직임과 맞아야 해서 짧게, 목소리는 조금 늦어도 빠지는 것보다 나아서 길게.
+// 기다리는 사이 다른 버튼을 누르거나 새 목소리가 나오면 (voiceGen) 늦은 말은 하지 않음.
+const WAIT_SFX = 400, WAIT_VOICE = 1500;
+
 /** 지금 바로 한 번 울림. 소리가 막혀 있으면 조용히 넘어감. */
 export async function playSfx(name: Sfx) {
   if (!enabled() || !audio()) return;
@@ -84,7 +88,7 @@ export async function playSfx(name: Sfx) {
   const t0 = performance.now();
   const b = await buf[name];
   // 소리가 막혔거나 받는 데 오래 걸려 화면과 어긋나면 틀지 않음. 기다리는 사이 멈춤 신호가 왔어도 틀지 않음.
-  if (!b || ctx!.state !== 'running' || performance.now() - t0 > 400) return;
+  if (!b || ctx!.state !== 'running' || performance.now() - t0 > (voice ? WAIT_VOICE : WAIT_SFX)) return;
   if (gen !== g0 || (voice && voiceGen !== v0)) return;
   if (voice) stopVoice(); // 목소리는 겹치지 않게
   const src = ctx!.createBufferSource();
@@ -110,7 +114,7 @@ export function preloadPaths(paths: string[]) {
 }
 
 /** 목소리 여러 개를 차례로: 앞 말이 끝나면 gapMs 쉬고 다음 말 (예: 친구 '레벨 통과!' → 해설 '식빵 친구가 나왔어!').
- *  버튼을 누르거나 다른 목소리가 나오면 남은 말은 하지 않음. 첫 말은 playSfx처럼 늦게 받아지면(400ms+) 통째로 건너뜀. */
+ *  버튼을 누르거나 다른 목소리가 나오면 남은 말은 하지 않음. 첫 말은 playSfx처럼 늦게 받아지면(WAIT_VOICE) 통째로 건너뜀. */
 export async function playVoiceSeq(paths: string[], gapMs = 150) {
   if (!enabled() || !audio() || !paths.length) return;
   for (const p of paths) { (SRC as Record<string, string>)[p] ??= p; loadSfx(p as Sfx); }
@@ -118,7 +122,7 @@ export async function playVoiceSeq(paths: string[], gapMs = 150) {
   try { if (ctx!.state !== 'running') await ctx!.resume(); } catch { /* locked */ }
   const t0 = performance.now();
   const first = await buf[paths[0] as Sfx];
-  if (!first || ctx!.state !== 'running' || performance.now() - t0 > 400) return;
+  if (!first || ctx!.state !== 'running' || performance.now() - t0 > WAIT_VOICE) return;
   if (gen !== g0 || voiceGen !== v0) return;
   stopVoice(); // 하던 말은 멈추고
   const mine = voiceGen;

@@ -9,7 +9,7 @@ import { numPreload, numSay } from '../voice/num';
 import { chosenPen, choosePen, meetFriend, metFriends, recordSet } from '../store';
 import { session } from '../session';
 import {
-  againBtn, againRect, aloneTop, boxK, boxXf, bubble, burst, closeAt, countTop, doneTop, GREEN, GREEN_SH, guide, inkPath, kkBox, leftCard, LP, LV,
+  aloneTop, boxK, boxXf, bubble, burst, closeAt, countTop, doneTop, GREEN, GREEN_SH, guide, inkPath, kkBox, leftCard, LP, LV,
   orderTop, penRect, penTool, probFrame, rainbowDigit, rightCard, startDot, trainTop, WH, YEL, zzan, type Mark,
 } from '../writing/art';
 import { canStart, DIG, follow, freePass, freeWrong, judgeFree, samples, startOf, TOL, type Follow, type Pt } from '../writing/digits';
@@ -18,7 +18,9 @@ import '../writing/writing.css';
 
 type Phase = 'write' | 'oops' | 'done';
 type Box = { cx: number; cy: number; s: number };
-const DONE_MS = 2600, OOPS_MS = 1700, IDLE_MS = 3500;
+const DONE_MS = 2600, OOPS_MS = 1700;
+/** 쓰다 멈춘 글씨가 숫자로 안 보이면 이만큼 기다렸다가 저절로 지움 (여러 획 숫자의 다음 획을 쓸 틈) */
+const IDLE_MS = 3000;
 const colored = (t: string | number, c = '#FF8A3D') => `<tspan fill="${c}">${t}</tspan>`;
 
 function question(p: WProblem) {
@@ -37,11 +39,12 @@ const startSay = (p: WProblem, P: boolean): string[] => [
   ['빈칸에 올 수를', '한 칸씩 써 봐!'],
 ][p.level];
 
-/** 쓰는 칸 자리: 두 자리 수는 패드에선 두 칸 나란히, 휴대폰은 지금 칸만 크게 (끝낸 칸은 왼쪽에 작게) */
+/** 쓰는 칸 자리: 두 자리 수는 패드·휴대폰 모두 두 칸을 나란히 한꺼번에 보여 줌 */
 function boxes(P: boolean, p: WProblem): Box[] {
   const l = LP(P);
   if (p.digits.length < 2) return [{ cx: l.bx, cy: l.by, s: l.s }];
-  return P ? [{ cx: l.bx - 135, cy: l.by, s: 260 }, { cx: l.bx + 140, cy: l.by, s: 260 }] : [{ cx: 150, cy: 190, s: 78 }, { cx: l.bx + 40, cy: l.by, s: l.s }];
+  const s = P ? 250 : 200, dx = P ? 135 : 107;
+  return [{ cx: l.bx - dx, cy: l.by, s }, { cx: l.bx + dx, cy: l.by, s }];
 }
 
 /** "#/WritingProblem?l=1&d=4&ph=oops" — 시안·검사용으로 레벨·숫자·상태를 고정 */
@@ -79,7 +82,6 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
   const [slotsDone, setSlotsDone] = useState<number[]>([]);
   const [fresh, setFresh] = useState(false);        // 방금 새로 만난 친구
   const [pen, setPen] = useState(chosenPen);
-  const [penOpen, setPenOpen] = useState(false);
   const mistakes = useRef(0);
   const freshAll = useRef<number[]>([]);
   const active = useRef<number | null>(null);
@@ -94,7 +96,7 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
   useEffect(() => {
     const ph = q0.get('ph');
     if (!ph || idx !== 0) return;
-    if (ph === 'draw') { setLive(samples(strokes[0]).slice(0, Math.round(samples(strokes[0]).length * 0.72))); setPenOpen(true); setTalk({ say: ['좋아, 잘하고 있어!', '사각사각~'], mood: 'talk' }); }
+    if (ph === 'draw') { setLive(samples(strokes[0]).slice(0, Math.round(samples(strokes[0]).length * 0.72))); setTalk({ say: ['좋아, 잘하고 있어!', '사각사각~'], mood: 'talk' }); }
     if (ph === 'oops' && strokes.length > 1) { setDone([samples(strokes[0])]); setCur(1); setOff({ ink: [[[66, 40], [70, 70], [82, 92], [96, 120]]], n: 1 }); setPhase('oops'); setHint(true); setTalk({ say: ['길에서 벗어났어!', '여기서 다시 출발!'], mood: 'x-oops' }); }
     if (ph === 'done') { setDone(strokes.map((s) => samples(s))); setCur(strokes.length); setPhase('done'); setFresh(true); setTalk({ say: [`와! ${d}${jo(d, '을', '를')} 다 썼어!`, '딩동댕~'], mood: 'x-happy' }); }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -147,8 +149,8 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
   };
 
   /** 길에서 벗어남 / 다른 모양: 그 획(혼자 쓰기면 그 칸 글씨)만 지우고 다시 */
-  const oops = (ink: Pt[][], free: boolean) => {
-    mistakes.current += 1;
+  const oops = (ink: Pt[][], free: boolean, paused = false) => {
+    if (!paused) mistakes.current += 1; // 따라 쓰다 멈춘 것은 틀린 게 아님
     active.current = null;
     clearTimeout(idle.current);
     setOff({ ink, n: Date.now() });
@@ -158,7 +160,7 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
     setHint(!free || p.level === 2);
     if (p.level === 2) setPeek((k) => k + 1);
     setTalk(free ? (p.level === 3 ? { say: ['다시 세어 볼까?', '천천히 하나씩!'], mood: 'x-oops' } : { say: ['음, 조금 달라!', '다시 써 볼까?'], mood: 'x-oops' })
-      : { say: ['길에서 벗어났어!', '여기서 다시 출발!'], mood: 'x-oops' });
+      : paused ? { say: ['끝까지 쭉 써 보자!', '여기서 다시 출발!'], mood: 'talk' } : { say: ['길에서 벗어났어!', '여기서 다시 출발!'], mood: 'x-oops' });
     say('다시 써 볼까?');
     later(() => { setPhase((ph) => (ph === 'oops' ? 'write' : ph)); setOff(null); }, OOPS_MS);
   };
@@ -179,10 +181,8 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
   const liveRef = useRef<Pt[]>([]);
   const onDown = (e: RPE) => {
     if (phase === 'done') return;
-    if (penOpen) { setPenOpen(false); return; }
     if (active.current != null && e.pointerType !== 'pen') return; // 손바닥·두 번째 손가락은 무시
     const p0 = toDigit(e.clientX, e.clientY); if (!p0) return;
-    clearTimeout(idle.current);
     if (p.mode !== 'free') {
       if (cur >= strokes.length) return;
       if (!canStart(strokes[cur], fol.current, p0, tol)) {
@@ -192,6 +192,7 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
       }
       setHint(false);
     }
+    clearTimeout(idle.current);
     (e.target as Element).setPointerCapture?.(e.pointerId);
     active.current = e.pointerId;
     liveRef.current = [p0];
@@ -231,7 +232,11 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
     active.current = null;
     const stroke = liveRef.current; liveRef.current = [];
     setLive([]);
-    if (p.mode !== 'free') { if (stroke.length) setPend((pp) => [...pp, stroke]); return; }
+    if (p.mode !== 'free') {
+      // 길 따라 쓰다 멈춤: 이어서 쓸 수 있게 남겨 두고, 안 이으면 그 획만 저절로 지움
+      if (stroke.length) { const all = [...pend, stroke]; setPend(all); idle.current = window.setTimeout(() => oops(all, false, true), IDLE_MS); }
+      return;
+    }
     // 혼자 쓰기: 손을 뗄 때마다 판정
     const all = [...done, stroke];
     setDone(all);
@@ -241,12 +246,11 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
     idle.current = window.setTimeout(() => oops(all, true), IDLE_MS);
   };
 
-  const again = () => { if (phase === 'done') return; resetInk(); setOff(null); setHint(false); setPhase('write'); setTalk({ say: startSay(p, P), mood: 'talk' }); if (p.level === 2) setPeek((k) => k + 1); };
-  const pickPen = (i: number) => { setPen(i); setPenOpen(false); choosePen(i); };
+  const pickPen = (i: number) => { setPen(i); choosePen(i); };
 
   // ---------------------------------------------------------------- 그림
   const bx = boxes(P, p);
-  const act = p.digits.length < 2 ? 0 : P ? slot : 1;    // 지금 쓰는 칸의 상자 번호
+  const act = p.digits.length < 2 ? 0 : slot;    // 지금 쓰는 칸의 상자 번호
   const B = bx[act];
   const top = useMemo(() => {
     if (phase === 'done') {
@@ -261,21 +265,21 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
   const frame = useMemo(() => {
     let g = probFrame(P, `${LV[p.level].title} · 레벨 ${p.level + 1}`, question(p), idx, marks) + leftCard(P);
     bx.forEach((b) => { g += kkBox(b.cx, b.cy, b.s); });
-    g += rightCard(P, top, talk.say, talk.mood) + againBtn(P);
+    g += rightCard(P, top, talk.say, talk.mood);
     return g;
   }, [P, p, idx, marks, top, talk, bx.map((b) => b.cx + ',' + b.s).join()]); // eslint-disable-line react-hooks/exhaustive-deps
-  const pens = useMemo(() => penTool(P, pen, penOpen), [P, pen, penOpen]);
+  const pens = useMemo(() => penTool(P, pen), [P, pen]);
   const guideSvg = useMemo(() => {
     if (phase === 'done' || p.mode === 'free') return '';
     return guide(d, { mode: p.mode === 'arrow' ? 'arrow' : 'trace', cur, done: cur });
   }, [phase, p.mode, d, cur]);
 
   // 끝낸 칸(두 자리 수): 무지개 숫자 + 초록 체크
-  const doneSlots = p.digits.length < 2 ? '' : slotsDone.filter((s) => (P ? phase === 'done' || s !== slot : s !== slot)).map((s) => {
-    const b = P ? bx[s] : bx[0];
+  const doneSlots = p.digits.length < 2 ? '' : slotsDone.filter((s) => phase === 'done' || s !== slot).map((s) => {
+    const b = bx[s];
     const k = Math.max(11, b.s * 0.075);
     return `<g transform="${boxXf(b.cx, b.cy, b.s)}">${rainbowDigit(p.digits[s], phase === 'done')}</g><circle cx="${b.cx + b.s / 2 - k * 0.7}" cy="${b.cy - b.s / 2 + k * 0.7}" r="${k}" fill="${GREEN}"/><path d="M${b.cx + b.s / 2 - k * 1.15} ${b.cy - b.s / 2 + k * 0.7} l${k * 0.3} ${k * 0.3} l${k * 0.6} ${-k * 0.6}" stroke="#FFFFFF" stroke-width="${k * 0.25}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  }).join('') + (!P && p.digits.length > 1 ? `<text x="150" y="258" text-anchor="middle" font-size="13" fill="#7A8AA8" class="h">${slotsDone.length ? '다 썼어요' : `${p.digits.length}칸 중 ${slot + 1}번째`}</text>` : '');
+  }).join('');
   const hl = p.digits.length > 1 && phase !== 'done' ? `<rect class="wglow" x="${B.cx - B.s / 2 - 6}" y="${B.cy - B.s / 2 - 6}" width="${B.s + 12}" height="${B.s + 12}" rx="${P ? 20 : 14}" fill="none" stroke="${YEL}" stroke-width="${P ? 5 : 3.5}"/>` : '';
 
   // "여기서 출발!" 말풍선 (지금 쓸 획의 출발점 옆)
@@ -287,7 +291,7 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
   }
   const ink = [...done, ...pend, live].filter((s) => s.length);
   const showStart = p.mode === 'free' && hint && phase !== 'done' && p.level === 2 ? startDot(d, 0) : '';
-  const pr = penRect(P), [ax, ay, aw, ah] = againRect(P), [cbx, cby, cbr] = closeAt(P);
+  const pr = penRect(P), [cbx, cby, cbr] = closeAt(P);
   const L = LP(P);
   const hitPad = B.s * 0.12;
 
@@ -302,11 +306,11 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
             {p.peek && phase !== 'done' && <g key={'pk' + peek} className="wpeek" dangerouslySetInnerHTML={{ __html: strokes.map((s) => `<path d="${s}" stroke="#CFE3F5" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('') }} />}
             <g dangerouslySetInnerHTML={{ __html: guideSvg + showStart }} />
             {off && <g key={'off' + off.n} className="woff" dangerouslySetInnerHTML={{ __html: off.ink.map((s) => inkPath(s, pen)).join('') }} />}
-            {phase === 'done' && !(p.digits.length > 1 && P)
+            {phase === 'done' && p.digits.length < 2
               ? <g className="wpop" dangerouslySetInnerHTML={{ __html: rainbowDigit(d) }} />
               : phase !== 'done' && <g dangerouslySetInnerHTML={{ __html: ink.map((s, i) => inkPath(s, pen, i)).join('') }} />}
           </g>
-          {phase === 'done' && <g dangerouslySetInnerHTML={{ __html: zzan(B.cx + B.s * 0.36, B.cy - B.s * 0.38, P) }} />}
+          {phase === 'done' && <g dangerouslySetInnerHTML={{ __html: zzan(B.cx + B.s * (p.digits.length > 1 ? -0.28 : 0.36), B.cy - B.s * (p.digits.length > 1 ? 0.3 : 0.38), P) }} />}
           <g dangerouslySetInnerHTML={{ __html: hintSvg }} />
         </svg>
         {/* 쓰는 칸 (펜·손가락) */}
@@ -319,14 +323,9 @@ export default function WritingProblemScreen({ go = () => {}, phone }: ScreenPro
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none' }} dangerouslySetInnerHTML={{ __html: pens }} />
         {[0, 1, 2].map((i) => (
           <div key={'pen' + i} role="button" aria-label={['크레용', '반짝이 펜', '무지개 펜'][i]} data-pen={i} className="whit"
-            onClick={() => (penOpen ? pickPen(i) : setPenOpen(true))}
+            onClick={() => pickPen(i)}
             style={{ left: pr[0], top: pr[1] + (pr[3] / 3) * i, width: pr[2], height: pr[3] / 3 }} />
         ))}
-        {penOpen && [0, 1, 2].map((i) => (
-          <div key={'pn' + i} role="button" aria-label={['크레용', '반짝이 펜', '무지개 펜'][i] + ' 고르기'} className="whit" onClick={() => pickPen(i)}
-            style={{ left: pr[0] + pr[2] + 10, top: pr[1] + (pr[3] / 3) * (i + 0.5) - 17, width: 112, height: 34 }} />
-        ))}
-        <div role="button" aria-label="다시 쓰기" data-again="1" className="whit" onClick={again} style={{ left: ax, top: ay, width: aw, height: ah }} />
         <div role="button" aria-label="그만하고 돌아가기" className="whit" onClick={() => go('WritingSubject')} style={{ left: cbx - cbr - 6, top: cby - cbr - 6, width: cbr * 2 + 12, height: cbr * 2 + 12 }} />
       </div>
     </div>

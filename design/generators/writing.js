@@ -645,6 +645,7 @@ function villageWith(src, dst, title, dy) {
   s = s.slice(0, fillStart) + road('#FCEBC4', 24) + s.slice(fillStart);
   // 건물 + 이름표 + 반짝이: 기찻길 바로 앞(앞 언덕·길 위)에 넣는다 → 숫자 친구들(vplay) 앞에
   // 8·9·10 친구들(두 번째 vplay 묶음)을 왼쪽 아래로 조금
+  s = move7(s);
   { const a = s.indexOf('<g class="vplay">'), b = s.indexOf('<g class="vplay">', a + 5); const re = /<(\/?)g\b[^>]*>/g; re.lastIndex = b; let d = 0, m, e = -1; while ((m = re.exec(s))) { d += m[1] ? -1 : 1; if (d === 0) { e = m.index + m[0].length; break; } } s = s.slice(0, b) + '<g transform="translate(-48 46)">' + move8(s.slice(b, e)) + '</g>' + s.slice(e); }
   const at1 = s.indexOf('<g class="vplay">');
   const tw = (x, y, dl) => `<path class="vtw" style="animation-delay: ${dl}s" d="M${x} ${y - 10} Q${x + 2} ${y - 2} ${x + 10} ${y} Q${x + 2} ${y + 2} ${x} ${y + 10} Q${x - 2} ${y + 2} ${x - 10} ${y} Q${x - 2} ${y - 2} ${x} ${y - 10} Z" fill="#FFE14D"/>`;
@@ -666,7 +667,12 @@ function move8(g) {
   return g.replace('cx="452" cy="521"', 'cx="959" cy="497"').replace('translate(434.5 478)', 'translate(941.5 454)')
     .replace('cx="452" cy="533"', 'cx="959" cy="524"').replace('translate(434.5 490)', 'translate(941.5 481)');
 }
-module.exports = { workshop, wsLabel, move8 };
+// 7도 발끝이 오른쪽 길에 닿지 않게 10 위로 (2026-12-23). 숫자 친구 첫 묶음(4~7) 안쪽 좌표: 패드 864,581 / 휴대폰 864,591
+function move7(g) {
+  return g.includes('translate(846.5 538)') && g.includes('cx="864" cy="581"') ? g.replace('cx="864" cy="581"', 'cx="864" cy="571"').replace('translate(846.5 538)', 'translate(846.5 528)')
+    : g.replace('cx="864" cy="591"', 'cx="864" cy="581"').replace('translate(846.5 548)', 'translate(846.5 538)');
+}
+module.exports = { workshop, wsLabel, move7, move8 };
 if (require.main === module) {
 villageWith('NumberVillage.dc.html', 'WritingVillage', '숫자 마을 · 글씨 공방 추가', 0);
 villageWith('PhoneNumberVillage.dc.html', 'PhoneWritingVillage', '숫자 마을 · 글씨 공방 추가 (휴대폰)', 50);

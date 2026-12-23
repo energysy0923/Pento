@@ -173,10 +173,10 @@ export function breadPic(x: number, y: number, k: number) {
   return key === 'sik' ? gslice(r(x), r(y), r(k * 1000) / 1000) : breadAt(x, y, breadFit(key) * k, key);
 }
 
-// ------------------------------------------------------------------ 펜 고르기 (세로 알약). open이면 이름표까지
+// ------------------------------------------------------------------ 펜 고르기 (세로 알약, 왼쪽 판 안 가운데 높이). 한 번 누르면 바로 골라짐
 export const PENS = ['크레용', '반짝이 펜', '무지개 펜'];
-export const penRect = (P: boolean) => (P ? [58, 470, 62, 222] : [28, 186, 44, 168]);
-export function penTool(P: boolean, sel = 0, open = false) {
+export const penRect = (P: boolean) => (P ? [66, 370, 64, 240] : [32, 169, 44, 168]);
+export function penTool(P: boolean, sel = 0) {
   const [x, y, w, h] = penRect(P);
   let g = `<rect x="${x}" y="${y + 4}" width="${w}" height="${h}" rx="${w / 2}" fill="#D7E8F6"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w / 2}" fill="#FFFFFF"/>`;
   const step = h / 3;
@@ -188,7 +188,6 @@ export function penTool(P: boolean, sel = 0, open = false) {
         : i === 1 ? `<rect x="-5" y="-18" width="10" height="26" rx="3" fill="#9B7BF0"/><path d="M-5 8 L5 8 L0 17 Z" fill="#C9B8FF"/><path d="M10 -16 l1.6 3.4 3.4 1.6 -3.4 1.6 -1.6 3.4 -1.6 -3.4 -3.4 -1.6 3.4 -1.6 Z" fill="#FFC845"/><path d="M-12 2 l1 2 2 1 -2 1 -1 2 -1 -2 -2 -1 2 -1 Z" fill="#FFC845"/>`
           : `<rect x="-5" y="-18" width="3.4" height="26" fill="#FF6B6B"/><rect x="-1.6" y="-18" width="3.4" height="26" fill="#51CF66"/><rect x="1.8" y="-18" width="3.2" height="26" fill="#4DABF7"/><path d="M-5 8 L5 8 L0 17 Z" fill="#F2CF9B"/>`)
       + `</g>`;
-    if (open) g += pill(x + w + 10, cy - 17, 112, 34, i === sel ? YEL : '#FFFFFF', i === sel ? YEL_SH : '#D7E8F6', `<text x="${x + w + 66}" y="${cy + 6}" text-anchor="middle" font-size="17" fill="${i === sel ? '#7A4E00' : INK}" class="h">${PENS[i]}</text>`);
   }
   return g;
 }
@@ -228,8 +227,8 @@ export function probFrame(P: boolean, title: string, q: string, idx: number, mar
   }
   return g;
 }
-/** 왼쪽 쓰기 판(클립보드), 오른쪽 판의 자리 */
-export const LP = (P: boolean) => (P ? { x: 36, y: 250, w: 664, h: 476, bx: 420, by: 488, s: 420 } : { x: 14, y: 124, w: 512, h: 254, bx: 300, by: 251, s: 232 });
+/** 왼쪽 쓰기 판(클립보드), 오른쪽 판의 자리. bx·by·s = 쓰는 칸 한 개 (펜 오른쪽 빈자리의 한가운데) */
+export const LP = (P: boolean) => (P ? { x: 36, y: 250, w: 664, h: 476, bx: 408, by: 490, s: 400 } : { x: 14, y: 124, w: 512, h: 254, bx: 297, by: 253, s: 216 });
 export const RP = (P: boolean) => (P ? { x: 724, y: 250, w: 422, h: 476 } : { x: 538, y: 124, w: 292, h: 254 });
 export function leftCard(P: boolean) {
   const l = LP(P), m = P ? 14 : 8;
@@ -241,21 +240,14 @@ export function leftCard(P: boolean) {
 export const tape = (x: number, y: number, rot: number, c: string, P: boolean) => `<rect x="${x}" y="${y}" width="${P ? 48 : 28}" height="${P ? 18 : 10}" rx="2" fill="${c}" opacity=".85" transform="rotate(${rot} ${x} ${y})"/>`;
 /** 오른쪽 판 윗칸 자리 [x, y, w, h] */
 export const topRect = (P: boolean) => { const q = RP(P); return P ? [q.x + 24, q.y + 22, q.w - 48, 186] : [q.x + 12, q.y + 12, q.w - 24, 102]; };
-/** 오른쪽: 마스킹테이프 종이 + 윗칸(쓰는 순서 / 빵 / 기차…) + 펜토 + 말풍선 + 다시 쓰기 */
+/** 오른쪽: 마스킹테이프 종이 + 윗칸(쓰는 순서 / 빵 / 기차…) + 펜토 + 말풍선 (잘못 쓰면 저절로 지워지므로 다시 쓰기 단추는 없음) */
 export function rightCard(P: boolean, top: string, say: string[], mood: string) {
   const q = RP(P);
   let g = card(q.x, q.y, q.w, q.h, '#FFFDF7', P ? 30 : 20, '#B9DDD2') + `<rect x="${q.x + 8}" y="${q.y + 8}" width="${q.w - 16}" height="${q.h - 16}" rx="${P ? 24 : 16}" fill="url(#wgrid)"/>` + tape(q.x + (P ? 18 : 10), q.y - (P ? 4 : 2), -14, '#FFB3C7', P) + tape(q.x + q.w - (P ? 62 : 36), q.y - (P ? 4 : 2), 12, '#FFE08A', P);
   g += top;
-  if (P) g += pento(q.x + 26, q.y + 236, 104, mood) + bubble(q.x + 150, q.y + 256, 248, 96, say, 24);
-  else g += pento(q.x + 10, q.y + 122, 62, mood) + bubble(q.x + 86, q.y + 128, 194, 60, say, 15);
+  if (P) g += pento(q.x + 28, q.y + 244, 124, mood) + bubble(q.x + 160, q.y + 280, 248, 104, say, 22);
+  else g += pento(q.x + 12, q.y + 128, 74, mood) + bubble(q.x + 98, q.y + 148, 182, 66, say, 15);
   return g;
-}
-/** 다시 쓰기 단추 자리 [x, y, w, h] */
-export const againRect = (P: boolean) => { const q = RP(P); return P ? [q.x + 150, q.y + 380, 248, 62] : [q.x + 86, q.y + 198, 194, 40]; };
-export function againBtn(P: boolean) {
-  const [x, y, w, h] = againRect(P), q = RP(P);
-  return P ? pill(x, y, w, h, '#FFFFFF', '#D7E8F6', `<g transform="translate(${q.x + 196} ${q.y + 411})"><rect x="-16" y="-11" width="32" height="22" rx="6" fill="#FFB3BE" transform="rotate(-20)"/><rect x="-16" y="-11" width="14" height="22" rx="5" fill="#6FA8F5" transform="rotate(-20)"/></g><text x="${q.x + 296}" y="${q.y + 420}" text-anchor="middle" font-size="25" fill="${INK}" class="h">다시 쓰기</text>`)
-    : pill(x, y, w, h, '#FFFFFF', '#D7E8F6', `<g transform="translate(${q.x + 118} ${q.y + 218}) scale(.7)"><rect x="-16" y="-11" width="32" height="22" rx="6" fill="#FFB3BE" transform="rotate(-20)"/><rect x="-16" y="-11" width="14" height="22" rx="5" fill="#6FA8F5" transform="rotate(-20)"/></g><text x="${q.x + 196}" y="${q.y + 224}" text-anchor="middle" font-size="17" fill="${INK}" class="h">다시 쓰기</text>`);
 }
 /** 윗칸: 쓰는 순서 미니 카드 (레벨 1·2) */
 export function orderTop(P: boolean, d: number, cur: number, mode: 'trace' | 'arrow') {

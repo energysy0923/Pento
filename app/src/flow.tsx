@@ -95,13 +95,13 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
         // 마을을 고르면 내 친구가 그 마을 말풍선('한글 마을로 같이 여행 어때?~' 등)을 읽어 줌
         const me = currentProfile()?.char || 'pento';
         const picks: V = {};
+        numPreload(['빵집으로 셈하러 가자!', '퍼즐탑으로 가보자!', '쓰기 공방으로 가자!']); // 마을에 바로 돌아왔을 때 곧 누르니 가장 먼저 받음
         for (const k of ['ko', 'ma', 'en', 'ha']) {
           const orig = v['pick_' + k];
           loadSfx(`v_${me}_${k}` as VillageSfx); // 처음 누를 때 바로 나오게 미리 받아 둠
           picks['pick_' + k] = () => { orig?.(); void playSfx(`v_${me}_${k}` as VillageSfx); };
         }
         for (const k of ['ready', 'go', 'goKo', 'goEn', 'goHa', 'arrive', 'where']) loadSfx(`t_${me}_${k}` as Sfx); // 출발~도착 목소리 미리 받아 둠
-        numPreload(['빵집으로 셈하러 가자!', '퍼즐탑으로 가보자!', '쓰기 공방으로 가자!']);
         // 숫자 마을 장소 고르기: 누르는 순간 말풍선(.village.go-op 등)과 내 친구 목소리.
         // (예전엔 눌린 그림의 :focus로 말풍선이 뜨고 그 애니메이션에 맞춰 말했는데, iPad·폰 터치는 SVG 그림에 focus가 안 가서 말이 안 나왔음)
         for (const [k, cls, line] of [['pickOp', 'go-op', '빵집으로 셈하러 가자!'], ['pickTh', 'go-th', '퍼즐탑으로 가보자!'], ['pickWr', 'go-wr', '쓰기 공방으로 가자!']] as const) {
