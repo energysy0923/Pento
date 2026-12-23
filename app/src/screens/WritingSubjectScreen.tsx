@@ -19,8 +19,9 @@ export default function WritingSubjectScreen({ go = () => {}, phone }: ScreenPro
     if (session.write) return session.write.level;
     return lastPlayed('write') ? firstOpen() : 0;
   });
+  const [touched, setTouched] = useState(false); // 레벨을 한 번이라도 눌러 봤는지: 그 전에는 카드가 들썩이고 펜토가 고르라고 알려 줌
   const met = Object.keys(metFriends()).map(Number);
-  const svg = useMemo(() => subjectArt(P, sel, cleared, met, sel === 0 && !met.length ? SAY[0] : SAY[sel]), [P, sel, cleared.join(), met.join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  const svg = useMemo(() => subjectArt(P, sel, cleared, met, touched ? SAY[sel] : ['왼쪽에서 레벨을', '골라 볼까?'], !touched), [P, sel, touched, cleared.join(), met.join()]); // eslint-disable-line react-hooks/exhaustive-deps
   const hit = subjectHits(P);
   const [cx, cy, cr] = closeAt(P);
   const start = () => { session.write = { unit: 0, level: sel }; go('WritingProblem'); };
@@ -30,7 +31,7 @@ export default function WritingSubjectScreen({ go = () => {}, phone }: ScreenPro
       <div className="wfade" style={{ position: 'relative', width: W, height: H, overflow: 'hidden' }}>
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', left: 0, top: 0 }} dangerouslySetInnerHTML={{ __html: svg }} />
         {hit.cards.map((b, i) => (
-          <div key={i} role="button" aria-label={`레벨 ${i + 1} ${LV[i].name}`} data-level={i} className="whit" onClick={() => setSel(i)} style={box(b)} />
+          <div key={i} role="button" aria-label={`레벨 ${i + 1} ${LV[i].name}`} data-level={i} className="whit" aria-pressed={i === sel} onClick={() => { setSel(i); setTouched(true); }} style={box(b)} />
         ))}
         <div role="button" aria-label="숫자 친구 도감" data-book="1" className="whit" onClick={() => go('WritingBook')} style={box(hit.book)} />
         <div role="button" aria-label={`레벨 ${sel + 1} 시작`} data-start="1" className="whit" onClick={start} style={box(hit.go)} />

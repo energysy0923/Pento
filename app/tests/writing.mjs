@@ -56,8 +56,10 @@ for (const [m, vp] of [['tablet', { width: 1180, height: 820 }], ['phone', { wid
   // 2. 입구: 레벨 고르기 + 시작
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${out}/app-subject-${m}.png` });
+  ok(await page.locator('.wnudge').count() === 4 && await page.locator('text=레벨을 골라 봐!').count() === 1, m + ' before picking: 레벨을 골라 봐! + the other cards nudge');
   await page.click('[data-level="2"]'); await page.waitForTimeout(300);
   ok(await page.locator('[aria-label="레벨 3 시작"]').count() === 1, m + ' picking level 3 changes the start button');
+  ok(await page.locator('.wnudge').count() === 0 && await page.locator('[data-level="2"][aria-pressed="true"]').count() === 1 && await page.locator('text=골랐어!').count() === 1, m + ' only level 3 is marked 골랐어!, cards stop nudging');
   await page.click('[data-level="0"]'); await page.click('[data-start]'); await page.waitForTimeout(1500);
   ok(/WritingProblem/.test(page.url()), m + ' start opens the problem');
 

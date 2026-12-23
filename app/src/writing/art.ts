@@ -371,24 +371,37 @@ function lvArt(i: number, cx: number, cy: number, s: number) {
   if (i === 3) return [0, 1, 2].map((k) => breadPic(cx - s * 0.42 + k * s * 0.3, cy - s * 0.12 + s * 0.2, s / 300)).join('') + `<g transform="translate(${cx + s * 0.06} ${cy + s * 0.2})">${kkBox(s * 0.3, 0, s * 0.48)}${inBox(s * 0.3, 0, s * 0.48, inkAlong(DIG[3][0], 1, 0))}</g>`;
   return kkBox(cx - s * 0.27, cy, s * 0.52) + inBox(cx - s * 0.27, cy, s * 0.52, inkAlong(DIG[1][0], 1, 0).replace('#FF7A59', '#51CF66')) + kkBox(cx + s * 0.27, cy, s * 0.52) + inBox(cx + s * 0.27, cy, s * 0.52, inkAlong(DIG[2][0], 1, 0).replace('#FF7A59', '#9775FA'));
 }
-/** 입구 화면 그림 — sel: 고른 레벨, cleared: 통과한 레벨, met: 만난 친구 */
-export function subjectArt(P: boolean, sel: number, cleared: boolean[], met: number[], say: string[]) {
+/** 입구 화면 그림 — sel: 고른 레벨, cleared: 통과한 레벨, met: 만난 친구, nudge: 아직 안 골라 봤으면 다른 레벨 카드들이 차례로 들썩 */
+export function subjectArt(P: boolean, sel: number, cleared: boolean[], met: number[], say: string[], nudge = false) {
   const [W, H] = WH(P); let g = DEFS + bg(W, H, P);
   const L = LV[sel], label = `레벨 ${sel + 1} ` + (cleared[sel] ? '다시 하기' : '시작');
   const chk = (x: number, y: number, R: number) => `<circle cx="${x}" cy="${y}" r="${R}" fill="${GREEN}"/><path d="M${x - R * 0.5} ${y} l${R * 0.32} ${R * 0.32} l${R * 0.62} ${R * 0.62 * -1}" stroke="#FFFFFF" stroke-width="${R * 0.25}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // 레벨 카드 = 누르는 단추로 보이게: 안 고른 카드는 파란 테두리·두꺼운 밑면, 고른 카드는 주황 테두리 + '골랐어!' 이름표 (2026-12-23)
+  const lvCard = (x: number, y: number, w: number, h: number, rx: number, on: boolean) => {
+    const dp = P ? 9 : 6, sw = on ? (P ? 7 : 4.5) : (P ? 3.5 : 2.4);
+    return `<rect x="${x}" y="${y + dp}" width="${w}" height="${h}" rx="${rx}" fill="${on ? '#E66A1F' : '#7DBBEB'}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${on ? '#FFF0BF' : '#EAF6FF'}" stroke="${on ? '#FF8A3D' : '#8CC8F5'}" stroke-width="${sw}"/>`;
+  };
+  const picked = (cx: number, cy: number) => { const w = P ? 116 : 58, h = P ? 34 : 19; return `<g class="wpick"><rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="#FF8A3D" stroke="#FFFFFF" stroke-width="${P ? 3 : 2}"/><text x="${cx}" y="${cy + (P ? 8 : 4.6)}" text-anchor="middle" font-size="${P ? 21 : 12.5}" fill="#FFFFFF" class="h">골랐어!</text></g>`; };
+  const lvWrap = (i: number, body: string) => `<g${nudge && i !== sel ? ` class="wnudge" style="animation-delay:${(i * 0.22).toFixed(2)}s"` : ''}>${body}</g>`;
+  const pickSign = P ? pill(238, 146, 260, 50, '#FF8A3D', '#E66A1F', `<text x="368" y="180" text-anchor="middle" font-size="28" fill="#FFFFFF" class="h">레벨을 골라 봐!</text>`)
+    : pill(190, 71, 160, 29, '#FF8A3D', '#E66A1F', `<text x="270" y="91" text-anchor="middle" font-size="17" fill="#FFFFFF" class="h">레벨을 골라 봐!</text>`);
   if (P) {
     g += closeBtn(58, 104, 30, true);
     g += pill(104, 72, 236, 62, BLUE, BLUE_SH, `<g transform="translate(142 103)">${pencilIcon(YEL, 1.3)}</g><text x="${104 + 138}" y="116" text-anchor="middle" font-size="32" fill="#FFFFFF" class="h">글씨 공방</text>`);
     g += pill(360, 72, 250, 62, YEL, YEL_SH, `<circle cx="398" cy="103" r="23" fill="#FFFFFF"/>${friend(2, 398, 122, 40)}<text x="${360 + 146}" y="102" text-anchor="middle" font-size="26" fill="#7A4E00" class="h">숫자 친구 도감</text><text x="${360 + 146}" y="124" text-anchor="middle" font-size="14" fill="#9A6A10" class="h">${met.length} / 10 만났어요</text>`);
     g += card(36, 166, 664, 556, '#5AAEF0', 30, '#3F8FD6') + `<rect x="52" y="190" width="632" height="516" rx="20" fill="#FFFFFF"/><rect x="60" y="198" width="616" height="500" rx="16" fill="url(#wgrid)"/>`;
     for (let x = 90; x < 680; x += 52) g += `<rect x="${x - 6}" y="166" width="12" height="40" rx="6" fill="#C9D3DE"/><rect x="${x - 6}" y="166" width="5" height="40" rx="2.5" fill="#FFFFFF" opacity=".7"/>`;
+    g += pickSign;
     LV.forEach((v, i) => {
-      const [cx, cy] = SUBJ_POS[i], on = i === sel, cw = 192, chh = 210;
-      g += `<rect x="${cx - cw / 2}" y="${cy - 104 + 6}" width="${cw}" height="${chh}" rx="22" fill="${on ? '#F3C35A' : '#D7E8F6'}"/><rect x="${cx - cw / 2}" y="${cy - 104}" width="${cw}" height="${chh}" rx="22" fill="${on ? '#FFF7DA' : '#FFFFFF'}" ${on ? `stroke="${YEL}" stroke-width="5"` : ''}/>`;
+      const [cx, cy] = SUBJ_POS[i], on = i === sel, cw = 192, chh = 202;
+      const g0 = g; g = '';
+      g += lvCard(cx - cw / 2, cy - 104, cw, chh, 22, on);
       g += lvArt(i, cx, cy - 26, 112);
       g += `<circle cx="${cx - cw / 2 + 28}" cy="${cy + 66}" r="19" fill="${BLUE}"/><text x="${cx - cw / 2 + 28}" y="${cy + 74}" text-anchor="middle" font-size="22" fill="#FFFFFF" class="h">${v.n}</text>`;
       g += `<text x="${cx + 14}" y="${cy + 66}" text-anchor="middle" font-size="${v.name.length > 6 ? 18 : 21}" fill="${INK}" class="h">${v.name}</text><text x="${cx + 14}" y="${cy + 89}" text-anchor="middle" font-size="14" fill="#7A8AA8" class="h">${v.sub}</text>`;
       if (cleared[i]) g += chk(cx + cw / 2 - 14, cy - 96, 16);
+      if (on) g += picked(cx, cy - 104);
+      g = g0 + lvWrap(i, g);
     });
     g += pento(748, 150, 92, 'talk') + bubble(864, 168, 282, 86, say, 24);
     g += card(724, 290, 422, 316, '#FFFFFF', 28) + `<rect x="740" y="306" width="390" height="284" rx="20" fill="url(#wgrid)"/>`;
@@ -406,15 +419,19 @@ export function subjectArt(P: boolean, sel: number, cleared: boolean[], met: num
     g += pill(234, 22, 176, 42, YEL, YEL_SH, `<circle cx="258" cy="43" r="15" fill="#FFFFFF"/>${friend(2, 258, 57, 26)}<text x="${234 + 100}" y="42" text-anchor="middle" font-size="17" fill="#7A4E00" class="h">숫자 친구 도감</text><text x="${234 + 100}" y="57" text-anchor="middle" font-size="10" fill="#9A6A10" class="h">${met.length} / 10 만났어요</text>`);
     g += card(14, 80, 512, 290, '#5AAEF0', 20, '#3F8FD6') + `<rect x="24" y="98" width="492" height="262" rx="14" fill="#FFFFFF"/><rect x="30" y="104" width="480" height="250" rx="12" fill="url(#wgrid)"/>`;
     for (let x = 48; x < 520; x += 40) g += `<rect x="${x - 4}" y="80" width="8" height="26" rx="4" fill="#C9D3DE"/>`;
+    g += pickSign;
     LV.forEach((v, i) => {
-      const [cx, cy] = SUBJ_POS_PH[i], on = i === sel, cw = 90, chh = 236;
-      g += `<rect x="${cx - cw / 2}" y="${cy - 118 + 4}" width="${cw}" height="${chh}" rx="14" fill="${on ? '#F3C35A' : '#D7E8F6'}"/><rect x="${cx - cw / 2}" y="${cy - 118}" width="${cw}" height="${chh}" rx="14" fill="${on ? '#FFF7DA' : '#FFFFFF'}" ${on ? `stroke="${YEL}" stroke-width="3.5"` : ''}/>`;
+      const [cx, cy] = SUBJ_POS_PH[i], on = i === sel, cw = 90, chh = 232;
+      const g0 = g; g = '';
+      g += lvCard(cx - cw / 2, cy - 118, cw, chh, 14, on);
       g += lvArt(i, cx, cy - 46, 70);
       g += `<circle cx="${cx}" cy="${cy + 24}" r="14" fill="${BLUE}"/><text x="${cx}" y="${cy + 30}" text-anchor="middle" font-size="16" fill="#FFFFFF" class="h">${v.n}</text>`;
       const lines = ({ 1: ['점선', '따라쓰기'], 2: ['화살표', '보고 쓰기'] } as Record<number, string[]>)[v.n] || [v.name];
       lines.forEach((t, k) => { g += `<text x="${cx}" y="${cy + 62 + k * 19}" text-anchor="middle" font-size="15" fill="${INK}" class="h">${t}</text>`; });
       g += `<text x="${cx}" y="${cy + 104}" text-anchor="middle" font-size="11" fill="#7A8AA8" class="h">${v.sub}</text>`;
       if (cleared[i]) g += chk(cx + cw / 2 - 10, cy - 110, 11);
+      if (on) g += picked(cleared[i] ? cx - 11 : cx, cy - 117);
+      g = g0 + lvWrap(i, g);
     });
     g += pento(546, 74, 58, 'talk') + bubble(620, 84, 210, 58, say, 15);
     g += card(538, 156, 292, 138, '#FFFFFF', 18) + pill(552, 166, 104, 30, BLUE, BLUE_SH, `<text x="604" y="187" text-anchor="middle" font-size="15" fill="#FFFFFF" class="h">레벨 ${sel + 1}</text>`);
