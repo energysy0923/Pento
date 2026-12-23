@@ -85,7 +85,9 @@ export function drawFrame(dev: Dev, p: OpProblem, idx: number, total: number, re
   // title sign
   const [sx, sy, sw, sh, sfs] = P.sign;
   const title = `${SHORT[p.unit]} · 레벨 ${p.level + 1}`;
-  g += pill(sx, sy, sw, sh, '#FF8A68', '#D9502F') + `<g transform="translate(${sx + sh * 0.6} ${sy + sh * 0.86}) scale(${sh / 140})">${BK === 'sik' ? `<g class="pbq">${TO.slice(0, 0, 1)}</g>` : `<g class="pbq">${breadAt(0, 0, 1.12, BK)}</g>`}</g><text x="${sx + sh * 1.1 + (sw - sh * 1.1) / 2}" y="${sy + sh * 0.68}" text-anchor="middle" font-size="${r(Math.min(sfs, (sfs * (sw - sh * 1.3)) / (textW(title, sfs) * 0.86)))}" fill="#FFFFFF" class="h">${title}</text>`;
+  // 글씨 자리: 빵 그림 오른쪽 ~ 둥근 끝 안쪽. 양옆에 여백을 두고 그 가운데에
+  const tl = sx + sh * 1.12, tr = sx + sw - sh * 0.34, tfs = Math.min(sfs, (tr - tl) / (textW(title, 1) * 0.86));
+  g += pill(sx, sy, sw, sh, '#FF8A68', '#D9502F') + `<g transform="translate(${sx + sh * 0.6} ${sy + sh * 0.86}) scale(${sh / 140})">${BK === 'sik' ? `<g class="pbq">${TO.slice(0, 0, 1)}</g>` : `<g class="pbq">${breadAt(0, 0, 1.12, BK)}</g>`}</g><text x="${r((tl + tr) / 2)}" y="${r(sy + sh / 2 + tfs * 0.36)}" text-anchor="middle" font-size="${r(tfs)}" fill="#FFFFFF" class="h">${title}</text>`;
   // progress: a baked slice for each solved problem, the current one bounces, dashed for the rest
   { const [px, py, ps, pk] = P.prog;
     for (let i = 0; i < total; i++) { const x = px + i * ps;
