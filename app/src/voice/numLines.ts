@@ -445,6 +445,7 @@ export const NUM_LINES: Record<string, string> = {
   "초록점에서출발해볼까": 'f35',
   "좋아이제옆칸이야": 'f36',
   "왼쪽에서레벨을골라볼까": 'f37',
+  "어떤퍼즐을풀어볼까": 'f38',
 };
 /** 고른 친구 녹음이 없을 때 해설·숫자 친구 줄을 대신 읽는 친구 */
 export const NUM_NARRATOR = 'pento';
@@ -460,3 +461,5 @@ export const NUM_FRIEND_HAS: Record<string, 'all' | string[]> = {
 export const NUM_BAKE_LV: string[] = ["pento","eraser","scissors","glue","ruler"];
 /** 글씨 공방 레벨 안내 녹음이 있는 친구 (voice/num/<친구>-wl<레벨>a|b.mp3) */
 export const NUM_WRITE_LV: string[] = ["pento","eraser","scissors","glue","ruler"];
+/** 퍼즐 탑 레벨 안내 녹음이 있는 친구 (voice/num/<친구>-pl<단원><레벨>a|b.mp3) */
+export const NUM_PUZZLE_LV: string[] = ["pento","eraser","scissors","glue","ruler"];

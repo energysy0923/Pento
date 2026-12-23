@@ -154,28 +154,41 @@ const lvHas = [];
 //   말 → 친구 반응 줄(f31…), 레벨 안내 → voice/num/<친구>-wl<레벨>a|b.mp3. '야호!'와 '멋지게 써보자'가 두 파일로 나뉜 친구는 이어 붙임.
 const WR_SAY = ['야호! 멋지게 써 보자!', '다시 써 볼까?', '여기서 다시 출발!', '다시 세어 볼까?', '초록 점에서 출발해 볼까?', '좋아! 이제 옆 칸이야!', '왼쪽에서 레벨을 골라 볼까?'];
 const WR_LV = ['점선 따라쓰기', '화살표 보고 쓰기', '혼자 쓰기', '세고 쓰기', '두 자리 수'];
-const wrHas = [];
-{
-  const d = path.join(ROOT, '말', '숫자마을글씨공방추가녹음');
+const PZ_SAY = ['어떤 퍼즐을 풀어 볼까?'];
+// 퍼즐 탑 추가 녹음: 말/추가녹음 (대본 04-3). 친구마다 말 1줄 + 레벨 안내 30개 × ['패턴 레벨 1', '두 가지 모양 되풀이'] → <친구>-pl<단원><레벨>a|b.mp3
+const PZ_LV = [
+  ['패턴', ['두 가지 모양 되풀이', '세 가지 모양 되풀이', '색과 모양이 함께 바뀌는 규칙', '수가 커지는 규칙', '빈 곳 규칙 찾기']],
+  ['비교와 분류', ['길이, 크기 비교하기', '무게, 넓이 비교하기', '한 가지 기준으로 나누기', '두 가지 기준으로 나누기', '나누고 세어 보기']],
+  ['공간 감각', ['위, 아래, 왼쪽, 오른쪽 알기', '모양 조각 맞추기', '쌓기나무 세어 보기', '돌리고 뒤집어 보기', '거울에 비친 모양 찾기']],
+  ['논리 퍼즐', ['모양이 나타내는 수 찾기', '무거운 순서 알아내기', '조건에 맞는 친구 찾기', '화살표 따라 길 찾기', '모양이 나타내는 수 찾기 2']],
+  ['시계 읽기', ['몇 시 읽기', '몇 시 30분 읽기', '5분 단위로 읽기', '1분 단위로 읽기', '걸린 시간 알기']],
+  ['시간 알기', ['아침, 낮, 저녁, 밤 알기', '몇 시간 뒤 알기', '몇 시간 전, 30분 뒤 알기', '걸린 시간 비교하기', '요일 알기']],
+];
+const wrHas = [], pzHas = [];
+for (const [dir, label, SAY, LV, hasList] of [
+  ['숫자마을글씨공방추가녹음', '글씨 공방', WR_SAY, WR_LV.map((t, l) => ['레벨 ' + (l + 1), t, `wl${l}`]), wrHas],
+  ['추가녹음', '퍼즐 탑', PZ_SAY, PZ_LV.flatMap(([u, ts], i) => ts.map((t, l) => [`${u} 레벨 ${l + 1}`, t, `pl${i}${l}`])), pzHas],
+]) {
+  const d = path.join(ROOT, '말', dir);
   if (fs.existsSync(d)) {
     const files = fs.readdirSync(d).map((n) => ({ n, m: n.normalize('NFC').match(/^audio_(\d+)_(.*)\.mp3$/) })).filter((x) => x.m).map((x) => ({ n: x.n, i: Number(x.m[1]), t: x.m[2] })).sort((a, b) => a.i - b.i);
-    const say = WR_SAY.map((text) => { const c = 'f' + fi++; code.set(norm(text), c); return [norm(text), c]; });
-    const want = [...say, ...WR_LV.flatMap((t, l) => [[norm('레벨 ' + (l + 1)), `wl${l}a`], [norm(t), `wl${l}b`]])];
+    const say = SAY.map((text) => { const c = 'f' + fi++; code.set(norm(text), c); return [norm(text), c]; });
+    const want = [...say, ...LV.flatMap(([a, t, c]) => [[norm(a), c + 'a'], [norm(t), c + 'b']])];
     let j = 0;
     for (const who of ORDER) {
       const ch = FRIEND[who], mine = friends.find((x) => x[0] === ch); let okAll = true;
       for (const [w, c] of want) {
         const src = []; let t = '';
         while (j < files.length && t !== w && w.startsWith(t + norm(files[j].t))) { t += norm(files[j].t); src.push(path.join(d, files[j].n)); j++; }
-        if (t !== w) { console.log(`[${who}] 글씨 공방 안 맞음: ${w} ↔ ${files[j]?.n || '없음'}`); problems++; okAll = false; break; }
+        if (t !== w) { console.log(`[${who}] ${label} 안 맞음: ${w} ↔ ${files[j]?.n || '없음'}`); problems++; okAll = false; break; }
         if (src.length > 1 && !conv) { console.log(`[${who}] 이어 붙이려면 압축 도구가 필요함: ${w}`); problems++; okAll = false; continue; }
         await put(src.length > 1 ? src : src[0], path.join(OUT, `${ch}-${c}.mp3`));
         if (c[0] === 'f') mine?.[1].push(c);
       }
       if (!okAll) break; // 어긋나면 뒤 친구 목소리가 섞일 수 있어 멈춤
-      wrHas.push(ch); console.log(`[${who}] 글씨 공방 추가 녹음 ${want.length}/${want.length}`);
+      hasList.push(ch); console.log(`[${who}] ${label} 추가 녹음 ${want.length}/${want.length}`);
     }
-    if (j < files.length) { console.log(`글씨 공방: 남은 녹음 ${files.length - j}개`); problems++; }
+    if (j < files.length) { console.log(`${label}: 남은 녹음 ${files.length - j}개`); problems++; }
   }
 }
 
@@ -199,5 +212,7 @@ ${has}
 export const NUM_BAKE_LV: string[] = ${JSON.stringify(lvHas)};
 /** 글씨 공방 레벨 안내 녹음이 있는 친구 (voice/num/<친구>-wl<레벨>a|b.mp3) */
 export const NUM_WRITE_LV: string[] = ${JSON.stringify(wrHas)};
+/** 퍼즐 탑 레벨 안내 녹음이 있는 친구 (voice/num/<친구>-pl<단원><레벨>a|b.mp3) */
+export const NUM_PUZZLE_LV: string[] = ${JSON.stringify(pzHas)};
 `);
 console.log(`대사 ${code.size}개, 친구 줄 ${fi}, 해설 ${ni}, 문제 ${problems}`);

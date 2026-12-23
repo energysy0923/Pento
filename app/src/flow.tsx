@@ -11,7 +11,7 @@ import { pieceCount } from './rewards/puzzleProgress';
 import { SHORT as OP_SHORT } from './problems/op';
 import { playMusic } from './music';
 import { loadSfx, playSfx, stopSfx, voiceBusy, type Sfx, type VillageSfx } from './sfx';
-import { numBakeLevel, numPreload, numSay } from './voice/num';
+import { numBakeLevel, numPuzzleLevel, numPreload, numSay } from './voice/num';
 import { BREADS, problemBread, subjectBreadInner } from './rewards/breads';
 
 type V = Record<string, any>;
@@ -34,7 +34,8 @@ const SOON_NAME: Record<string, string> = { 한글: '한글 마을', 영어: '�
 
 let finishing = false;
 
-let subjectAskAt = 0, homeHelloAt = 0;
+const subjectAskAt = { op: 0, think: 0 };
+let homeHelloAt = 0;
 export function hooksFor(route: string, ctx: Ctx): RouteHooks {
   if (route === 'OnboardingBg') {
     return {
@@ -170,15 +171,18 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
     const firstOpen = (t: number) => { const i = [0, 1, 2, 3, 4].findIndex((l) => !isCleared(kind, t, l)); return i < 0 ? 0 : i; };
     // something played here before: open on that unit, at its first level not cleared yet
     const last = lastPlayed(kind);
-    // 빵집 첫 화면(아직 아무것도 안 고름): 친구가 '어떤 빵을 구워 볼까?' — 말풍선이 보일 때만
-    if (route === 'Subject' && !last) {
+    // 첫 화면(아직 아무것도 안 고름): 친구가 '어떤 빵을 구워 볼까?' / '어떤 퍼즐을 풀어 볼까?' — 말풍선이 보일 때만
+    const ASK = kind === 'op' ? '어떤 빵을 구워 볼까?' : '어떤 퍼즐을 풀어 볼까?';
+    const sayLevel = kind === 'op' ? numBakeLevel : numPuzzleLevel;
+    if (!last) {
       const now = Date.now();
-      if (now - subjectAskAt > 3000) { subjectAskAt = now; numPreload(['어떤 빵을 구워 볼까?']); // 마을에서 '빵집으로 셈하러 가자!'가 아직 나오는 중이면 끝난 뒤에 (끊지 않게)
-        let tries = 0;
+      if (now - subjectAskAt[kind] > 3000) { subjectAskAt[kind] = now; numPreload([ASK]); // 마을에서 '빵집으로 셈하러 가자!'가 아직 나오는 중이면 끝난 뒤에 (끊지 않게)
+        let tries = 0, slow = 0;
         const ask = () => {
-          if (!location.hash.includes('Subject') || location.hash.includes('Think') || !document.body.innerText.includes('어떤 빵을 구워 볼까')) return;
+          if (!location.hash.includes('Subject') || location.hash.includes('Think') !== (kind === 'think')) return;
+          if (!document.body.innerText.includes(ASK.slice(0, -1))) { if (slow++ < 10) setTimeout(ask, 200); return; } // 화면이 늦게 뜨면 조금 기다림 (이미 골랐으면 말풍선이 없어 그만둠)
           if (voiceBusy() && tries++ < 25) { setTimeout(ask, 200); return; }
-          numSay('어떤 빵을 구워 볼까?');
+          numSay(ASK);
         };
         setTimeout(ask, 900); }
     }
@@ -186,9 +190,9 @@ export function hooksFor(route: string, ctx: Ctx): RouteHooks {
       ...(last ? { init: { t: last.unit, l: firstOpen(last.unit) } } : {}),
       patch: (v: V, setState, state) => {
         const o: V = { ...v };
-        for (let i = 0; i < 6; i++) { o['pick_t' + i] = () => { const l0 = firstOpen(i); setState({ t: i, l: l0 }); if (route === 'Subject') numBakeLevel(i, l0); }; o['uc_' + i] = unitCleared(kind, i); }
-        // 빵집: 레벨을 고르면 친구가 레벨 안내를 읽어 줌 ('수 세기 레벨 1. 10까지 세기')
-        if (route === 'Subject' && state?.t != null) for (let i = 0; i < 5; i++) { const pl = v['pick_l' + i]; o['pick_l' + i] = () => { pl?.(); numBakeLevel(state.t, i); }; }
+        for (let i = 0; i < 6; i++) { o['pick_t' + i] = () => { const l0 = firstOpen(i); setState({ t: i, l: l0 }); sayLevel(i, l0); }; o['uc_' + i] = unitCleared(kind, i); }
+        // 레벨을 고르면 친구가 레벨 안내를 읽어 줌 ('수 세기 레벨 1. 10까지 세기', '패턴 레벨 1. 두 가지 모양 되풀이')
+        if (state?.t != null) for (let i = 0; i < 5; i++) { const pl = v['pick_l' + i]; o['pick_l' + i] = () => { pl?.(); sayLevel(state.t, i); }; }
         const t = state?.t ?? null, l = state?.l ?? 0;
         for (let i = 0; i < 5; i++) {
           const done = t != null && isCleared(kind, t, i);

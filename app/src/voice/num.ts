@@ -4,7 +4,7 @@
 // - 고른 친구 녹음이 아직 없으면 해설 줄(힌트 등)·숫자 친구 한 마디만 펜토 목소리로 대신, 친구 반응 줄(딩동댕! 등)은 조용히 (파일을 찾으러 가지도 않음).
 import { playPath, playVoiceSeq, preloadPaths } from '../sfx';
 import { currentProfile } from '../store';
-import { NUM_WRITE_LV, NUM_BAKE_LV, NUM_FRIEND_HAS, NUM_LINES, NUM_NARRATOR } from './numLines';
+import { NUM_PUZZLE_LV, NUM_WRITE_LV, NUM_BAKE_LV, NUM_FRIEND_HAS, NUM_LINES, NUM_NARRATOR } from './numLines';
 
 const key = (s: string) => s.normalize('NFC').replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ]/g, '');
 
@@ -53,6 +53,17 @@ export function numBakeLevelPaths(t: number, l: number): string[] {
 }
 export function numBakeLevel(t: number, l: number) {
   const ps = numBakeLevelPaths(t, l);
+  if (ps.length) void playVoiceSeq(ps, 250);
+}
+
+/** 퍼즐 탑 레벨 안내 ('패턴 레벨 1' + '두 가지 모양 되풀이'): 고른 친구 목소리, 없으면 펜토 */
+export function numPuzzleLevelPaths(t: number, l: number): string[] {
+  const ch = currentProfile()?.char || 'pento';
+  const who = NUM_PUZZLE_LV.includes(ch) ? ch : NUM_PUZZLE_LV.includes(NUM_NARRATOR) ? NUM_NARRATOR : null;
+  return who ? [`voice/num/${who}-pl${t}${l}a.mp3`, `voice/num/${who}-pl${t}${l}b.mp3`] : [];
+}
+export function numPuzzleLevel(t: number, l: number) {
+  const ps = numPuzzleLevelPaths(t, l);
   if (ps.length) void playVoiceSeq(ps, 250);
 }
 
