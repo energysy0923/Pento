@@ -240,14 +240,21 @@ export function leftCard(P: boolean) {
 export const tape = (x: number, y: number, rot: number, c: string, P: boolean) => `<rect x="${x}" y="${y}" width="${P ? 48 : 28}" height="${P ? 18 : 10}" rx="2" fill="${c}" opacity=".85" transform="rotate(${rot} ${x} ${y})"/>`;
 /** 오른쪽 판 윗칸 자리 [x, y, w, h] */
 export const topRect = (P: boolean) => { const q = RP(P); return P ? [q.x + 24, q.y + 22, q.w - 48, 186] : [q.x + 12, q.y + 12, q.w - 24, 102]; };
-/** 오른쪽: 마스킹테이프 종이 + 윗칸(쓰는 순서 / 빵 / 기차…) + 펜토 + 말풍선 (잘못 쓰면 저절로 지워지므로 다시 쓰기 단추는 없음) */
+/** 오른쪽: 마스킹테이프 종이 + 윗칸(쓰는 순서 / 빵 / 기차…) + 펜토 + 말풍선 + 다시 쓰기 */
 export function rightCard(P: boolean, top: string, say: string[], mood: string) {
   const q = RP(P);
   let g = card(q.x, q.y, q.w, q.h, '#FFFDF7', P ? 30 : 20, '#B9DDD2') + `<rect x="${q.x + 8}" y="${q.y + 8}" width="${q.w - 16}" height="${q.h - 16}" rx="${P ? 24 : 16}" fill="url(#wgrid)"/>` + tape(q.x + (P ? 18 : 10), q.y - (P ? 4 : 2), -14, '#FFB3C7', P) + tape(q.x + q.w - (P ? 62 : 36), q.y - (P ? 4 : 2), 12, '#FFE08A', P);
   g += top;
-  if (P) g += pento(q.x + 28, q.y + 244, 124, mood) + bubble(q.x + 160, q.y + 280, 248, 104, say, 22);
-  else g += pento(q.x + 12, q.y + 128, 74, mood) + bubble(q.x + 98, q.y + 148, 182, 66, say, 15);
+  if (P) g += pento(q.x + 26, q.y + 236, 104, mood) + bubble(q.x + 150, q.y + 256, 248, 96, say, 24);
+  else g += pento(q.x + 10, q.y + 122, 62, mood) + bubble(q.x + 86, q.y + 128, 194, 60, say, 15);
   return g;
+}
+/** 다시 쓰기 단추 자리 [x, y, w, h] */
+export const againRect = (P: boolean) => { const q = RP(P); return P ? [q.x + 150, q.y + 380, 248, 62] : [q.x + 86, q.y + 198, 194, 40]; };
+export function againBtn(P: boolean) {
+  const [x, y, w, h] = againRect(P), q = RP(P);
+  return P ? pill(x, y, w, h, '#FFFFFF', '#D7E8F6', `<g transform="translate(${q.x + 196} ${q.y + 411})"><rect x="-16" y="-11" width="32" height="22" rx="6" fill="#FFB3BE" transform="rotate(-20)"/><rect x="-16" y="-11" width="14" height="22" rx="5" fill="#6FA8F5" transform="rotate(-20)"/></g><text x="${q.x + 296}" y="${q.y + 420}" text-anchor="middle" font-size="25" fill="${INK}" class="h">다시 쓰기</text>`)
+    : pill(x, y, w, h, '#FFFFFF', '#D7E8F6', `<g transform="translate(${q.x + 118} ${q.y + 218}) scale(.7)"><rect x="-16" y="-11" width="32" height="22" rx="6" fill="#FFB3BE" transform="rotate(-20)"/><rect x="-16" y="-11" width="14" height="22" rx="5" fill="#6FA8F5" transform="rotate(-20)"/></g><text x="${q.x + 196}" y="${q.y + 224}" text-anchor="middle" font-size="17" fill="${INK}" class="h">다시 쓰기</text>`);
 }
 /** 윗칸: 쓰는 순서 미니 카드 (레벨 1·2) */
 export function orderTop(P: boolean, d: number, cur: number, mode: 'trace' | 'arrow') {
